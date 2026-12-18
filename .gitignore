@@ -1,0 +1,14 @@
+# 敏感凭证与本地缓存（严禁上传至公开仓库）
+cookies.txt
+cookies.txt.txt
+*cookies*.txt
+data/yt_cache.json
+data/*.tmp
+data/*.bak
+audit_refetch_ids.txt
+
+# 构建与运行临时文件
+__pycache__/
+*.pyc
+_site/
+.DS_Store
