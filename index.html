@@ -3,162 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hololive 音乐作品 YouTube 播放量资料库</title>
-  <meta name="description" content="Hololive 全女生组（JP / EN / ID / DEV_IS，含已毕业成员）原创曲与翻唱曲 YouTube 播放量排行榜资料库。" />
-  <link rel="stylesheet" href="assets/style.css?v=1797591900" />
+  <title>hololive 音乐库</title>
+  <meta name="description" content="Hololive 全女生组原创曲与翻唱曲 YouTube 播放量排行榜。" />
+  <link rel="stylesheet" href="assets/style.css?v=20261218f" />
 </head>
 <body>
-  <div class="stage-glow" aria-hidden="true"></div>
-
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">▶</div>
-        <div>
-          <h1>Hololive 音乐播放量资料库</h1>
-          <p class="subtitle">全女生组（JP · DEV_IS · ID · EN，含已毕业）YouTube 原创与翻唱排行榜</p>
-        </div>
-      </div>
+    <div class="container header-top">
+      <a class="brand" href="#tab=all" aria-label="hololive 音乐库 首页">
+        <span class="brand-logo" aria-hidden="true">
+          <img id="brandLogoImg" class="brand-logo-img" alt="" referrerpolicy="no-referrer" />
+          <svg class="brand-logo-fallback" viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <polygon points="5,4 24,14 5,24" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="10,10 18,14 10,18" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-en">hololive</span>
+          <span class="brand-zh">音乐库</span>
+        </span>
+      </a>
+
+      <!-- 保持统计节点供数据初始化写入，不与下方导航重复占屏 -->
+      <span id="statTotal" class="sr-only"></span>
+      <span id="statOriginal" class="sr-only"></span>
+      <span id="statCover" class="sr-only"></span>
+      <span id="statSoloCollab" class="sr-only"></span>
+      <span id="statMembers" class="sr-only"></span>
+
       <div class="header-actions">
-        <span id="updatedBadge" class="meta-pill">数据加载中...</span>
-        <button id="randomDiceBtn" class="icon-btn dice-btn" type="button" title="随机抽取一首 Hololive 音乐" aria-label="随机抽歌">🎲</button>
-        <button id="themeToggle" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题">🌙</button>
+        <span class="header-plays" title="全库累计播放量">
+          <svg class="ui-ico" viewBox="0 0 14 14" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <polygon points="3,2 12,7 3,12"/>
+          </svg>
+          <strong id="statViews">--</strong>
+        </span>
+        <span id="updatedBadge" class="updated-chip" title="数据更新时间">
+          <svg class="ui-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 4.8V8.2L10.3 9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="updatedBadgeText">--</span>
+        </span>
+        <button id="randomDiceBtn" class="icon-btn" type="button" title="随机抽一首歌" aria-label="随机抽一首歌">
+          <svg class="ui-ico dice-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="7.2" cy="7.2" r="1.15" fill="currentColor"/>
+            <circle cx="12.8" cy="7.2" r="1.15" fill="currentColor"/>
+            <circle cx="10" cy="10" r="1.15" fill="currentColor"/>
+            <circle cx="7.2" cy="12.8" r="1.15" fill="currentColor"/>
+            <circle cx="12.8" cy="12.8" r="1.15" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="切换浅色 / 深色主题" aria-label="切换主题">
+          <svg class="ui-ico icon-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <svg class="ui-ico icon-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <div class="nav-rail-wrap">
+      <nav id="mainTabsNav" class="container main-tabs" role="tablist" aria-label="榜单分类">
+        <span id="mainTabIndicator" class="tab-indicator" aria-hidden="true"></span>
+        <button class="tab-btn active" role="tab" data-tab="all" aria-selected="true">
+          <span>总榜</span>
+          <span id="tabCountAll" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="original" aria-selected="false">
+          <span>原创</span>
+          <span id="tabCountOrig" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="cover" aria-selected="false">
+          <span>翻唱</span>
+          <span id="tabCountCover" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn tab-collab" role="tab" data-tab="collab" aria-selected="false">
+          <span>合作</span>
+          <span id="tabCountCollab" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="members" aria-selected="false">
+          <span>成员</span>
+          <span id="tabCountMembers" class="tab-count">0</span>
+        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button class="tab-btn tab-ktv" role="tab" data-tab="ktv" aria-selected="false">
+          <span>KTV 字幕</span>
+          <span id="tabCountKtv" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn tab-akatsuki" role="tab" data-tab="akatsuki" aria-selected="false">
+          <span>晓组织</span>
+          <span id="tabCountAkatsuki" class="tab-count">0</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 统计总览卡片 -->
-    <section class="stats-grid" aria-label="资料库统计">
-      <div class="stat-card">
-        <span class="stat-label">收录音乐视频</span>
-        <strong id="statTotal" class="stat-value">--</strong>
-        <span id="statSoloCollab" class="stat-sub">单人 -- · 合作 --</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">原创作品</span>
-        <strong id="statOriginal" class="stat-value accent-orig">--</strong>
-        <span class="stat-sub">Original Songs</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">翻唱作品</span>
-        <strong id="statCover" class="stat-value accent-cover">--</strong>
-        <span class="stat-sub">Cover Songs</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">累计总播放量</span>
-        <strong id="statViews" class="stat-value accent-holo">--</strong>
-        <span id="statMembers" class="stat-sub">覆盖 -- 位成员</span>
-      </div>
-    </section>
-
-    <!-- 核心榜单导航 -->
-    <nav class="main-tabs" role="tablist" aria-label="榜单分类">
-      <button class="tab-btn active" role="tab" data-tab="all" aria-selected="true">
-        全部音乐总榜 <span id="tabCountAll" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn" role="tab" data-tab="original" aria-selected="false">
-        原创曲总榜 <span id="tabCountOrig" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn" role="tab" data-tab="cover" aria-selected="false">
-        翻唱曲总榜 <span id="tabCountCover" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn tab-collab" role="tab" data-tab="collab" aria-selected="false">
-        🤝 合作作品榜 <span id="tabCountCollab" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn" role="tab" data-tab="members" aria-selected="false">
-        成员个人榜 <span id="tabCountMembers" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn tab-ktv" role="tab" data-tab="ktv" aria-selected="false">
-        🎤 KTV 字幕 <span id="tabCountKtv" class="tab-count">0</span>
-      </button>
-      <button class="tab-btn tab-akatsuki" role="tab" data-tab="akatsuki" aria-selected="false">
-        ☁️ 晓组织 <span id="tabCountAkatsuki" class="tab-count">0</span>
-      </button>
-    </nav>
-
-    <!-- 规则说明条 -->
-    <div class="rule-banner" id="ruleBanner">
-      <span class="rule-dot"></span>
-      <span><strong>榜单规则：</strong>全部音乐总榜 / 原创总榜 / 翻唱总榜均包含单人作品与合作作品并按 YouTube 播放量降序同排（合作曲标注 <span class="badge badge-collab inline-badge">合作作品</span>）；合作作品<strong>严格不计入</strong>任何主播的单人榜单。</span>
-    </div>
-
-    <!-- 总榜视图（全部 / 原创 / 翻唱 / 合作 共用筛选与列表） -->
-    <section id="rankingView" class="panel">
+  <main class="container stage-main">
+    <!-- 总榜视图（直接落于画布，消除多余外层卡片） -->
+    <section id="rankingView" class="stage-view">
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="songSearch" type="search" placeholder="搜索歌名、中文译名或成员外号（如：星街 / 船长 / 强风大背头）..." autocomplete="off" aria-autocomplete="list" aria-controls="songSearchDropdown" />
-          <div id="songSearchDropdown" class="search-dropdown hidden" role="listbox" aria-label="搜索关联推荐"></div>
+          <svg class="search-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input id="songSearch" type="search" placeholder="搜歌名或成员" autocomplete="off" aria-autocomplete="list" aria-controls="songSearchDropdown" />
+          <div id="songSearchDropdown" class="search-dropdown hidden" role="listbox" aria-label="搜索推荐"></div>
         </div>
-        <div class="filter-group">
-          <select id="branchFilter" aria-label="分部筛选">
-            <option value="ALL">全部分部</option>
-            <option value="JP">Hololive JP</option>
-            <option value="DEV_IS">Hololive DEV_IS</option>
-            <option value="ID">Hololive ID</option>
-            <option value="EN">Hololive EN</option>
+
+        <div class="toolbar-right">
+          <select id="sortFilter" class="sort-select" aria-label="排序方式">
+            <option value="views_desc">最多播放</option>
+            <option value="views_asc">最少播放</option>
+            <option value="date_desc">最新发布</option>
+            <option value="date_asc">最早发布</option>
           </select>
-          <select id="collabFilter" aria-label="作品属性筛选">
-            <option value="ALL">单人 + 合作</option>
-            <option value="SOLO">仅单人作品</option>
-            <option value="COLLAB">仅合作作品</option>
-          </select>
-          <select id="collabTypeFilter" class="hidden" aria-label="合作作品类型筛选">
-            <option value="ALL">合作原创 + 合作翻唱</option>
-            <option value="original">仅合作原创</option>
-            <option value="cover">仅合作翻唱</option>
-          </select>
-          <select id="sortFilter" aria-label="排序方式">
-            <option value="views_desc">播放量：高 → 低</option>
-            <option value="views_asc">播放量：低 → 高</option>
-            <option value="date_desc">发布时间：新 → 旧</option>
-            <option value="date_asc">发布时间：旧 → 新</option>
-          </select>
+
+          <button id="toggleFilterDrawerBtn" class="control-btn" type="button" aria-expanded="false" aria-controls="rankingFilterDrawer" title="筛选分部与类型">
+            <svg class="ui-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M2.2 4h11.6M4.5 8h7M6.8 12h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>筛选</span>
+            <span id="activeFilterCount" class="filter-badge hidden">0</span>
+          </button>
+
           <div class="view-toggle" role="group" aria-label="视图切换">
-            <button id="viewToggleList" class="view-toggle-btn active" type="button" title="列表视图" aria-label="列表视图">☰</button>
-            <button id="viewToggleGrid" class="view-toggle-btn" type="button" title="封面网格视图" aria-label="封面网格视图">⊞</button>
+            <button id="viewToggleList" class="view-toggle-btn active" type="button" title="列表视图" aria-label="列表视图">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button id="viewToggleGrid" class="view-toggle-btn" type="button" title="封面网格" aria-label="封面网格">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="9" y="2.2" width="4.8" height="4.8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="2.2" y="9" width="4.8" height="4.8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="9" y="9" width="4.8" height="4.8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="result-bar">
-        <span id="rankingSummary">正在加载榜单数据...</span>
-        <button id="resetFiltersBtn" class="text-btn hidden" type="button">重置筛选</button>
+      <!-- 二级筛选按需展开（具备空间连续展开动画） -->
+      <div id="rankingFilterDrawer" class="collapse-drawer" aria-hidden="true">
+        <div class="collapse-inner">
+          <div class="filter-drawer-row">
+            <div class="filter-group">
+              <select id="branchFilter" aria-label="分部筛选">
+                <option value="ALL">全部分部</option>
+                <option value="JP">JP</option>
+                <option value="DEV_IS">DEV_IS</option>
+                <option value="ID">ID</option>
+                <option value="EN">EN</option>
+              </select>
+              <select id="collabFilter" aria-label="作品属性筛选">
+                <option value="ALL">单人 + 合作</option>
+                <option value="SOLO">仅单人</option>
+                <option value="COLLAB">仅合作</option>
+              </select>
+              <select id="collabTypeFilter" class="hidden" aria-label="合作作品类型筛选">
+                <option value="ALL">原创 + 翻唱</option>
+                <option value="original">仅原创</option>
+                <option value="cover">仅翻唱</option>
+              </select>
+            </div>
+            <button id="resetFiltersBtn" class="reset-btn hidden" type="button" aria-label="重置筛选">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                <path d="M3 8a5 5 0 1 1 1.5 3.6M3 8V4.8M3 8h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>清空</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 仅在有筛选条件时显现，默认不占屏 -->
+      <div id="rankingStatusBar" class="status-strip hidden">
+        <span id="rankingSummary" class="chart-count-summary"></span>
+        <button id="quickResetBtn" class="link-reset-btn" type="button">重置</button>
       </div>
 
       <div id="songList" class="song-list" aria-live="polite"></div>
 
       <div id="paginationBar" class="pagination-bar hidden">
-        <button id="loadMoreBtn" class="primary-btn" type="button">加载更多</button>
-        <button id="showAllBtn" class="ghost-btn" type="button">显示全部结果</button>
+        <button id="loadMoreBtn" class="primary-btn" type="button">再看 100 首</button>
+        <button id="showAllBtn" class="ghost-btn" type="button">展开全部</button>
       </div>
     </section>
 
     <!-- 成员个人榜视图 -->
-    <section id="membersView" class="panel hidden">
+    <section id="membersView" class="stage-view hidden">
       <!-- 成员索引列表 -->
       <div id="memberDirectory">
         <div class="toolbar">
           <div class="search-wrap">
-            <input id="memberSearch" type="search" placeholder="搜索成员中文名、英文名、外号或期数（如：星街 / 船长 / 虎鲸 / holoX）..." autocomplete="off" />
+            <svg class="search-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input id="memberSearch" type="search" placeholder="搜成员或期数" autocomplete="off" />
           </div>
           <div class="filter-group">
             <select id="memberBranchFilter" aria-label="成员分部筛选">
               <option value="ALL">全部分部</option>
-              <option value="JP">Hololive JP</option>
-              <option value="DEV_IS">Hololive DEV_IS</option>
-              <option value="ID">Hololive ID</option>
-              <option value="EN">Hololive EN</option>
+              <option value="JP">JP</option>
+              <option value="DEV_IS">DEV_IS</option>
+              <option value="ID">ID</option>
+              <option value="EN">EN</option>
             </select>
             <select id="memberStatusFilter" aria-label="在籍状态筛选">
-              <option value="ALL">在籍 + 已毕业</option>
-              <option value="active">仅在籍成员</option>
-              <option value="graduated">仅已毕业成员</option>
+              <option value="ALL">全部状态</option>
+              <option value="active">在籍</option>
+              <option value="graduated">已毕业</option>
             </select>
             <select id="memberSortFilter" aria-label="成员排序方式">
-              <option value="views_desc">单人总播放量：高 → 低</option>
-              <option value="count_desc">单人曲目数：多 → 少</option>
-              <option value="gen">按分部与期数</option>
+              <option value="views_desc">播放最多</option>
+              <option value="count_desc">曲目最多</option>
+              <option value="gen">按期数</option>
             </select>
           </div>
         </div>
@@ -166,68 +233,81 @@
       </div>
 
       <!-- 单个成员个人榜单详情页 -->
-      <div id="memberDetail" class="hidden">
+      <div id="memberDetail" class="member-detail hidden">
         <div class="detail-top-bar">
-          <div class="detail-nav-left">
-            <button id="backToMembersBtn" class="ghost-btn" type="button">← 返回成员列表</button>
-            <button id="backToMemberSoloBtn" class="ghost-btn collab-back-btn hidden" type="button">← 返回她的单人榜</button>
-          </div>
-          <select id="quickMemberSelect" aria-label="快速切换成员"></select>
+          <button id="backToMembersBtn" class="back-link-btn" type="button" aria-label="返回成员列表">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M10.5 3.5L5.5 8l5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>成员</span>
+          </button>
+          <select id="quickMemberSelect" class="member-switcher" aria-label="切换成员"></select>
         </div>
 
-        <div id="memberProfileCard" class="member-profile-card"></div>
+        <div id="memberProfileCard" class="member-profile-band"></div>
+
+        <!-- 成员单人 / 合作 统一切换轨（带空间连续滑条） -->
+        <div id="memberModeBar" class="member-mode-bar" role="tablist" aria-label="成员作品分类">
+          <span id="memberModeIndicator" class="tab-indicator" aria-hidden="true"></span>
+          <button id="backToMemberSoloBtn" class="member-mode-tab active" type="button" role="tab" aria-selected="true">
+            <svg class="ui-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M3.2 13.5c.6-2.5 2.4-3.7 4.8-3.7s4.2 1.2 4.8 3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>单人榜</span>
+            <span id="memberSoloModeCount" class="mode-count">0</span>
+          </button>
+          <button id="openMemberCollabPageBtn" class="member-mode-tab" type="button" role="tab" aria-selected="false">
+            <svg class="ui-ico" viewBox="0 0 18 16" width="16" height="15" fill="none" aria-hidden="true">
+              <circle cx="6.2" cy="5.4" r="2.3" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12.2" cy="5.8" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2.2 13.4c.5-2.1 1.9-3.2 4-3.2s3.5 1.1 4 3.2M10.8 10.6c1.9.1 3.3 1.1 3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>合作曲</span>
+            <span id="memberCollabEntryMeta" class="mode-count">0</span>
+          </button>
+        </div>
 
         <!-- 视图 1：成员单人榜 -->
         <div id="memberSoloPage">
-          <div class="member-view-entry-bar">
-            <div class="member-mode-pill active">
-              🎤 个人单人榜 <span id="memberSoloModeCount" class="pill-count">0</span>
-            </div>
-            <button id="openMemberCollabPageBtn" class="collab-entry-card" type="button">
-              <span class="collab-entry-icon">🤝</span>
-              <span class="collab-entry-text">
-                <strong>查看她参与的合作作品</strong>
-                <small id="memberCollabEntryMeta">点击进入独立合作作品专页（可分原创 / 翻唱，不计入单人榜）</small>
-              </span>
-              <span class="collab-entry-arrow">进入专页 →</span>
-            </button>
-          </div>
-
           <div class="detail-controls">
             <div class="sub-tabs" role="tablist" aria-label="单人曲目类型">
-              <button class="sub-tab active" data-subtype="all" type="button">全部单人曲</button>
-              <button class="sub-tab" data-subtype="original" type="button">单人原创</button>
-              <button class="sub-tab" data-subtype="cover" type="button">单人翻唱</button>
+              <button class="sub-tab active" data-subtype="all" type="button">全部</button>
+              <button class="sub-tab" data-subtype="original" type="button">原创</button>
+              <button class="sub-tab" data-subtype="cover" type="button">翻唱</button>
             </div>
 
             <div class="detail-right-controls">
-              <input id="memberSongSearch" type="search" class="compact-search" placeholder="搜索歌名或中文译名..." autocomplete="off" />
+              <span id="memberSoloCountHint" class="inline-count"></span>
+              <div class="search-wrap compact-search-wrap">
+                <svg class="search-ico" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <input id="memberSongSearch" type="search" class="compact-search" placeholder="搜歌名" autocomplete="off" />
+              </div>
               <select id="memberSoloSort" class="compact-select" aria-label="单人榜排序方式">
-                <option value="views_desc">播放量：高 → 低</option>
-                <option value="views_asc">播放量：低 → 高</option>
-                <option value="date_desc">发布时间：新 → 旧</option>
-                <option value="date_asc">发布时间：旧 → 新</option>
+                <option value="views_desc">最多播放</option>
+                <option value="views_asc">最少播放</option>
+                <option value="date_desc">最新发布</option>
+                <option value="date_asc">最早发布</option>
               </select>
             </div>
           </div>
 
-          <div class="section-heading">
-            <h3>个人单人榜单（按 YouTube 播放量排序）</h3>
-            <span id="memberSoloCountHint" class="muted-text">不含合作作品</span>
-          </div>
           <div id="memberSoloList" class="song-list"></div>
 
-          <!-- 站外补档 / 纪念档案（不计入排名） -->
+          <!-- 站外补档 -->
           <div id="memberArchiveSection" class="archive-section hidden">
             <div class="archive-header">
               <div class="archive-header-left">
-                <span class="archive-icon" aria-hidden="true">📦</span>
-                <div>
-                  <h3>站外补档 / 纪念档案</h3>
-                  <p>收录原频道已注销或下架作品的站外搬运链接，<strong>不参与播放量统计与榜单排名</strong>。</p>
-                </div>
+                <svg class="ui-ico archive-ico" viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3.5" width="13" height="3" rx="0.8" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.8 6.5v7.2a1.3 1.3 0 0 0 1.3 1.3h7.8a1.3 1.3 0 0 0 1.3-1.3V6.5M7.2 10h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <h3>站外补档</h3>
               </div>
-              <span id="memberArchiveCount" class="badge badge-bili">0 首补档</span>
+              <span id="memberArchiveCount" class="badge badge-bili">0</span>
             </div>
             <div id="memberArchiveList" class="archive-list"></div>
           </div>
@@ -235,121 +315,102 @@
 
         <!-- 视图 2：独立合作作品专页 -->
         <div id="memberCollabPage" class="member-collab-page hidden">
-          <div class="collab-page-banner">
-            <div class="collab-page-banner-left">
-              <div class="collab-page-icon">🤝</div>
-              <div>
-                <h3 id="memberCollabPageTitle">合作作品独立专页</h3>
-                <p>展示该成员参与的所有多人合作原创与合作翻唱，<strong>不计入她的单人榜单</strong>，支持分原创 / 翻唱独立排序。</p>
-              </div>
-            </div>
-            <div id="memberCollabPageStats" class="collab-page-stats"></div>
-          </div>
+          <div id="memberCollabPageTitle" class="sr-only"></div>
+          <div id="memberCollabPageStats" class="collab-inline-stats"></div>
 
           <div class="detail-controls">
             <div class="sub-tabs" role="tablist" aria-label="合作曲目类型">
-              <button class="sub-tab collab-sub-tab active" data-collab-subtype="all" type="button">全部合作曲</button>
-              <button class="sub-tab collab-sub-tab" data-collab-subtype="original" type="button">合作原创</button>
-              <button class="sub-tab collab-sub-tab" data-collab-subtype="cover" type="button">合作翻唱</button>
+              <button class="sub-tab collab-sub-tab active" data-collab-subtype="all" type="button">全部</button>
+              <button class="sub-tab collab-sub-tab" data-collab-subtype="original" type="button">原创</button>
+              <button class="sub-tab collab-sub-tab" data-collab-subtype="cover" type="button">翻唱</button>
             </div>
 
             <div class="detail-right-controls">
-              <input id="memberCollabSearch" type="search" class="compact-search" placeholder="搜索合作曲名、译名或搭档..." autocomplete="off" />
+              <span id="memberCollabCountHint" class="inline-count"></span>
+              <div class="search-wrap compact-search-wrap">
+                <svg class="search-ico" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <input id="memberCollabSearch" type="search" class="compact-search" placeholder="搜合作曲" autocomplete="off" />
+              </div>
               <select id="memberCollabSort" class="compact-select" aria-label="合作作品排序方式">
-                <option value="views_desc">播放量：高 → 低</option>
-                <option value="views_asc">播放量：低 → 高</option>
-                <option value="date_desc">发布时间：新 → 旧</option>
-                <option value="date_asc">发布时间：旧 → 新</option>
+                <option value="views_desc">最多播放</option>
+                <option value="views_asc">最少播放</option>
+                <option value="date_desc">最新发布</option>
+                <option value="date_asc">最早发布</option>
               </select>
             </div>
           </div>
 
-          <div class="section-heading">
-            <h3>她参与的合作作品排行</h3>
-            <span id="memberCollabCountHint" class="muted-text"></span>
-          </div>
           <div id="memberCollabList" class="song-list"></div>
         </div>
       </div>
     </section>
 
     <!-- Hololive KTV 字幕视频独立专区 -->
-    <section id="ktvView" class="panel ktv-panel hidden">
-      <div class="ktv-banner">
-        <div class="ktv-banner-left">
-          <div class="ktv-emblem" aria-hidden="true">🎤</div>
-          <div>
-            <h2>Hololive · B站 KTV 字幕视频专区</h2>
-            <p>收录指定 B 站 UP 主制作的 Hololive 相关 KTV 滚动歌词 / 练歌字幕视频，<strong>独立展示，不计入 YouTube 播放量榜单</strong>。</p>
-          </div>
-        </div>
-        <div id="ktvStatsMeta" class="ktv-stats-meta"></div>
-      </div>
-
-      <div id="ktvPerformerFilter" class="ktv-performer-filter">
-        <div class="ktv-filter-label">按演唱者</div>
-        <div id="ktvPerformerChips" class="ktv-uploader-bar" role="group" aria-label="按演唱者筛选"></div>
-        <div class="ktv-filter-label">按组合 / 企划</div>
-        <div id="ktvUnitChips" class="ktv-uploader-bar" role="group" aria-label="按组合或企划筛选"></div>
-      </div>
-
+    <section id="ktvView" class="stage-view ktv-panel hidden">
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="ktvSearch" type="search" placeholder="搜索 KTV 歌名、演唱成员或 UP 主..." autocomplete="off" />
+          <svg class="search-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input id="ktvSearch" type="search" placeholder="搜 KTV 歌名或成员" autocomplete="off" />
         </div>
-        <div class="filter-group">
-          <select id="ktvSortFilter" aria-label="KTV视频排序方式">
-            <option value="date_desc">发布时间：新 → 旧</option>
-            <option value="views_desc">播放量：高 → 低</option>
-            <option value="date_asc">发布时间：旧 → 新</option>
+        <div class="toolbar-right">
+          <span id="ktvSummary" class="inline-count"></span>
+          <span id="ktvStatsMeta" class="sr-only"></span>
+          <select id="ktvSortFilter" class="sort-select" aria-label="KTV视频排序方式">
+            <option value="date_desc">最新发布</option>
+            <option value="views_desc">最多播放</option>
+            <option value="date_asc">最早发布</option>
           </select>
         </div>
       </div>
 
-      <div class="result-bar">
-        <span id="ktvSummary">正在加载 KTV 字幕视频...</span>
+      <div id="ktvPerformerFilter" class="ktv-performer-filter">
+        <div class="ktv-filter-group">
+          <div id="ktvPerformerChips" class="ktv-uploader-bar" role="group" aria-label="按演唱者筛选"></div>
+          <button id="toggleKtvPerformersBtn" class="chip-expand-btn hidden" type="button" aria-expanded="false"></button>
+        </div>
+        <div class="ktv-filter-group">
+          <div id="ktvUnitChips" class="ktv-uploader-bar" role="group" aria-label="按组合或企划筛选"></div>
+          <button id="toggleKtvUnitsBtn" class="chip-expand-btn hidden" type="button" aria-expanded="false"></button>
+        </div>
       </div>
 
       <div id="ktvVideoGrid" class="ktv-grid"></div>
     </section>
 
     <!-- 晓组织独立模块 -->
-    <section id="akatsukiView" class="panel akatsuki-panel hidden">
-      <div class="akatsuki-banner">
-        <div class="akatsuki-banner-left">
-          <div class="akatsuki-emblem" aria-hidden="true">☁️</div>
-          <div>
-            <h2>晓组织 · 独立频道音乐档案</h2>
-            <p>收录部分独立活动创作者公开 YouTube 频道的音乐作品，<strong>严格不计入 Hololive 总榜 / 原创总榜 / 翻唱总榜</strong>，支持在此独立排序与按账号查阅。</p>
-          </div>
+    <section id="akatsukiView" class="stage-view akatsuki-panel hidden">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input id="akatsukiSearch" type="search" placeholder="搜歌名或频道" autocomplete="off" />
         </div>
-        <div id="akatsukiStatsMeta" class="akatsuki-stats-meta"></div>
+        <div class="filter-group">
+          <span id="akatsukiSummary" class="inline-count"></span>
+          <span id="akatsukiStatsMeta" class="sr-only"></span>
+          <select id="akatsukiTypeFilter" aria-label="晓组织作品类型">
+            <option value="ALL">原创 + 翻唱</option>
+            <option value="original">仅原创</option>
+            <option value="cover">仅翻唱</option>
+          </select>
+          <select id="akatsukiSortFilter" aria-label="晓组织排序方式">
+            <option value="views_desc">最多播放</option>
+            <option value="views_asc">最少播放</option>
+            <option value="date_desc">最新发布</option>
+            <option value="date_asc">最早发布</option>
+          </select>
+        </div>
       </div>
 
       <div id="akatsukiMemberChips" class="akatsuki-member-bar" aria-label="晓组织成员筛选"></div>
-
-      <div class="toolbar">
-        <div class="search-wrap">
-          <input id="akatsukiSearch" type="search" placeholder="搜索晓组织歌名、中文译名、账号名或频道..." autocomplete="off" />
-        </div>
-        <div class="filter-group">
-          <select id="akatsukiTypeFilter" aria-label="晓组织作品类型">
-            <option value="ALL">原创 + 翻唱</option>
-            <option value="original">仅原创作品</option>
-            <option value="cover">仅翻唱作品</option>
-          </select>
-          <select id="akatsukiSortFilter" aria-label="晓组织排序方式">
-            <option value="views_desc">播放量：高 → 低</option>
-            <option value="views_asc">播放量：低 → 高</option>
-            <option value="date_desc">发布时间：新 → 旧</option>
-            <option value="date_asc">发布时间：旧 → 新</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="result-bar">
-        <span id="akatsukiSummary">正在加载晓组织音乐档案...</span>
-      </div>
 
       <div id="akatsukiSongList" class="song-list"></div>
     </section>
@@ -357,31 +418,45 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>数据来源：Hololive Fan Wiki 曲目档案 &amp; YouTube 公开视频实时播放量 · 仅供粉丝查阅与检索，版权归 Cover Corp. 及原作者所有。</p>
-      <p id="footerMeta" class="muted-text"></p>
+      <span>Hololive Fan Wiki / YouTube</span>
+      <span id="footerMeta"></span>
     </div>
   </footer>
 
   <!-- 右侧悬浮一键回到顶部按钮 -->
   <button id="backToTopBtn" class="back-to-top" type="button" title="回到顶部" aria-label="回到页面顶部">
-    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
-    <span class="back-to-top-label">顶部</span>
+    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+      <path d="M10 15.5V4.5M5 9.5L10 4.5l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </button>
 
-  <!-- 顶栏骰子触发的随机抽歌全屏居中弹窗 -->
+  <!-- 顶栏骰子触发的随机抽歌弹窗（关键时刻的仪式感） -->
   <div id="randomSongModal" class="random-modal hidden" role="dialog" aria-modal="true" aria-labelledby="randomSongTitle">
     <div class="random-modal-backdrop" data-close-modal="1"></div>
     <div id="randomModalCard" class="random-modal-card">
       <div id="randomBackdropGlow" class="random-backdrop-glow" aria-hidden="true"></div>
       <div class="random-modal-top-actions">
-        <button id="randomScopeBtn" class="modal-action-btn scope-btn" type="button" title="切换随机抽歌范围">范围：全库</button>
-        <button id="rerollSongBtn" class="modal-action-btn reroll-btn" type="button" title="再抽一首">🎲 重投</button>
-        <button id="closeRandomModalBtn" class="modal-action-btn close-btn" type="button" title="关闭 (Esc)" aria-label="关闭弹窗">×</button>
+        <button id="randomScopeBtn" class="modal-action-btn scope-btn" type="button" title="切换随机范围">全库</button>
+        <button id="rerollSongBtn" class="modal-action-btn reroll-btn" type="button" title="再抽一首" aria-label="再抽一首">
+          <svg class="reroll-ico" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M3.5 9a5.5 5.5 0 1 1 1.6 3.9M3.5 9V5.5M3.5 9H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="closeRandomModalBtn" class="modal-action-btn close-btn" type="button" title="关闭 (Esc)" aria-label="关闭弹窗">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <a id="randomCoverLink" class="random-cover-wrap" href="#" target="_blank" rel="noopener noreferrer">
         <img id="randomCoverImg" src="" alt="随机抽取歌曲封面" />
         <span id="randomDurationTag" class="random-duration-tag"></span>
-        <span class="random-jump-badge">▶ 去 YouTube 播放</span>
+        <span class="random-jump-badge" aria-label="去 YouTube 播放">
+          <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <polygon points="3,2 12,7 3,12"/>
+          </svg>
+          <span>YouTube</span>
+        </span>
       </a>
       <div class="random-modal-body">
         <div id="randomBadges" class="meta-tags"></div>
@@ -397,6 +472,8 @@
   <script src="assets/song_translations.js"></script>
   <script src="assets/archived_songs.js"></script>
   <script src="assets/ktv_videos.js?v=1797591900"></script>
-  <script src="assets/app.js?v=1797591900"></script>
+  <script src="assets/member_avatars.js?v=20261218b"></script>
+  <script src="assets/app.js?v=20261218f"></script>
+  <script src="assets/stage_features.js?v=20261218f"></script>
 </body>
 </html>
