@@ -13,6 +13,8 @@
     branch: "ALL",
     collab: "ALL",
     collabType: "ALL",
+    ktvStatus: "ALL", // ALL | exact | other | missing
+    minViews: 0,
     sort: "views_desc",
     visibleCount: PAGE_SIZE,
 
@@ -25,9 +27,11 @@
     memberViewMode: "solo", // solo | collab
     memberSubtype: "all",
     memberSongSearch: "",
+    memberSoloKtv: "ALL",
     memberSoloSort: "views_desc",
     memberCollabSubtype: "all",
     memberCollabSearch: "",
+    memberCollabKtv: "ALL",
     memberCollabSort: "views_desc",
 
     // 筛选抽屉 / 折叠态（二级功能按需展开）
@@ -91,6 +95,7 @@
     rankingView: document.getElementById("rankingView"),
     membersView: document.getElementById("membersView"),
     ktvView: document.getElementById("ktvView"),
+    ktvCoverageStrip: document.getElementById("ktvCoverageStrip"),
     ktvStatsMeta: document.getElementById("ktvStatsMeta"),
     ktvPerformerFilter: document.getElementById("ktvPerformerFilter"),
     ktvPerformerChips: document.getElementById("ktvPerformerChips"),
@@ -114,10 +119,15 @@
     activeFilterCount: document.getElementById("activeFilterCount"),
     rankingFilterDrawer: document.getElementById("rankingFilterDrawer"),
     rankingStatusBar: document.getElementById("rankingStatusBar"),
+    exportMdBtn: document.getElementById("exportMdBtn"),
+    exportCsvBtn: document.getElementById("exportCsvBtn"),
     quickResetBtn: document.getElementById("quickResetBtn"),
     branchFilter: document.getElementById("branchFilter"),
     collabFilter: document.getElementById("collabFilter"),
     collabTypeFilter: document.getElementById("collabTypeFilter"),
+    ktvStatusFilter: document.getElementById("ktvStatusFilter"),
+    minViewsFilter: document.getElementById("minViewsFilter"),
+    ktvPopover: document.getElementById("ktvPopover"),
     sortFilter: document.getElementById("sortFilter"),
     viewToggleList: document.getElementById("viewToggleList"),
     viewToggleGrid: document.getElementById("viewToggleGrid"),
@@ -148,6 +158,7 @@
     memberCollabEntryMeta: document.getElementById("memberCollabEntryMeta"),
     subTabs: Array.from(document.querySelectorAll("[data-subtype]")),
     memberSongSearch: document.getElementById("memberSongSearch"),
+    memberSoloKtvFilter: document.getElementById("memberSoloKtvFilter"),
     memberSoloSort: document.getElementById("memberSoloSort"),
     memberSoloCountHint: document.getElementById("memberSoloCountHint"),
     memberSoloList: document.getElementById("memberSoloList"),
@@ -160,6 +171,7 @@
     memberCollabPageStats: document.getElementById("memberCollabPageStats"),
     collabSubTabs: Array.from(document.querySelectorAll("[data-collab-subtype]")),
     memberCollabSearch: document.getElementById("memberCollabSearch"),
+    memberCollabKtvFilter: document.getElementById("memberCollabKtvFilter"),
     memberCollabSort: document.getElementById("memberCollabSort"),
     memberCollabCountHint: document.getElementById("memberCollabCountHint"),
     memberCollabList: document.getElementById("memberCollabList"),
@@ -680,6 +692,247 @@
     return set;
   }
 
+  let _ktvVideoMap = null;
+  function getKtvVideoMap() {
+    if (_ktvVideoMap) return _ktvVideoMap;
+    _ktvVideoMap = new Map();
+    const videos = (window.__HOLO_KTV_DATA__ && window.__HOLO_KTV_DATA__.videos) || [];
+    for (const v of videos) {
+      if (v && v.bvid) _ktvVideoMap.set(v.bvid, v);
+    }
+    return _ktvVideoMap;
+  }
+
+  function getSongKtvInfo(songId) {
+    const cov = window.__HOLO_KTV_COVERAGE__;
+    const entry = cov && cov.bySong && cov.bySong[songId];
+    if (!entry) return { status: "missing", exact: [], other: [] };
+    const exact = Array.isArray(entry.exact) ? entry.exact : [];
+    const other = Array.isArray(entry.other) ? entry.other : [];
+    if (exact.length > 0) return { status: "exact", exact, other };
+    if (other.length > 0) return { status: "other", exact, other };
+    return { status: "missing", exact: [], other: [] };
+  }
+
+  function renderSongKtvBadge(song) {
+    const info = getSongKtvInfo(song.id);
+    if (info.status === "missing") return "";
+    const map = getKtvVideoMap();
+    if (info.status === "exact") {
+      if (info.exact.length === 1 && info.other.length === 0) {
+        const v = map.get(info.exact[0]);
+        const url = (v && v.url) || `https://www.bilibili.com/video/${encodeURIComponent(info.exact[0])}/`;
+        const tip = v && v.title ? `KTV 字幕：${v.title}` : "打开 B 站 KTV 字幕";
+        return `<a class="badge badge-ktv-exact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(tip)}">KTV</a>`;
+      }
+      return `<button type="button" class="badge badge-ktv-exact" data-ktv-pop="${escapeHtml(song.id)}" title="查看关联的 KTV 字幕视频">KTV ${info.exact.length}</button>`;
+    }
+    return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同演唱者版本，点击查看同曲其他版本">他版 KTV</button>`;
+  }
+
+  function closeKtvPopover() {
+    if (!els.ktvPopover) return;
+    els.ktvPopover.classList.add("hidden");
+    els.ktvPopover.innerHTML = "";
+  }
+
+  function openKtvPopover(songId, anchorEl) {
+    if (!els.ktvPopover || !anchorEl) return;
+    const info = getSongKtvInfo(songId);
+    if (info.status === "missing") return;
+    const map = getKtvVideoMap();
+    const renderItems = (bvids, tag, cls) =>
+      bvids
+        .map((bvid) => {
+          const v = map.get(bvid) || { bvid, title: bvid, url: `https://www.bilibili.com/video/${encodeURIComponent(bvid)}/` };
+          const url = v.url || `https://www.bilibili.com/video/${encodeURIComponent(bvid)}/`;
+          const metaParts = [];
+          if (v.views) metaParts.push(`${formatCompactViews(v.views)}播放`);
+          if (v.publishDate) metaParts.push(v.publishDate);
+          const singers = (v.singerIds || [])
+            .map((mid) => {
+              const m = state.membersById.get(mid);
+              return m ? m.zhName || m.name : mid;
+            })
+            .slice(0, 3)
+            .join(" / ");
+          return `
+            <a class="ktv-pop-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              <div class="ktv-pop-top">
+                <span class="badge ${cls}">${tag}</span>
+                ${singers ? `<span class="ktv-pop-singer">${escapeHtml(singers)}</span>` : ""}
+                <span class="ktv-pop-meta">${escapeHtml(metaParts.join(" "))}</span>
+              </div>
+              <div class="ktv-pop-title">${escapeHtml(v.title || bvid)}</div>
+            </a>
+          `;
+        })
+        .join("");
+
+    const parts = [];
+    if (info.exact.length > 0) parts.push(renderItems(info.exact, "同版", "badge-ktv-exact"));
+    if (info.other.length > 0) parts.push(renderItems(info.other, "他版", "badge-ktv-other"));
+
+    els.ktvPopover.innerHTML = `
+      <div class="ktv-pop-head">
+        <span>KTV 字幕</span>
+        <button type="button" class="ktv-pop-close" data-ktv-pop-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="ktv-pop-list">${parts.join("")}</div>
+    `;
+    els.ktvPopover.classList.remove("hidden");
+
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = Math.min(360, window.innerWidth - 24);
+    els.ktvPopover.style.width = `${popW}px`;
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - popW - 12));
+    const spaceBelow = window.innerHeight - rect.bottom - 16;
+    const popH = els.ktvPopover.offsetHeight || 160;
+    const top = spaceBelow >= Math.min(popH, 220) || rect.top < popH + 16
+      ? rect.bottom + 8
+      : Math.max(12, rect.top - popH - 8);
+    els.ktvPopover.style.left = `${left}px`;
+    els.ktvPopover.style.top = `${top}px`;
+  }
+
+  function exportFilteredSongs(format) {
+    const list = getFilteredRankingSongs();
+    if (list.length === 0) return;
+
+    if (format === "md") {
+      const ktvLabelMap = { ALL: "全部", exact: "已有同版 KTV", other: "仅有他版 KTV", missing: "未做 KTV" };
+      const minViewsLabel = state.minViews > 0
+        ? (state.minViews >= 1e6 && state.minViews % 1e6 === 0 ? `${state.minViews / 1e6}M+` : `${formatCompactViews(state.minViews)}+`)
+        : "";
+      const lines = [
+        `# hololive 音乐库筛选歌单（${list.length} 首）`,
+        "",
+        `筛选：${ktvLabelMap[state.ktvStatus] || "全部"}${minViewsLabel ? ` / ${minViewsLabel}` : ""}`,
+        "",
+        "| # | 播放量 | 类型 | 状态 | 歌名 | 演唱者 | 链接 |",
+        "| ---: | ---: | --- | --- | --- | --- | --- |",
+      ];
+      list.slice(0, 500).forEach((s, idx) => {
+        const ktvSt = getSongKtvInfo(s.id).status;
+        const stLabel = ktvSt === "exact" ? "已有同版" : ktvSt === "other" ? "仅有他版" : "未做 KTV";
+        const kind = s.type === "original" ? "原创" : "翻唱";
+        const singers = (s.members || []).map((mid) => {
+          const m = state.membersById.get(mid);
+          return m ? m.zhName || m.name : mid;
+        }).slice(0, 4).join(" / ");
+        const safeTitle = String(s.title || "").replace(/\|/g, "\\|");
+        lines.push(`| ${idx + 1} | ${Number(s.views).toLocaleString("en-US")} | ${kind} | ${stLabel} | ${safeTitle} | ${singers} | https://youtu.be/${s.id} |`);
+      });
+      const text = lines.join("\n");
+      const markDone = () => {
+        if (!els.exportMdBtn) return;
+        const orig = els.exportMdBtn.textContent;
+        els.exportMdBtn.textContent = "已复制";
+        setTimeout(() => { if (els.exportMdBtn) els.exportMdBtn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markDone).catch(() => fallbackCopy(text, markDone));
+      } else {
+        fallbackCopy(text, markDone);
+      }
+      return;
+    }
+
+    const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const rows = [["名次", "播放量", "类型", "合作", "KTV状态", "歌名", "中文译名", "演唱者", "发布日期", "YouTube链接"].map(csvCell).join(",")];
+    list.forEach((s, idx) => {
+      const ktvSt = getSongKtvInfo(s.id).status;
+      const stLabel = ktvSt === "exact" ? "已有同版" : ktvSt === "other" ? "仅有他版" : "未做 KTV";
+      const singers = (s.members || []).map((mid) => {
+        const m = state.membersById.get(mid);
+        return m ? m.zhName || m.name : mid;
+      }).join(" / ");
+      rows.push([
+        idx + 1,
+        s.views || 0,
+        s.type === "original" ? "原创" : "翻唱",
+        s.isCollab ? "合作" : "单人",
+        stLabel,
+        s.title || "",
+        s._zhTitle || "",
+        singers,
+        s.publishDate || "",
+        `https://www.youtube.com/watch?v=${s.id}`,
+      ].map(csvCell).join(","));
+    });
+    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = `hololive-songs-${state.ktvStatus === "ALL" ? "filtered" : state.ktvStatus}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+    done();
+  }
+
+  function renderKtvCoverageStrip() {
+    if (!els.ktvCoverageStrip) return;
+    const cov = window.__HOLO_KTV_COVERAGE__;
+    const tiers = cov && cov.summary && cov.summary.tiers;
+    if (!tiers) {
+      els.ktvCoverageStrip.classList.add("hidden");
+      return;
+    }
+    const defs = [
+      { key: "all", label: "全库", minViews: 0 },
+      { key: "30m", label: "30M+", minViews: 30000000 },
+      { key: "10m", label: "10M+", minViews: 10000000 },
+      { key: "5m", label: "5M+", minViews: 5000000 },
+      { key: "1m", label: "1M+", minViews: 1000000 },
+    ];
+    const cells = defs.map((d) => {
+      const t = tiers[d.key] || { total: 0, exact: 0, other: 0, missing: 0 };
+      const exactPct = t.total ? (t.exact / t.total) * 100 : 0;
+      const otherPct = t.total ? (t.other / t.total) * 100 : 0;
+      return `
+        <button type="button" class="ktv-tier-cell" data-open-gap-min="${d.minViews}" title="查看 ${d.label} 档位未做同版 KTV 的曲目（待补 ${t.missing} 首）">
+          <div class="ktv-tier-head">
+            <span class="ktv-tier-label">${d.label}</span>
+            <span class="ktv-tier-pct">${exactPct.toFixed(1)}%</span>
+          </div>
+          <div class="ktv-tier-bar" aria-hidden="true">
+            <i class="bar-exact" style="width:${exactPct.toFixed(2)}%"></i>
+            <i class="bar-other" style="width:${otherPct.toFixed(2)}%"></i>
+          </div>
+          <div class="ktv-tier-nums">
+            <span>同版 <strong>${t.exact}</strong>/${t.total}</span>
+            <span>缺口 <strong>${t.missing}</strong></span>
+          </div>
+        </button>
+      `;
+    });
+    els.ktvCoverageStrip.innerHTML = `
+      <div class="ktv-cov-top">
+        <span class="ktv-cov-title">曲库字幕覆盖</span>
+        <div class="ktv-cov-legend">
+          <span><i class="dot-exact"></i>同版</span>
+          <span><i class="dot-other"></i>他版</span>
+          <button type="button" class="ktv-gap-jump" data-open-gap-min="10000000">查看 10M+ 缺口</button>
+        </div>
+      </div>
+      <div class="ktv-tier-grid">${cells.join("")}</div>
+    `;
+    els.ktvCoverageStrip.classList.remove("hidden");
+  }
+
   function renderSongRow(song, rank, opts = {}) {
     const rankClass =
       rank === 1 ? "rank-num rank-1" : rank === 2 ? "rank-num rank-2" : rank === 3 ? "rank-num rank-3" : "rank-num";
@@ -724,6 +977,8 @@
       membersHtml = `<span class="badge badge-more">${escapeHtml(song.channel)}</span>`;
     }
 
+    const ktvBadge = opts.hideKtvBadge ? "" : renderSongKtvBadge(song);
+
     const zhHtml = shouldDisplayZh(song, song._zhTitle)
       ? `<div class="song-zh-line">${escapeHtml(song._zhTitle)}</div>`
       : "";
@@ -745,6 +1000,7 @@
           <div class="meta-tags">
             ${typeBadge}
             ${collabBadge}
+            ${ktvBadge}
             ${membersHtml}
           </div>
         </div>
@@ -772,6 +1028,10 @@
         const branches = getSongBranches(s);
         if (!branches.has(state.branch)) return false;
       }
+      if (state.ktvStatus !== "ALL") {
+        if (getSongKtvInfo(s.id).status !== state.ktvStatus) return false;
+      }
+      if (state.minViews > 0 && (Number(s.views) || 0) < state.minViews) return false;
       if (!matchesMultiKeywords(s._searchKey || "", state.search)) return false;
       return true;
     });
@@ -808,7 +1068,9 @@
     const secondaryFilterCount =
       (state.branch !== "ALL" ? 1 : 0) +
       (!isCollabTab && state.collab !== "ALL" ? 1 : 0) +
-      (isCollabTab && state.collabType !== "ALL" ? 1 : 0);
+      (isCollabTab && state.collabType !== "ALL" ? 1 : 0) +
+      (state.ktvStatus !== "ALL" ? 1 : 0) +
+      (state.minViews > 0 ? 1 : 0);
 
     const hasActiveFilter =
       state.search.trim() !== "" ||
@@ -952,6 +1214,17 @@
       `
       : "";
 
+    const soloAllForKtv = state.data.songs.filter((s) => !s.isCollab && s.soloMember === m.id);
+    const soloExactKtv = soloAllForKtv.filter((s) => getSongKtvInfo(s.id).status === "exact").length;
+    const soloKtvMetricHtml = soloAllForKtv.length > 0 && window.__HOLO_KTV_COVERAGE__
+      ? `
+        <div class="profile-metric">
+          <strong>${soloExactKtv} / ${soloAllForKtv.length}</strong>
+          <span>KTV 同版</span>
+        </div>
+      `
+      : "";
+
     els.memberProfileCard.innerHTML = `
       <div class="profile-stage-body">
         <div class="profile-identity">
@@ -991,6 +1264,7 @@
           <strong>${m.collabCount}</strong>
           <span>合作曲</span>
         </div>
+        ${soloKtvMetricHtml}
       </div>
     `;
 
@@ -1022,6 +1296,7 @@
         state.data.songs
           .filter((s) => !s.isCollab && s.soloMember === m.id)
           .filter((s) => (state.memberSubtype === "all" ? true : s.type === state.memberSubtype))
+          .filter((s) => (state.memberSoloKtv === "ALL" ? true : getSongKtvInfo(s.id).status === state.memberSoloKtv))
           .filter((s) => matchesMultiKeywords(s._searchKey || "", state.memberSongSearch)),
         state.memberSoloSort
       );
@@ -1090,6 +1365,7 @@
       const filteredCollabs = sortSongList(
         allMemberCollabs
           .filter((s) => (state.memberCollabSubtype === "all" ? true : s.type === state.memberCollabSubtype))
+          .filter((s) => (state.memberCollabKtv === "ALL" ? true : getSongKtvInfo(s.id).status === state.memberCollabKtv))
           .filter((s) => matchesMultiKeywords(s._searchKey || "", state.memberCollabSearch)),
         state.memberCollabSort
       );
@@ -1117,6 +1393,7 @@
   }
 
   function renderKtvView() {
+    renderKtvCoverageStrip();
     const ktv = window.__HOLO_KTV_DATA__ || { uploaders: [], videos: [] };
     const uploaders = ktv.uploaders || [];
     const videos = ktv.videos || [];
@@ -1339,7 +1616,9 @@
             : `<span class="badge badge-cover">翻唱</span>`;
         const mLabel = m ? m.name : song.memberName;
         const mAv = renderAvatarBadge(getAkatsukiAvatarUrl(song.memberId), mLabel, "#dc2626", "av-chip");
-        const zhHtml = shouldDisplayZh(song, song._zhTitle)
+        const ktvBadge = opts.hideKtvBadge ? "" : renderSongKtvBadge(song);
+
+    const zhHtml = shouldDisplayZh(song, song._zhTitle)
           ? `<div class="song-zh-line">${escapeHtml(song._zhTitle)}</div>`
           : "";
 
@@ -1382,6 +1661,10 @@
         params.set("memberView", "collab");
       }
     }
+    if (["all", "original", "cover", "collab"].includes(state.tab)) {
+      if (state.ktvStatus !== "ALL") params.set("ktv", state.ktvStatus);
+      if (state.minViews > 0) params.set("minViews", String(state.minViews));
+    }
     if (state.tab === "ktv" && state.ktvPerformer !== "ALL") {
       params.set("ktvPerformer", state.ktvPerformer);
     }
@@ -1423,6 +1706,12 @@
       state.memberViewMode = "solo";
     }
     state.ktvPerformer = params.get("ktvPerformer") || "ALL";
+    const ktvSt = params.get("ktv");
+    state.ktvStatus = ["exact", "other", "missing"].includes(ktvSt) ? ktvSt : "ALL";
+    const mv = Number(params.get("minViews") || 0);
+    state.minViews = Number.isFinite(mv) && mv > 0 ? mv : 0;
+    if (els.ktvStatusFilter) els.ktvStatusFilter.value = state.ktvStatus;
+    if (els.minViewsFilter) els.minViewsFilter.value = String(state.minViews);
     const akm = params.get("akatsukiMember");
     state.akatsukiMember = akm || "ALL";
   }
@@ -1480,13 +1769,17 @@
     state.memberViewMode = mode === "collab" ? "collab" : "solo";
     state.memberSubtype = "all";
     state.memberSongSearch = "";
+    state.memberSoloKtv = "ALL";
     state.memberSoloSort = "views_desc";
     state.memberCollabSubtype = "all";
     state.memberCollabSearch = "";
+    state.memberCollabKtv = "ALL";
     state.memberCollabSort = "views_desc";
     els.memberSongSearch.value = "";
+    if (els.memberSoloKtvFilter) els.memberSoloKtvFilter.value = "ALL";
     els.memberSoloSort.value = "views_desc";
     els.memberCollabSearch.value = "";
+    if (els.memberCollabKtvFilter) els.memberCollabKtvFilter.value = "ALL";
     els.memberCollabSort.value = "views_desc";
     els.subTabs.forEach((b) => b.classList.toggle("active", b.dataset.subtype === "all"));
     els.collabSubTabs.forEach((b) => b.classList.toggle("active", b.dataset.collabSubtype === "all"));
@@ -1770,6 +2063,28 @@
       state.visibleCount = PAGE_SIZE;
       renderRankingView();
     });
+    if (els.ktvStatusFilter) {
+      els.ktvStatusFilter.addEventListener("change", (e) => {
+        state.ktvStatus = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        syncUrlHash(false);
+        renderRankingView();
+      });
+    }
+    if (els.minViewsFilter) {
+      els.minViewsFilter.addEventListener("change", (e) => {
+        state.minViews = Number(e.target.value) || 0;
+        state.visibleCount = PAGE_SIZE;
+        syncUrlHash(false);
+        renderRankingView();
+      });
+    }
+    if (els.exportMdBtn) {
+      els.exportMdBtn.addEventListener("click", () => exportFilteredSongs("md"));
+    }
+    if (els.exportCsvBtn) {
+      els.exportCsvBtn.addEventListener("click", () => exportFilteredSongs("csv"));
+    }
     els.sortFilter.addEventListener("change", (e) => {
       state.sort = e.target.value;
       state.visibleCount = PAGE_SIZE;
@@ -1794,13 +2109,18 @@
       state.branch = "ALL";
       state.collab = "ALL";
       state.collabType = "ALL";
+      state.ktvStatus = "ALL";
+      state.minViews = 0;
       state.sort = "views_desc";
       state.visibleCount = PAGE_SIZE;
       els.songSearch.value = "";
       els.branchFilter.value = "ALL";
       els.collabFilter.value = "ALL";
       els.collabTypeFilter.value = "ALL";
+      if (els.ktvStatusFilter) els.ktvStatusFilter.value = "ALL";
+      if (els.minViewsFilter) els.minViewsFilter.value = "0";
       els.sortFilter.value = "views_desc";
+      syncUrlHash(false);
       renderRankingView();
     };
 
@@ -1917,6 +2237,12 @@
       state.memberSongSearch = val;
       renderMemberDetail();
     });
+    if (els.memberSoloKtvFilter) {
+      els.memberSoloKtvFilter.addEventListener("change", (e) => {
+        state.memberSoloKtv = e.target.value;
+        renderMemberDetail();
+      });
+    }
     els.memberSoloSort.addEventListener("change", (e) => {
       state.memberSoloSort = e.target.value;
       renderMemberDetail();
@@ -1932,6 +2258,12 @@
       state.memberCollabSearch = val;
       renderMemberDetail();
     });
+    if (els.memberCollabKtvFilter) {
+      els.memberCollabKtvFilter.addEventListener("change", (e) => {
+        state.memberCollabKtv = e.target.value;
+        renderMemberDetail();
+      });
+    }
     els.memberCollabSort.addEventListener("change", (e) => {
       state.memberCollabSort = e.target.value;
       renderMemberDetail();
@@ -1990,8 +2322,13 @@
       });
     }
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !els.randomSongModal.classList.contains("hidden")) {
-        closeRandomSongModal();
+      if (e.key === "Escape") {
+        if (els.ktvPopover && !els.ktvPopover.classList.contains("hidden")) {
+          closeKtvPopover();
+        }
+        if (!els.randomSongModal.classList.contains("hidden")) {
+          closeRandomSongModal();
+        }
       }
     });
 
@@ -1999,6 +2336,42 @@
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".search-wrap")) {
         closeSearchDropdown();
+      }
+      if (e.target.closest("[data-ktv-pop-close]")) {
+        closeKtvPopover();
+        return;
+      }
+      const ktvPopTrigger = e.target.closest("[data-ktv-pop]");
+      if (ktvPopTrigger) {
+        e.preventDefault();
+        openKtvPopover(ktvPopTrigger.getAttribute("data-ktv-pop"), ktvPopTrigger);
+        return;
+      }
+      if (els.ktvPopover && !els.ktvPopover.classList.contains("hidden") && !e.target.closest("#ktvPopover")) {
+        closeKtvPopover();
+      }
+      const gapJump = e.target.closest("[data-open-gap-min]");
+      if (gapJump) {
+        const minV = Number(gapJump.getAttribute("data-open-gap-min")) || 0;
+        state.tab = "all";
+        state.ktvStatus = "missing";
+        state.minViews = minV;
+        state.sort = "views_desc";
+        state.branch = "ALL";
+        state.collab = "ALL";
+        state.search = "";
+        state.visibleCount = PAGE_SIZE;
+        state.filterDrawerOpen = true;
+        if (els.songSearch) els.songSearch.value = "";
+        if (els.branchFilter) els.branchFilter.value = "ALL";
+        if (els.collabFilter) els.collabFilter.value = "ALL";
+        if (els.sortFilter) els.sortFilter.value = "views_desc";
+        if (els.ktvStatusFilter) els.ktvStatusFilter.value = "missing";
+        if (els.minViewsFilter) els.minViewsFilter.value = String(minV);
+        syncFilterDrawerUI();
+        renderAll({ pushHistory: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
       }
       if (e.target.closest("[data-close-modal]")) {
         closeRandomSongModal();

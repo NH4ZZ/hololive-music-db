@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hololive 音乐库</title>
   <meta name="description" content="Hololive 全女生组原创曲与翻唱曲 YouTube 播放量排行榜。" />
-  <link rel="stylesheet" href="assets/style.css?v=20261218f" />
+  <link rel="stylesheet" href="assets/style.css?v=20261219a" />
 </head>
 <body>
   <header class="site-header">
@@ -172,6 +172,19 @@
                 <option value="original">仅原创</option>
                 <option value="cover">仅翻唱</option>
               </select>
+              <select id="ktvStatusFilter" aria-label="KTV 字幕覆盖状态">
+                <option value="ALL">KTV 全部</option>
+                <option value="missing">未做 KTV</option>
+                <option value="other">仅有他版</option>
+                <option value="exact">已有同版</option>
+              </select>
+              <select id="minViewsFilter" aria-label="播放量门槛">
+                <option value="0">全部播放</option>
+                <option value="1000000">1M+</option>
+                <option value="5000000">5M+</option>
+                <option value="10000000">10M+</option>
+                <option value="30000000">30M+</option>
+              </select>
             </div>
             <button id="resetFiltersBtn" class="reset-btn hidden" type="button" aria-label="重置筛选">
               <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
@@ -186,7 +199,11 @@
       <!-- 仅在有筛选条件时显现，默认不占屏 -->
       <div id="rankingStatusBar" class="status-strip hidden">
         <span id="rankingSummary" class="chart-count-summary"></span>
-        <button id="quickResetBtn" class="link-reset-btn" type="button">重置</button>
+        <div class="status-strip-actions">
+          <button id="exportMdBtn" class="status-action-btn" type="button" title="复制当前列表为 Markdown 歌单">复制清单</button>
+          <button id="exportCsvBtn" class="status-action-btn" type="button" title="导出当前列表为 CSV 文件">导出 CSV</button>
+          <button id="quickResetBtn" class="link-reset-btn" type="button">重置</button>
+        </div>
       </div>
 
       <div id="songList" class="song-list" aria-live="polite"></div>
@@ -286,6 +303,12 @@
                 </svg>
                 <input id="memberSongSearch" type="search" class="compact-search" placeholder="搜歌名" autocomplete="off" />
               </div>
+              <select id="memberSoloKtvFilter" class="compact-select" aria-label="单人榜 KTV 覆盖筛选">
+                <option value="ALL">KTV 全部</option>
+                <option value="missing">未做 KTV</option>
+                <option value="other">仅有他版</option>
+                <option value="exact">已有同版</option>
+              </select>
               <select id="memberSoloSort" class="compact-select" aria-label="单人榜排序方式">
                 <option value="views_desc">最多播放</option>
                 <option value="views_asc">最少播放</option>
@@ -334,6 +357,12 @@
                 </svg>
                 <input id="memberCollabSearch" type="search" class="compact-search" placeholder="搜合作曲" autocomplete="off" />
               </div>
+              <select id="memberCollabKtvFilter" class="compact-select" aria-label="合作榜 KTV 覆盖筛选">
+                <option value="ALL">KTV 全部</option>
+                <option value="missing">未做 KTV</option>
+                <option value="other">仅有他版</option>
+                <option value="exact">已有同版</option>
+              </select>
               <select id="memberCollabSort" class="compact-select" aria-label="合作作品排序方式">
                 <option value="views_desc">最多播放</option>
                 <option value="views_asc">最少播放</option>
@@ -368,6 +397,8 @@
           </select>
         </div>
       </div>
+
+      <div id="ktvCoverageStrip" class="ktv-coverage-strip hidden" aria-label="KTV 字幕曲库覆盖率"></div>
 
       <div id="ktvPerformerFilter" class="ktv-performer-filter">
         <div class="ktv-filter-group">
@@ -470,13 +501,17 @@
     </div>
   </div>
 
+  <!-- KTV 多版本 / 他版链接浮层 -->
+  <div id="ktvPopover" class="ktv-popover hidden" role="dialog" aria-label="关联 KTV 字幕视频"></div>
+
   <script src="data/songs.js"></script>
   <script src="assets/member_profiles.js"></script>
   <script src="assets/song_translations.js"></script>
   <script src="assets/archived_songs.js"></script>
-  <script src="assets/ktv_videos.js?v=1797591900"></script>
+  <script src="assets/ktv_videos.js?v=20261219a"></script>
+  <script src="assets/ktv_coverage.js?v=20261219a"></script>
   <script src="assets/member_avatars.js?v=20261218b"></script>
-  <script src="assets/app.js?v=20261218f"></script>
-  <script src="assets/stage_features.js?v=20261218f"></script>
+  <script src="assets/app.js?v=20261219a"></script>
+  <script src="assets/stage_features.js?v=20261219a"></script>
 </body>
 </html>
