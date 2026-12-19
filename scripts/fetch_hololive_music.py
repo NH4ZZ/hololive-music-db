@@ -32,6 +32,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+# 可通过 --max-pages 覆盖（0 表示翻到底，安全上限 500 页）
+CHANNEL_MAX_PAGES: int = 12
+PLAYLIST_MAX_PAGES: int = 6
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 CACHE_PATH = DATA_DIR / "yt_cache.json"
@@ -1866,11 +1870,11 @@ def scan_holo_youtube_channels(
     def scan_one(item: tuple[str | None, str, str]) -> tuple[str | None, list[str], list[tuple[str, str]]]:
         mid, h, cid = item
         local_hints: dict[str, dict[str, Any]] = {}
-        resolved_cid, vids = fetch_channel_video_ids(h, cid, max_pages=12, hints_out=local_hints)
+        resolved_cid, vids = fetch_channel_video_ids(h, cid, max_pages=CHANNEL_MAX_PAGES, hints_out=local_hints)
         pl_vids: list[tuple[str, str]] = []  # [(vid, hint)]
         if resolved_cid:
             for pid, _ptitle, hint in get_channel_music_playlists(resolved_cid):
-                for pv in fetch_playlist_video_ids(pid, max_pages=6, hints_out=local_hints):
+                for pv in fetch_playlist_video_ids(pid, max_pages=PLAYLIST_MAX_PAGES, hints_out=local_hints):
                     pl_vids.append((pv, hint))
         with hints_lock:
             for k, v in local_hints.items():
@@ -2084,7 +2088,7 @@ def fetch_akatsuki_dataset(
 
     ak_hints: dict[str, dict[str, Any]] = {}
     for m in AKATSUKI_MEMBERS:
-        bid, vids = fetch_channel_video_ids(m["handle"], m["channelId"], max_pages=12, hints_out=ak_hints)
+        bid, vids = fetch_channel_video_ids(m["handle"], m["channelId"], max_pages=CHANNEL_MAX_PAGES, hints_out=ak_hints)
         if bid and not m["channelId"]:
             m["channelId"] = bid
         # 同步扫描晓组织频道官方音乐 Playlists（收集其参与发在别人频道的翻唱/原创曲）
@@ -2092,7 +2096,7 @@ def fetch_akatsuki_dataset(
         if bid:
             vset = set(vids)
             for pid, _ptitle, _hint in get_channel_music_playlists(bid):
-                for pv in fetch_playlist_video_ids(pid, max_pages=6, hints_out=ak_hints):
+                for pv in fetch_playlist_video_ids(pid, max_pages=PLAYLIST_MAX_PAGES, hints_out=ak_hints):
                     if pv not in vset:
                         vset.add(pv)
                         vids.append(pv)
@@ -2351,7 +2355,15 @@ def main() -> None:
     parser.add_argument("--cache-ttl-hours", type=float, default=24.0, help="缓存有效期（小时，默认 24）")
     parser.add_argument("--limit", type=int, default=0, help="仅测试抓取前 N 个视频（0 表示全量）")
     parser.add_argument("--akatsuki-only", action="store_true", help="仅刷新晓组织模块，复用已有 songs.json 主榜单")
+    parser.add_argument("--max-pages", type=int, default=12, help="每个频道 Videos 标签最大翻页数（默认 12，0 表示翻到底）")
     args = parser.parse_args()
+
+    global CHANNEL_MAX_PAGES, PLAYLIST_MAX_PAGES
+    if args.max_pages == 0:
+        CHANNEL_MAX_PAGES = 500
+        PLAYLIST_MAX_PAGES = 100
+    else:
+        CHANNEL_MAX_PAGES = max(1, args.max_pages)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     print(f"[1/4] 初始化完成，代理设置：{PROXY_URL or '直连'}", flush=True)

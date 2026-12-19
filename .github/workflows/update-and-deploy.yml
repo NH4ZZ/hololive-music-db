@@ -41,13 +41,14 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           python3 scripts/fetch_hololive_music.py --workers 16 --refresh-views
+          python3 scripts/build_ktv_coverage.py
 
       - name: Commit updated songs.json
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/songs.json data/songs.js
+          git add data/songs.json data/songs.js assets/ktv_coverage.js
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh Hololive YouTube music views"
             git push

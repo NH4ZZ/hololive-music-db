@@ -18,11 +18,14 @@ import sys
 import time
 from pathlib import Path
 
+from ktv_singers import classify as classify_ktv_singer
+
 TARGET_UPLOADERS = [
     {"uid": "399214913", "isOwner": True},
     {"uid": "353057263", "isOwner": False},
     {"uid": "241845365", "isOwner": False},
     {"uid": "623035", "isOwner": False},
+    {"uid": "510429025", "isOwner": False},
 ]
 
 COOKIE_CANDIDATES = [
@@ -118,21 +121,29 @@ def fetch_uid_videos(uid: str, cookies_file=None, browser=None, limit=200, timeo
         if thumb.startswith("//"):
             thumb = "https:" + thumb
 
+        title = (obj.get("title") or "").strip()
+        if not title:
+            # Skip metadata-stripped stubs (e.g. Bilibili rate-limiting on CI IPs)
+            continue
+
+        singer_ids, group_ids = classify_ktv_singer(title, bvid or vid)
         items.append({
             "bvid": bvid or vid,
             "uid": uid,
             "uploader": uploader_name,
-            "title": obj.get("title") or "",
+            "title": title,
             "cover": thumb,
             "url": f"https://www.bilibili.com/video/{bvid}/" if bvid else webpage_url,
             "views": int(obj.get("view_count") or 0),
             "duration": int(obj.get("duration") or 0),
             "publishDate": format_date(obj.get("upload_date"), obj.get("timestamp")),
+            "singerIds": singer_ids,
+            "groupIds": group_ids,
         })
 
-    # 关键保护：空列表视为风控/拦截，不覆盖旧数据
+    # 关键保护：空列表或全为空标题桩视为风控/拦截，不覆盖旧数据
     if not items:
-        print(f"  [警告] UID {uid} 返回 0 条视频（疑似风控），保留旧数据", flush=True)
+        print(f"  [警告] UID {uid} 返回 0 条有效视频（疑似风控或元数据缺失），保留旧数据", flush=True)
         return False, uploader_name, []
 
     print(f"  -> {uploader_name} 共获取 {len(items)} 条视频", flush=True)
@@ -178,7 +189,23 @@ def main():
                 merged_by_bvid[key] = v
             for v in items:
                 key = v.get("bvid") or v.get("url") or f"{uid}_{v.get('title','')}"
-                merged_by_bvid[key] = v
+                prev = merged_by_bvid.get(key)
+                if prev:
+                    # Keep richer metadata when new flat-playlist response omits fields
+                    if not v.get("title") and prev.get("title"):
+                        continue
+                    merged = dict(prev)
+                    for field, val in v.items():
+                        if val in ("", None, 0, []):
+                            continue
+                        if field == "uploader" and str(val).startswith("UID ") and prev.get("uploader") and not str(prev.get("uploader")).startswith("UID "):
+                            continue
+                        merged[field] = val
+                    merged_by_bvid[key] = merged
+                else:
+                    merged_by_bvid[key] = v
+            if str(up_name).startswith("UID ") and old_names.get(uid) and not str(old_names.get(uid)).startswith("UID "):
+                up_name = old_names[uid]
         else:
             up_name = old_names.get(uid) or f"UID {uid}"
             for v in old_list:
@@ -209,6 +236,19 @@ def main():
     js_content = "/* 自动生成：由 fetch_bili_ktv.py 抓取自 Bilibili */\nwindow.__HOLO_KTV_DATA__=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     out_path.write_text(js_content, encoding="utf-8")
     print(f"完成！合并后共 {len(videos_out)} 条视频（原时间戳 {old_updated} 已更新）。", flush=True)
+
+    # Rebuild Hololive <-> KTV coverage map automatically after syncing KTV videos
+    try:
+        scripts_dir = str(base_dir / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import build_ktv_coverage
+        cov_payload, _ = build_ktv_coverage.build_coverage(base_dir)
+        cov_out = base_dir / "assets" / "ktv_coverage.js"
+        build_ktv_coverage.write_js(cov_payload, cov_out)
+        print(f"已同步更新 KTV 覆盖映射：{cov_out.name}", flush=True)
+    except Exception as exc:
+        print(f"  [警告] 更新 ktv_coverage.js 失败：{exc}", flush=True)
 
 
 if __name__ == "__main__":
