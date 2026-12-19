@@ -2647,3 +2647,65 @@ select:focus {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ===== KTV 演唱者筛选：悬停展开 + 右下角指针固定 ===== */
+.ktv-performer-filter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 38px 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ktv-uploader-bar .ktv-up-pill.is-extra {
+  display: none;
+}
+
+.ktv-performer-filter.is-hovered .ktv-uploader-bar .ktv-up-pill.is-extra,
+.ktv-performer-filter.is-pinned .ktv-uploader-bar .ktv-up-pill.is-extra {
+  display: inline-flex;
+  animation: ktvChipIn 0.16s var(--ease-out) both;
+}
+
+@keyframes ktvChipIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ktv-pin-btn {
+  position: absolute;
+  right: 2px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s var(--ease-out), background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.ktv-pin-btn:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ktv-performer-filter.is-pinned .ktv-pin-btn {
+  transform: rotate(180deg);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Dock 打开时自动隐藏右下角回到顶部按钮，避免重叠 */
+body.vb-dock-open .back-to-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

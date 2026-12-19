@@ -33,8 +33,7 @@
     // 筛选抽屉 / 折叠态（二级功能按需展开）
     filterDrawerOpen: false,
     memberBioOpen: false,
-    ktvPerformersExpanded: false,
-    ktvUnitsExpanded: false,
+    ktvFilterPinned: false,
 
     // KTV 字幕专区状态
     ktvPerformer: "ALL",
@@ -96,8 +95,7 @@
     ktvPerformerFilter: document.getElementById("ktvPerformerFilter"),
     ktvPerformerChips: document.getElementById("ktvPerformerChips"),
     ktvUnitChips: document.getElementById("ktvUnitChips"),
-    toggleKtvPerformersBtn: document.getElementById("toggleKtvPerformersBtn"),
-    toggleKtvUnitsBtn: document.getElementById("toggleKtvUnitsBtn"),
+    toggleKtvPinBtn: document.getElementById("toggleKtvPinBtn"),
     ktvSearch: document.getElementById("ktvSearch"),
     ktvSortFilter: document.getElementById("ktvSortFilter"),
     ktvSummary: document.getElementById("ktvSummary"),
@@ -1152,26 +1150,19 @@
         .filter((m) => singerCountMap.has(m.id))
         .sort((a, b) => (singerCountMap.get(b.id) || 0) - (singerCountMap.get(a.id) || 0));
       const PERF_LIMIT = 12;
-      let visiblePerformers = state.ktvPerformersExpanded ? allPerformers : allPerformers.slice(0, PERF_LIMIT);
-      if (!state.ktvPerformersExpanded && activePerformer.startsWith("member:")) {
-        const activeId = activePerformer.slice(7);
-        if (!visiblePerformers.some((m) => m.id === activeId)) {
-          const found = allPerformers.find((m) => m.id === activeId);
-          if (found) visiblePerformers = [found, ...visiblePerformers.slice(0, PERF_LIMIT - 1)];
-        }
-      }
       const pills = [
         `<button type="button" class="ktv-up-pill ${activePerformer === "ALL" ? "active" : ""}" data-ktv-performer="ALL">
           ${renderAvatarBadge(holoLogo, "H", "", "av-pill")}
           <span>全部</span>
           <span class="ak-pill-meta">${videos.length}</span>
         </button>`,
-        ...visiblePerformers.map((m) => {
+        ...allPerformers.map((m, idx) => {
           const key = `member:${m.id}`;
           const displayName = m.zhName || m.name || m.id;
           const avHtml = renderAvatarBadge(getMemberAvatarUrl(m.id), displayName, getMemberColor(m.id), "av-pill");
+          const isExtra = idx >= PERF_LIMIT && activePerformer !== key ? " is-extra" : "";
           return `
-            <button type="button" class="ktv-up-pill ${activePerformer === key ? "active" : ""}" data-ktv-performer="${escapeHtml(key)}" title="${escapeHtml(m.name || m.id)}">
+            <button type="button" class="ktv-up-pill${activePerformer === key ? " active" : ""}${isExtra}" data-ktv-performer="${escapeHtml(key)}" title="${escapeHtml(m.name || m.id)}">
               ${avHtml}
               <span>${escapeHtml(displayName)}</span>
               <span class="ak-pill-meta">${singerCountMap.get(m.id)}</span>
@@ -1180,45 +1171,32 @@
         }),
       ];
       els.ktvPerformerChips.innerHTML = pills.join("");
-      if (els.toggleKtvPerformersBtn) {
-        const hasMore = allPerformers.length > PERF_LIMIT;
-        els.toggleKtvPerformersBtn.classList.toggle("hidden", !hasMore);
-        els.toggleKtvPerformersBtn.setAttribute("aria-expanded", String(state.ktvPerformersExpanded));
-        els.toggleKtvPerformersBtn.textContent = state.ktvPerformersExpanded
-          ? "收起"
-          : `全部 ${allPerformers.length} 位`;
-      }
+      els._hasExtraPerformers = allPerformers.length > PERF_LIMIT;
     }
 
     if (els.ktvUnitChips) {
       const units = Array.from(unitCountMap.keys()).sort((a, b) => unitCountMap.get(b) - unitCountMap.get(a) || a.localeCompare(b, "zh"));
       const UNIT_LIMIT = 8;
-      let visibleUnits = state.ktvUnitsExpanded ? units : units.slice(0, UNIT_LIMIT);
-      if (!state.ktvUnitsExpanded && activePerformer.startsWith("unit:")) {
-        const activeUnit = activePerformer.slice(5);
-        if (!visibleUnits.includes(activeUnit) && units.includes(activeUnit)) {
-          visibleUnits = [activeUnit, ...visibleUnits.slice(0, UNIT_LIMIT - 1)];
-        }
-      }
-      els.ktvUnitChips.innerHTML = visibleUnits.map((unit) => {
+      els.ktvUnitChips.innerHTML = units.map((unit, idx) => {
         const key = `unit:${unit}`;
         const visual = renderUnitVisual(unit);
+        const isExtra = idx >= UNIT_LIMIT && activePerformer !== key ? " is-extra" : "";
         return `
-          <button type="button" class="ktv-up-pill ${activePerformer === key ? "active" : ""}" data-ktv-performer="${escapeHtml(key)}">
+          <button type="button" class="ktv-up-pill${activePerformer === key ? " active" : ""}${isExtra}" data-ktv-performer="${escapeHtml(key)}">
             ${visual}
             <span>${escapeHtml(unit)}</span>
             <span class="ak-pill-meta">${unitCountMap.get(unit)}</span>
           </button>
         `;
       }).join("");
-      if (els.toggleKtvUnitsBtn) {
-        const hasMore = units.length > UNIT_LIMIT;
-        els.toggleKtvUnitsBtn.classList.toggle("hidden", !hasMore);
-        els.toggleKtvUnitsBtn.setAttribute("aria-expanded", String(state.ktvUnitsExpanded));
-        els.toggleKtvUnitsBtn.textContent = state.ktvUnitsExpanded
-          ? "收起"
-          : `全部 ${units.length} 个组合`;
-      }
+      els._hasExtraUnits = units.length > UNIT_LIMIT;
+    }
+
+    if (els.toggleKtvPinBtn) {
+      const hasExtra = Boolean(els._hasExtraPerformers || els._hasExtraUnits);
+      els.toggleKtvPinBtn.classList.toggle("hidden", !hasExtra);
+      els.toggleKtvPinBtn.setAttribute("aria-expanded", String(state.ktvFilterPinned));
+      els.toggleKtvPinBtn.title = state.ktvFilterPinned ? "取消固定并收起" : "固定展开完整栏目";
     }
 
     if (videos.length === 0) {
@@ -1836,16 +1814,33 @@
         syncFilterDrawerUI();
       });
     }
-    if (els.toggleKtvPerformersBtn) {
-      els.toggleKtvPerformersBtn.addEventListener("click", () => {
-        state.ktvPerformersExpanded = !state.ktvPerformersExpanded;
-        renderKtvView();
+    if (els.ktvPerformerFilter) {
+      let hoverTimer = null;
+      els.ktvPerformerFilter.addEventListener("mouseenter", () => {
+        clearTimeout(hoverTimer);
+        if (!state.ktvFilterPinned) {
+          els.ktvPerformerFilter.classList.add("is-hovered");
+        }
+      });
+      els.ktvPerformerFilter.addEventListener("mouseleave", () => {
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          if (!state.ktvFilterPinned) {
+            els.ktvPerformerFilter.classList.remove("is-hovered");
+          }
+        }, 160);
       });
     }
-    if (els.toggleKtvUnitsBtn) {
-      els.toggleKtvUnitsBtn.addEventListener("click", () => {
-        state.ktvUnitsExpanded = !state.ktvUnitsExpanded;
-        renderKtvView();
+    if (els.toggleKtvPinBtn) {
+      els.toggleKtvPinBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.ktvFilterPinned = !state.ktvFilterPinned;
+        els.ktvPerformerFilter.classList.toggle("is-pinned", state.ktvFilterPinned);
+        if (!state.ktvFilterPinned) {
+          els.ktvPerformerFilter.classList.remove("is-hovered");
+        }
+        els.toggleKtvPinBtn.setAttribute("aria-expanded", String(state.ktvFilterPinned));
+        els.toggleKtvPinBtn.title = state.ktvFilterPinned ? "取消固定并收起" : "固定展开完整栏目";
       });
     }
     window.addEventListener("resize", () => {
