@@ -1,6 +1,6 @@
 # Hololive 音乐作品 YouTube 播放量资料库
 
-面向全员可随时查阅的纯静态音乐排行榜资料库，覆盖 **Hololive 全部女生组（JP · DEV_IS · ID · EN，含已毕业成员，不含 HOLOSTARS）** 的原创曲与翻唱曲。
+面向全员可随时查阅的纯静态音乐排行榜资料库，覆盖 **Hololive 主要虚拟主播（JP · DEV_IS · ID · EN，含已毕业成员，不含 HOLOSTARS）** 的原创曲与翻唱曲。
 
 ## 核心功能
 - **全部音乐总榜**：全部原创 + 翻唱作品按 YouTube 播放量从高到低排序。
