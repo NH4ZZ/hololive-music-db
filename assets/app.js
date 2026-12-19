@@ -30,6 +30,12 @@
     memberCollabSearch: "",
     memberCollabSort: "views_desc",
 
+    // 筛选抽屉 / 折叠态（二级功能按需展开）
+    filterDrawerOpen: false,
+    memberBioOpen: false,
+    ktvPerformersExpanded: false,
+    ktvUnitsExpanded: false,
+
     // KTV 字幕专区状态
     ktvPerformer: "ALL",
     ktvSort: "date_desc",
@@ -47,7 +53,9 @@
   };
 
   const els = {
+    brandLogoImg: document.getElementById("brandLogoImg"),
     updatedBadge: document.getElementById("updatedBadge"),
+    updatedBadgeText: document.getElementById("updatedBadgeText"),
     randomDiceBtn: document.getElementById("randomDiceBtn"),
     themeToggle: document.getElementById("themeToggle"),
     backToTopBtn: document.getElementById("backToTopBtn"),
@@ -78,6 +86,8 @@
     tabCountKtv: document.getElementById("tabCountKtv"),
     tabCountAkatsuki: document.getElementById("tabCountAkatsuki"),
     tabBtns: Array.from(document.querySelectorAll(".tab-btn")),
+    mainTabsNav: document.getElementById("mainTabsNav"),
+    mainTabIndicator: document.getElementById("mainTabIndicator"),
     ruleBanner: document.getElementById("ruleBanner"),
     rankingView: document.getElementById("rankingView"),
     membersView: document.getElementById("membersView"),
@@ -86,6 +96,8 @@
     ktvPerformerFilter: document.getElementById("ktvPerformerFilter"),
     ktvPerformerChips: document.getElementById("ktvPerformerChips"),
     ktvUnitChips: document.getElementById("ktvUnitChips"),
+    toggleKtvPerformersBtn: document.getElementById("toggleKtvPerformersBtn"),
+    toggleKtvUnitsBtn: document.getElementById("toggleKtvUnitsBtn"),
     ktvSearch: document.getElementById("ktvSearch"),
     ktvSortFilter: document.getElementById("ktvSortFilter"),
     ktvSummary: document.getElementById("ktvSummary"),
@@ -100,6 +112,11 @@
     akatsukiSongList: document.getElementById("akatsukiSongList"),
     songSearch: document.getElementById("songSearch"),
     songSearchDropdown: document.getElementById("songSearchDropdown"),
+    toggleFilterDrawerBtn: document.getElementById("toggleFilterDrawerBtn"),
+    activeFilterCount: document.getElementById("activeFilterCount"),
+    rankingFilterDrawer: document.getElementById("rankingFilterDrawer"),
+    rankingStatusBar: document.getElementById("rankingStatusBar"),
+    quickResetBtn: document.getElementById("quickResetBtn"),
     branchFilter: document.getElementById("branchFilter"),
     collabFilter: document.getElementById("collabFilter"),
     collabTypeFilter: document.getElementById("collabTypeFilter"),
@@ -121,6 +138,8 @@
     memberGrid: document.getElementById("memberGrid"),
 
     memberDetail: document.getElementById("memberDetail"),
+    memberModeBar: document.getElementById("memberModeBar"),
+    memberModeIndicator: document.getElementById("memberModeIndicator"),
     backToMembersBtn: document.getElementById("backToMembersBtn"),
     backToMemberSoloBtn: document.getElementById("backToMemberSoloBtn"),
     quickMemberSelect: document.getElementById("quickMemberSelect"),
@@ -148,6 +167,83 @@
     memberCollabList: document.getElementById("memberCollabList"),
     footerMeta: document.getElementById("footerMeta"),
   };
+
+  // 通用矢量图标（离线可用，替代冗余文字与不稳定系统 Emoji）
+  const ICONS = {
+    play: '<svg class="ui-ico" viewBox="0 0 14 14" width="11" height="11" fill="currentColor" aria-hidden="true"><polygon points="3,2 12,7 3,12"/></svg>',
+    playOverlay: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><polygon points="7,4 21,12 7,20"/></svg>',
+    calendar: '<svg class="ui-ico" viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 1.8v2.6M10.8 1.8v2.6M2.2 6.8h11.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    original: '<svg class="ui-ico" viewBox="0 0 14 14" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M7 1.2L8.55 5.45L12.8 7L8.55 8.55L7 12.8L5.45 8.55L1.2 7L5.45 5.45L7 1.2Z"/></svg>',
+    cover: '<svg class="ui-ico" viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><path d="M5.2 10.6V3.5l6-1.2v6.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.8" cy="10.8" r="1.6" fill="currentColor"/><circle cx="9.8" cy="9.4" r="1.6" fill="currentColor"/></svg>',
+    collab: '<svg class="ui-ico" viewBox="0 0 18 14" width="13" height="11" fill="none" aria-hidden="true"><circle cx="6.2" cy="4.4" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="12.2" cy="4.8" r="1.9" stroke="currentColor" stroke-width="1.5"/><path d="M2.2 12.2c.5-2.1 1.9-3.1 4-3.1s3.5 1 4 3.1M10.8 9.4c1.9.1 3.3 1 3.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    music: '<svg class="ui-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 12.2V3.8l7-1.4v8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.3" cy="12.2" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="11.3" cy="10.6" r="1.8" stroke="currentColor" stroke-width="1.5"/></svg>',
+    info: '<svg class="ui-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v3.6M8 5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    search: '<svg class="ui-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    external: '<svg class="ui-ico" viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M5.5 3H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V8.5M8 2h4v4M12 2L6.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+
+  function padRank(rank) {
+    return rank < 10 ? `0${rank}` : String(rank);
+  }
+
+  function getRowPenlightAttrs(song) {
+    const ids = song.members || [];
+    if (song.isCollab) {
+      if (ids.length === 2) {
+        const c1 = getMemberColor(ids[0]) || "var(--collab)";
+        const c2 = getMemberColor(ids[1]) || "var(--accent)";
+        return {
+          cls: "is-collab is-duo",
+          style: ` style="--row-color:${escapeHtml(c1)};--row-color-2:${escapeHtml(c2)}"`,
+        };
+      }
+      return {
+        cls: "is-collab",
+        style: ` style="--row-color:var(--collab)"`,
+      };
+    }
+    const primaryId = song.soloMember || ids[0];
+    const c = primaryId ? getMemberColor(primaryId) : "";
+    return {
+      cls: "",
+      style: c ? ` style="--row-color:${escapeHtml(c)}"` : "",
+    };
+  }
+
+  function syncSlidingIndicator(navEl, indicatorEl, activeBtn, instant = false) {
+    if (!navEl || !indicatorEl || !activeBtn) return;
+    const inset = 6;
+    const left = activeBtn.offsetLeft + inset;
+    const width = Math.max(12, activeBtn.offsetWidth - inset * 2);
+    if (instant) {
+      indicatorEl.style.transition = "none";
+    }
+    indicatorEl.style.width = `${width}px`;
+    indicatorEl.style.transform = `translateX(${left}px)`;
+    indicatorEl.style.opacity = "1";
+    if (instant) {
+      void indicatorEl.offsetWidth;
+      indicatorEl.style.transition = "";
+    }
+  }
+
+  function syncFilterDrawerUI() {
+    if (!els.rankingFilterDrawer || !els.toggleFilterDrawerBtn) return;
+    els.rankingFilterDrawer.classList.toggle("is-open", state.filterDrawerOpen);
+    els.rankingFilterDrawer.setAttribute("aria-hidden", String(!state.filterDrawerOpen));
+    els.toggleFilterDrawerBtn.setAttribute("aria-expanded", String(state.filterDrawerOpen));
+    els.toggleFilterDrawerBtn.classList.toggle("is-active", state.filterDrawerOpen);
+  }
+
+  function setPageStageAccent(color) {
+    if (color) {
+      document.documentElement.style.setProperty("--stage-accent", color);
+      document.documentElement.setAttribute("data-stage-custom", "1");
+    } else {
+      document.documentElement.style.removeProperty("--stage-accent");
+      document.documentElement.removeAttribute("data-stage-custom");
+    }
+  }
 
   // 工具函数
   function escapeHtml(str) {
@@ -208,10 +304,75 @@
     return "";
   }
 
+  function getAvatarStore() {
+    return window.__HOLO_AVATARS__ || {};
+  }
+
+  function getMemberAvatarUrl(mid) {
+    const store = getAvatarStore();
+    return (store.members && store.members[mid]) || "";
+  }
+
+  function getAkatsukiAvatarUrl(aid) {
+    const store = getAvatarStore();
+    return (store.akatsuki && store.akatsuki[aid]) || "";
+  }
+
+  function getUnitLogoUrl(unitName) {
+    const store = getAvatarStore();
+    return (store.units && store.units[unitName]) || "";
+  }
+
+  function getMonogram(label) {
+    const s = String(label || "").trim();
+    if (!s) return "H";
+    return Array.from(s)[0].toUpperCase();
+  }
+
+  function renderAvatarBadge(url, label, color, cls = "") {
+    const mono = escapeHtml(getMonogram(label));
+    const styleAttr = color ? ` style="--av-color:${escapeHtml(color)}"` : "";
+    const imgHtml = url
+      ? `<img src="${escapeHtml(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />`
+      : "";
+    return `<span class="av-frame ${cls}"${styleAttr} aria-hidden="true"><span class="av-fallback">${mono}</span>${imgHtml}</span>`;
+  }
+
+  function renderUnitVisual(unitName) {
+    const logoUrl = getUnitLogoUrl(unitName);
+    if (logoUrl) {
+      return renderAvatarBadge(logoUrl, unitName, "", "av-unit-logo");
+    }
+    const store = getAvatarStore();
+    const memberIds = (store.unitMembers && store.unitMembers[unitName]) || [];
+    const urls = memberIds
+      .slice(0, 3)
+      .map((mid) => ({
+        url: getMemberAvatarUrl(mid),
+        m: state.membersById.get(mid),
+        color: getMemberColor(mid),
+      }))
+      .filter((x) => x.url || x.m);
+    if (urls.length > 0) {
+      const imgs = urls
+        .map((x) =>
+          renderAvatarBadge(
+            x.url,
+            x.m ? x.m.zhName || x.m.name : unitName,
+            x.color,
+            "av-stack-item"
+          )
+        )
+        .join("");
+      return `<span class="av-stack" aria-hidden="true">${imgs}</span>`;
+    }
+    return "";
+  }
+
   function formatMemberLabel(mid) {
     const m = state.membersById.get(mid);
     if (!m) return mid;
-    return m.zhName && m.zhName !== m.name ? `${m.emoji} ${m.zhName}` : `${m.emoji} ${m.name}`;
+    return m.zhName || m.name;
   }
 
   // 中文译名匹配引擎
@@ -406,14 +567,14 @@
     // 1. 顶部直接搜索项
     itemsHtml.push(`
       <button type="button" class="suggest-item" role="option" data-suggest-query="${escapeHtml(q)}">
-        <span class="suggest-icon" aria-hidden="true">🔍</span>
+        <span class="suggest-icon" aria-hidden="true">${ICONS.search}</span>
         <span class="suggest-text">
           <span class="suggest-main">搜索“${escapeHtml(q)}”</span>
         </span>
       </button>
     `);
 
-    // 2. 热门直达歌曲（最多 2 首，仿网易云封面+副标题）
+    // 2. 热门直达歌曲（最多 2 首）
     const topSongs = matchedSongs.slice(0, 2);
     for (const s of topSongs) {
       const shortTitle = extractShortSongTitle(s);
@@ -426,7 +587,7 @@
           return m ? (m.zhName || m.name) : mid;
         })
         .join(" / ");
-      const subText = singers ? `歌曲 · ${singers}` : `歌曲 · ${s.channel || "Hololive"}`;
+      const subText = singers || s.channel || "Hololive";
       const zhTag = shouldDisplayZh(s, s._zhTitle) ? `<span class="suggest-tag">${escapeHtml(s._zhTitle)}</span>` : "";
 
       itemsHtml.push(`
@@ -445,16 +606,15 @@
     if (matchedMembers.length > 0) {
       const m = matchedMembers[0];
       const color = getMemberColor(m.id);
-      const styleAttr = color ? ` style="--member-color:${escapeHtml(color)}"` : "";
       const displayName = m.zhName && m.zhName !== m.name ? `${m.zhName} (${m.name})` : m.name;
       itemsHtml.push(`
         <button type="button" class="suggest-item" role="option" data-suggest-member="${escapeHtml(m.id)}">
-          <span class="suggest-avatar ${getEmojiSizeClass(m.emoji)}"${styleAttr}>${escapeHtml(m.emoji)}</span>
+          ${renderAvatarBadge(getMemberAvatarUrl(m.id), m.zhName || m.name, color, "av-suggest")}
           <span class="suggest-text">
             <span class="suggest-main">${highlightMatch(displayName, q)}</span>
-            <span class="suggest-sub">成员主页 · ${escapeHtml(m.gen)} · 单人 ${m.soloCount} 首</span>
+            <span class="suggest-sub">${escapeHtml(m.gen)} / 单人 ${m.soloCount} 首</span>
           </span>
-          <span class="suggest-tag">进入个人榜</span>
+          <span class="suggest-tag">个人榜</span>
         </button>
       `);
     }
@@ -498,7 +658,7 @@
       for (const item of suggestions.slice(0, 5)) {
         itemsHtml.push(`
           <button type="button" class="suggest-item" role="option" data-suggest-query="${escapeHtml(item.text)}">
-            <span class="suggest-icon" aria-hidden="true">🔍</span>
+            <span class="suggest-icon" aria-hidden="true">${ICONS.search}</span>
             <span class="suggest-text">
               <span class="suggest-main">${highlightMatch(item.text, q)}</span>
             </span>
@@ -525,9 +685,11 @@
   function renderSongRow(song, rank, opts = {}) {
     const rankClass =
       rank === 1 ? "rank-num rank-1" : rank === 2 ? "rank-num rank-2" : rank === 3 ? "rank-num rank-3" : "rank-num";
+    const rowRankCls = rank <= 3 ? `is-top-${rank}` : "";
     const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(song.id)}`;
     const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(song.id)}/mqdefault.jpg`;
     const dur = formatDuration(song.duration);
+    const penlight = getRowPenlightAttrs(song);
 
     const typeBadge =
       song.type === "original"
@@ -535,58 +697,62 @@
         : `<span class="badge badge-cover">翻唱</span>`;
 
     const collabBadge = song.isCollab
-      ? `<span class="badge badge-collab" title="合作作品计入总榜，不计入单人榜单">合作作品</span>`
+      ? `<span class="badge badge-collab-ico" title="合作作品" aria-label="合作作品">${ICONS.collab}</span>`
       : "";
 
     let membersHtml = "";
-    const memberIds = song.members || [];
+    const rawMemberIds = song.members || [];
+    const memberIds = opts.hideSelfMemberId
+      ? rawMemberIds.filter((mid) => mid !== opts.hideSelfMemberId)
+      : rawMemberIds;
+
     if (memberIds.length > 0) {
-      const showIds = memberIds.slice(0, 6);
+      const maxChips = 4;
+      const showIds = memberIds.slice(0, maxChips);
       membersHtml = showIds
         .map((mid) => {
-          const label = escapeHtml(formatMemberLabel(mid));
+          const m = state.membersById.get(mid);
+          const name = m ? (m.zhName || m.name) : mid;
           const c = getMemberColor(mid);
           const styleAttr = c ? ` style="--chip-color:${escapeHtml(c)}"` : "";
-          return `<button type="button" class="member-chip" data-open-member="${escapeHtml(mid)}"${styleAttr}>${label}</button>`;
+          const avHtml = renderAvatarBadge(getMemberAvatarUrl(mid), name, c, "av-chip");
+          return `<button type="button" class="member-chip" data-open-member="${escapeHtml(mid)}"${styleAttr}>${avHtml}<span>${escapeHtml(name)}</span></button>`;
         })
         .join("");
-      if (memberIds.length > 6) {
-        membersHtml += `<span class="badge badge-grad">+${memberIds.length - 6} 人</span>`;
+      if (memberIds.length > maxChips) {
+        membersHtml += `<span class="badge badge-more" title="共 ${memberIds.length} 位成员参与">+${memberIds.length - maxChips}</span>`;
       }
-    } else if (song.channel) {
-      membersHtml = `<span class="badge badge-grad">${escapeHtml(song.channel)}</span>`;
+    } else if (!opts.hideSelfMemberId && song.channel) {
+      membersHtml = `<span class="badge badge-more">${escapeHtml(song.channel)}</span>`;
     }
 
-    const showYtSub = song.ytTitle && song.ytTitle.trim() !== song.title.trim();
     const zhHtml = shouldDisplayZh(song, song._zhTitle)
-      ? `<span class="song-zh-title">${escapeHtml(song._zhTitle)}</span>`
+      ? `<div class="song-zh-line">${escapeHtml(song._zhTitle)}</div>`
       : "";
+    const exactViewsText = `${Number(song.views).toLocaleString("en-US")} 次播放`;
 
     return `
-      <article class="song-row ${song.isCollab ? "is-collab" : ""}">
+      <article class="song-row ${penlight.cls} ${rowRankCls}"${penlight.style}>
         <div class="rank-col">
-          <span class="${rankClass}">${opts.hideRank ? "•" : rank}</span>
+          <span class="${rankClass}">${opts.hideRank ? "—" : padRank(rank)}</span>
         </div>
         <a class="thumb-link" href="${ytUrl}" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 打开 ${escapeHtml(song.title)}">
           <img src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy" />
+          <span class="thumb-play" aria-hidden="true">${ICONS.playOverlay}</span>
           ${dur ? `<span class="duration-tag">${dur}</span>` : ""}
         </a>
         <div class="song-info">
-          <div class="song-title-line">
-            <a class="song-title" href="${ytUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(song.title)}</a>
-            ${zhHtml}
-          </div>
-          ${showYtSub ? `<div class="yt-sub" title="${escapeHtml(song.ytTitle)}">${escapeHtml(song.ytTitle)}</div>` : ""}
+          <a class="song-title" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(song.title)}">${escapeHtml(song.title)}</a>
+          ${zhHtml}
           <div class="meta-tags">
             ${typeBadge}
             ${collabBadge}
             ${membersHtml}
           </div>
         </div>
-        <div class="views-col">
-          <div class="views-main">${formatCompactViews(song.views)}</div>
-          <div class="views-exact">${Number(song.views).toLocaleString("en-US")} 次播放</div>
-          <div class="publish-date">${escapeHtml(song.publishDate || "日期未知")}</div>
+        <div class="views-col" title="${escapeHtml(exactViewsText)}">
+          <div class="views-main">${ICONS.play}<span>${formatCompactViews(song.views)}</span></div>
+          ${song.publishDate ? `<div class="publish-date">${ICONS.calendar}<span>${escapeHtml(song.publishDate)}</span></div>` : ""}
         </div>
       </article>
     `;
@@ -641,35 +807,32 @@
     els.collabFilter.classList.toggle("hidden", isCollabTab);
     els.collabTypeFilter.classList.toggle("hidden", !isCollabTab);
 
+    const secondaryFilterCount =
+      (state.branch !== "ALL" ? 1 : 0) +
+      (!isCollabTab && state.collab !== "ALL" ? 1 : 0) +
+      (isCollabTab && state.collabType !== "ALL" ? 1 : 0);
+
     const hasActiveFilter =
       state.search.trim() !== "" ||
-      state.branch !== "ALL" ||
-      (!isCollabTab && state.collab !== "ALL") ||
-      (isCollabTab && state.collabType !== "ALL") ||
+      secondaryFilterCount > 0 ||
       state.sort !== "views_desc";
 
     els.resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
-
-    const tabNameMap = {
-      all: "全部音乐总榜",
-      original: "原创曲总榜",
-      cover: "翻唱曲总榜",
-      collab: "合作作品榜",
-    };
-    if (isCollabTab) {
-      const origInList = list.filter((x) => x.type === "original").length;
-      els.rankingSummary.textContent = `合作作品榜：共 ${total.toLocaleString()} 首（合作原创 ${origInList} 首，合作翻唱 ${
-        total - origInList
-      } 首） · 当前展示前 ${slice.length} 首`;
-    } else {
-      const collabInList = list.filter((x) => x.isCollab).length;
-      els.rankingSummary.textContent = `${tabNameMap[state.tab]}：共 ${total.toLocaleString()} 首（其中单人 ${
-        total - collabInList
-      } 首，合作 ${collabInList} 首） · 当前展示前 ${slice.length} 首`;
+    if (els.activeFilterCount) {
+      els.activeFilterCount.textContent = String(secondaryFilterCount);
+      els.activeFilterCount.classList.toggle("hidden", secondaryFilterCount === 0);
+    }
+    if (els.toggleFilterDrawerBtn) {
+      els.toggleFilterDrawerBtn.classList.toggle("has-filters", secondaryFilterCount > 0);
+    }
+    if (els.rankingStatusBar) {
+      els.rankingStatusBar.classList.toggle("hidden", !hasActiveFilter);
     }
 
+    els.rankingSummary.textContent = `找到 ${total.toLocaleString()} 首`;
+
     if (slice.length === 0) {
-      els.songList.innerHTML = `<div class="empty-state">没有找到符合条件的音乐作品，请尝试放宽筛选或更换关键词。</div>`;
+      els.songList.innerHTML = `<div class="empty-state">没找到相关歌曲</div>`;
       els.paginationBar.classList.add("hidden");
       return;
     }
@@ -679,8 +842,8 @@
     const remaining = total - slice.length;
     if (remaining > 0) {
       els.paginationBar.classList.remove("hidden");
-      els.loadMoreBtn.textContent = `加载更多（剩余 ${remaining.toLocaleString()} 首）`;
-      // 剩余超过 500 首时隐藏“显示全部”按钮，避免一次性渲染过多 DOM 卡顿
+      const nextBatch = Math.min(PAGE_SIZE, remaining);
+      els.loadMoreBtn.textContent = `再看 ${nextBatch} 首`;
       els.showAllBtn.classList.toggle("hidden", remaining > MAX_SHOW_ALL);
     } else {
       els.paginationBar.classList.add("hidden");
@@ -718,7 +881,7 @@
         return `
           <button type="button" class="member-card" data-open-member="${escapeHtml(m.id)}"${styleAttr}>
             <div class="member-card-top">
-              <div class="member-emoji ${getEmojiSizeClass(m.emoji)}">${escapeHtml(m.emoji)}</div>
+              ${renderAvatarBadge(getMemberAvatarUrl(m.id), primary, color, "av-card")}
               <div class="member-names">
                 <div class="member-primary-name">${escapeHtml(primary)}</div>
                 <div class="member-secondary-name">${escapeHtml(secondary)}</div>
@@ -727,7 +890,7 @@
             <div class="member-card-meta">
               <span class="badge badge-branch">${escapeHtml(m.gen)}</span>
               ${statusBadge}
-              ${getMemberArchivedSongs(m.id).length > 0 ? `<span class="badge badge-bili">📦 站外补档 ${getMemberArchivedSongs(m.id).length} 首</span>` : ""}
+              ${getMemberArchivedSongs(m.id).length > 0 ? `<span class="badge badge-bili">补档 ${getMemberArchivedSongs(m.id).length}</span>` : ""}
             </div>
             <div class="member-card-stats">
               <span>单人 ${m.soloCount} 首（原 ${m.soloOriginalCount} / 翻 ${m.soloCoverCount}）</span>
@@ -752,84 +915,111 @@
     const m = state.membersById.get(state.selectedMemberId);
     if (!m) {
       state.selectedMemberId = null;
+      setPageStageAccent("");
       renderMembersView();
       return;
     }
 
     els.quickMemberSelect.value = m.id;
 
-    const primary = m.zhName ? `${m.zhName}（${m.name}）` : m.name;
+    const primaryName = m.zhName || m.name;
+    const secondaryName = m.zhName && m.zhName !== m.name ? m.name : "";
     const statusBadge =
-      m.status === "graduated" ? `<span class="badge badge-grad">已毕业</span>` : `<span class="badge badge-original">在籍</span>`;
+      m.status === "graduated" ? `<span class="badge badge-grad">已毕业</span>` : "";
     const profileInfo = getMemberProfile(m.id);
     const memberColor = (profileInfo && profileInfo.color) || "";
+    setPageStageAccent(memberColor);
     if (memberColor) {
+      els.memberDetail.style.setProperty("--member-color", memberColor);
       els.memberProfileCard.style.setProperty("--member-color", memberColor);
     } else {
+      els.memberDetail.style.removeProperty("--member-color");
       els.memberProfileCard.style.removeProperty("--member-color");
     }
 
-    const showcaseHtml = profileInfo
+    const bioToggleBtnHtml = profileInfo
+      ? `<button id="toggleMemberBioBtn" class="bio-toggle-btn ${state.memberBioOpen ? "is-open" : ""}" type="button" aria-expanded="${String(state.memberBioOpen)}" aria-controls="memberBioDrawer" title="成员简介">${ICONS.info}<span>简介</span></button>`
+      : "";
+
+    const bioDrawerHtml = profileInfo
       ? `
-        <div class="profile-showcase">
-          <p class="profile-greeting">“${escapeHtml(profileInfo.greeting)}”</p>
-          <div class="profile-style-row">
-            <span class="profile-style-badge">🎵 音乐风格</span>
-            <span>${escapeHtml(profileInfo.musicStyle)}</span>
+        <div id="memberBioDrawer" class="collapse-drawer member-bio-drawer ${state.memberBioOpen ? "is-open" : ""}" aria-hidden="${String(!state.memberBioOpen)}">
+          <div class="collapse-inner">
+            <div class="profile-editorial">
+              <p class="profile-greeting">${escapeHtml(profileInfo.greeting)}</p>
+              <p class="profile-style-line">${ICONS.music}<span>${escapeHtml(profileInfo.musicStyle)}</span></p>
+            </div>
           </div>
         </div>
       `
       : "";
 
     els.memberProfileCard.innerHTML = `
-      <div class="profile-header-row">
-        <div class="profile-left">
-          <div class="profile-emoji ${getEmojiSizeClass(m.emoji)}">${escapeHtml(m.emoji)}</div>
-          <div>
-            <h2>${escapeHtml(primary)}</h2>
-            <div class="profile-sub">${escapeHtml(m.gen)} · 出道日期：${escapeHtml(cleanDebut(m.debut))}</div>
-            <div class="meta-tags">
-              <span class="badge badge-branch">Hololive ${escapeHtml(m.branch)}</span>
-              ${statusBadge}
+      <div class="profile-stage-body">
+        <div class="profile-identity">
+          <div class="profile-head-row">
+            ${renderAvatarBadge(getMemberAvatarUrl(m.id), primaryName, memberColor, "av-profile")}
+            <div class="profile-titles">
+              <div class="profile-name-line">
+                <h2>${escapeHtml(primaryName)}</h2>
+                ${secondaryName ? `<span class="profile-en-name">${escapeHtml(secondaryName)}</span>` : ""}
+                ${bioToggleBtnHtml}
+              </div>
+              <div class="profile-meta-chips">
+                <span class="profile-tag">${escapeHtml(m.gen)}</span>
+                <span class="profile-tag">${escapeHtml(m.branch)}</span>
+                <span class="profile-date">${ICONS.calendar}<span>${escapeHtml(cleanDebut(m.debut))}</span></span>
+                ${statusBadge}
+              </div>
             </div>
           </div>
-        </div>
-        <div class="profile-stats">
-          <div class="profile-stat-item">
-            <span>单人音乐总数</span>
-            <strong>${m.soloCount} 首</strong>
-          </div>
-          <div class="profile-stat-item">
-            <span>单人原创 / 翻唱</span>
-            <strong>${m.soloOriginalCount} / ${m.soloCoverCount}</strong>
-          </div>
-          <div class="profile-stat-item">
-            <span>单人累计播放量</span>
-            <strong class="accent-holo">${formatCompactViews(m.soloViews)}</strong>
-          </div>
-          <div class="profile-stat-item">
-            <span>参与合作曲（不入单人榜）</span>
-            <strong>${m.collabCount} 首</strong>
-          </div>
+          ${bioDrawerHtml}
         </div>
       </div>
-      ${showcaseHtml}
+      <div class="profile-metrics-rail">
+        <div class="profile-metric">
+          <strong class="metric-accent">${formatCompactViews(m.soloViews)}</strong>
+          <span>单人播放</span>
+        </div>
+        <div class="profile-metric">
+          <strong>${m.soloCount}</strong>
+          <span>单人曲</span>
+        </div>
+        <div class="profile-metric">
+          <strong>${m.soloOriginalCount} / ${m.soloCoverCount}</strong>
+          <span>原创 / 翻唱</span>
+        </div>
+        <div class="profile-metric">
+          <strong>${m.collabCount}</strong>
+          <span>合作曲</span>
+        </div>
+      </div>
     `;
 
     const isCollabPage = state.memberViewMode === "collab";
     els.memberSoloPage.classList.toggle("hidden", isCollabPage);
     els.memberCollabPage.classList.toggle("hidden", !isCollabPage);
-    els.backToMemberSoloBtn.classList.toggle("hidden", !isCollabPage);
+    els.backToMemberSoloBtn.classList.toggle("active", !isCollabPage);
+    els.backToMemberSoloBtn.setAttribute("aria-selected", String(!isCollabPage));
+    els.openMemberCollabPageBtn.classList.toggle("active", isCollabPage);
+    els.openMemberCollabPageBtn.setAttribute("aria-selected", String(isCollabPage));
+    requestAnimationFrame(() => {
+      syncSlidingIndicator(
+        els.memberModeBar,
+        els.memberModeIndicator,
+        isCollabPage ? els.openMemberCollabPageBtn : els.backToMemberSoloBtn
+      );
+    });
 
     const allMemberCollabs = state.data.songs.filter((s) => s.isCollab && (s.members || []).includes(m.id));
     const collabOrigCount = allMemberCollabs.filter((s) => s.type === "original").length;
     const collabCoverCount = allMemberCollabs.length - collabOrigCount;
     const collabTotalViews = allMemberCollabs.reduce((acc, s) => acc + (s.views || 0), 0);
 
-    if (!isCollabPage) {
-      els.memberSoloModeCount.textContent = `${m.soloCount} 首`;
-      els.memberCollabEntryMeta.textContent = `共 ${allMemberCollabs.length} 首（合作原创 ${collabOrigCount} / 合作翻唱 ${collabCoverCount}）· 点击进入独立专页`;
+    els.memberSoloModeCount.textContent = String(m.soloCount);
+    els.memberCollabEntryMeta.textContent = String(allMemberCollabs.length);
 
+    if (!isCollabPage) {
       const soloSongs = sortSongList(
         state.data.songs
           .filter((s) => !s.isCollab && s.soloMember === m.id)
@@ -838,7 +1028,7 @@
         state.memberSoloSort
       );
 
-      els.memberSoloCountHint.textContent = `共 ${soloSongs.length} 首单人曲（合作作品严格不计入本榜单）`;
+      els.memberSoloCountHint.textContent = `${soloSongs.length} 首`;
       const archivedAll = getMemberArchivedSongs(m.id);
       const archivedFiltered = archivedAll
         .filter((a) => (state.memberSubtype === "all" ? true : a.type === state.memberSubtype))
@@ -847,38 +1037,39 @@
       if (soloSongs.length === 0) {
         const emptyHint =
           archivedAll.length > 0
-            ? "该成员原 YouTube 频道已注销或清档，暂无可计入排名的 YouTube 单人视频，请查看下方「站外补档 / 纪念档案」。"
-            : "当前筛选条件下暂无单人音乐视频。";
+            ? "原频道已下架，下方有站外补档"
+            : "暂无单人曲";
         els.memberSoloList.innerHTML = `<div class="empty-state">${emptyHint}</div>`;
       } else {
-        els.memberSoloList.innerHTML = soloSongs.map((song, idx) => renderSongRow(song, idx + 1)).join("");
+        els.memberSoloList.innerHTML = soloSongs
+          .map((song, idx) => renderSongRow(song, idx + 1, { hideSelfMemberId: m.id }))
+          .join("");
       }
 
       if (els.memberArchiveSection) {
         if (archivedFiltered.length > 0) {
           els.memberArchiveSection.classList.remove("hidden");
-          els.memberArchiveCount.textContent = `${archivedFiltered.length} 首补档（不计入排名）`;
+          els.memberArchiveCount.textContent = `${archivedFiltered.length} 首`;
           els.memberArchiveList.innerHTML = archivedFiltered
             .map((a) => {
               const typeBadge =
                 a.type === "original"
                   ? `<span class="badge badge-original">原创</span>`
                   : `<span class="badge badge-cover">翻唱</span>`;
-              const zhHtml = a.zhTitle ? `<span class="song-zh-title">${escapeHtml(a.zhTitle)}</span>` : "";
+              const zhHtml = a.zhTitle ? `<span class="song-zh-line">${escapeHtml(a.zhTitle)}</span>` : "";
               return `
                 <article class="archive-row">
                   <div class="archive-info">
                     <div class="archive-title-line">
                       <a class="archive-title" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a>
-                      ${zhHtml}
                     </div>
+                    ${zhHtml}
                     <div class="meta-tags">
-                      <span class="badge badge-bili">${escapeHtml(a.platform || "Bilibili")} 补档</span>
+                      <span class="badge badge-bili">${escapeHtml(a.platform || "Bilibili")}</span>
                       ${typeBadge}
-                      ${a.note ? `<span class="archive-note">${escapeHtml(a.note)}</span>` : ""}
                     </div>
                   </div>
-                  <a class="archive-jump-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">▶ 前往 ${escapeHtml(a.platform || "Bilibili")} 观看</a>
+                  <a class="archive-jump-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="前往 ${escapeHtml(a.platform || "Bilibili")} 观看">${ICONS.external}</a>
                 </article>
               `;
             })
@@ -890,11 +1081,11 @@
       }
     } else {
       const shortName = m.zhName || m.name;
-      els.memberCollabPageTitle.textContent = `${m.emoji} ${shortName} · 合作作品独立专页`;
+      els.memberCollabPageTitle.textContent = `${shortName} 合作作品`;
       els.memberCollabPageStats.innerHTML = `
-        <span>合作总计 <strong>${allMemberCollabs.length}</strong> 首</span>
-        <span>合作原创 <strong>${collabOrigCount}</strong></span>
-        <span>合作翻唱 <strong>${collabCoverCount}</strong></span>
+        <span>合作 <strong>${allMemberCollabs.length}</strong></span>
+        <span>原创 <strong>${collabOrigCount}</strong></span>
+        <span>翻唱 <strong>${collabCoverCount}</strong></span>
         <span>累计播放 <strong>${formatCompactViews(collabTotalViews)}</strong></span>
       `;
 
@@ -905,12 +1096,10 @@
         state.memberCollabSort
       );
 
-      const subLabel =
-        state.memberCollabSubtype === "original" ? "合作原创" : state.memberCollabSubtype === "cover" ? "合作翻唱" : "全部合作曲";
-      els.memberCollabCountHint.textContent = `${subLabel}：共 ${filteredCollabs.length} 首（不计入单人榜单）`;
+      els.memberCollabCountHint.textContent = `${filteredCollabs.length} 首`;
 
       if (filteredCollabs.length === 0) {
-        els.memberCollabList.innerHTML = `<div class="empty-state">当前筛选条件下暂无合作作品。</div>`;
+        els.memberCollabList.innerHTML = `<div class="empty-state">暂无匹配合作曲</div>`;
       } else {
         els.memberCollabList.innerHTML = filteredCollabs.map((song, idx) => renderSongRow(song, idx + 1)).join("");
       }
@@ -924,6 +1113,7 @@
     if (showDetail) {
       renderMemberDetail();
     } else {
+      setPageStageAccent("");
       renderMemberDirectory();
     }
   }
@@ -957,33 +1147,78 @@
     if (els.ktvPerformerFilter) els.ktvPerformerFilter.hidden = videos.length === 0;
     if (els.ktvPerformerChips) {
       const members = (state.data && Array.isArray(state.data.members)) ? state.data.members : [];
+      const holoLogo = getUnitLogoUrl("hololive");
+      const allPerformers = members
+        .filter((m) => singerCountMap.has(m.id))
+        .sort((a, b) => (singerCountMap.get(b.id) || 0) - (singerCountMap.get(a.id) || 0));
+      const PERF_LIMIT = 12;
+      let visiblePerformers = state.ktvPerformersExpanded ? allPerformers : allPerformers.slice(0, PERF_LIMIT);
+      if (!state.ktvPerformersExpanded && activePerformer.startsWith("member:")) {
+        const activeId = activePerformer.slice(7);
+        if (!visiblePerformers.some((m) => m.id === activeId)) {
+          const found = allPerformers.find((m) => m.id === activeId);
+          if (found) visiblePerformers = [found, ...visiblePerformers.slice(0, PERF_LIMIT - 1)];
+        }
+      }
       const pills = [
         `<button type="button" class="ktv-up-pill ${activePerformer === "ALL" ? "active" : ""}" data-ktv-performer="ALL">
-          🎤 全部演唱者 <span class="ak-pill-meta">${videos.length}首</span>
+          ${renderAvatarBadge(holoLogo, "H", "", "av-pill")}
+          <span>全部</span>
+          <span class="ak-pill-meta">${videos.length}</span>
         </button>`,
-        ...members.filter((m) => singerCountMap.has(m.id)).map((m) => {
+        ...visiblePerformers.map((m) => {
           const key = `member:${m.id}`;
-          const emoji = m.emoji ? `<span class="ktv-chip-emoji" aria-hidden="true">${escapeHtml(m.emoji)}</span>` : "";
+          const displayName = m.zhName || m.name || m.id;
+          const avHtml = renderAvatarBadge(getMemberAvatarUrl(m.id), displayName, getMemberColor(m.id), "av-pill");
           return `
             <button type="button" class="ktv-up-pill ${activePerformer === key ? "active" : ""}" data-ktv-performer="${escapeHtml(key)}" title="${escapeHtml(m.name || m.id)}">
-              ${emoji}${escapeHtml(m.zhName || m.name || m.id)} <span class="ak-pill-meta">${singerCountMap.get(m.id)}首</span>
+              ${avHtml}
+              <span>${escapeHtml(displayName)}</span>
+              <span class="ak-pill-meta">${singerCountMap.get(m.id)}</span>
             </button>
           `;
         }),
       ];
       els.ktvPerformerChips.innerHTML = pills.join("");
+      if (els.toggleKtvPerformersBtn) {
+        const hasMore = allPerformers.length > PERF_LIMIT;
+        els.toggleKtvPerformersBtn.classList.toggle("hidden", !hasMore);
+        els.toggleKtvPerformersBtn.setAttribute("aria-expanded", String(state.ktvPerformersExpanded));
+        els.toggleKtvPerformersBtn.textContent = state.ktvPerformersExpanded
+          ? "收起"
+          : `全部 ${allPerformers.length} 位`;
+      }
     }
 
     if (els.ktvUnitChips) {
       const units = Array.from(unitCountMap.keys()).sort((a, b) => unitCountMap.get(b) - unitCountMap.get(a) || a.localeCompare(b, "zh"));
-      els.ktvUnitChips.innerHTML = units.map((unit) => {
+      const UNIT_LIMIT = 8;
+      let visibleUnits = state.ktvUnitsExpanded ? units : units.slice(0, UNIT_LIMIT);
+      if (!state.ktvUnitsExpanded && activePerformer.startsWith("unit:")) {
+        const activeUnit = activePerformer.slice(5);
+        if (!visibleUnits.includes(activeUnit) && units.includes(activeUnit)) {
+          visibleUnits = [activeUnit, ...visibleUnits.slice(0, UNIT_LIMIT - 1)];
+        }
+      }
+      els.ktvUnitChips.innerHTML = visibleUnits.map((unit) => {
         const key = `unit:${unit}`;
+        const visual = renderUnitVisual(unit);
         return `
           <button type="button" class="ktv-up-pill ${activePerformer === key ? "active" : ""}" data-ktv-performer="${escapeHtml(key)}">
-            ${escapeHtml(unit)} <span class="ak-pill-meta">${unitCountMap.get(unit)}首</span>
+            ${visual}
+            <span>${escapeHtml(unit)}</span>
+            <span class="ak-pill-meta">${unitCountMap.get(unit)}</span>
           </button>
         `;
       }).join("");
+      if (els.toggleKtvUnitsBtn) {
+        const hasMore = units.length > UNIT_LIMIT;
+        els.toggleKtvUnitsBtn.classList.toggle("hidden", !hasMore);
+        els.toggleKtvUnitsBtn.setAttribute("aria-expanded", String(state.ktvUnitsExpanded));
+        els.toggleKtvUnitsBtn.textContent = state.ktvUnitsExpanded
+          ? "收起"
+          : `全部 ${units.length} 个组合`;
+      }
     }
 
     if (videos.length === 0) {
@@ -1025,14 +1260,7 @@
       list.sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || "") || (Number(b.views) || 0) - (Number(a.views) || 0));
     }
 
-    let scopeLabel = "全部演唱者与组合";
-    if (activePerformer.startsWith("member:")) {
-      const member = state.membersById.get(activePerformer.slice(7));
-      scopeLabel = member ? `演唱者：${member.zhName || member.name}（${member.name}）` : `演唱者：${activePerformer.slice(7)}`;
-    } else if (activePerformer.startsWith("unit:")) {
-      scopeLabel = `组合 / 企划：${activePerformer.slice(5)}`;
-    }
-    els.ktvSummary.textContent = `${scopeLabel}：共 ${list.length.toLocaleString()} 个 Hololive KTV 字幕视频`;
+    els.ktvSummary.textContent = `${list.length.toLocaleString()} 个`;
 
     if (list.length === 0) {
       els.ktvVideoGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">当前筛选条件下暂无匹配的 KTV 字幕视频。</div>`;
@@ -1051,16 +1279,16 @@
           <article class="ktv-card">
             <a class="ktv-thumb-wrap" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
               ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(v.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
-              <span class="ktv-badge-corner">🎤 KTV字幕</span>
               ${dur ? `<span class="duration-tag">${escapeHtml(dur)}</span>` : ""}
             </a>
             <div class="ktv-card-body">
               <a class="ktv-title" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</a>
               <div class="ktv-meta-row">
-                <a class="ktv-up-link" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer">
-                  UP：${escapeHtml(v.uploader || `UID ${v.uid}`)} ${isOwner ? '<span class="ktv-owner-tag">站长</span>' : ""}
+                <a class="ktv-up-link" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.uploader || `UID ${v.uid}`)}">
+                  <span class="ktv-up-name">${escapeHtml(v.uploader || `UID ${v.uid}`)}</span>
+                  ${isOwner ? '<span class="ktv-owner-tag">站长</span>' : ""}
                 </a>
-                <span>${v.views ? formatCompactViews(v.views) + " 播放 · " : ""}${escapeHtml(v.publishDate || "")}</span>
+                <span class="ktv-meta-stat">${v.views ? formatCompactViews(v.views) + " / " : ""}${escapeHtml(v.publishDate || "")}</span>
               </div>
             </div>
           </article>
@@ -1087,12 +1315,14 @@
     const members = ak.members || [];
     const pills = [
       `<button type="button" class="ak-member-pill ${state.akatsukiMember === "ALL" ? "active" : ""}" data-ak-member="ALL">
-        ☁️ 全部晓组织 <span class="ak-pill-meta">${st.totalSongs}首</span>
+        <span>全部晓组织</span> <span class="ak-pill-meta">${st.totalSongs}</span>
       </button>`,
       ...members.map(
         (m) => `
           <button type="button" class="ak-member-pill ${state.akatsukiMember === m.id ? "active" : ""}" data-ak-member="${escapeHtml(m.id)}">
-            ${escapeHtml(m.emoji)} ${escapeHtml(m.name)} <span class="ak-pill-meta">${m.songCount}首 · ${formatCompactViews(m.totalViews)}</span>
+            ${renderAvatarBadge(getAkatsukiAvatarUrl(m.id), m.name, "#dc2626", "av-pill")}
+            <span>${escapeHtml(m.name)}</span>
+            <span class="ak-pill-meta">${m.songCount} / ${formatCompactViews(m.totalViews)}</span>
           </button>
         `
       ),
@@ -1109,9 +1339,7 @@
 
     list = sortSongList(list, state.akatsukiSort);
 
-    const curMember = membersMap.get(state.akatsukiMember);
-    const scopeLabel = curMember ? `${curMember.emoji} ${curMember.name}` : "晓组织全员";
-    els.akatsukiSummary.textContent = `${scopeLabel}：共 ${list.length} 首音乐作品（独立排序，不计入 Hololive 总榜）`;
+    els.akatsukiSummary.textContent = `${list.length} 首`;
 
     if (list.length === 0) {
       els.akatsukiSongList.innerHTML = `<div class="empty-state">当前账号或筛选条件下暂无符合条件的公开音乐视频。</div>`;
@@ -1131,36 +1359,34 @@
           song.type === "original"
             ? `<span class="badge badge-original">原创</span>`
             : `<span class="badge badge-cover">翻唱</span>`;
-        const mLabel = m ? `${m.emoji} ${m.name}` : song.memberName;
+        const mLabel = m ? m.name : song.memberName;
+        const mAv = renderAvatarBadge(getAkatsukiAvatarUrl(song.memberId), mLabel, "#dc2626", "av-chip");
         const zhHtml = shouldDisplayZh(song, song._zhTitle)
-          ? `<span class="song-zh-title">${escapeHtml(song._zhTitle)}</span>`
+          ? `<div class="song-zh-line">${escapeHtml(song._zhTitle)}</div>`
           : "";
 
         return `
           <article class="song-row">
             <div class="rank-col">
-              <span class="${rankClass}">${rank}</span>
+              <span class="${rankClass}">${padRank(rank)}</span>
             </div>
             <a class="thumb-link" href="${ytUrl}" target="_blank" rel="noopener noreferrer">
               <img src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy" />
+              <span class="thumb-play" aria-hidden="true">${ICONS.playOverlay}</span>
               ${dur ? `<span class="duration-tag">${dur}</span>` : ""}
             </a>
             <div class="song-info">
-              <div class="song-title-line">
-                <a class="song-title" href="${ytUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(song.title)}</a>
-                ${zhHtml}
-              </div>
+              <a class="song-title" href="${ytUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(song.title)}</a>
+              ${zhHtml}
               <div class="meta-tags">
                 <span class="badge badge-akatsuki">晓组织</span>
                 ${typeBadge}
-                <button type="button" class="member-chip" data-ak-member="${escapeHtml(song.memberId)}">${escapeHtml(mLabel)}</button>
-                ${song.channel ? `<span class="badge badge-grad">${escapeHtml(song.channel)}</span>` : ""}
+                <button type="button" class="member-chip" data-ak-member="${escapeHtml(song.memberId)}">${mAv}<span>${escapeHtml(mLabel)}</span></button>
               </div>
             </div>
-            <div class="views-col">
-              <div class="views-main">${formatCompactViews(song.views)}</div>
-              <div class="views-exact">${Number(song.views).toLocaleString("en-US")} 次播放</div>
-              <div class="publish-date">${escapeHtml(song.publishDate || "日期未知")}</div>
+            <div class="views-col" title="${Number(song.views).toLocaleString("en-US")} 次播放">
+              <div class="views-main">${ICONS.play}<span>${formatCompactViews(song.views)}</span></div>
+              ${song.publishDate ? `<div class="publish-date">${ICONS.calendar}<span>${escapeHtml(song.publishDate)}</span></div>` : ""}
             </div>
           </article>
         `;
@@ -1224,10 +1450,20 @@
   }
 
   function renderAll(opts = {}) {
+    let activeTabBtn = null;
     els.tabBtns.forEach((btn) => {
       const active = btn.dataset.tab === state.tab;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", String(active));
+      if (active) {
+        activeTabBtn = btn;
+        if (typeof btn.scrollIntoView === "function") {
+          btn.scrollIntoView({ inline: "center", block: "nearest" });
+        }
+      }
+    });
+    requestAnimationFrame(() => {
+      syncSlidingIndicator(els.mainTabsNav, els.mainTabIndicator, activeTabBtn, Boolean(opts.instantIndicator));
     });
 
     const isMembers = state.tab === "members";
@@ -1244,10 +1480,13 @@
     if (isMembers) {
       renderMembersView();
     } else if (isKtv) {
+      setPageStageAccent("");
       renderKtvView();
     } else if (isAkatsuki) {
+      setPageStageAccent("");
       renderAkatsukiView();
     } else {
+      setPageStageAccent("");
       renderRankingView();
     }
     if (!opts.skipHash) {
@@ -1259,6 +1498,7 @@
     if (!state.membersById.has(mid)) return;
     state.tab = "members";
     state.selectedMemberId = mid;
+    state.memberBioOpen = false;
     state.memberViewMode = mode === "collab" ? "collab" : "solo";
     state.memberSubtype = "all";
     state.memberSongSearch = "";
@@ -1286,8 +1526,8 @@
     for (const [branch, list] of byBranch.entries()) {
       html += `<optgroup label="Hololive ${escapeHtml(branch)}">`;
       for (const m of list) {
-        const label = m.zhName && m.zhName !== m.name ? `${m.emoji} ${m.zhName} (${m.name})` : `${m.emoji} ${m.name}`;
-        html += `<option value="${escapeHtml(m.id)}">${escapeHtml(label)} · ${m.soloCount}首</option>`;
+        const label = m.zhName && m.zhName !== m.name ? `${m.zhName} / ${m.name}` : m.name;
+        html += `<option value="${escapeHtml(m.id)}">${escapeHtml(label)} (${m.soloCount})</option>`;
       }
       html += `</optgroup>`;
     }
@@ -1331,7 +1571,7 @@
 
   function updateRandomScopeBtn() {
     if (!els.randomScopeBtn) return;
-    els.randomScopeBtn.textContent = state.randomScope === "all" ? "范围：全库" : "范围：当前列表";
+    els.randomScopeBtn.textContent = state.randomScope === "all" ? "全库" : "当前列表";
   }
 
   function openRandomSongModal() {
@@ -1379,18 +1619,19 @@
     if (memberIds.length > 0) {
       singersHtml = memberIds
         .slice(0, 8)
-        .map(
-          (mid) =>
-            `<button type="button" class="member-chip" data-open-member="${escapeHtml(mid)}" data-close-modal="1">${escapeHtml(
-              formatMemberLabel(mid)
-            )}</button>`
-        )
+        .map((mid) => {
+          const label = formatMemberLabel(mid);
+          const c = getMemberColor(mid);
+          const styleAttr = c ? ` style="--chip-color:${escapeHtml(c)}"` : "";
+          const avHtml = renderAvatarBadge(getMemberAvatarUrl(mid), label, c, "av-chip");
+          return `<button type="button" class="member-chip" data-open-member="${escapeHtml(mid)}" data-close-modal="1"${styleAttr}>${avHtml}<span>${escapeHtml(label)}</span></button>`;
+        })
         .join("");
       if (memberIds.length > 8) {
-        singersHtml += `<span class="badge badge-grad">+${memberIds.length - 8} 人</span>`;
+        singersHtml += `<span class="badge badge-more">+${memberIds.length - 8}</span>`;
       }
     } else if (pick.channel) {
-      singersHtml = `<span class="badge badge-grad">${escapeHtml(pick.channel)}</span>`;
+      singersHtml = `<span class="badge badge-more">${escapeHtml(pick.channel)}</span>`;
     }
 
     els.randomBadges.innerHTML = `${typeBadge}${collabBadge}${singersHtml}`;
@@ -1403,9 +1644,17 @@
     }
 
     els.randomSongMeta.innerHTML = `
-      <span>播放量 <strong>${formatCompactViews(pick.views)}</strong>（${Number(pick.views).toLocaleString("en-US")} 次）</span>
-      <span>发布日期：${escapeHtml(pick.publishDate || "日期未知")} · 频道：${escapeHtml(pick.channel || "--")}</span>
+      <span class="random-meta-views">${ICONS.play}<strong>${formatCompactViews(pick.views)}</strong></span>
+      <span class="random-meta-date">${ICONS.calendar}${escapeHtml(pick.publishDate || "--")}</span>
     `;
+
+    const primaryId = pick.soloMember || (pick.members && pick.members[0]);
+    const pickColor = primaryId ? getMemberColor(primaryId) : "";
+    if (pickColor) {
+      els.randomModalCard.style.setProperty("--modal-accent", pickColor);
+    } else {
+      els.randomModalCard.style.removeProperty("--modal-accent");
+    }
 
     els.randomSongModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -1425,12 +1674,34 @@
     const preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = saved || (preferDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
-    els.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-    els.themeToggle.addEventListener("click", () => {
+    els.themeToggle.addEventListener("click", (e) => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("holo_music_theme", next);
-      els.themeToggle.textContent = next === "dark" ? "☀️" : "🌙";
+      const applyTheme = () => {
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("holo_music_theme", next);
+      };
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme();
+        return;
+      }
+      const rect = els.themeToggle.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(applyTheme);
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
+          },
+          {
+            duration: 420,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      });
     });
   }
 
@@ -1540,7 +1811,7 @@
       });
     }
 
-    els.resetFiltersBtn.addEventListener("click", () => {
+    const resetAllRankingFilters = () => {
       state.search = "";
       state.branch = "ALL";
       state.collab = "ALL";
@@ -1553,6 +1824,37 @@
       els.collabTypeFilter.value = "ALL";
       els.sortFilter.value = "views_desc";
       renderRankingView();
+    };
+
+    els.resetFiltersBtn.addEventListener("click", resetAllRankingFilters);
+    if (els.quickResetBtn) {
+      els.quickResetBtn.addEventListener("click", resetAllRankingFilters);
+    }
+    if (els.toggleFilterDrawerBtn) {
+      els.toggleFilterDrawerBtn.addEventListener("click", () => {
+        state.filterDrawerOpen = !state.filterDrawerOpen;
+        syncFilterDrawerUI();
+      });
+    }
+    if (els.toggleKtvPerformersBtn) {
+      els.toggleKtvPerformersBtn.addEventListener("click", () => {
+        state.ktvPerformersExpanded = !state.ktvPerformersExpanded;
+        renderKtvView();
+      });
+    }
+    if (els.toggleKtvUnitsBtn) {
+      els.toggleKtvUnitsBtn.addEventListener("click", () => {
+        state.ktvUnitsExpanded = !state.ktvUnitsExpanded;
+        renderKtvView();
+      });
+    }
+    window.addEventListener("resize", () => {
+      const activeMain = els.tabBtns.find((b) => b.classList.contains("active"));
+      syncSlidingIndicator(els.mainTabsNav, els.mainTabIndicator, activeMain, true);
+      if (state.tab === "members" && state.selectedMemberId) {
+        const activeMode = state.memberViewMode === "collab" ? els.openMemberCollabPageBtn : els.backToMemberSoloBtn;
+        syncSlidingIndicator(els.memberModeBar, els.memberModeIndicator, activeMode, true);
+      }
     });
 
     els.loadMoreBtn.addEventListener("click", () => {
@@ -1679,7 +1981,12 @@
 
     // 顶栏骰子随机抽歌弹窗控制
     els.randomDiceBtn.addEventListener("click", openRandomSongModal);
-    els.rerollSongBtn.addEventListener("click", openRandomSongModal);
+    els.rerollSongBtn.addEventListener("click", () => {
+      els.rerollSongBtn.classList.remove("is-spinning");
+      void els.rerollSongBtn.offsetWidth;
+      els.rerollSongBtn.classList.add("is-spinning");
+      openRandomSongModal();
+    });
     els.closeRandomModalBtn.addEventListener("click", closeRandomSongModal);
     if (els.randomScopeBtn) {
       els.randomScopeBtn.addEventListener("click", () => {
@@ -1700,6 +2007,18 @@
       }
       if (e.target.closest("[data-close-modal]")) {
         closeRandomSongModal();
+      }
+      const bioBtn = e.target.closest("#toggleMemberBioBtn");
+      if (bioBtn) {
+        state.memberBioOpen = !state.memberBioOpen;
+        const drawer = document.getElementById("memberBioDrawer");
+        bioBtn.classList.toggle("is-open", state.memberBioOpen);
+        bioBtn.setAttribute("aria-expanded", String(state.memberBioOpen));
+        if (drawer) {
+          drawer.classList.toggle("is-open", state.memberBioOpen);
+          drawer.setAttribute("aria-hidden", String(!state.memberBioOpen));
+        }
+        return;
       }
       const ktvBtn = e.target.closest("[data-ktv-performer]");
       if (ktvBtn) {
@@ -1733,6 +2052,16 @@
   async function init() {
     initTheme();
     bindEvents();
+    if (els.brandLogoImg) {
+      const holoLogo = getUnitLogoUrl("hololive");
+      if (holoLogo) {
+        els.brandLogoImg.onload = () => els.brandLogoImg.classList.add("is-loaded");
+        els.brandLogoImg.onerror = () => els.brandLogoImg.remove();
+        els.brandLogoImg.src = holoLogo;
+      } else {
+        els.brandLogoImg.remove();
+      }
+    }
     try {
       let data = window.__HOLO_MUSIC_DATA__ || null;
       if (!data) {
@@ -1747,11 +2076,11 @@
       // 渲染顶栏统计
       const st = data.stats;
       els.statTotal.textContent = st.totalSongs.toLocaleString();
-      els.statSoloCollab.textContent = `单人 ${st.soloSongs.toLocaleString()} · 合作 ${st.collabSongs.toLocaleString()}`;
+      if (els.statSoloCollab) els.statSoloCollab.textContent = `单人 ${st.soloSongs.toLocaleString()} / 合作 ${st.collabSongs.toLocaleString()}`;
       els.statOriginal.textContent = st.originalSongs.toLocaleString();
       els.statCover.textContent = st.coverSongs.toLocaleString();
       els.statViews.textContent = formatCompactViews(st.totalViews);
-      els.statMembers.textContent = `覆盖 ${st.memberCount} 位成员`;
+      if (els.statMembers) els.statMembers.textContent = `${st.memberCount} 位成员`;
 
       els.tabCountAll.textContent = st.totalSongs.toLocaleString();
       els.tabCountOrig.textContent = st.originalSongs.toLocaleString();
@@ -1775,12 +2104,20 @@
       const formattedTime = Number.isNaN(updatedDate.getTime())
         ? data.updatedAt
         : updatedDate.toLocaleString("zh-CN", { hour12: false });
-      els.updatedBadge.textContent = `更新于 ${formattedTime}`;
-      els.footerMeta.textContent = `全库有效音乐视频 ${st.totalSongs.toLocaleString()} 首（跳过私密/失效视频 ${st.skippedUnavailable} 个）`;
+      const shortDate = Number.isNaN(updatedDate.getTime())
+        ? String(data.updatedAt || "").slice(5, 10)
+        : `${String(updatedDate.getMonth() + 1).padStart(2, "0")}/${String(updatedDate.getDate()).padStart(2, "0")}`;
+      if (els.updatedBadgeText) {
+        els.updatedBadgeText.textContent = shortDate;
+      } else {
+        els.updatedBadge.textContent = shortDate;
+      }
+      els.updatedBadge.title = `更新于 ${formattedTime}`;
+      els.footerMeta.textContent = `${st.totalSongs.toLocaleString()} 首`;
 
       populateQuickMemberSelect();
       restoreFromHash();
-      renderAll({ skipHash: false, pushHistory: false });
+      renderAll({ skipHash: false, pushHistory: false, instantIndicator: true });
     } catch (err) {
       els.rankingSummary.textContent = `数据加载失败：${err.message}`;
       els.songList.innerHTML = `<div class="empty-state">无法加载 <code>data/songs.json</code>。如果你是在本地直接双击打开 HTML，请使用本地 HTTP 服务器预览（例如在项目根目录运行 <code>python -m http.server 8000</code> 后访问 <code>http://localhost:8000</code>）。</div>`;
