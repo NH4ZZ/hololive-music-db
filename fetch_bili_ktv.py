@@ -2,18 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 自动从指定 B 站 UP 主空间抓取 Hololive 相关 KTV 字幕视频，并生成 assets/ktv_videos.js
-特性：
-  - 直接通过当前 Python 的 yt_dlp 模块运行，无需配置系统 PATH
-  - 自动检测同目录下的 www.bilibili.com_cookies.txt / bilibili.com_cookies.txt / cookies.txt
-  - 增量合并保护：如果某个 UID 本次抓失败或超时，会自动保留上次已抓取成功的视频，不会清空
-  - 单 UID 抓取超时保护（默认 60 秒），防止在 GitHub Actions 里无限挂起
-  - 抓取不同 UID 之间自动间隔 2 秒，降低触发 B 站风控的概率
-
-用法：
-  1. 导入这 4 个 UP 主的全部视频（推荐）：
-     python fetch_bili_ktv.py --all
-  2. 仅导入包含 Hololive/KTV 关键词的视频：
-     python fetch_bili_ktv.py
+防删旧数据保护版：
+  - 单 UID 60 秒超时保护，防止卡死
+  - 空列表保护：返回 0 条视频时视作风控/拦截，自动保留旧数据
+  - 去重合并：按 bvid 合并历史成功条目与新抓取条目
+  - 全部失败保护：所有 UID 都未成功时直接中止写入，绝不覆盖原 ktv_videos.js
 """
 
 import argparse
@@ -24,7 +17,6 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-
 
 TARGET_UPLOADERS = [
     {"uid": "399214913", "isOwner": True},
@@ -39,37 +31,8 @@ COOKIE_CANDIDATES = [
     "cookies.txt",
 ]
 
-KTV_KEYWORDS = [
-    "ktv", "卡拉ok", "karaoke", "字幕", "歌词", "中日", "罗马音", "假名",
-    "平假名", "注音", "跟唱", "练歌", "纯享", "特效字幕", "动态歌词",
-]
 
-HOLO_KEYWORDS = [
-    "hololive", "ホロライブ", "holox", "regloss", "flow glow", "gamers", "umisea", "startend", "micomet", "soraz",
-    "星街", "すいせい", "suisei", "时乃空", "ときのそら", "萝卜子", "ロボ子", "樱巫女", "さくらみこ", "miko", "azki",
-    "夜空梅露", "夜空メル", "白上吹雪", "白上フブキ", "夏色祭", "夏色まつり", "赤井心", "赤井はあと", "亚绮", "アキロゼ",
-    "凑阿库娅", "湊あくあ", "阿夸", "紫咲诗音", "紫咲シオン", "百鬼绫目", "百鬼あやめ", "大空昴", "大空スバル", "愈月巧可", "癒月ちょこ",
-    "大神澪", "大神ミオ", "猫又小粥", "猫又おかゆ", "戌神沁音", "戌神ころね",
-    "宝钟玛琳", "宝鐘マリン", "船长", "兔田佩克拉", "兎田ぺこら", "不知火芙蕾雅", "不知火フレア", "白银诺艾尔", "白銀ノエル", "润羽露西娅", "潤羽るしあ", "粽子",
-    "天音彼方", "天音かなた", "常暗永远", "常闇トワ", "towa", "角卷绵芽", "角巻わため", "桐生可可", "桐生ココ", "姬森璐娜", "姫森ルーナ",
-    "雪花菈米", "雪花ラミィ", "桃铃音音", "桃鈴ねね", "狮白牡丹", "獅白ぼたん", "尾丸波尔卡", "尾丸ポルカ", "魔乃阿萝耶", "魔乃アロエ",
-    "拉普拉斯", "ラプラス", "鹰岭琉依", "鷹嶺ルイ", "博衣小夜璃", "博衣こより", "沙花叉", "虎鲸", "クロヱ", "chloe", "风真伊吕波", "風真いろは",
-    "音乃濑奏", "音乃瀬奏", "火威青", "一条莉莉华", "一条莉々華", "儒乌风亭螺钿", "儒烏風亭らでん", "轰一", "轟はじめ",
-    "响咲莉欧娜", "響咲リオナ", "虎金妃笑虎", "水宫枢", "水宮枢", "轮堂千速", "輪堂千速", "绮绮罗罗薇薇", "綺々羅々ヴィヴィ",
-    "森美声", "calliope", "古拉", "gura", "琪亚拉", "kiara", "ina", "阿米莉亚", "irys", "kronii", "baelz", "mumei", "fauna", "sana",
-    "nerissa", "fuwamoco", "bijou", "shiori", "elizabeth", "gigi", "cecilia", "raora",
-    "kobo", "moona", "risu", "iofi", "ollie", "anya", "reine", "zeta", "kaela",
-]
-
-
-def is_holo_ktv(title: str, desc: str) -> bool:
-    text = f"{title} {desc}".lower()
-    has_holo = any(k in text for k in HOLO_KEYWORDS)
-    has_ktv = any(k in text for k in KTV_KEYWORDS)
-    return has_holo and (has_ktv or "cover" in text or "翻唱" in text or "原创" in text or "歌ってみた" in text)
-
-
-def format_date(raw_date: str | None, timestamp: int | None) -> str:
+def format_date(raw_date, timestamp):
     if raw_date and len(str(raw_date)) == 8 and str(raw_date).isdigit():
         s = str(raw_date)
         return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
@@ -81,45 +44,34 @@ def format_date(raw_date: str | None, timestamp: int | None) -> str:
     return ""
 
 
-def load_existing_ktv_data(out_path: Path) -> tuple[dict[str, str], dict[str, list[dict]]]:
-    """读取已有的 ktv_videos.js，用于增量保留上次抓取成功的 UID 数据"""
+def load_existing_ktv_data(out_path: Path):
     if not out_path.exists():
-        return {}, {}
+        return "2026-12-18T00:00:00Z", {}, {}
     raw = out_path.read_text(encoding="utf-8", errors="ignore")
     m = re.search(r"window\.__HOLO_KTV_DATA__\s*=\s*(\{.*\})\s*;?\s*$", raw, re.S)
     if not m:
-        return {}, {}
+        return "2026-12-18T00:00:00Z", {}, {}
     try:
         obj = json.loads(m.group(1))
     except Exception:
-        return {}, {}
+        return "2026-12-18T00:00:00Z", {}, {}
 
+    old_updated = obj.get("updatedAt") or "2026-12-18T00:00:00Z"
     old_names = {str(u.get("uid")): u.get("name", "") for u in obj.get("uploaders", []) if u.get("uid")}
-    old_by_uid: dict[str, list[dict]] = {}
+    old_by_uid = {}
     for v in obj.get("videos", []):
         uid = str(v.get("uid") or "")
         if uid:
             old_by_uid.setdefault(uid, []).append(v)
-    return old_names, old_by_uid
+    return old_updated, old_names, old_by_uid
 
 
-def fetch_uid_videos(
-    uid: str,
-    cookies_file: str | None = None,
-    browser: str | None = None,
-    limit: int = 200,
-    timeout: int = 60,
-) -> tuple[bool, str, list[dict]]:
+def fetch_uid_videos(uid: str, cookies_file=None, browser=None, limit=200, timeout=60):
     url = f"https://space.bilibili.com/{uid}/video"
     cmd = [
-        sys.executable,
-        "-m",
-        "yt_dlp",
-        "--flat-playlist",
-        "--dump-json",
-        "--no-warnings",
-        "--playlist-end",
-        str(limit),
+        sys.executable, "-m", "yt_dlp",
+        "--flat-playlist", "--dump-json", "--no-warnings",
+        "--playlist-end", str(limit),
     ]
     if cookies_file:
         cmd.extend(["--cookies", cookies_file])
@@ -129,20 +81,13 @@ def fetch_uid_videos(
 
     print(f"正在抓取 UID {uid} 的公开视频列表...", flush=True)
     try:
-        proc = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-        )
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     except subprocess.TimeoutExpired:
-        print(f"  [警告] UID {uid} 抓取超时（{timeout}s），已跳过", flush=True)
+        print(f"  [警告] UID {uid} 抓取超时（{timeout}s），保留旧数据", flush=True)
         return False, f"UID {uid}", []
 
     if proc.returncode != 0 and not proc.stdout.strip():
-        print(f"  [警告] UID {uid} 抓取失败：{proc.stderr.strip()[:240]}", flush=True)
+        print(f"  [警告] UID {uid} 抓取失败：{proc.stderr.strip()[:200]}", flush=True)
         return False, f"UID {uid}", []
 
     uploader_name = f"UID {uid}"
@@ -155,7 +100,6 @@ def fetch_uid_videos(
             obj = json.loads(line)
         except json.JSONDecodeError:
             continue
-
         if obj.get("uploader"):
             uploader_name = obj["uploader"]
         elif obj.get("channel"):
@@ -168,7 +112,6 @@ def fetch_uid_videos(
             m = re.search(r"(BV[0-9A-Za-z]+)", webpage_url)
             if m:
                 bvid = m.group(1)
-
         thumb = obj.get("thumbnail") or ""
         if not thumb and isinstance(obj.get("thumbnails"), list) and obj["thumbnails"]:
             thumb = obj["thumbnails"][-1].get("url", "")
@@ -180,7 +123,6 @@ def fetch_uid_videos(
             "uid": uid,
             "uploader": uploader_name,
             "title": obj.get("title") or "",
-            "desc": obj.get("description") or "",
             "cover": thumb,
             "url": f"https://www.bilibili.com/video/{bvid}/" if bvid else webpage_url,
             "views": int(obj.get("view_count") or 0),
@@ -188,22 +130,27 @@ def fetch_uid_videos(
             "publishDate": format_date(obj.get("upload_date"), obj.get("timestamp")),
         })
 
+    # 关键保护：空列表视为风控/拦截，不覆盖旧数据
+    if not items:
+        print(f"  [警告] UID {uid} 返回 0 条视频（疑似风控），保留旧数据", flush=True)
+        return False, uploader_name, []
+
     print(f"  -> {uploader_name} 共获取 {len(items)} 条视频", flush=True)
     return True, uploader_name, items
 
 
 def main():
-    parser = argparse.ArgumentParser(description="抓取指定 B 站 UP 主的 Hololive KTV 字幕视频")
-    parser.add_argument("--all", action="store_true", help="导入这 4 个 UID 的全部视频，不做 Hololive 关键词过滤")
-    parser.add_argument("--cookies", default=None, help="指定 Cookie 文件路径（不填则自动检测同目录 Cookie 文件）")
-    parser.add_argument("--cookies-from-browser", default=None, help="可选：从浏览器读取 B 站 Cookie（如 edge / chrome）")
-    parser.add_argument("--limit", type=int, default=200, help="每个 UP 主最多抓取最近多少条视频（默认 200）")
-    parser.add_argument("--timeout", type=int, default=60, help="每个 UP 主抓取超时秒数（默认 60）")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--cookies", default=None)
+    parser.add_argument("--cookies-from-browser", default=None)
+    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--timeout", type=int, default=60)
     args = parser.parse_args()
 
     base_dir = Path(__file__).resolve().parent
     out_path = base_dir / "assets" / "ktv_videos.js"
-    old_names, old_by_uid = load_existing_ktv_data(out_path)
+    old_updated, old_names, old_by_uid = load_existing_ktv_data(out_path)
 
     cookies_file = args.cookies
     if not cookies_file and not args.cookies_from_browser:
@@ -215,29 +162,28 @@ def main():
                 break
 
     uploaders_out = []
-    videos_out = []
+    merged_by_bvid = {}
+    any_success = False
 
     for idx, entry in enumerate(TARGET_UPLOADERS):
         if idx > 0:
             time.sleep(2)
         uid = entry["uid"]
-        ok, up_name, items = fetch_uid_videos(
-            uid,
-            cookies_file=cookies_file,
-            browser=args.cookies_from_browser,
-            limit=args.limit,
-            timeout=args.timeout,
-        )
-        if not ok and uid in old_by_uid:
-            kept = old_by_uid[uid]
-            up_name = old_names.get(uid) or f"UID {uid}"
-            print(f"  -> 本次失败，已自动保留上次抓取的 {len(kept)} 条视频（{up_name}）", flush=True)
-            videos_out.extend(kept)
-        else:
+        ok, up_name, items = fetch_uid_videos(uid, cookies_file, args.cookies_from_browser, args.limit, args.timeout)
+        old_list = old_by_uid.get(uid, [])
+        if ok:
+            any_success = True
+            for v in old_list:
+                key = v.get("bvid") or v.get("url") or f"{uid}_{v.get('title','')}"
+                merged_by_bvid[key] = v
             for v in items:
-                if args.all or is_holo_ktv(v["title"], v["desc"]):
-                    v.pop("desc", None)
-                    videos_out.append(v)
+                key = v.get("bvid") or v.get("url") or f"{uid}_{v.get('title','')}"
+                merged_by_bvid[key] = v
+        else:
+            up_name = old_names.get(uid) or f"UID {uid}"
+            for v in old_list:
+                key = v.get("bvid") or v.get("url") or f"{uid}_{v.get('title','')}"
+                merged_by_bvid[key] = v
 
         uploaders_out.append({
             "uid": uid,
@@ -246,24 +192,23 @@ def main():
             "spaceUrl": f"https://space.bilibili.com/{uid}",
         })
 
-    videos_out.sort(key=lambda x: (x.get("publishDate") or "", x.get("views") or 0), reverse=True)
+    if not any_success:
+        print("所有 UID 均未成功抓取，已中止写入，原 ktv_videos.js 保持不变。", flush=True)
+        return
 
+    videos_out = sorted(
+        merged_by_bvid.values(),
+        key=lambda x: (x.get("publishDate") or "", x.get("views") or 0),
+        reverse=True,
+    )
     payload = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "uploaders": uploaders_out,
         "videos": videos_out,
     }
-
-    js_content = (
-        "/* 自动生成：由 fetch_bili_ktv.py 抓取自 Bilibili */\n"
-        "window.__HOLO_KTV_DATA__="
-        + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-        + ";\n"
-    )
+    js_content = "/* 自动生成：由 fetch_bili_ktv.py 抓取自 Bilibili */\nwindow.__HOLO_KTV_DATA__=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     out_path.write_text(js_content, encoding="utf-8")
-    print("=" * 60, flush=True)
-    print(f"完成！共收录 {len(videos_out)} 个 Hololive KTV 字幕视频，已写入：{out_path}", flush=True)
-    print("现在刷新 index.html 即可在「🎤 KTV 字幕」专区看到全部视频！", flush=True)
+    print(f"完成！合并后共 {len(videos_out)} 条视频（原时间戳 {old_updated} 已更新）。", flush=True)
 
 
 if __name__ == "__main__":
