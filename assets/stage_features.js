@@ -157,6 +157,27 @@
     if (toolbar) rankingView.insertBefore(strip, toolbar);
   }
 
+  function renderSpotlightKtvBadge(song) {
+    const cov = window.__HOLO_KTV_COVERAGE__;
+    const entry = cov && cov.bySong && cov.bySong[song.id];
+    if (!entry) return "";
+    const exact = Array.isArray(entry.exact) ? entry.exact : [];
+    const other = Array.isArray(entry.other) ? entry.other : [];
+    if (exact.length > 0) {
+      if (exact.length === 1 && other.length === 0) {
+        const ktvList = (window.__HOLO_KTV_DATA__ && window.__HOLO_KTV_DATA__.videos) || [];
+        const v = ktvList.find((item) => item && item.bvid === exact[0]);
+        const url = (v && v.url) || `https://www.bilibili.com/video/${encodeURIComponent(exact[0])}/`;
+        return `<a class="badge badge-ktv-exact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="打开 B 站 KTV 字幕">KTV</a>`;
+      }
+      return `<button type="button" class="badge badge-ktv-exact" data-ktv-pop="${escapeHtml(song.id)}" title="查看关联的 KTV 字幕视频">KTV ${exact.length}</button>`;
+    }
+    if (other.length > 0) {
+      return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同演唱者版本，点击查看同曲其他版本">他版 KTV</button>`;
+    }
+    return "";
+  }
+
   // 2. Rebuilt Top-3 Stage Spotlight: Exact 1 Left + 2 Stacked Right Bento Rectangle (Zero White Void, Zero Overlay Text)
   function renderSpotlight() {
     const rankingView = document.getElementById("rankingView");
@@ -207,6 +228,7 @@
         song.type === "original"
           ? `<span class="badge badge-original">原创</span>`
           : `<span class="badge badge-cover">翻唱</span>`;
+      const ktvBadge = renderSpotlightKtvBadge(song);
       const zhHtml = shouldShowZh(song) ? `<div class="vb-spot-zh">${escapeHtml(song._zhTitle)}</div>` : "";
       const singers = renderSingerChips(song, 2);
       const isPlaying = playingSongId === song.id;
@@ -242,6 +264,7 @@
               </div>
               <div class="meta-tags">
                 ${typeBadge}
+                ${ktvBadge}
                 ${singers}
               </div>
             </div>
@@ -266,6 +289,7 @@
             ${zhHtml}
             <div class="meta-tags">
               ${typeBadge}
+              ${ktvBadge}
               ${singers}
             </div>
           </div>
