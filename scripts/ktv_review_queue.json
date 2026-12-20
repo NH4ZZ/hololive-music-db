@@ -1,0 +1,3622 @@
+{
+  "generatedAt": "2026-12-20T17:57:45Z",
+  "summary": {
+    "total_pending": 63,
+    "missing_gap_pending": 33,
+    "uploader_groups": 38,
+    "published_count": 351,
+    "rejected_count": 12
+  },
+  "groups": [
+    {
+      "uid": "53133362",
+      "uploader": "明日原ユウキ",
+      "spaceUrl": "https://space.bilibili.com/53133362",
+      "is_trusted": false,
+      "total_count": 8,
+      "missing_gap_count": 6,
+      "items": [
+        {
+          "bvid": "BV15SVGzyEdM",
+          "title": "【ニコカラ】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 391,
+          "durationText": "6:31",
+          "views": 6914,
+          "publishDate": "2025-05-02",
+          "cover": "https://i1.hdslb.com/bfs/archive/562cf66ec55d64035c63053b1a1225b37871b13d.jpg",
+          "url": "https://www.bilibili.com/video/BV15SVGzyEdM/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "2_opjVlYhi4"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】 (19,088,421)"
+          ],
+          "max_song_views": 19088421,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1vZ8kzBEE9",
+          "title": "【ニコカラ】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 550,
+          "durationText": "9:10",
+          "views": 167996,
+          "publishDate": "2025-07-31",
+          "cover": "https://i2.hdslb.com/bfs/archive/aeff4f5c99286a24841fd66b597715b1483011d7.jpg",
+          "url": "https://www.bilibili.com/video/BV1vZ8kzBEE9/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "aI769CgHfLc"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
+          ],
+          "max_song_views": 16210096,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1neNwziEGu",
+          "title": "【KTV字幕】SNAKE EYES - Hakos Baelz【hololiveEN】",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 370,
+          "durationText": "6:10",
+          "views": 2325,
+          "publishDate": "2026-03-07",
+          "cover": "https://i1.hdslb.com/bfs/archive/3326a1a0b7fdc882d843d552e95f06dc2f4d15d8.jpg",
+          "url": "https://www.bilibili.com/video/BV1neNwziEGu/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "X0-JkBCAc5E",
+            "EEYbf4PiuKY"
+          ],
+          "matched_song_titles": [
+            "【ORIGINAL 3D MV】 SNAKE EYES || HAKOS BAELZ (12,588,164)",
+            "【3D Performance Video】 SNAKE EYES || HAKOS BAELZ (1,558,444)"
+          ],
+          "max_song_views": 12588164,
+          "singerIds": [
+            "Hakos Baelz"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV15UT56HEDa",
+          "title": "【ニコカラ】DEADPOOL - 星街すいせい feat. 花譜 、kahoca & DAZBEE",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 410,
+          "durationText": "6:50",
+          "views": 1533,
+          "publishDate": "2026-06-29",
+          "cover": "https://i1.hdslb.com/bfs/archive/a5cefe122ffe604dd0978fbed94d523079e53a73.jpg",
+          "url": "https://www.bilibili.com/video/BV15UT56HEDa/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Fg5-55vZwp0"
+          ],
+          "matched_song_titles": [
+            "DEADPOOL (5,572,069)"
+          ],
+          "max_song_views": 5572069,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1M4PFzzEHD",
+          "title": "【ニコカラ】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 178,
+          "durationText": "2:58",
+          "views": 3234,
+          "publishDate": "2026-03-03",
+          "cover": "https://i2.hdslb.com/bfs/archive/7a9517efbf1bf95096b3e49f7a950f82c26fdf15.jpg",
+          "url": "https://www.bilibili.com/video/BV1M4PFzzEHD/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "di9NZ6ja_mE"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】 (4,973,975)"
+          ],
+          "max_song_views": 4973975,
+          "singerIds": [
+            "Hoshimachi Suisei",
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1mGxjzzENP",
+          "title": "【ニコカラ】Lollipop / さくらみこ 星街すいせい miComet ホロライブ",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 208,
+          "durationText": "3:28",
+          "views": 456,
+          "publishDate": "2025-10-06",
+          "cover": "https://i1.hdslb.com/bfs/archive/40db9bfb2670da886e006e8453c5758417510c23.jpg",
+          "url": "https://www.bilibili.com/video/BV1mGxjzzENP/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Jz2SeJDfml8"
+          ],
+          "matched_song_titles": [
+            "【MV】Lollipop / miComet (3,922,523)"
+          ],
+          "max_song_views": 3922523,
+          "singerIds": [
+            "Hoshimachi Suisei",
+            "Sakura Miko"
+          ],
+          "groupIds": [
+            "miComet"
+          ]
+        },
+        {
+          "bvid": "BV1MBXxYtE93",
+          "title": "【ニコカラ】Caramel Pain - 星街すいせい",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 181,
+          "durationText": "3:01",
+          "views": 558,
+          "publishDate": "2025-03-22",
+          "cover": "https://i1.hdslb.com/bfs/archive/6f7d67a2bb56722da4ec4758904077a2c1987704.jpg",
+          "url": "https://www.bilibili.com/video/BV1MBXxYtE93/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "UpEPkPg8YP4"
+          ],
+          "matched_song_titles": [
+            "Caramel Pain / 星街すいせい(official) (23,478,117)"
+          ],
+          "max_song_views": 23478117,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV11xgH6cEsY",
+          "title": "【ニコカラ】きゃぴ【宝鐘マリン / hololive / てにをは】",
+          "uploader": "明日原ユウキ",
+          "uid": "53133362",
+          "duration": 404,
+          "durationText": "6:44",
+          "views": 10125,
+          "publishDate": "2026-08-13",
+          "cover": "https://i2.hdslb.com/bfs/archive/a216897934cf08c3aa113f1d4bd13b54a25101bd.jpg",
+          "url": "https://www.bilibili.com/video/BV11xgH6cEsY/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "-H4bB6hxeEs"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
+          ],
+          "max_song_views": 8228899,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1326466",
+      "uploader": "苜蓿紫_",
+      "spaceUrl": "https://space.bilibili.com/1326466",
+      "is_trusted": false,
+      "total_count": 4,
+      "missing_gap_count": 3,
+      "items": [
+        {
+          "bvid": "BV1bxjk6VEq6",
+          "title": "【ニコカラ/KTV字幕】Deep Dive - 轟はじめ(番长)",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 336,
+          "durationText": "5:36",
+          "views": 3194,
+          "publishDate": "2026-06-20",
+          "cover": "https://i0.hdslb.com/bfs/archive/dbb0ea467fdadbc939067b7392edef07f1527625.jpg",
+          "url": "https://www.bilibili.com/video/BV1bxjk6VEq6/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "oJj9VybmzaE"
+          ],
+          "matched_song_titles": [
+            "【Original】Deep Dive/轟はじめ【Official MV】 (7,064,349)"
+          ],
+          "max_song_views": 7064349,
+          "singerIds": [
+            "Todoroki Hajime"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1wfxH6YEAK",
+          "title": "【KTV字幕】推したら引けない恋でした - KoZMy（AZKi・雪花ラミィ・博衣こより）",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 352,
+          "durationText": "5:52",
+          "views": 488,
+          "publishDate": "2026-11-01",
+          "cover": "https://i0.hdslb.com/bfs/archive/be1f9cc6b6f58194c8e51165082d9eff244b23f5.jpg",
+          "url": "https://www.bilibili.com/video/BV1wfxH6YEAK/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Mz2csaOL8Ho",
+            "Cl3LkvJkQzQ"
+          ],
+          "matched_song_titles": [
+            "愛♡スクリ～ム！ / KoZMy [ 博衣こより・AZKi・雪花ラミィ ] (Cover) 【歌ってみた】 (2,270,019)",
+            "推したら引けない恋でした / KoZMy（AZKi・雪花ラミィ・博衣こより (Official) (292,576)"
+          ],
+          "max_song_views": 2270019,
+          "singerIds": [
+            "AZKi",
+            "Yukihana Lamy",
+            "Hakui Koyori"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1bryDzpEmh",
+          "title": "【KTV字幕】Reverberate - 響咲リオナ",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 420,
+          "durationText": "7:00",
+          "views": 718,
+          "publishDate": "2026-11-23",
+          "cover": "https://i1.hdslb.com/bfs/archive/46f66564181062136da0265a20fe89508552534d.jpg",
+          "url": "https://www.bilibili.com/video/BV1bryDzpEmh/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "YnvABKEizsE"
+          ],
+          "matched_song_titles": [
+            "【Original】Reverberate / 響咲リオナ【Official MV】 (1,155,352)"
+          ],
+          "max_song_views": 1155352,
+          "singerIds": [
+            "Isaki Riona"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV167pd6UEBo",
+          "title": "【KTV字幕】アイシカケ - 音乃瀬奏【Akki】",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 396,
+          "durationText": "6:36",
+          "views": 881,
+          "publishDate": "2026-10-12",
+          "cover": "https://i1.hdslb.com/bfs/archive/cebbecdc20e4d2e618c97d454cdbd709c33ca6ae.jpg",
+          "url": "https://www.bilibili.com/video/BV167pd6UEBo/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "LjuKylF4udw"
+          ],
+          "matched_song_titles": [
+            "音乃瀬奏 - アイシカケ (Official MV) (1,226,339)"
+          ],
+          "max_song_views": 1226339,
+          "singerIds": [
+            "Otonose Kanade"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "6075418",
+      "uploader": "デーモン法尔可阁下",
+      "spaceUrl": "https://space.bilibili.com/6075418",
+      "is_trusted": false,
+      "total_count": 3,
+      "missing_gap_count": 2,
+      "items": [
+        {
+          "bvid": "BV14s4y1C7Mm",
+          "title": "end of a life - Calliope Mori (Karaoke ver. / off vocal)卡拉OK",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 293,
+          "durationText": "4:53",
+          "views": 417,
+          "publishDate": "2023-06-24",
+          "cover": "https://i2.hdslb.com/bfs/archive/faa1d7c89f1d6b657f55f155fff7eed56eec54e0.jpg",
+          "url": "https://www.bilibili.com/video/BV14s4y1C7Mm/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "BXB26PzV31k",
+            "legdkMwLklA"
+          ],
+          "matched_song_titles": [
+            "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
+            "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
+          ],
+          "max_song_views": 22079735,
+          "singerIds": [
+            "Mori Calliope"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1zphizwEog",
+          "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 275,
+          "durationText": "4:35",
+          "views": 2397,
+          "publishDate": "2025-08-30",
+          "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
+          "url": "https://www.bilibili.com/video/BV1zphizwEog/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "aI769CgHfLc"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
+          ],
+          "max_song_views": 16210096,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1sUMZz5EYS",
+          "title": "[转载生肉]【VTuber】hololive Shuffle Medley 2024【ホロライブ】【伴奏版(附旋律引导)/卡拉OK字幕】",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 741,
+          "durationText": "12:21",
+          "views": 840,
+          "publishDate": "2025-07-13",
+          "cover": "https://i2.hdslb.com/bfs/archive/a69fda9140320e2439c02a58342a822b5d54fb4e.jpg",
+          "url": "https://www.bilibili.com/video/BV1sUMZz5EYS/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "602998",
+      "uploader": "不安定兔兔",
+      "spaceUrl": "https://space.bilibili.com/602998",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 2,
+      "items": [
+        {
+          "bvid": "BV14J4DejE9F",
+          "title": "【KTV字幕】-  I'm Your Treasure Box - 宝鐘マリン",
+          "uploader": "不安定兔兔",
+          "uid": "602998",
+          "duration": 253,
+          "durationText": "4:13",
+          "views": 1274,
+          "publishDate": "2024-09-16",
+          "cover": "https://i0.hdslb.com/bfs/archive/c3a5f69da948a661894277706bd507812ca51656.jpg",
+          "url": "https://www.bilibili.com/video/BV14J4DejE9F/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "vV-5W7SFHDc"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】I’m Your Treasure Box ＊あなたは マリンせんちょうを たからばこからみつけた。【hololive/宝鐘マリン】 (61,984,191)"
+          ],
+          "max_song_views": 61984191,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1gJ4JzxEkD",
+          "title": "【ニコカラ】幽霊船戦⧸宝鐘マリン onvocal【ホロライブ】",
+          "uploader": "不安定兔兔",
+          "uid": "602998",
+          "duration": 276,
+          "durationText": "4:36",
+          "views": 865,
+          "publishDate": "2025-10-10",
+          "cover": "https://i2.hdslb.com/bfs/archive/a8f7c0fe73f9bad8396ee4066a9cc24caac80873.jpg",
+          "url": "https://www.bilibili.com/video/BV1gJ4JzxEkD/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "QfGuQELt1Tk"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+          ],
+          "max_song_views": 20386046,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "620479352",
+      "uploader": "空羽残响",
+      "spaceUrl": "https://space.bilibili.com/620479352",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 2,
+      "items": [
+        {
+          "bvid": "BV1SjMX6DEt4",
+          "title": "[ニコカラ/纯k自用]ω猫——AZKi(On vocal)",
+          "uploader": "空羽残响",
+          "uid": "620479352",
+          "duration": 170,
+          "durationText": "2:50",
+          "views": 261,
+          "publishDate": "2026-08-03",
+          "cover": "https://i2.hdslb.com/bfs/archive/1894bcbe1be2b1c3653277e19dae014b3faeda01.jpg",
+          "url": "https://www.bilibili.com/video/BV1SjMX6DEt4/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "V4nwy5IUMdg"
+          ],
+          "matched_song_titles": [
+            "AZKi「ω猫」【Official Music Video】 (2,078,172)"
+          ],
+          "max_song_views": 2078172,
+          "singerIds": [
+            "AZKi"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1xNxM6AE1y",
+          "title": "[ニコカラ/纯k自用]インキャララバイ-天音かなた",
+          "uploader": "空羽残响",
+          "uid": "620479352",
+          "duration": 215,
+          "durationText": "3:35",
+          "views": 851,
+          "publishDate": "2026-10-27",
+          "cover": "https://i0.hdslb.com/bfs/archive/67e58e04781c120b3089d8436ff616b8da2d62fd.jpg",
+          "url": "https://www.bilibili.com/video/BV1xNxM6AE1y/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "DwGqHnBZh3E"
+          ],
+          "matched_song_titles": [
+            "インキャララバイ (442,061)"
+          ],
+          "max_song_views": 442061,
+          "singerIds": [
+            "Amane Kanata"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "453480531",
+      "uploader": "玛琳熊的空闲时光",
+      "spaceUrl": "https://space.bilibili.com/453480531",
+      "is_trusted": false,
+      "total_count": 5,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1Wjje67Eoq",
+          "title": "【兎田ぺこら-Hololive】【卡拉OK-ON VOCAL】全人類兎化計画",
+          "uploader": "玛琳熊的空闲时光",
+          "uid": "453480531",
+          "duration": 220,
+          "durationText": "3:40",
+          "views": 98,
+          "publishDate": "2026-06-19",
+          "cover": "https://i0.hdslb.com/bfs/archive/3627f6aada144f0a877aca1b86e0865853e54972.jpg",
+          "url": "https://www.bilibili.com/video/BV1Wjje67Eoq/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Yzdie2uH0N4"
+          ],
+          "matched_song_titles": [
+            "【MV】『全人類　兎化計画！』【ホロライブ/兎田ぺこら】 (2,989,517)"
+          ],
+          "max_song_views": 2989517,
+          "singerIds": [
+            "Usada Pekora"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1Kppiz9EeY",
+          "title": "【卡拉OK版】ドッタバッタ珍道中！／ 大神澪 feat. 白上吹雪.大空昴.樱巫女 (on vocal) (1080p48)",
+          "uploader": "玛琳熊的空闲时光",
+          "uid": "453480531",
+          "duration": 223,
+          "durationText": "3:43",
+          "views": 1011,
+          "publishDate": "2025-09-18",
+          "cover": "https://i1.hdslb.com/bfs/archive/bd86767e4045001bda4dca0fb6b886685b3aa937.jpg",
+          "url": "https://www.bilibili.com/video/BV1Kppiz9EeY/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "R7C5Hb4Lp8I"
+          ],
+          "matched_song_titles": [
+            "【MV】ドッタバッタ珍道中！ / 大神ミオ feat. 白上フブキ.大空スバル.さくらみこ (5,266,610)"
+          ],
+          "max_song_views": 5266610,
+          "singerIds": [
+            "Shirakami Fubuki",
+            "Ookami Mio",
+            "Sakura Miko",
+            "Oozora Subaru"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1Hpje6VEUW",
+          "title": "【博衣こより-Hololive】【卡拉OK字幕-on vocal】爆ラブ＋ケミストリー",
+          "uploader": "玛琳熊的空闲时光",
+          "uid": "453480531",
+          "duration": 174,
+          "durationText": "2:54",
+          "views": 66,
+          "publishDate": "2026-06-19",
+          "cover": "https://i2.hdslb.com/bfs/archive/744983439f06874ed92f3ff900c6d669436c482d.jpg",
+          "url": "https://www.bilibili.com/video/BV1Hpje6VEUW/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "65R4ZpEuzvM"
+          ],
+          "matched_song_titles": [
+            "爆ラブ＋ケミストリー / ナユタン星人×博衣こより (Official) (1,540,837)"
+          ],
+          "max_song_views": 1540837,
+          "singerIds": [
+            "Hakui Koyori"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1BhJezZEAC",
+          "title": "【天音彼方/hololive】【初音未来/卡拉OK版】hololive最高速歌姬天音彼方挑战最高速之歌《初音未来的消失》！！！",
+          "uploader": "玛琳熊的空闲时光",
+          "uid": "453480531",
+          "duration": 305,
+          "durationText": "5:05",
+          "views": 550,
+          "publishDate": "2025-05-21",
+          "cover": "https://i1.hdslb.com/bfs/archive/912696d8f592771ea519dced46b287f9823de6aa.jpg",
+          "url": "https://www.bilibili.com/video/BV1BhJezZEAC/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Amane Kanata"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1s5je6UEQn",
+          "title": "【潤羽るしあ-Hololive】【卡拉OK-ON VOCAL】思ひ恋ふ",
+          "uploader": "玛琳熊的空闲时光",
+          "uid": "453480531",
+          "duration": 255,
+          "durationText": "4:15",
+          "views": 56,
+          "publishDate": "2026-06-19",
+          "cover": "https://i1.hdslb.com/bfs/archive/8eb5f7867c8ae99f34f6b44ca6b199a730d47a5e.jpg",
+          "url": "https://www.bilibili.com/video/BV1s5je6UEQn/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Uruha Rushia"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3706974868867947",
+      "uploader": "DailyRevo7",
+      "spaceUrl": "https://space.bilibili.com/3706974868867947",
+      "is_trusted": false,
+      "total_count": 4,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1DM9rBiE1G",
+          "title": "【纯k投屏自用】Palette/常闇トワ",
+          "uploader": "DailyRevo7",
+          "uid": "3706974868867947",
+          "duration": 458,
+          "durationText": "7:38",
+          "views": 46,
+          "publishDate": "2026-04-28",
+          "cover": "https://i0.hdslb.com/bfs/archive/f457446d45058bf34b15f1b7645875e75c781836.jpg",
+          "url": "https://www.bilibili.com/video/BV1DM9rBiE1G/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Ud73fm4Uoq0"
+          ],
+          "matched_song_titles": [
+            "【オリジナル曲】　Palette/常闇トワ　【フルMV】 (12,080,384)"
+          ],
+          "max_song_views": 12080384,
+          "singerIds": [
+            "Tokoyami Towa"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1QeokBEEU5",
+          "title": "【纯k投屏自用】きゅーぴっど。/天音かなた  伴奏key+3",
+          "uploader": "DailyRevo7",
+          "uid": "3706974868867947",
+          "duration": 200,
+          "durationText": "3:20",
+          "views": 10,
+          "publishDate": "2026-04-27",
+          "cover": "https://i0.hdslb.com/bfs/archive/cc862b07047a69f8c447026ed0b84f67e017cff4.jpg",
+          "url": "https://www.bilibili.com/video/BV1QeokBEEU5/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "JiZHJzcbs4s"
+          ],
+          "matched_song_titles": [
+            "きゅーぴっど。 / 天音かなた(official) (2,396,528)"
+          ],
+          "max_song_views": 2396528,
+          "singerIds": [
+            "Amane Kanata"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1np9UBgES3",
+          "title": "【纯k投屏自用】GREATEST/音乃濑奏  和声伴奏",
+          "uploader": "DailyRevo7",
+          "uid": "3706974868867947",
+          "duration": 221,
+          "durationText": "3:41",
+          "views": 14,
+          "publishDate": "2026-04-29",
+          "cover": "https://i0.hdslb.com/bfs/archive/2367a0327644d27dc336ac9c2344986d95b7ebdb.jpg",
+          "url": "https://www.bilibili.com/video/BV1np9UBgES3/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "PeitgWu6Yj8"
+          ],
+          "matched_song_titles": [
+            "音乃瀬奏 - GREATEST (Official MV) (2,336,561)"
+          ],
+          "max_song_views": 2336561,
+          "singerIds": [
+            "Otonose Kanade"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1w196BpE8h",
+          "title": "【纯k投屏自用】ブライダルドリーム/兎田ぺこら＆宝鍾マリン +3key",
+          "uploader": "DailyRevo7",
+          "uid": "3706974868867947",
+          "duration": 206,
+          "durationText": "3:26",
+          "views": 8,
+          "publishDate": "2026-04-28",
+          "cover": "https://i0.hdslb.com/bfs/archive/9a9a4bc4424db11c77269ab11b440abdc8d2edf3.jpg",
+          "url": "https://www.bilibili.com/video/BV1w196BpE8h/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Usada Pekora"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "18720756",
+      "uploader": "rokakoi",
+      "spaceUrl": "https://space.bilibili.com/18720756",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1Ks4y157RQ",
+          "title": "【卡拉ok字幕/投屏用】NEXT COLOR PLANET / 星街すいせい",
+          "uploader": "rokakoi",
+          "uid": "18720756",
+          "duration": 261,
+          "durationText": "4:21",
+          "views": 1670,
+          "publishDate": "2023-03-10",
+          "cover": "https://i0.hdslb.com/bfs/archive/7bca10ae5aa9bd5c6994a23604ebfe442e0496c1.png",
+          "url": "https://www.bilibili.com/video/BV1Ks4y157RQ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "vQHVGXdcqEQ"
+          ],
+          "matched_song_titles": [
+            "NEXT COLOR PLANET / 星街すいせい(official) (22,987,855)"
+          ],
+          "max_song_views": 22987855,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1Ps4y157JY",
+          "title": "【纯k投屏用/卡拉ok字幕】Story time-星街すいせい· AZKi · Moona Hoshinova · IRyS ·",
+          "uploader": "rokakoi",
+          "uid": "18720756",
+          "duration": 218,
+          "durationText": "3:38",
+          "views": 2583,
+          "publishDate": "2023-03-09",
+          "cover": "https://i0.hdslb.com/bfs/archive/1e3a9e52270bdc3da9ecd7053101174338e6bf8a.png",
+          "url": "https://www.bilibili.com/video/BV1Ps4y157JY/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Hoshimachi Suisei",
+            "AZKi",
+            "Moona Hoshinova",
+            "IRyS"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "34741473",
+      "uploader": "鸣濑-Shiroha",
+      "spaceUrl": "https://space.bilibili.com/34741473",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1EcCwBkEry",
+          "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
+          "uploader": "鸣濑-Shiroha",
+          "uid": "34741473",
+          "duration": 376,
+          "durationText": "6:16",
+          "views": 4446,
+          "publishDate": "2025-11-10",
+          "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
+          "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "50Ura_ZcSvY"
+          ],
+          "matched_song_titles": [
+            "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+          ],
+          "max_song_views": 44961613,
+          "singerIds": [
+            "Kobo Kanaeru"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "296432692",
+      "uploader": "糸诗风雅颂",
+      "spaceUrl": "https://space.bilibili.com/296432692",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1AJ4u6vEfa",
+          "title": "【Lin-K/KTV投屏】HELP!! - Kobo Kanaeru(可波卡娜埃露)",
+          "uploader": "糸诗风雅颂",
+          "uid": "296432692",
+          "duration": 384,
+          "durationText": "6:24",
+          "views": 2175,
+          "publishDate": "2026-11-03",
+          "cover": "https://i0.hdslb.com/bfs/archive/c8305cf5731a991222a75082943c6114f62db163.jpg",
+          "url": "https://www.bilibili.com/video/BV1AJ4u6vEfa/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "50Ura_ZcSvY"
+          ],
+          "matched_song_titles": [
+            "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+          ],
+          "max_song_views": 44961613,
+          "singerIds": [
+            "Kobo Kanaeru"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3985972",
+      "uploader": "Akashii23",
+      "spaceUrl": "https://space.bilibili.com/3985972",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1uykMBCEaK",
+          "title": "【ニコカラ｜纯k投屏】end of a life - Mori Calliope (on/off vocal)",
+          "uploader": "Akashii23",
+          "uid": "3985972",
+          "duration": 578,
+          "durationText": "9:38",
+          "views": 514,
+          "publishDate": "2026-01-19",
+          "cover": "https://i0.hdslb.com/bfs/archive/65cbf04bd0810b79fe375a84f53fdca2ffcf14f3.jpg",
+          "url": "https://www.bilibili.com/video/BV1uykMBCEaK/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "BXB26PzV31k",
+            "legdkMwLklA"
+          ],
+          "matched_song_titles": [
+            "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
+            "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
+          ],
+          "max_song_views": 22079735,
+          "singerIds": [
+            "Mori Calliope"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1538781490",
+      "uploader": "樱野真央",
+      "spaceUrl": "https://space.bilibili.com/1538781490",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1czZ4B9EHR",
+          "title": "【ニコカラHD】Palette【常闇トワ⧸ホロライブ4期生】【On vocal】 [sm38476905]",
+          "uploader": "樱野真央",
+          "uid": "1538781490",
+          "duration": 229,
+          "durationText": "3:49",
+          "views": 4,
+          "publishDate": "2026-02-16",
+          "cover": "https://i0.hdslb.com/bfs/archive/1cbad477a899bb0b209aee7c20a76856668ec973.jpg",
+          "url": "https://www.bilibili.com/video/BV1czZ4B9EHR/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "Ud73fm4Uoq0"
+          ],
+          "matched_song_titles": [
+            "【オリジナル曲】　Palette/常闇トワ　【フルMV】 (12,080,384)"
+          ],
+          "max_song_views": 12080384,
+          "singerIds": [
+            "Tokoyami Towa"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "31624333",
+      "uploader": "键盘Office",
+      "spaceUrl": "https://space.bilibili.com/31624333",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1wU12YdEMC",
+          "title": "【ニコカラ/和声伴奏】星街すいせい-ムーンライト",
+          "uploader": "键盘Office",
+          "uid": "31624333",
+          "duration": 412,
+          "durationText": "6:52",
+          "views": 2304,
+          "publishDate": "2024-10-07",
+          "cover": "https://i0.hdslb.com/bfs/archive/03e74964a41b62f2de4ee9cc62d01ecbacd0bf8b.jpg",
+          "url": "https://www.bilibili.com/video/BV1wU12YdEMC/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "UmN7Fr_Kf-8"
+          ],
+          "matched_song_titles": [
+            "ムーンライト / 星街すいせい(official) (11,512,726)"
+          ],
+          "max_song_views": 11512726,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1304740849",
+      "uploader": "路过的究极生命体",
+      "spaceUrl": "https://space.bilibili.com/1304740849",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1V1ac6VEYF",
+          "title": "【ニコカラ】PSYCHO-HAKOS BAELZ",
+          "uploader": "路过的究极生命体",
+          "uid": "1304740849",
+          "duration": 176,
+          "durationText": "2:56",
+          "views": 333,
+          "publishDate": "2026-09-24",
+          "cover": "https://i0.hdslb.com/bfs/archive/718eeef3211ab66cf04c750ea77aba23e3ba1cde.jpg",
+          "url": "https://www.bilibili.com/video/BV1V1ac6VEYF/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "xnX8Lk-iSCo"
+          ],
+          "matched_song_titles": [
+            "【ORIGINAL MV】PSYCHO || HAKOS BAELZ (11,230,913)"
+          ],
+          "max_song_views": 11230913,
+          "singerIds": [
+            "Hakos Baelz"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "8536183",
+      "uploader": "思路迷",
+      "spaceUrl": "https://space.bilibili.com/8536183",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV19FgpeiEFM",
+          "title": "Bluerose - 星街すいせい - カラオケ字幕】",
+          "uploader": "思路迷",
+          "uid": "8536183",
+          "duration": 232,
+          "durationText": "3:52",
+          "views": 95,
+          "publishDate": "2024-06-18",
+          "cover": "https://i1.hdslb.com/bfs/archive/15dd099b7d6e3c20f1e7bfdbf4eb07824761154a.jpg",
+          "url": "https://www.bilibili.com/video/BV19FgpeiEFM/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "ZfDYRy17CBY"
+          ],
+          "matched_song_titles": [
+            "Bluerose / 星街すいせい(official) (10,120,867)"
+          ],
+          "max_song_views": 10120867,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1689727251",
+      "uploader": "云影-Yunying",
+      "spaceUrl": "https://space.bilibili.com/1689727251",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1eVBNBYEkP",
+          "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
+          "uploader": "云影-Yunying",
+          "uid": "1689727251",
+          "duration": 261,
+          "durationText": "4:21",
+          "views": 449,
+          "publishDate": "2025-12-23",
+          "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
+          "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "68KV7JnrvDo",
+            "vQOPE6kHeoU"
+          ],
+          "matched_song_titles": [
+            "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
+            "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
+          ],
+          "max_song_views": 10038407,
+          "singerIds": [],
+          "groupIds": [
+            "hololive IDOL PROJECT"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "17067541",
+      "uploader": "ようら秋也",
+      "spaceUrl": "https://space.bilibili.com/17067541",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1zMDkByE8J",
+          "title": "【ニコカラ】カタオモイ-夏色まつり【on/off vocal】",
+          "uploader": "ようら秋也",
+          "uid": "17067541",
+          "duration": 410,
+          "durationText": "6:50",
+          "views": 1490,
+          "publishDate": "2026-04-08",
+          "cover": "https://i0.hdslb.com/bfs/archive/9d4a635e00d1afc01c2888073017b4155f4582b3.jpg",
+          "url": "https://www.bilibili.com/video/BV1zMDkByE8J/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "TT6gTs2B1Uw"
+          ],
+          "matched_song_titles": [
+            "カタオモイ(Aimer)  /  夏色まつり cover (6,640,441)"
+          ],
+          "max_song_views": 6640441,
+          "singerIds": [
+            "Natsuiro Matsuri"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "18713764",
+      "uploader": "zaohu",
+      "spaceUrl": "https://space.bilibili.com/18713764",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1zGyczFExk",
+          "title": "[ニコカラ]デビュタントボール/星街すいせい [on/off vocal]",
+          "uploader": "zaohu",
+          "uid": "18713764",
+          "duration": 698,
+          "durationText": "11:38",
+          "views": 61,
+          "publishDate": "2026-12-12",
+          "cover": "https://i1.hdslb.com/bfs/archive/1081fb15a7f1511ef48846f3dad93a82368a4c86.jpg",
+          "url": "https://www.bilibili.com/video/BV1zGyczFExk/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "lBM2j13sdOs"
+          ],
+          "matched_song_titles": [
+            "デビュタントボール (5,879,436)"
+          ],
+          "max_song_views": 5879436,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "4866182",
+      "uploader": "第八只羔羊",
+      "spaceUrl": "https://space.bilibili.com/4866182",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1n2TX6TEDz",
+          "title": "【自用ニコカラ】【onvocal】７days - 星街すいせい",
+          "uploader": "第八只羔羊",
+          "uid": "4866182",
+          "duration": 215,
+          "durationText": "3:35",
+          "views": 241,
+          "publishDate": "2026-07-06",
+          "cover": "https://i2.hdslb.com/bfs/archive/f59d2a906288eb00f0e289c792e327a8b025d828.jpg",
+          "url": "https://www.bilibili.com/video/BV1n2TX6TEDz/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "PcH8jff5kO0"
+          ],
+          "matched_song_titles": [
+            "7days (5,061,964)"
+          ],
+          "max_song_views": 5061964,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "310629392",
+      "uploader": "NekoNya_222",
+      "spaceUrl": "https://space.bilibili.com/310629392",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1EBG36FEcQ",
+          "title": "【ニコカラ】「BooooM!!! _ 宝鐘マリン 」【原创曲动画MV_魔法光源股份有限公司 第二季ED】 KTV字幕 【纯k自用】",
+          "uploader": "NekoNya_222",
+          "uid": "310629392",
+          "duration": 175,
+          "durationText": "2:55",
+          "views": 3460,
+          "publishDate": "2026-08-01",
+          "cover": "https://i2.hdslb.com/bfs/archive/f2ddf2a4dc5880902334b882b096c7a9530a0ca5.jpg",
+          "url": "https://www.bilibili.com/video/BV1EBG36FEcQ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "zfYGdSqliRU"
+          ],
+          "matched_song_titles": [
+            "【original MV】BooooM!!!【hololive/宝鐘マリン】 (3,868,191)"
+          ],
+          "max_song_views": 3868191,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "491563158",
+      "uploader": "维多利亚雄狮",
+      "spaceUrl": "https://space.bilibili.com/491563158",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1NXsL6JELr",
+          "title": "【ニコカラ】UnAlive (Japanese ver.) - Mori Calliope",
+          "uploader": "维多利亚雄狮",
+          "uid": "491563158",
+          "duration": 664,
+          "durationText": "11:04",
+          "views": 77,
+          "publishDate": "2026-11-15",
+          "cover": "https://i1.hdslb.com/bfs/archive/6448a11559d239e28d4f2a03ccf466a301c877d8.jpg",
+          "url": "https://www.bilibili.com/video/BV1NXsL6JELr/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "HSC3BheJuhU"
+          ],
+          "matched_song_titles": [
+            "【3D MV】「UnAlive」- Calliope Mori (Original Song) (2,924,589)"
+          ],
+          "max_song_views": 2924589,
+          "singerIds": [
+            "Mori Calliope"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "2132914055",
+      "uploader": "KTV字幕自动生成器",
+      "spaceUrl": "https://space.bilibili.com/2132914055",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV19Wp76FEKo",
+          "title": "[ニコカラ/KTV字幕]Hi Fine FOX!!　白上フブキ原创曲",
+          "uploader": "KTV字幕自动生成器",
+          "uid": "2132914055",
+          "duration": 269,
+          "durationText": "4:29",
+          "views": 42,
+          "publishDate": "2026-10-11",
+          "cover": "https://i1.hdslb.com/bfs/archive/b7ab7779398d23293fa307424447406c7b9be1b6.jpg",
+          "url": "https://www.bilibili.com/video/BV19Wp76FEKo/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "8zV8C5ZBdp0"
+          ],
+          "matched_song_titles": [
+            "Hi Fine FOX!!/白上フブキ(Original) (2,847,968)"
+          ],
+          "max_song_views": 2847968,
+          "singerIds": [
+            "Shirakami Fubuki"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "351441088",
+      "uploader": "muarhy",
+      "spaceUrl": "https://space.bilibili.com/351441088",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1cwhH6gEuB",
+          "title": "【KTV字幕/ニコカラ】マドロミ - 天音かなた/常闇トワ【ディープインサニティ アサイラム ゲーム主題歌】",
+          "uploader": "muarhy",
+          "uid": "351441088",
+          "duration": 287,
+          "durationText": "4:47",
+          "views": 226,
+          "publishDate": "2026-09-22",
+          "cover": "https://i2.hdslb.com/bfs/archive/0191dcb91d71d2ee499d93ad414b1244bb2aaeba.jpg",
+          "url": "https://www.bilibili.com/video/BV1cwhH6gEuB/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "23nEnPOXLEk"
+          ],
+          "matched_song_titles": [
+            "【MV】マドロミ / 天音かなた・常闇トワ【ディープインサニティ アサイラム ゲーム主題歌】 (2,336,979)"
+          ],
+          "max_song_views": 2336979,
+          "singerIds": [
+            "Amane Kanata",
+            "Tokoyami Towa"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "344465802",
+      "uploader": "lihaonan1998",
+      "spaceUrl": "https://space.bilibili.com/344465802",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1JP8K6fEvh",
+          "title": "【卡拉OK练习・附罗马字】　《ビビデバ｜Bibbidiba》　星街すいせい｜星街彗星",
+          "uploader": "lihaonan1998",
+          "uid": "344465802",
+          "duration": 684,
+          "durationText": "11:24",
+          "views": 1141,
+          "publishDate": "2026-08-24",
+          "cover": "https://i1.hdslb.com/bfs/archive/b5f2ef9a643f01d81a9e382579dc7385a043fac8.jpg",
+          "url": "https://www.bilibili.com/video/BV1JP8K6fEvh/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "8ZP5eqm4JqM",
+            "pZr7E4n6CsQ"
+          ],
+          "matched_song_titles": [
+            "ビビデバ / 星街すいせい(official) (187,946,836)",
+            "ビビデバ / Hoshimachi Suisei 日本武道館 Live \"SuperNova\" ver (1,535,543)"
+          ],
+          "max_song_views": 187946836,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1HF8K6aEyj",
+          "title": "【卡拉OK练习・附罗马字】　《I I I》　宝鐘マリン & Kobo Kanaeru｜宝钟玛琳 & 可波·卡娜埃露",
+          "uploader": "lihaonan1998",
+          "uid": "344465802",
+          "duration": 808,
+          "durationText": "13:28",
+          "views": 994,
+          "publishDate": "2026-08-24",
+          "cover": "https://i1.hdslb.com/bfs/archive/5144be89a79fc1fa0f8db7b36f2959a02b50e74b.jpg",
+          "url": "https://www.bilibili.com/video/BV1HF8K6aEyj/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Houshou Marine",
+            "Kobo Kanaeru"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1325310",
+      "uploader": "ただのナミ",
+      "spaceUrl": "https://space.bilibili.com/1325310",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV16Z4y1R744",
+          "title": "【ニコカラHD】あいわな【湊あくあホロライブ2期生】【On/Off vocal】",
+          "uploader": "ただのナミ",
+          "uid": "1325310",
+          "duration": 470,
+          "durationText": "7:50",
+          "views": 1517,
+          "publishDate": "2022-02-16",
+          "cover": "https://i1.hdslb.com/bfs/archive/86acf28e1052eb5ec753cfcb23c479696ebe3c42.png",
+          "url": "https://www.bilibili.com/video/BV16Z4y1R744/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "swX1O_a_vAk"
+          ],
+          "matched_song_titles": [
+            "【アニメMV】あいわな／湊あくあ (6,754,020)"
+          ],
+          "max_song_views": 6754020,
+          "singerIds": [
+            "Minato Aqua"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV14m4y1d7xR",
+          "title": "【ニコカラHD】For The Win【湊あくあホロライブ2期生】【On/Off vocal】",
+          "uploader": "ただのナミ",
+          "uid": "1325310",
+          "duration": 484,
+          "durationText": "8:04",
+          "views": 647,
+          "publishDate": "2022-02-16",
+          "cover": "https://i1.hdslb.com/bfs/archive/1ce56ab50857fbb17fd44b17b9f013eee3515afa.png",
+          "url": "https://www.bilibili.com/video/BV14m4y1d7xR/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "CZGFm-O5IOU"
+          ],
+          "matched_song_titles": [
+            "Minato Aqua - For The Win 【湊あくあ/オリジナル曲】 (4,058,433)"
+          ],
+          "max_song_views": 4058433,
+          "singerIds": [
+            "Minato Aqua"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "188544",
+      "uploader": "帕秋莉大大大",
+      "spaceUrl": "https://space.bilibili.com/188544",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1B5Kj6bE5e",
+          "title": "【カラオケ】大切フォトグラフ【hololive IDOL PROJECT／ホロライブ】",
+          "uploader": "帕秋莉大大大",
+          "uid": "188544",
+          "duration": 256,
+          "durationText": "4:16",
+          "views": 202,
+          "publishDate": "2026-07-17",
+          "cover": "https://i0.hdslb.com/bfs/archive/d65d89ba088957fda788cd5d41a1c9fea69eafb6.jpg",
+          "url": "https://www.bilibili.com/video/BV1B5Kj6bE5e/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": [
+            "hololive IDOL PROJECT"
+          ]
+        },
+        {
+          "bvid": "BV1TvEB6BEUf",
+          "title": "【カラオケ】キズナトキセキ with hololive JP【湊あくあ／ホロライブ】",
+          "uploader": "帕秋莉大大大",
+          "uid": "188544",
+          "duration": 299,
+          "durationText": "4:59",
+          "views": 166,
+          "publishDate": "2026-06-12",
+          "cover": "https://i2.hdslb.com/bfs/archive/40a9e1c9074e69f0216eb5c7532db252654a4b59.jpg",
+          "url": "https://www.bilibili.com/video/BV1TvEB6BEUf/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Minato Aqua"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "39804977",
+      "uploader": "宫羽Mayoi",
+      "spaceUrl": "https://space.bilibili.com/39804977",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1EHvPz7EQm",
+          "title": "[去人声伴奏] 星街すいせい 「Stellar Stellar」 THE FIRST TAKE",
+          "uploader": "宫羽Mayoi",
+          "uid": "39804977",
+          "duration": 732,
+          "durationText": "12:12",
+          "views": 200,
+          "publishDate": "2025-08-26",
+          "cover": "https://i2.hdslb.com/bfs/archive/0fbf6f6d7a8f7692888616b107737c0d815c5a91.jpg",
+          "url": "https://www.bilibili.com/video/BV1EHvPz7EQm/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "a51VH9BYzZA",
+            "AAsRtnbDs-0"
+          ],
+          "matched_song_titles": [
+            "Stellar Stellar / 星街すいせい(official) (57,479,736)",
+            "星街すいせい - Stellar Stellar / THE FIRST TAKE (21,099,011)"
+          ],
+          "max_song_views": 57479736,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3707047558253359",
+      "uploader": "苍轮SUN",
+      "spaceUrl": "https://space.bilibili.com/3707047558253359",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1AcUxzEEJZ",
+          "title": "【Lin-K/カラオケ】『Stellar Stellar 【TFT】』-星街すいせい",
+          "uploader": "苍轮SUN",
+          "uid": "3707047558253359",
+          "duration": 332,
+          "durationText": "5:32",
+          "views": 5,
+          "publishDate": "2026-12-20",
+          "cover": "https://i1.hdslb.com/bfs/archive/0b23d1db4efc507ca1e8f934b36d94bd6a788f84.jpg",
+          "url": "https://www.bilibili.com/video/BV1AcUxzEEJZ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "a51VH9BYzZA",
+            "AAsRtnbDs-0"
+          ],
+          "matched_song_titles": [
+            "Stellar Stellar / 星街すいせい(official) (57,479,736)",
+            "星街すいせい - Stellar Stellar / THE FIRST TAKE (21,099,011)"
+          ],
+          "max_song_views": 57479736,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "87818036",
+      "uploader": "AshBill水表",
+      "spaceUrl": "https://space.bilibili.com/87818036",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1htj56MEah",
+          "title": "【纯K投屏】GHOST【星街彗星】",
+          "uploader": "AshBill水表",
+          "uid": "87818036",
+          "duration": 282,
+          "durationText": "4:42",
+          "views": 584,
+          "publishDate": "2026-06-17",
+          "cover": "https://i0.hdslb.com/bfs/archive/2d6b8e1800729ebcca9ea44fb8db046f4a15cc29.jpg",
+          "url": "https://www.bilibili.com/video/BV1htj56MEah/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "IKKar5SS29E"
+          ],
+          "matched_song_titles": [
+            "GHOST / 星街すいせい(official) (34,945,741)"
+          ],
+          "max_song_views": 34945741,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "464873",
+      "uploader": "阿カ莉",
+      "spaceUrl": "https://space.bilibili.com/464873",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1Ctd3YUEi1",
+          "title": "【カラオケ自用】星街すいせい - もうどうなってもいいや",
+          "uploader": "阿カ莉",
+          "uid": "464873",
+          "duration": 406,
+          "durationText": "6:46",
+          "views": 18248,
+          "publishDate": "2025-04-10",
+          "cover": "https://i1.hdslb.com/bfs/archive/f2c57cd2654d02df28bd3197ba48665b9da8523f.jpg",
+          "url": "https://www.bilibili.com/video/BV1Ctd3YUEi1/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "ojZaWERcbaI"
+          ],
+          "matched_song_titles": [
+            "もうどうなってもいいや / 星街すいせい(official) (15,771,205)"
+          ],
+          "max_song_views": 15771205,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3546803041471366",
+      "uploader": "藤原拓海追不上我",
+      "spaceUrl": "https://space.bilibili.com/3546803041471366",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1bAAPzmETe",
+          "title": "【ニコカラ】轟はじめ‐Countach",
+          "uploader": "藤原拓海追不上我",
+          "uid": "3546803041471366",
+          "duration": 402,
+          "durationText": "6:42",
+          "views": 349,
+          "publishDate": "2026-03-21",
+          "cover": "https://i0.hdslb.com/bfs/archive/4dc99f7222c12dba83e1a9e06ee9c401c9c4886d.jpg",
+          "url": "https://www.bilibili.com/video/BV1bAAPzmETe/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "eB2kswPDFaI"
+          ],
+          "matched_song_titles": [
+            "【Original】Countach/轟はじめ【Official MV】 (9,146,651)"
+          ],
+          "max_song_views": 9146651,
+          "singerIds": [
+            "Todoroki Hajime"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "107947700",
+      "uploader": "KrKree",
+      "spaceUrl": "https://space.bilibili.com/107947700",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1oE6GBFEuL",
+          "title": "【ニコカラ】flower rhapsody【さくらみこ/ホロライブ0期生】【オンボーカル】",
+          "uploader": "KrKree",
+          "uid": "107947700",
+          "duration": 276,
+          "durationText": "4:36",
+          "views": 484,
+          "publishDate": "2026-01-27",
+          "cover": "https://i0.hdslb.com/bfs/archive/9632492367f38a7f8f80ace730eb1646bcdd72c3.jpg",
+          "url": "https://www.bilibili.com/video/BV1oE6GBFEuL/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "BerwUFzdj4U"
+          ],
+          "matched_song_titles": [
+            "【Animation MV】flower rhapsody / さくらみこ (official) (7,224,589)"
+          ],
+          "max_song_views": 7224589,
+          "singerIds": [
+            "Sakura Miko"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "4453855",
+      "uploader": "崩坏的骑士王",
+      "spaceUrl": "https://space.bilibili.com/4453855",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1761gzRExS",
+          "title": "【ニコカラーAnimation MV】Sakuraful March _ さくらみこ",
+          "uploader": "崩坏的骑士王",
+          "uid": "4453855",
+          "duration": 350,
+          "durationText": "5:50",
+          "views": 44,
+          "publishDate": "2026-11-29",
+          "cover": "https://i1.hdslb.com/bfs/archive/7656bc0f96b95b9086ca7f9d044dff53eec78f2d.jpg",
+          "url": "https://www.bilibili.com/video/BV1761gzRExS/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "bKJefYPsJdk"
+          ],
+          "matched_song_titles": [
+            "【Animation MV】Sakuraful March / さくらみこ (official) (1,021,419)"
+          ],
+          "max_song_views": 1021419,
+          "singerIds": [
+            "Sakura Miko"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1987565093",
+      "uploader": "感覚派",
+      "spaceUrl": "https://space.bilibili.com/1987565093",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1F142117Gy",
+          "title": "【カラオケ】I I I / 宝鐘マリン&こぼかなえる【on & off vocal】",
+          "uploader": "感覚派",
+          "uid": "1987565093",
+          "duration": 390,
+          "durationText": "6:30",
+          "views": 16301,
+          "publishDate": "2024-06-15",
+          "cover": "https://i1.hdslb.com/bfs/archive/c72221da342760aba1cf7c5721ff1a43054811f1.jpg",
+          "url": "https://www.bilibili.com/video/BV1F142117Gy/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "14576156",
+      "uploader": "Sairai_MASK",
+      "spaceUrl": "https://space.bilibili.com/14576156",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV122t36mEte",
+          "title": "【ニコカラ】【宝鐘マリン】真夜中のドア~stay with me -（on vocal）",
+          "uploader": "Sairai_MASK",
+          "uid": "14576156",
+          "duration": 311,
+          "durationText": "5:11",
+          "views": 438,
+          "publishDate": "2026-09-01",
+          "cover": "https://i1.hdslb.com/bfs/archive/a18e57823e38acbddf03ea161f1df5d969804f0d.jpg",
+          "url": "https://www.bilibili.com/video/BV122t36mEte/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "355271846",
+      "uploader": "LaTomoyoCarl",
+      "spaceUrl": "https://space.bilibili.com/355271846",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1h64y1b7VU",
+          "title": "【GETCHA!】卡拉OK字幕录屏（星街彗星 和 森美声）",
+          "uploader": "LaTomoyoCarl",
+          "uid": "355271846",
+          "duration": 233,
+          "durationText": "3:53",
+          "views": 133,
+          "publishDate": "2021-07-05",
+          "cover": "https://i1.hdslb.com/bfs/archive/ff94f82e2760c1a0a198998af9ef7329e8dc87ab.jpg",
+          "url": "https://www.bilibili.com/video/BV1h64y1b7VU/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "57709112",
+      "uploader": "吃吃吃suga",
+      "spaceUrl": "https://space.bilibili.com/57709112",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1W6jAz6Eod",
+          "title": "【ニコカラ】シオン【ホロライブ/紫咲シオン】シオン",
+          "uploader": "吃吃吃suga",
+          "uid": "57709112",
+          "duration": 446,
+          "durationText": "7:26",
+          "views": 105,
+          "publishDate": "2025-04-27",
+          "cover": "https://i2.hdslb.com/bfs/archive/21d59897c8f8a1825f3945d1ff3838ac25a431d6.jpg",
+          "url": "https://www.bilibili.com/video/BV1W6jAz6Eod/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Murasaki Shion"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "31995556",
+      "uploader": "zzcl37201",
+      "spaceUrl": "https://space.bilibili.com/31995556",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1Rbna6NEbH",
+          "title": "【ニコカラ】 TEMPLATE / 星街彗星 【On Vocal】",
+          "uploader": "zzcl37201",
+          "uid": "31995556",
+          "duration": 191,
+          "durationText": "3:11",
+          "views": 78,
+          "publishDate": "2026-10-24",
+          "cover": "https://i1.hdslb.com/bfs/archive/124f3915b9e030cc67acb3317c5be6263e25fc0e.jpg",
+          "url": "https://www.bilibili.com/video/BV1Rbna6NEbH/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "bvid": "BV14J4DejE9F",
+      "title": "【KTV字幕】-  I'm Your Treasure Box - 宝鐘マリン",
+      "uploader": "不安定兔兔",
+      "uid": "602998",
+      "duration": 253,
+      "durationText": "4:13",
+      "views": 1274,
+      "publishDate": "2024-09-16",
+      "cover": "https://i0.hdslb.com/bfs/archive/c3a5f69da948a661894277706bd507812ca51656.jpg",
+      "url": "https://www.bilibili.com/video/BV14J4DejE9F/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "vV-5W7SFHDc"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】I’m Your Treasure Box ＊あなたは マリンせんちょうを たからばこからみつけた。【hololive/宝鐘マリン】 (61,984,191)"
+      ],
+      "max_song_views": 61984191,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1EcCwBkEry",
+      "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
+      "uploader": "鸣濑-Shiroha",
+      "uid": "34741473",
+      "duration": 376,
+      "durationText": "6:16",
+      "views": 4446,
+      "publishDate": "2025-11-10",
+      "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
+      "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "50Ura_ZcSvY"
+      ],
+      "matched_song_titles": [
+        "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+      ],
+      "max_song_views": 44961613,
+      "singerIds": [
+        "Kobo Kanaeru"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1AJ4u6vEfa",
+      "title": "【Lin-K/KTV投屏】HELP!! - Kobo Kanaeru(可波卡娜埃露)",
+      "uploader": "糸诗风雅颂",
+      "uid": "296432692",
+      "duration": 384,
+      "durationText": "6:24",
+      "views": 2175,
+      "publishDate": "2026-11-03",
+      "cover": "https://i0.hdslb.com/bfs/archive/c8305cf5731a991222a75082943c6114f62db163.jpg",
+      "url": "https://www.bilibili.com/video/BV1AJ4u6vEfa/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "50Ura_ZcSvY"
+      ],
+      "matched_song_titles": [
+        "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+      ],
+      "max_song_views": 44961613,
+      "singerIds": [
+        "Kobo Kanaeru"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Ks4y157RQ",
+      "title": "【卡拉ok字幕/投屏用】NEXT COLOR PLANET / 星街すいせい",
+      "uploader": "rokakoi",
+      "uid": "18720756",
+      "duration": 261,
+      "durationText": "4:21",
+      "views": 1670,
+      "publishDate": "2023-03-10",
+      "cover": "https://i0.hdslb.com/bfs/archive/7bca10ae5aa9bd5c6994a23604ebfe442e0496c1.png",
+      "url": "https://www.bilibili.com/video/BV1Ks4y157RQ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "vQHVGXdcqEQ"
+      ],
+      "matched_song_titles": [
+        "NEXT COLOR PLANET / 星街すいせい(official) (22,987,855)"
+      ],
+      "max_song_views": 22987855,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1uykMBCEaK",
+      "title": "【ニコカラ｜纯k投屏】end of a life - Mori Calliope (on/off vocal)",
+      "uploader": "Akashii23",
+      "uid": "3985972",
+      "duration": 578,
+      "durationText": "9:38",
+      "views": 514,
+      "publishDate": "2026-01-19",
+      "cover": "https://i0.hdslb.com/bfs/archive/65cbf04bd0810b79fe375a84f53fdca2ffcf14f3.jpg",
+      "url": "https://www.bilibili.com/video/BV1uykMBCEaK/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "BXB26PzV31k",
+        "legdkMwLklA"
+      ],
+      "matched_song_titles": [
+        "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
+        "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
+      ],
+      "max_song_views": 22079735,
+      "singerIds": [
+        "Mori Calliope"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV14s4y1C7Mm",
+      "title": "end of a life - Calliope Mori (Karaoke ver. / off vocal)卡拉OK",
+      "uploader": "デーモン法尔可阁下",
+      "uid": "6075418",
+      "duration": 293,
+      "durationText": "4:53",
+      "views": 417,
+      "publishDate": "2023-06-24",
+      "cover": "https://i2.hdslb.com/bfs/archive/faa1d7c89f1d6b657f55f155fff7eed56eec54e0.jpg",
+      "url": "https://www.bilibili.com/video/BV14s4y1C7Mm/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "BXB26PzV31k",
+        "legdkMwLklA"
+      ],
+      "matched_song_titles": [
+        "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
+        "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
+      ],
+      "max_song_views": 22079735,
+      "singerIds": [
+        "Mori Calliope"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1gJ4JzxEkD",
+      "title": "【ニコカラ】幽霊船戦⧸宝鐘マリン onvocal【ホロライブ】",
+      "uploader": "不安定兔兔",
+      "uid": "602998",
+      "duration": 276,
+      "durationText": "4:36",
+      "views": 865,
+      "publishDate": "2025-10-10",
+      "cover": "https://i2.hdslb.com/bfs/archive/a8f7c0fe73f9bad8396ee4066a9cc24caac80873.jpg",
+      "url": "https://www.bilibili.com/video/BV1gJ4JzxEkD/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "QfGuQELt1Tk"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+      ],
+      "max_song_views": 20386046,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV15SVGzyEdM",
+      "title": "【ニコカラ】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 391,
+      "durationText": "6:31",
+      "views": 6914,
+      "publishDate": "2025-05-02",
+      "cover": "https://i1.hdslb.com/bfs/archive/562cf66ec55d64035c63053b1a1225b37871b13d.jpg",
+      "url": "https://www.bilibili.com/video/BV15SVGzyEdM/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "2_opjVlYhi4"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】 (19,088,421)"
+      ],
+      "max_song_views": 19088421,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1vZ8kzBEE9",
+      "title": "【ニコカラ】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 550,
+      "durationText": "9:10",
+      "views": 167996,
+      "publishDate": "2025-07-31",
+      "cover": "https://i2.hdslb.com/bfs/archive/aeff4f5c99286a24841fd66b597715b1483011d7.jpg",
+      "url": "https://www.bilibili.com/video/BV1vZ8kzBEE9/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "aI769CgHfLc"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
+      ],
+      "max_song_views": 16210096,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1zphizwEog",
+      "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
+      "uploader": "デーモン法尔可阁下",
+      "uid": "6075418",
+      "duration": 275,
+      "durationText": "4:35",
+      "views": 2397,
+      "publishDate": "2025-08-30",
+      "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
+      "url": "https://www.bilibili.com/video/BV1zphizwEog/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "aI769CgHfLc"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
+      ],
+      "max_song_views": 16210096,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1neNwziEGu",
+      "title": "【KTV字幕】SNAKE EYES - Hakos Baelz【hololiveEN】",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 370,
+      "durationText": "6:10",
+      "views": 2325,
+      "publishDate": "2026-03-07",
+      "cover": "https://i1.hdslb.com/bfs/archive/3326a1a0b7fdc882d843d552e95f06dc2f4d15d8.jpg",
+      "url": "https://www.bilibili.com/video/BV1neNwziEGu/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "X0-JkBCAc5E",
+        "EEYbf4PiuKY"
+      ],
+      "matched_song_titles": [
+        "【ORIGINAL 3D MV】 SNAKE EYES || HAKOS BAELZ (12,588,164)",
+        "【3D Performance Video】 SNAKE EYES || HAKOS BAELZ (1,558,444)"
+      ],
+      "max_song_views": 12588164,
+      "singerIds": [
+        "Hakos Baelz"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1DM9rBiE1G",
+      "title": "【纯k投屏自用】Palette/常闇トワ",
+      "uploader": "DailyRevo7",
+      "uid": "3706974868867947",
+      "duration": 458,
+      "durationText": "7:38",
+      "views": 46,
+      "publishDate": "2026-04-28",
+      "cover": "https://i0.hdslb.com/bfs/archive/f457446d45058bf34b15f1b7645875e75c781836.jpg",
+      "url": "https://www.bilibili.com/video/BV1DM9rBiE1G/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Ud73fm4Uoq0"
+      ],
+      "matched_song_titles": [
+        "【オリジナル曲】　Palette/常闇トワ　【フルMV】 (12,080,384)"
+      ],
+      "max_song_views": 12080384,
+      "singerIds": [
+        "Tokoyami Towa"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1czZ4B9EHR",
+      "title": "【ニコカラHD】Palette【常闇トワ⧸ホロライブ4期生】【On vocal】 [sm38476905]",
+      "uploader": "樱野真央",
+      "uid": "1538781490",
+      "duration": 229,
+      "durationText": "3:49",
+      "views": 4,
+      "publishDate": "2026-02-16",
+      "cover": "https://i0.hdslb.com/bfs/archive/1cbad477a899bb0b209aee7c20a76856668ec973.jpg",
+      "url": "https://www.bilibili.com/video/BV1czZ4B9EHR/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Ud73fm4Uoq0"
+      ],
+      "matched_song_titles": [
+        "【オリジナル曲】　Palette/常闇トワ　【フルMV】 (12,080,384)"
+      ],
+      "max_song_views": 12080384,
+      "singerIds": [
+        "Tokoyami Towa"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1wU12YdEMC",
+      "title": "【ニコカラ/和声伴奏】星街すいせい-ムーンライト",
+      "uploader": "键盘Office",
+      "uid": "31624333",
+      "duration": 412,
+      "durationText": "6:52",
+      "views": 2304,
+      "publishDate": "2024-10-07",
+      "cover": "https://i0.hdslb.com/bfs/archive/03e74964a41b62f2de4ee9cc62d01ecbacd0bf8b.jpg",
+      "url": "https://www.bilibili.com/video/BV1wU12YdEMC/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "UmN7Fr_Kf-8"
+      ],
+      "matched_song_titles": [
+        "ムーンライト / 星街すいせい(official) (11,512,726)"
+      ],
+      "max_song_views": 11512726,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1V1ac6VEYF",
+      "title": "【ニコカラ】PSYCHO-HAKOS BAELZ",
+      "uploader": "路过的究极生命体",
+      "uid": "1304740849",
+      "duration": 176,
+      "durationText": "2:56",
+      "views": 333,
+      "publishDate": "2026-09-24",
+      "cover": "https://i0.hdslb.com/bfs/archive/718eeef3211ab66cf04c750ea77aba23e3ba1cde.jpg",
+      "url": "https://www.bilibili.com/video/BV1V1ac6VEYF/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "xnX8Lk-iSCo"
+      ],
+      "matched_song_titles": [
+        "【ORIGINAL MV】PSYCHO || HAKOS BAELZ (11,230,913)"
+      ],
+      "max_song_views": 11230913,
+      "singerIds": [
+        "Hakos Baelz"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV19FgpeiEFM",
+      "title": "Bluerose - 星街すいせい - カラオケ字幕】",
+      "uploader": "思路迷",
+      "uid": "8536183",
+      "duration": 232,
+      "durationText": "3:52",
+      "views": 95,
+      "publishDate": "2024-06-18",
+      "cover": "https://i1.hdslb.com/bfs/archive/15dd099b7d6e3c20f1e7bfdbf4eb07824761154a.jpg",
+      "url": "https://www.bilibili.com/video/BV19FgpeiEFM/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "ZfDYRy17CBY"
+      ],
+      "matched_song_titles": [
+        "Bluerose / 星街すいせい(official) (10,120,867)"
+      ],
+      "max_song_views": 10120867,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1eVBNBYEkP",
+      "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
+      "uploader": "云影-Yunying",
+      "uid": "1689727251",
+      "duration": 261,
+      "durationText": "4:21",
+      "views": 449,
+      "publishDate": "2025-12-23",
+      "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
+      "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "68KV7JnrvDo",
+        "vQOPE6kHeoU"
+      ],
+      "matched_song_titles": [
+        "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
+        "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
+      ],
+      "max_song_views": 10038407,
+      "singerIds": [],
+      "groupIds": [
+        "hololive IDOL PROJECT"
+      ]
+    },
+    {
+      "bvid": "BV1bxjk6VEq6",
+      "title": "【ニコカラ/KTV字幕】Deep Dive - 轟はじめ(番长)",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 336,
+      "durationText": "5:36",
+      "views": 3194,
+      "publishDate": "2026-06-20",
+      "cover": "https://i0.hdslb.com/bfs/archive/dbb0ea467fdadbc939067b7392edef07f1527625.jpg",
+      "url": "https://www.bilibili.com/video/BV1bxjk6VEq6/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "oJj9VybmzaE"
+      ],
+      "matched_song_titles": [
+        "【Original】Deep Dive/轟はじめ【Official MV】 (7,064,349)"
+      ],
+      "max_song_views": 7064349,
+      "singerIds": [
+        "Todoroki Hajime"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1zMDkByE8J",
+      "title": "【ニコカラ】カタオモイ-夏色まつり【on/off vocal】",
+      "uploader": "ようら秋也",
+      "uid": "17067541",
+      "duration": 410,
+      "durationText": "6:50",
+      "views": 1490,
+      "publishDate": "2026-04-08",
+      "cover": "https://i0.hdslb.com/bfs/archive/9d4a635e00d1afc01c2888073017b4155f4582b3.jpg",
+      "url": "https://www.bilibili.com/video/BV1zMDkByE8J/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "TT6gTs2B1Uw"
+      ],
+      "matched_song_titles": [
+        "カタオモイ(Aimer)  /  夏色まつり cover (6,640,441)"
+      ],
+      "max_song_views": 6640441,
+      "singerIds": [
+        "Natsuiro Matsuri"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1zGyczFExk",
+      "title": "[ニコカラ]デビュタントボール/星街すいせい [on/off vocal]",
+      "uploader": "zaohu",
+      "uid": "18713764",
+      "duration": 698,
+      "durationText": "11:38",
+      "views": 61,
+      "publishDate": "2026-12-12",
+      "cover": "https://i1.hdslb.com/bfs/archive/1081fb15a7f1511ef48846f3dad93a82368a4c86.jpg",
+      "url": "https://www.bilibili.com/video/BV1zGyczFExk/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "lBM2j13sdOs"
+      ],
+      "matched_song_titles": [
+        "デビュタントボール (5,879,436)"
+      ],
+      "max_song_views": 5879436,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV15UT56HEDa",
+      "title": "【ニコカラ】DEADPOOL - 星街すいせい feat. 花譜 、kahoca & DAZBEE",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 410,
+      "durationText": "6:50",
+      "views": 1533,
+      "publishDate": "2026-06-29",
+      "cover": "https://i1.hdslb.com/bfs/archive/a5cefe122ffe604dd0978fbed94d523079e53a73.jpg",
+      "url": "https://www.bilibili.com/video/BV15UT56HEDa/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Fg5-55vZwp0"
+      ],
+      "matched_song_titles": [
+        "DEADPOOL (5,572,069)"
+      ],
+      "max_song_views": 5572069,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1n2TX6TEDz",
+      "title": "【自用ニコカラ】【onvocal】７days - 星街すいせい",
+      "uploader": "第八只羔羊",
+      "uid": "4866182",
+      "duration": 215,
+      "durationText": "3:35",
+      "views": 241,
+      "publishDate": "2026-07-06",
+      "cover": "https://i2.hdslb.com/bfs/archive/f59d2a906288eb00f0e289c792e327a8b025d828.jpg",
+      "url": "https://www.bilibili.com/video/BV1n2TX6TEDz/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "PcH8jff5kO0"
+      ],
+      "matched_song_titles": [
+        "7days (5,061,964)"
+      ],
+      "max_song_views": 5061964,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1M4PFzzEHD",
+      "title": "【ニコカラ】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 178,
+      "durationText": "2:58",
+      "views": 3234,
+      "publishDate": "2026-03-03",
+      "cover": "https://i2.hdslb.com/bfs/archive/7a9517efbf1bf95096b3e49f7a950f82c26fdf15.jpg",
+      "url": "https://www.bilibili.com/video/BV1M4PFzzEHD/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "di9NZ6ja_mE"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】 (4,973,975)"
+      ],
+      "max_song_views": 4973975,
+      "singerIds": [
+        "Hoshimachi Suisei",
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1mGxjzzENP",
+      "title": "【ニコカラ】Lollipop / さくらみこ 星街すいせい miComet ホロライブ",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 208,
+      "durationText": "3:28",
+      "views": 456,
+      "publishDate": "2025-10-06",
+      "cover": "https://i1.hdslb.com/bfs/archive/40db9bfb2670da886e006e8453c5758417510c23.jpg",
+      "url": "https://www.bilibili.com/video/BV1mGxjzzENP/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Jz2SeJDfml8"
+      ],
+      "matched_song_titles": [
+        "【MV】Lollipop / miComet (3,922,523)"
+      ],
+      "max_song_views": 3922523,
+      "singerIds": [
+        "Hoshimachi Suisei",
+        "Sakura Miko"
+      ],
+      "groupIds": [
+        "miComet"
+      ]
+    },
+    {
+      "bvid": "BV1EBG36FEcQ",
+      "title": "【ニコカラ】「BooooM!!! _ 宝鐘マリン 」【原创曲动画MV_魔法光源股份有限公司 第二季ED】 KTV字幕 【纯k自用】",
+      "uploader": "NekoNya_222",
+      "uid": "310629392",
+      "duration": 175,
+      "durationText": "2:55",
+      "views": 3460,
+      "publishDate": "2026-08-01",
+      "cover": "https://i2.hdslb.com/bfs/archive/f2ddf2a4dc5880902334b882b096c7a9530a0ca5.jpg",
+      "url": "https://www.bilibili.com/video/BV1EBG36FEcQ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "zfYGdSqliRU"
+      ],
+      "matched_song_titles": [
+        "【original MV】BooooM!!!【hololive/宝鐘マリン】 (3,868,191)"
+      ],
+      "max_song_views": 3868191,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Wjje67Eoq",
+      "title": "【兎田ぺこら-Hololive】【卡拉OK-ON VOCAL】全人類兎化計画",
+      "uploader": "玛琳熊的空闲时光",
+      "uid": "453480531",
+      "duration": 220,
+      "durationText": "3:40",
+      "views": 98,
+      "publishDate": "2026-06-19",
+      "cover": "https://i0.hdslb.com/bfs/archive/3627f6aada144f0a877aca1b86e0865853e54972.jpg",
+      "url": "https://www.bilibili.com/video/BV1Wjje67Eoq/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Yzdie2uH0N4"
+      ],
+      "matched_song_titles": [
+        "【MV】『全人類　兎化計画！』【ホロライブ/兎田ぺこら】 (2,989,517)"
+      ],
+      "max_song_views": 2989517,
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1NXsL6JELr",
+      "title": "【ニコカラ】UnAlive (Japanese ver.) - Mori Calliope",
+      "uploader": "维多利亚雄狮",
+      "uid": "491563158",
+      "duration": 664,
+      "durationText": "11:04",
+      "views": 77,
+      "publishDate": "2026-11-15",
+      "cover": "https://i1.hdslb.com/bfs/archive/6448a11559d239e28d4f2a03ccf466a301c877d8.jpg",
+      "url": "https://www.bilibili.com/video/BV1NXsL6JELr/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "HSC3BheJuhU"
+      ],
+      "matched_song_titles": [
+        "【3D MV】「UnAlive」- Calliope Mori (Original Song) (2,924,589)"
+      ],
+      "max_song_views": 2924589,
+      "singerIds": [
+        "Mori Calliope"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV19Wp76FEKo",
+      "title": "[ニコカラ/KTV字幕]Hi Fine FOX!!　白上フブキ原创曲",
+      "uploader": "KTV字幕自动生成器",
+      "uid": "2132914055",
+      "duration": 269,
+      "durationText": "4:29",
+      "views": 42,
+      "publishDate": "2026-10-11",
+      "cover": "https://i1.hdslb.com/bfs/archive/b7ab7779398d23293fa307424447406c7b9be1b6.jpg",
+      "url": "https://www.bilibili.com/video/BV19Wp76FEKo/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "8zV8C5ZBdp0"
+      ],
+      "matched_song_titles": [
+        "Hi Fine FOX!!/白上フブキ(Original) (2,847,968)"
+      ],
+      "max_song_views": 2847968,
+      "singerIds": [
+        "Shirakami Fubuki"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1cwhH6gEuB",
+      "title": "【KTV字幕/ニコカラ】マドロミ - 天音かなた/常闇トワ【ディープインサニティ アサイラム ゲーム主題歌】",
+      "uploader": "muarhy",
+      "uid": "351441088",
+      "duration": 287,
+      "durationText": "4:47",
+      "views": 226,
+      "publishDate": "2026-09-22",
+      "cover": "https://i2.hdslb.com/bfs/archive/0191dcb91d71d2ee499d93ad414b1244bb2aaeba.jpg",
+      "url": "https://www.bilibili.com/video/BV1cwhH6gEuB/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "23nEnPOXLEk"
+      ],
+      "matched_song_titles": [
+        "【MV】マドロミ / 天音かなた・常闇トワ【ディープインサニティ アサイラム ゲーム主題歌】 (2,336,979)"
+      ],
+      "max_song_views": 2336979,
+      "singerIds": [
+        "Amane Kanata",
+        "Tokoyami Towa"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1wfxH6YEAK",
+      "title": "【KTV字幕】推したら引けない恋でした - KoZMy（AZKi・雪花ラミィ・博衣こより）",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 352,
+      "durationText": "5:52",
+      "views": 488,
+      "publishDate": "2026-11-01",
+      "cover": "https://i0.hdslb.com/bfs/archive/be1f9cc6b6f58194c8e51165082d9eff244b23f5.jpg",
+      "url": "https://www.bilibili.com/video/BV1wfxH6YEAK/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "Mz2csaOL8Ho",
+        "Cl3LkvJkQzQ"
+      ],
+      "matched_song_titles": [
+        "愛♡スクリ～ム！ / KoZMy [ 博衣こより・AZKi・雪花ラミィ ] (Cover) 【歌ってみた】 (2,270,019)",
+        "推したら引けない恋でした / KoZMy（AZKi・雪花ラミィ・博衣こより (Official) (292,576)"
+      ],
+      "max_song_views": 2270019,
+      "singerIds": [
+        "AZKi",
+        "Yukihana Lamy",
+        "Hakui Koyori"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1SjMX6DEt4",
+      "title": "[ニコカラ/纯k自用]ω猫——AZKi(On vocal)",
+      "uploader": "空羽残响",
+      "uid": "620479352",
+      "duration": 170,
+      "durationText": "2:50",
+      "views": 261,
+      "publishDate": "2026-08-03",
+      "cover": "https://i2.hdslb.com/bfs/archive/1894bcbe1be2b1c3653277e19dae014b3faeda01.jpg",
+      "url": "https://www.bilibili.com/video/BV1SjMX6DEt4/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "V4nwy5IUMdg"
+      ],
+      "matched_song_titles": [
+        "AZKi「ω猫」【Official Music Video】 (2,078,172)"
+      ],
+      "max_song_views": 2078172,
+      "singerIds": [
+        "AZKi"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1bryDzpEmh",
+      "title": "【KTV字幕】Reverberate - 響咲リオナ",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 420,
+      "durationText": "7:00",
+      "views": 718,
+      "publishDate": "2026-11-23",
+      "cover": "https://i1.hdslb.com/bfs/archive/46f66564181062136da0265a20fe89508552534d.jpg",
+      "url": "https://www.bilibili.com/video/BV1bryDzpEmh/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "YnvABKEizsE"
+      ],
+      "matched_song_titles": [
+        "【Original】Reverberate / 響咲リオナ【Official MV】 (1,155,352)"
+      ],
+      "max_song_views": 1155352,
+      "singerIds": [
+        "Isaki Riona"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1xNxM6AE1y",
+      "title": "[ニコカラ/纯k自用]インキャララバイ-天音かなた",
+      "uploader": "空羽残响",
+      "uid": "620479352",
+      "duration": 215,
+      "durationText": "3:35",
+      "views": 851,
+      "publishDate": "2026-10-27",
+      "cover": "https://i0.hdslb.com/bfs/archive/67e58e04781c120b3089d8436ff616b8da2d62fd.jpg",
+      "url": "https://www.bilibili.com/video/BV1xNxM6AE1y/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "DwGqHnBZh3E"
+      ],
+      "matched_song_titles": [
+        "インキャララバイ (442,061)"
+      ],
+      "max_song_views": 442061,
+      "singerIds": [
+        "Amane Kanata"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1JP8K6fEvh",
+      "title": "【卡拉OK练习・附罗马字】　《ビビデバ｜Bibbidiba》　星街すいせい｜星街彗星",
+      "uploader": "lihaonan1998",
+      "uid": "344465802",
+      "duration": 684,
+      "durationText": "11:24",
+      "views": 1141,
+      "publishDate": "2026-08-24",
+      "cover": "https://i1.hdslb.com/bfs/archive/b5f2ef9a643f01d81a9e382579dc7385a043fac8.jpg",
+      "url": "https://www.bilibili.com/video/BV1JP8K6fEvh/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "8ZP5eqm4JqM",
+        "pZr7E4n6CsQ"
+      ],
+      "matched_song_titles": [
+        "ビビデバ / 星街すいせい(official) (187,946,836)",
+        "ビビデバ / Hoshimachi Suisei 日本武道館 Live \"SuperNova\" ver (1,535,543)"
+      ],
+      "max_song_views": 187946836,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1EHvPz7EQm",
+      "title": "[去人声伴奏] 星街すいせい 「Stellar Stellar」 THE FIRST TAKE",
+      "uploader": "宫羽Mayoi",
+      "uid": "39804977",
+      "duration": 732,
+      "durationText": "12:12",
+      "views": 200,
+      "publishDate": "2025-08-26",
+      "cover": "https://i2.hdslb.com/bfs/archive/0fbf6f6d7a8f7692888616b107737c0d815c5a91.jpg",
+      "url": "https://www.bilibili.com/video/BV1EHvPz7EQm/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "a51VH9BYzZA",
+        "AAsRtnbDs-0"
+      ],
+      "matched_song_titles": [
+        "Stellar Stellar / 星街すいせい(official) (57,479,736)",
+        "星街すいせい - Stellar Stellar / THE FIRST TAKE (21,099,011)"
+      ],
+      "max_song_views": 57479736,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1AcUxzEEJZ",
+      "title": "【Lin-K/カラオケ】『Stellar Stellar 【TFT】』-星街すいせい",
+      "uploader": "苍轮SUN",
+      "uid": "3707047558253359",
+      "duration": 332,
+      "durationText": "5:32",
+      "views": 5,
+      "publishDate": "2026-12-20",
+      "cover": "https://i1.hdslb.com/bfs/archive/0b23d1db4efc507ca1e8f934b36d94bd6a788f84.jpg",
+      "url": "https://www.bilibili.com/video/BV1AcUxzEEJZ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "a51VH9BYzZA",
+        "AAsRtnbDs-0"
+      ],
+      "matched_song_titles": [
+        "Stellar Stellar / 星街すいせい(official) (57,479,736)",
+        "星街すいせい - Stellar Stellar / THE FIRST TAKE (21,099,011)"
+      ],
+      "max_song_views": 57479736,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1htj56MEah",
+      "title": "【纯K投屏】GHOST【星街彗星】",
+      "uploader": "AshBill水表",
+      "uid": "87818036",
+      "duration": 282,
+      "durationText": "4:42",
+      "views": 584,
+      "publishDate": "2026-06-17",
+      "cover": "https://i0.hdslb.com/bfs/archive/2d6b8e1800729ebcca9ea44fb8db046f4a15cc29.jpg",
+      "url": "https://www.bilibili.com/video/BV1htj56MEah/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "IKKar5SS29E"
+      ],
+      "matched_song_titles": [
+        "GHOST / 星街すいせい(official) (34,945,741)"
+      ],
+      "max_song_views": 34945741,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1MBXxYtE93",
+      "title": "【ニコカラ】Caramel Pain - 星街すいせい",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 181,
+      "durationText": "3:01",
+      "views": 558,
+      "publishDate": "2025-03-22",
+      "cover": "https://i1.hdslb.com/bfs/archive/6f7d67a2bb56722da4ec4758904077a2c1987704.jpg",
+      "url": "https://www.bilibili.com/video/BV1MBXxYtE93/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "UpEPkPg8YP4"
+      ],
+      "matched_song_titles": [
+        "Caramel Pain / 星街すいせい(official) (23,478,117)"
+      ],
+      "max_song_views": 23478117,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Ctd3YUEi1",
+      "title": "【カラオケ自用】星街すいせい - もうどうなってもいいや",
+      "uploader": "阿カ莉",
+      "uid": "464873",
+      "duration": 406,
+      "durationText": "6:46",
+      "views": 18248,
+      "publishDate": "2025-04-10",
+      "cover": "https://i1.hdslb.com/bfs/archive/f2c57cd2654d02df28bd3197ba48665b9da8523f.jpg",
+      "url": "https://www.bilibili.com/video/BV1Ctd3YUEi1/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "ojZaWERcbaI"
+      ],
+      "matched_song_titles": [
+        "もうどうなってもいいや / 星街すいせい(official) (15,771,205)"
+      ],
+      "max_song_views": 15771205,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1bAAPzmETe",
+      "title": "【ニコカラ】轟はじめ‐Countach",
+      "uploader": "藤原拓海追不上我",
+      "uid": "3546803041471366",
+      "duration": 402,
+      "durationText": "6:42",
+      "views": 349,
+      "publishDate": "2026-03-21",
+      "cover": "https://i0.hdslb.com/bfs/archive/4dc99f7222c12dba83e1a9e06ee9c401c9c4886d.jpg",
+      "url": "https://www.bilibili.com/video/BV1bAAPzmETe/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "eB2kswPDFaI"
+      ],
+      "matched_song_titles": [
+        "【Original】Countach/轟はじめ【Official MV】 (9,146,651)"
+      ],
+      "max_song_views": 9146651,
+      "singerIds": [
+        "Todoroki Hajime"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV11xgH6cEsY",
+      "title": "【ニコカラ】きゃぴ【宝鐘マリン / hololive / てにをは】",
+      "uploader": "明日原ユウキ",
+      "uid": "53133362",
+      "duration": 404,
+      "durationText": "6:44",
+      "views": 10125,
+      "publishDate": "2026-08-13",
+      "cover": "https://i2.hdslb.com/bfs/archive/a216897934cf08c3aa113f1d4bd13b54a25101bd.jpg",
+      "url": "https://www.bilibili.com/video/BV11xgH6cEsY/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "-H4bB6hxeEs"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
+      ],
+      "max_song_views": 8228899,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1oE6GBFEuL",
+      "title": "【ニコカラ】flower rhapsody【さくらみこ/ホロライブ0期生】【オンボーカル】",
+      "uploader": "KrKree",
+      "uid": "107947700",
+      "duration": 276,
+      "durationText": "4:36",
+      "views": 484,
+      "publishDate": "2026-01-27",
+      "cover": "https://i0.hdslb.com/bfs/archive/9632492367f38a7f8f80ace730eb1646bcdd72c3.jpg",
+      "url": "https://www.bilibili.com/video/BV1oE6GBFEuL/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "BerwUFzdj4U"
+      ],
+      "matched_song_titles": [
+        "【Animation MV】flower rhapsody / さくらみこ (official) (7,224,589)"
+      ],
+      "max_song_views": 7224589,
+      "singerIds": [
+        "Sakura Miko"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV16Z4y1R744",
+      "title": "【ニコカラHD】あいわな【湊あくあホロライブ2期生】【On/Off vocal】",
+      "uploader": "ただのナミ",
+      "uid": "1325310",
+      "duration": 470,
+      "durationText": "7:50",
+      "views": 1517,
+      "publishDate": "2022-02-16",
+      "cover": "https://i1.hdslb.com/bfs/archive/86acf28e1052eb5ec753cfcb23c479696ebe3c42.png",
+      "url": "https://www.bilibili.com/video/BV16Z4y1R744/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "swX1O_a_vAk"
+      ],
+      "matched_song_titles": [
+        "【アニメMV】あいわな／湊あくあ (6,754,020)"
+      ],
+      "max_song_views": 6754020,
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Kppiz9EeY",
+      "title": "【卡拉OK版】ドッタバッタ珍道中！／ 大神澪 feat. 白上吹雪.大空昴.樱巫女 (on vocal) (1080p48)",
+      "uploader": "玛琳熊的空闲时光",
+      "uid": "453480531",
+      "duration": 223,
+      "durationText": "3:43",
+      "views": 1011,
+      "publishDate": "2025-09-18",
+      "cover": "https://i1.hdslb.com/bfs/archive/bd86767e4045001bda4dca0fb6b886685b3aa937.jpg",
+      "url": "https://www.bilibili.com/video/BV1Kppiz9EeY/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "R7C5Hb4Lp8I"
+      ],
+      "matched_song_titles": [
+        "【MV】ドッタバッタ珍道中！ / 大神ミオ feat. 白上フブキ.大空スバル.さくらみこ (5,266,610)"
+      ],
+      "max_song_views": 5266610,
+      "singerIds": [
+        "Shirakami Fubuki",
+        "Ookami Mio",
+        "Sakura Miko",
+        "Oozora Subaru"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV14m4y1d7xR",
+      "title": "【ニコカラHD】For The Win【湊あくあホロライブ2期生】【On/Off vocal】",
+      "uploader": "ただのナミ",
+      "uid": "1325310",
+      "duration": 484,
+      "durationText": "8:04",
+      "views": 647,
+      "publishDate": "2022-02-16",
+      "cover": "https://i1.hdslb.com/bfs/archive/1ce56ab50857fbb17fd44b17b9f013eee3515afa.png",
+      "url": "https://www.bilibili.com/video/BV14m4y1d7xR/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "CZGFm-O5IOU"
+      ],
+      "matched_song_titles": [
+        "Minato Aqua - For The Win 【湊あくあ/オリジナル曲】 (4,058,433)"
+      ],
+      "max_song_views": 4058433,
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1QeokBEEU5",
+      "title": "【纯k投屏自用】きゅーぴっど。/天音かなた  伴奏key+3",
+      "uploader": "DailyRevo7",
+      "uid": "3706974868867947",
+      "duration": 200,
+      "durationText": "3:20",
+      "views": 10,
+      "publishDate": "2026-04-27",
+      "cover": "https://i0.hdslb.com/bfs/archive/cc862b07047a69f8c447026ed0b84f67e017cff4.jpg",
+      "url": "https://www.bilibili.com/video/BV1QeokBEEU5/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "JiZHJzcbs4s"
+      ],
+      "matched_song_titles": [
+        "きゅーぴっど。 / 天音かなた(official) (2,396,528)"
+      ],
+      "max_song_views": 2396528,
+      "singerIds": [
+        "Amane Kanata"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1np9UBgES3",
+      "title": "【纯k投屏自用】GREATEST/音乃濑奏  和声伴奏",
+      "uploader": "DailyRevo7",
+      "uid": "3706974868867947",
+      "duration": 221,
+      "durationText": "3:41",
+      "views": 14,
+      "publishDate": "2026-04-29",
+      "cover": "https://i0.hdslb.com/bfs/archive/2367a0327644d27dc336ac9c2344986d95b7ebdb.jpg",
+      "url": "https://www.bilibili.com/video/BV1np9UBgES3/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "PeitgWu6Yj8"
+      ],
+      "matched_song_titles": [
+        "音乃瀬奏 - GREATEST (Official MV) (2,336,561)"
+      ],
+      "max_song_views": 2336561,
+      "singerIds": [
+        "Otonose Kanade"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Hpje6VEUW",
+      "title": "【博衣こより-Hololive】【卡拉OK字幕-on vocal】爆ラブ＋ケミストリー",
+      "uploader": "玛琳熊的空闲时光",
+      "uid": "453480531",
+      "duration": 174,
+      "durationText": "2:54",
+      "views": 66,
+      "publishDate": "2026-06-19",
+      "cover": "https://i2.hdslb.com/bfs/archive/744983439f06874ed92f3ff900c6d669436c482d.jpg",
+      "url": "https://www.bilibili.com/video/BV1Hpje6VEUW/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "65R4ZpEuzvM"
+      ],
+      "matched_song_titles": [
+        "爆ラブ＋ケミストリー / ナユタン星人×博衣こより (Official) (1,540,837)"
+      ],
+      "max_song_views": 1540837,
+      "singerIds": [
+        "Hakui Koyori"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV167pd6UEBo",
+      "title": "【KTV字幕】アイシカケ - 音乃瀬奏【Akki】",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 396,
+      "durationText": "6:36",
+      "views": 881,
+      "publishDate": "2026-10-12",
+      "cover": "https://i1.hdslb.com/bfs/archive/cebbecdc20e4d2e618c97d454cdbd709c33ca6ae.jpg",
+      "url": "https://www.bilibili.com/video/BV167pd6UEBo/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "LjuKylF4udw"
+      ],
+      "matched_song_titles": [
+        "音乃瀬奏 - アイシカケ (Official MV) (1,226,339)"
+      ],
+      "max_song_views": 1226339,
+      "singerIds": [
+        "Otonose Kanade"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1761gzRExS",
+      "title": "【ニコカラーAnimation MV】Sakuraful March _ さくらみこ",
+      "uploader": "崩坏的骑士王",
+      "uid": "4453855",
+      "duration": 350,
+      "durationText": "5:50",
+      "views": 44,
+      "publishDate": "2026-11-29",
+      "cover": "https://i1.hdslb.com/bfs/archive/7656bc0f96b95b9086ca7f9d044dff53eec78f2d.jpg",
+      "url": "https://www.bilibili.com/video/BV1761gzRExS/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "bKJefYPsJdk"
+      ],
+      "matched_song_titles": [
+        "【Animation MV】Sakuraful March / さくらみこ (official) (1,021,419)"
+      ],
+      "max_song_views": 1021419,
+      "singerIds": [
+        "Sakura Miko"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1F142117Gy",
+      "title": "【カラオケ】I I I / 宝鐘マリン&こぼかなえる【on & off vocal】",
+      "uploader": "感覚派",
+      "uid": "1987565093",
+      "duration": 390,
+      "durationText": "6:30",
+      "views": 16301,
+      "publishDate": "2024-06-15",
+      "cover": "https://i1.hdslb.com/bfs/archive/c72221da342760aba1cf7c5721ff1a43054811f1.jpg",
+      "url": "https://www.bilibili.com/video/BV1F142117Gy/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Ps4y157JY",
+      "title": "【纯k投屏用/卡拉ok字幕】Story time-星街すいせい· AZKi · Moona Hoshinova · IRyS ·",
+      "uploader": "rokakoi",
+      "uid": "18720756",
+      "duration": 218,
+      "durationText": "3:38",
+      "views": 2583,
+      "publishDate": "2023-03-09",
+      "cover": "https://i0.hdslb.com/bfs/archive/1e3a9e52270bdc3da9ecd7053101174338e6bf8a.png",
+      "url": "https://www.bilibili.com/video/BV1Ps4y157JY/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Hoshimachi Suisei",
+        "AZKi",
+        "Moona Hoshinova",
+        "IRyS"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1HF8K6aEyj",
+      "title": "【卡拉OK练习・附罗马字】　《I I I》　宝鐘マリン & Kobo Kanaeru｜宝钟玛琳 & 可波·卡娜埃露",
+      "uploader": "lihaonan1998",
+      "uid": "344465802",
+      "duration": 808,
+      "durationText": "13:28",
+      "views": 994,
+      "publishDate": "2026-08-24",
+      "cover": "https://i1.hdslb.com/bfs/archive/5144be89a79fc1fa0f8db7b36f2959a02b50e74b.jpg",
+      "url": "https://www.bilibili.com/video/BV1HF8K6aEyj/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Houshou Marine",
+        "Kobo Kanaeru"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1sUMZz5EYS",
+      "title": "[转载生肉]【VTuber】hololive Shuffle Medley 2024【ホロライブ】【伴奏版(附旋律引导)/卡拉OK字幕】",
+      "uploader": "デーモン法尔可阁下",
+      "uid": "6075418",
+      "duration": 741,
+      "durationText": "12:21",
+      "views": 840,
+      "publishDate": "2025-07-13",
+      "cover": "https://i2.hdslb.com/bfs/archive/a69fda9140320e2439c02a58342a822b5d54fb4e.jpg",
+      "url": "https://www.bilibili.com/video/BV1sUMZz5EYS/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1BhJezZEAC",
+      "title": "【天音彼方/hololive】【初音未来/卡拉OK版】hololive最高速歌姬天音彼方挑战最高速之歌《初音未来的消失》！！！",
+      "uploader": "玛琳熊的空闲时光",
+      "uid": "453480531",
+      "duration": 305,
+      "durationText": "5:05",
+      "views": 550,
+      "publishDate": "2025-05-21",
+      "cover": "https://i1.hdslb.com/bfs/archive/912696d8f592771ea519dced46b287f9823de6aa.jpg",
+      "url": "https://www.bilibili.com/video/BV1BhJezZEAC/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Amane Kanata"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV122t36mEte",
+      "title": "【ニコカラ】【宝鐘マリン】真夜中のドア~stay with me -（on vocal）",
+      "uploader": "Sairai_MASK",
+      "uid": "14576156",
+      "duration": 311,
+      "durationText": "5:11",
+      "views": 438,
+      "publishDate": "2026-09-01",
+      "cover": "https://i1.hdslb.com/bfs/archive/a18e57823e38acbddf03ea161f1df5d969804f0d.jpg",
+      "url": "https://www.bilibili.com/video/BV122t36mEte/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1B5Kj6bE5e",
+      "title": "【カラオケ】大切フォトグラフ【hololive IDOL PROJECT／ホロライブ】",
+      "uploader": "帕秋莉大大大",
+      "uid": "188544",
+      "duration": 256,
+      "durationText": "4:16",
+      "views": 202,
+      "publishDate": "2026-07-17",
+      "cover": "https://i0.hdslb.com/bfs/archive/d65d89ba088957fda788cd5d41a1c9fea69eafb6.jpg",
+      "url": "https://www.bilibili.com/video/BV1B5Kj6bE5e/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [],
+      "groupIds": [
+        "hololive IDOL PROJECT"
+      ]
+    },
+    {
+      "bvid": "BV1TvEB6BEUf",
+      "title": "【カラオケ】キズナトキセキ with hololive JP【湊あくあ／ホロライブ】",
+      "uploader": "帕秋莉大大大",
+      "uid": "188544",
+      "duration": 299,
+      "durationText": "4:59",
+      "views": 166,
+      "publishDate": "2026-06-12",
+      "cover": "https://i2.hdslb.com/bfs/archive/40a9e1c9074e69f0216eb5c7532db252654a4b59.jpg",
+      "url": "https://www.bilibili.com/video/BV1TvEB6BEUf/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1h64y1b7VU",
+      "title": "【GETCHA!】卡拉OK字幕录屏（星街彗星 和 森美声）",
+      "uploader": "LaTomoyoCarl",
+      "uid": "355271846",
+      "duration": 233,
+      "durationText": "3:53",
+      "views": 133,
+      "publishDate": "2021-07-05",
+      "cover": "https://i1.hdslb.com/bfs/archive/ff94f82e2760c1a0a198998af9ef7329e8dc87ab.jpg",
+      "url": "https://www.bilibili.com/video/BV1h64y1b7VU/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1W6jAz6Eod",
+      "title": "【ニコカラ】シオン【ホロライブ/紫咲シオン】シオン",
+      "uploader": "吃吃吃suga",
+      "uid": "57709112",
+      "duration": 446,
+      "durationText": "7:26",
+      "views": 105,
+      "publishDate": "2025-04-27",
+      "cover": "https://i2.hdslb.com/bfs/archive/21d59897c8f8a1825f3945d1ff3838ac25a431d6.jpg",
+      "url": "https://www.bilibili.com/video/BV1W6jAz6Eod/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Murasaki Shion"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Rbna6NEbH",
+      "title": "【ニコカラ】 TEMPLATE / 星街彗星 【On Vocal】",
+      "uploader": "zzcl37201",
+      "uid": "31995556",
+      "duration": 191,
+      "durationText": "3:11",
+      "views": 78,
+      "publishDate": "2026-10-24",
+      "cover": "https://i1.hdslb.com/bfs/archive/124f3915b9e030cc67acb3317c5be6263e25fc0e.jpg",
+      "url": "https://www.bilibili.com/video/BV1Rbna6NEbH/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1s5je6UEQn",
+      "title": "【潤羽るしあ-Hololive】【卡拉OK-ON VOCAL】思ひ恋ふ",
+      "uploader": "玛琳熊的空闲时光",
+      "uid": "453480531",
+      "duration": 255,
+      "durationText": "4:15",
+      "views": 56,
+      "publishDate": "2026-06-19",
+      "cover": "https://i1.hdslb.com/bfs/archive/8eb5f7867c8ae99f34f6b44ca6b199a730d47a5e.jpg",
+      "url": "https://www.bilibili.com/video/BV1s5je6UEQn/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Uruha Rushia"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1w196BpE8h",
+      "title": "【纯k投屏自用】ブライダルドリーム/兎田ぺこら＆宝鍾マリン +3key",
+      "uploader": "DailyRevo7",
+      "uid": "3706974868867947",
+      "duration": 206,
+      "durationText": "3:26",
+      "views": 8,
+      "publishDate": "2026-04-28",
+      "cover": "https://i0.hdslb.com/bfs/archive/9a9a4bc4424db11c77269ab11b440abdc8d2edf3.jpg",
+      "url": "https://www.bilibili.com/video/BV1w196BpE8h/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": []
+    }
+  ]
+}

@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    # 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -40,17 +42,35 @@ jobs:
       - name: Refresh YouTube Views (scheduled or manual trigger)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          python3 scripts/fetch_hololive_music.py --workers 16 --refresh-views
+          python3 scripts/fetch_hololive_music.py --workers 12 --max-pages 0 --refine-approx
+          python3 clean_and_audit.py
           python3 scripts/build_ktv_coverage.py
+
+      - name: Validate Music DB integrity gate
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          node --check data/songs.js
+          node --check assets/ktv_coverage.js
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          cur = json.loads(Path("data/songs.json").read_text(encoding="utf-8"))
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:data/songs.json"], text=True, encoding="utf-8"))
+          cur_n, old_n = len(cur.get("songs", [])), len(old.get("songs", []))
+          assert cur_n >= int(old_n * 0.95), f"Refuse shrink: {cur_n} < 95% of {old_n}"
+          assert len(cur.get("members", [])) >= 77, "Member count dropped"
+          print(f"Music DB Gate PASSED: {cur_n} songs (baseline {old_n})")
+          PY
 
       - name: Commit updated songs.json
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/songs.json data/songs.js assets/ktv_coverage.js
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh Hololive YouTube music views"
+            git pull --rebase --autostash origin main
             git push
           fi
 

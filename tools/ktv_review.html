@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Hololive KTV 字幕本地审核台</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --surface: #131c26;
+      --surface-2: #192431;
+      --line: rgba(148, 163, 184, 0.2);
+      --line-strong: rgba(148, 163, 184, 0.36);
+      --ink: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --ink-3: #8fa3b8;
+      --accent: #22d3ee;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --gap: #ec4899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 22px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .topbar p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-3);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07131a;
+    }
+    .btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .btn-ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn-ok.active, .btn-ok:hover { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #d1fae5; }
+    .btn-bad { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-bad.active, .btn-bad:hover { background: rgba(239, 68, 68, 0.22); border-color: var(--bad); color: #fee2e2; }
+    .btn-trust { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .btn-trust.active, .btn-trust:hover { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: #fef3c7; }
+
+    .dropzone {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 14px;
+      background: rgba(19, 28, 38, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .drop-info strong { font-size: 0.9rem; }
+    .drop-info span { display: block; font-size: 0.78rem; color: var(--ink-3); margin-top: 2px; }
+    .drop-inputs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .file-label:hover { border-color: var(--accent); }
+    .file-label input { display: none; }
+
+    .stats-bar {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .stat-card .k { font-size: 0.74rem; color: var(--ink-3); }
+    .stat-card .v { font-size: 1.25rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-card .v.is-gap { color: #f472b6; }
+    .stat-card .v.is-ok { color: #34d399; }
+    .stat-card .v.is-bad { color: #f87171; }
+    .stat-card .v.is-trust { color: #fbbf24; }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .group-section {
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group-up-link {
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .group-up-link:hover { color: var(--accent); text-decoration: underline; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .tag-gap { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.42); }
+    .tag-strong { background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.34); }
+    .tag-muted { background: rgba(148, 163, 184, 0.14); color: var(--ink-3); border: 1px solid var(--line); }
+    .tag-trust { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.42); }
+
+    .group-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      padding: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card.is-approved { border-color: rgba(16, 185, 129, 0.75); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.45); }
+    .card.is-rejected { border-color: rgba(239, 68, 68, 0.75); opacity: 0.68; }
+    .cover-link {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #060a0f;
+      overflow: hidden;
+    }
+    .cover-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-dur {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(2, 6, 23, 0.82);
+      color: #f8fafc;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover-gap-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(219, 39, 119, 0.92);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .card-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-decoration: none;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-title:hover { color: var(--accent); }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+    .card-matched {
+      font-size: 0.74rem;
+      color: #f9a8d4;
+      background: rgba(236, 72, 153, 0.1);
+      border: 1px solid rgba(236, 72, 153, 0.26);
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+    .card-reason {
+      font-size: 0.73rem;
+      color: var(--ink-3);
+    }
+    .card-note {
+      width: 100%;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.74rem;
+    }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+    }
+    .card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+    }
+    .empty-box {
+      margin-top: 24px;
+      padding: 42px 20px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink-3);
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>Hololive KTV 字幕本地审核台</h1>
+        <p>零后端离线审核 · 逐条 bvid 保留/剔除 · UP 主仅做“信任加权”不封杀整个人 · 一键导出 data/ktv_overrides.json</p>
+      </div>
+      <div class="top-actions">
+        <button id="copyJsonBtn" class="btn" type="button">复制 overrides JSON</button>
+        <button id="exportJsonBtn" class="btn btn-primary" type="button">导出 data/ktv_overrides.json</button>
+      </div>
+    </header>
+
+    <div id="dropzone" class="dropzone">
+      <div class="drop-info">
+        <strong id="loadStatus">请拖入或选择 <code>scripts/ktv_review_queue.json</code>（可同时拖入现有 <code>data/ktv_overrides.json</code> 做增量合并）</strong>
+        <span>离线双击本页即可使用；导出新文件覆盖 <code>data/ktv_overrides.json</code> 后，运行 <code>python scripts/ktv_audit.py</code> 生效。</span>
+      </div>
+      <div class="drop-inputs">
+        <label class="file-label">
+          <span>加载 ktv_review_queue.json</span>
+          <input id="queueFileInput" type="file" accept=".json,application/json" />
+        </label>
+        <label class="file-label">
+          <span>合并现有 ktv_overrides.json</span>
+          <input id="overridesFileInput" type="file" accept=".json,application/json" />
+        </label>
+      </div>
+    </div>
+
+    <div id="statsBar" class="stats-bar"></div>
+
+    <div class="controls">
+      <div class="controls-left">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜标题、UP 主、BV 号或匹配歌名" />
+        <button type="button" class="pill active" data-filter="all">全部</button>
+        <button type="button" class="pill" data-filter="gap">仅填补空白</button>
+        <button type="button" class="pill" data-filter="undecided">仅未决定</button>
+        <button type="button" class="pill" data-filter="decided">仅已标记</button>
+      </div>
+      <div class="controls-right">
+        <button type="button" class="pill active" data-layout="grouped">按 UP 主分组</button>
+        <button type="button" class="pill" data-layout="flat">空白新歌优先平铺</button>
+      </div>
+    </div>
+
+    <main id="contentRoot">
+      <div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const state = {
+        queue: null,
+        overrides: {
+          approved_bvids: [],
+          rejected_bvids: [],
+          trusted_uploaders: [],
+          notes: {},
+        },
+        filter: "all", // all | gap | undecided | decided
+        layout: "grouped", // grouped | flat
+        search: "",
+      };
+
+      const els = {
+        dropzone: document.getElementById("dropzone"),
+        loadStatus: document.getElementById("loadStatus"),
+        queueFileInput: document.getElementById("queueFileInput"),
+        overridesFileInput: document.getElementById("overridesFileInput"),
+        statsBar: document.getElementById("statsBar"),
+        searchInput: document.getElementById("searchInput"),
+        contentRoot: document.getElementById("contentRoot"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        copyJsonBtn: document.getElementById("copyJsonBtn"),
+        toast: document.getElementById("toast"),
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
+      }
+
+      function normalizeOverrides(raw) {
+        const out = {
+          approved_bvids: [],
+          rejected_bvids: [],
+          trusted_uploaders: [],
+          notes: {},
+        };
+        if (!raw || typeof raw !== "object") return out;
+        const appSet = new Set((raw.approved_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
+        const rejSet = new Set((raw.rejected_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
+        for (const b of rejSet) appSet.delete(b);
+        out.approved_bvids = Array.from(appSet);
+        out.rejected_bvids = Array.from(rejSet);
+
+        const seenUid = new Set();
+        for (const entry of (raw.trusted_uploaders || [])) {
+          if (typeof entry === "string") {
+            const uid = entry.trim();
+            if (uid && !seenUid.has(uid)) {
+              seenUid.add(uid);
+              out.trusted_uploaders.push({ uid, name: "", note: "本地审核台标记信任 UP 主（仅常规单曲加权）" });
+            }
+          } else if (entry && typeof entry === "object") {
+            const uid = String(entry.uid || "").trim();
+            if (uid && !seenUid.has(uid)) {
+              seenUid.add(uid);
+              out.trusted_uploaders.push({
+                uid,
+                name: String(entry.name || "").trim(),
+                note: String(entry.note || "").trim(),
+              });
+            }
+          }
+        }
+        if (raw.notes && typeof raw.notes === "object") {
+          for (const [k, v] of Object.entries(raw.notes)) {
+            if (k && String(v || "").trim()) out.notes[String(k)] = String(v).trim();
+          }
+        }
+        return out;
+      }
+
+      function getDecision(bvid) {
+        if (state.overrides.approved_bvids.includes(bvid)) return "approved";
+        if (state.overrides.rejected_bvids.includes(bvid)) return "rejected";
+        return "none";
+      }
+
+      function setDecision(bvid, next) {
+        state.overrides.approved_bvids = state.overrides.approved_bvids.filter((x) => x !== bvid);
+        state.overrides.rejected_bvids = state.overrides.rejected_bvids.filter((x) => x !== bvid);
+        if (next === "approved") state.overrides.approved_bvids.push(bvid);
+        if (next === "rejected") state.overrides.rejected_bvids.push(bvid);
+      }
+
+      function isTrustedUid(uid) {
+        return state.overrides.trusted_uploaders.some((u) => u.uid === String(uid));
+      }
+
+      function toggleTrustedUid(uid, name) {
+        const sUid = String(uid);
+        if (isTrustedUid(sUid)) {
+          state.overrides.trusted_uploaders = state.overrides.trusted_uploaders.filter((u) => u.uid !== sUid);
+          showToast(`已取消信任加权：${name || sUid}`);
+        } else {
+          state.overrides.trusted_uploaders.push({
+            uid: sUid,
+            name: name || "",
+            note: "审核台标记：常规单曲免审加权（仍受时长与录播硬排除词约束）",
+          });
+          showToast(`已标为信任 UP 主（加权）：${name || sUid}`);
+        }
+        render();
+      }
+
+      function formatViews(v) {
+        const n = Number(v) || 0;
+        if (n >= 10000) return (n / 10000).toFixed(1) + " 万";
+        return n.toLocaleString();
+      }
+
+      function matchesItem(item) {
+        const dec = getDecision(item.bvid);
+        if (state.filter === "gap" && !item.is_missing_gap) return false;
+        if (state.filter === "undecided" && dec !== "none") return false;
+        if (state.filter === "decided" && dec === "none") return false;
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          const hay = `${item.title || ""} ${item.uploader || ""} ${item.uid || ""} ${item.bvid || ""} ${(item.matched_song_titles || []).join(" ")}`.toLowerCase();
+          if (!q.split(/\s+/).every((tok) => hay.includes(tok))) return false;
+        }
+        return true;
+      }
+
+      function renderCard(item) {
+        const dec = getDecision(item.bvid);
+        const note = state.overrides.notes[item.bvid] || "";
+        const cover = String(item.cover || "").replace(/^http:\/\//i, "https://");
+        const url = item.url || `https://www.bilibili.com/video/${encodeURIComponent(item.bvid)}/`;
+        const matchedHtml =
+          item.matched_song_titles && item.matched_song_titles.length
+            ? `<div class="card-matched">${item.is_missing_gap ? "填补空白主曲：" : "关联主曲："}${escapeHtml(item.matched_song_titles.join(" / "))}</div>`
+            : "";
+
+        return `
+          <article class="card${dec === "approved" ? " is-approved" : ""}${dec === "rejected" ? " is-rejected" : ""}" data-bvid="${escapeHtml(item.bvid)}">
+            <a class="cover-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
+              ${item.is_missing_gap ? '<span class="cover-gap-badge">填补空白新歌</span>' : ""}
+              ${item.durationText ? `<span class="cover-dur">${escapeHtml(item.durationText)}</span>` : ""}
+            </a>
+            <div class="card-body">
+              <a class="card-title" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</a>
+              <div class="card-meta">
+                <span>${escapeHtml(item.uploader || "UID " + item.uid)} · ${escapeHtml(item.bvid)}</span>
+                <span>${formatViews(item.views)} · ${escapeHtml(item.publishDate || "")}</span>
+              </div>
+              ${matchedHtml}
+              <div class="card-reason">${escapeHtml(item.reason || "")}${item.has_strong_ktv ? ' · <span style="color:#67e8f9">含强KTV词</span>' : ""}</div>
+              <input class="card-note" type="text" data-note-bvid="${escapeHtml(item.bvid)}" value="${escapeHtml(note)}" placeholder="可选备注（写入 notes）" />
+              <div class="card-actions">
+                <button type="button" class="btn btn-ok${dec === "approved" ? " active" : ""}" data-decide="approved" data-bvid="${escapeHtml(item.bvid)}">✓ 保留</button>
+                <button type="button" class="btn btn-bad${dec === "rejected" ? " active" : ""}" data-decide="rejected" data-bvid="${escapeHtml(item.bvid)}">× 剔除</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        const allItems = state.queue && Array.isArray(state.queue.items) ? state.queue.items : [];
+        const gapCnt = allItems.filter((x) => x.is_missing_gap).length;
+        const appCnt = allItems.filter((x) => getDecision(x.bvid) === "approved").length;
+        const rejCnt = allItems.filter((x) => getDecision(x.bvid) === "rejected").length;
+        const undecidedCnt = allItems.length - appCnt - rejCnt;
+
+        els.statsBar.innerHTML = `
+          <div class="stat-card"><div class="k">待审队列总数</div><div class="v">${allItems.length}</div></div>
+          <div class="stat-card"><div class="k">填补空白新歌</div><div class="v is-gap">${gapCnt}</div></div>
+          <div class="stat-card"><div class="k">已标记保留</div><div class="v is-ok">${appCnt}</div></div>
+          <div class="stat-card"><div class="k">已标记剔除</div><div class="v is-bad">${rejCnt}</div></div>
+          <div class="stat-card"><div class="k">待决定</div><div class="v">${undecidedCnt}</div></div>
+          <div class="stat-card"><div class="k">信任 UP 主（加权）</div><div class="v is-trust">${state.overrides.trusted_uploaders.length}</div></div>
+        `;
+
+        if (!state.queue) {
+          els.contentRoot.innerHTML = `<div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>`;
+          return;
+        }
+
+        if (state.layout === "flat") {
+          const shown = allItems.filter(matchesItem);
+          if (!shown.length) {
+            els.contentRoot.innerHTML = `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+            return;
+          }
+          els.contentRoot.innerHTML = `<section class="group-section"><div class="card-grid">${shown.map(renderCard).join("")}</div></section>`;
+          return;
+        }
+
+        const groups = Array.isArray(state.queue.groups) ? state.queue.groups : [];
+        const renderedGroups = groups
+          .map((g) => {
+            const visibleItems = (g.items || []).filter(matchesItem);
+            if (!visibleItems.length) return "";
+            const trusted = isTrustedUid(g.uid);
+            const spaceUrl = g.spaceUrl || `https://space.bilibili.com/${encodeURIComponent(g.uid)}`;
+            return `
+              <section class="group-section" data-group-uid="${escapeHtml(g.uid)}">
+                <div class="group-head">
+                  <div class="group-title-wrap">
+                    <a class="group-up-link" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.uploader)}</a>
+                    <span class="tag tag-muted">UID ${escapeHtml(g.uid)} · ${visibleItems.length} 条</span>
+                    ${g.missing_gap_count > 0 ? `<span class="tag tag-gap">填补空白 ${g.missing_gap_count} 首</span>` : ""}
+                    ${trusted ? `<span class="tag tag-trust">★ 信任 UP 主（常规单曲加权）</span>` : ""}
+                  </div>
+                  <div class="group-actions">
+                    <button type="button" class="btn btn-trust${trusted ? " active" : ""}" data-trust-uid="${escapeHtml(g.uid)}" data-trust-name="${escapeHtml(g.uploader)}">${trusted ? "★ 已标为信任 UP 主" : "☆ 整组标为信任 UP 主（加权）"}</button>
+                    <button type="button" class="btn btn-ok" data-group-approve="${escapeHtml(g.uid)}">本组全保留</button>
+                    <button type="button" class="btn" data-group-reset="${escapeHtml(g.uid)}">清空本组</button>
+                  </div>
+                </div>
+                <div class="card-grid">${visibleItems.map(renderCard).join("")}</div>
+              </section>
+            `;
+          })
+          .filter(Boolean)
+          .join("");
+
+        els.contentRoot.innerHTML = renderedGroups || `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+      }
+
+      function buildExportJson() {
+        const clean = normalizeOverrides(state.overrides);
+        return JSON.stringify(clean, null, 2) + "\n";
+      }
+
+      function handleLoadedJson(text, fileName) {
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (err) {
+          showToast(`解析失败：${fileName}`);
+          return;
+        }
+        if (parsed && Array.isArray(parsed.groups) && Array.isArray(parsed.items)) {
+          state.queue = parsed;
+          els.loadStatus.textContent = `已加载待审队列：${fileName}（共 ${parsed.items.length} 条，${parsed.groups.length} 个 UP 主分组）`;
+          showToast(`已载入 ${parsed.items.length} 条待审视频`);
+          render();
+          return;
+        }
+        if (parsed && ("approved_bvids" in parsed || "rejected_bvids" in parsed || "trusted_uploaders" in parsed)) {
+          const merged = normalizeOverrides(parsed);
+          // 保留本地尚未导出的决定并合并
+          const app = new Set([...merged.approved_bvids, ...state.overrides.approved_bvids]);
+          const rej = new Set([...merged.rejected_bvids, ...state.overrides.rejected_bvids]);
+          for (const b of state.overrides.rejected_bvids) app.delete(b);
+          for (const b of state.overrides.approved_bvids) rej.delete(b);
+          const trustMap = new Map();
+          for (const u of [...merged.trusted_uploaders, ...state.overrides.trusted_uploaders]) {
+            trustMap.set(u.uid, u);
+          }
+          state.overrides = {
+            approved_bvids: Array.from(app),
+            rejected_bvids: Array.from(rej),
+            trusted_uploaders: Array.from(trustMap.values()),
+            notes: Object.assign({}, merged.notes, state.overrides.notes),
+          };
+          showToast(`已合并现有覆写表：${fileName}`);
+          render();
+          return;
+        }
+        showToast(`未识别的 JSON 结构：${fileName}`);
+      }
+
+      function readFiles(fileList) {
+        Array.from(fileList || []).forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => handleLoadedJson(String(reader.result || ""), file.name);
+          reader.readAsText(file, "utf-8");
+        });
+      }
+
+      els.queueFileInput.addEventListener("change", (e) => readFiles(e.target.files));
+      els.overridesFileInput.addEventListener("change", (e) => readFiles(e.target.files));
+
+      ["dragenter", "dragover"].forEach((ev) => {
+        els.dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          els.dropzone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        els.dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          els.dropzone.classList.remove("dragover");
+        });
+      });
+      els.dropzone.addEventListener("drop", (e) => readFiles(e.dataTransfer && e.dataTransfer.files));
+
+      els.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value || "";
+        render();
+      });
+
+      document.addEventListener("click", (e) => {
+        const fBtn = e.target.closest("[data-filter]");
+        if (fBtn) {
+          state.filter = fBtn.getAttribute("data-filter") || "all";
+          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === fBtn));
+          render();
+          return;
+        }
+        const lBtn = e.target.closest("[data-layout]");
+        if (lBtn) {
+          state.layout = lBtn.getAttribute("data-layout") || "grouped";
+          document.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("active", b === lBtn));
+          render();
+          return;
+        }
+        const decBtn = e.target.closest("[data-decide]");
+        if (decBtn) {
+          const bvid = decBtn.getAttribute("data-bvid");
+          const want = decBtn.getAttribute("data-decide");
+          const cur = getDecision(bvid);
+          setDecision(bvid, cur === want ? "none" : want);
+          render();
+          return;
+        }
+        const trustBtn = e.target.closest("[data-trust-uid]");
+        if (trustBtn) {
+          toggleTrustedUid(trustBtn.getAttribute("data-trust-uid"), trustBtn.getAttribute("data-trust-name"));
+          return;
+        }
+        const grpApprove = e.target.closest("[data-group-approve]");
+        if (grpApprove && state.queue) {
+          const uid = grpApprove.getAttribute("data-group-uid") || grpApprove.getAttribute("data-group-approve");
+          const grp = (state.queue.groups || []).find((g) => String(g.uid) === String(uid));
+          if (grp) {
+            (grp.items || []).forEach((it) => setDecision(it.bvid, "approved"));
+            showToast(`已将 ${grp.uploader} 本组 ${grp.items.length} 条标为保留`);
+            render();
+          }
+          return;
+        }
+        const grpReset = e.target.closest("[data-group-reset]");
+        if (grpReset && state.queue) {
+          const uid = grpReset.getAttribute("data-group-reset");
+          const grp = (state.queue.groups || []).find((g) => String(g.uid) === String(uid));
+          if (grp) {
+            (grp.items || []).forEach((it) => setDecision(it.bvid, "none"));
+            showToast(`已清空 ${grp.uploader} 本组标记`);
+            render();
+          }
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        const noteInput = e.target.closest("[data-note-bvid]");
+        if (!noteInput) return;
+        const bvid = noteInput.getAttribute("data-note-bvid");
+        const val = (noteInput.value || "").trim();
+        if (val) state.overrides.notes[bvid] = val;
+        else delete state.overrides.notes[bvid];
+      });
+
+      els.exportJsonBtn.addEventListener("click", () => {
+        const blob = new Blob([buildExportJson()], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ktv_overrides.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已导出 ktv_overrides.json，请覆盖 data/ktv_overrides.json 后运行 scripts/ktv_audit.py");
+      });
+
+      els.copyJsonBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildExportJson());
+          showToast("已复制 overrides JSON 到剪贴板");
+        } catch (_err) {
+          showToast("复制失败，请使用导出按钮下载文件");
+        }
+      });
+
+      // 若通过本地 HTTP 服务打开，尝试自动预加载队列与现有覆写表（file:// 下静默忽略）
+      async function tryAutoLoad() {
+        if (location.protocol === "file:") return;
+        try {
+          const ovResp = await fetch("../data/ktv_overrides.json", { cache: "no-store" });
+          if (ovResp.ok) handleLoadedJson(await ovResp.text(), "data/ktv_overrides.json");
+        } catch (_e) {}
+        try {
+          const qResp = await fetch("../scripts/ktv_review_queue.json", { cache: "no-store" });
+          if (qResp.ok) handleLoadedJson(await qResp.text(), "scripts/ktv_review_queue.json");
+        } catch (_e) {}
+      }
+
+      render();
+      tryAutoLoad();
+    })();
+  </script>
+</body>
+</html>

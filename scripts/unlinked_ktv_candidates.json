@@ -1,0 +1,988 @@
+{
+  "generatedAt": "2026-12-20T17:57:43Z",
+  "note": "仅供人工一键确认后写入 data/ktv_overrides.json 的 bvid_to_video_id，绝不自动强绑",
+  "romajiEngine": "local_kana_romaji",
+  "summary": {
+    "totalUnmatched": 26,
+    "withCandidates": 10,
+    "highConfidence": 1,
+    "mediumConfidence": 2
+  },
+  "items": [
+    {
+      "bvid": "BV1SQ5c64EFh",
+      "ktvTitle": "【カラオケ/中字】シオン - 紫咲シオン",
+      "ktvUrl": "https://www.bilibili.com/video/BV1SQ5c64EFh/",
+      "views": 203,
+      "publishDate": "2026-06-02",
+      "memberIds": [
+        "shion"
+      ],
+      "singerIds": [
+        "Murasaki Shion"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "シオン",
+      "ktvRomaji": "shion",
+      "candidates": [
+        {
+          "video_id": "QcBj02A8ln4",
+          "title_ja": "【original】シオン【ホロライブ/紫咲シオン】",
+          "title_en": "【original】シオン【ホロライブ/紫咲シオン】",
+          "aliases": [],
+          "memberIds": [
+            "shion"
+          ],
+          "members": [
+            "Murasaki Shion"
+          ],
+          "views": 2206149,
+          "youtubeUrl": "https://youtu.be/QcBj02A8ln4",
+          "score": 0.99,
+          "confidence": "high",
+          "memberMatch": "exact",
+          "matchReason": "romaji_exact (shion)",
+          "matchedToken": "シオン",
+          "overrideSnippet": {
+            "BV1SQ5c64EFh": "QcBj02A8ln4"
+          }
+        },
+        {
+          "video_id": "OXAkx5_A9rE",
+          "title_ja": "KING／Covered by紫咲シオン【歌ってみた】",
+          "title_en": "KING／Covered by紫咲シオン【歌ってみた】",
+          "aliases": [],
+          "memberIds": [
+            "shion"
+          ],
+          "members": [
+            "Murasaki Shion"
+          ],
+          "views": 8493024,
+          "youtubeUrl": "https://youtu.be/OXAkx5_A9rE",
+          "score": 0.54,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (sion vs king)",
+          "matchedToken": "king",
+          "overrideSnippet": {
+            "BV1SQ5c64EFh": "OXAkx5_A9rE"
+          }
+        },
+        {
+          "video_id": "7TCcgdMfPco",
+          "title_ja": "フォニイ／Covered by紫咲シオン【歌ってみた】",
+          "title_en": "フォニイ／Covered by紫咲シオン【歌ってみた】",
+          "aliases": [],
+          "memberIds": [
+            "shion"
+          ],
+          "members": [
+            "Murasaki Shion"
+          ],
+          "views": 1780415,
+          "youtubeUrl": "https://youtu.be/7TCcgdMfPco",
+          "score": 0.54,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (sion vs foni)",
+          "matchedToken": "フォニイ",
+          "overrideSnippet": {
+            "BV1SQ5c64EFh": "7TCcgdMfPco"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1NhkDzVESN",
+      "ktvTitle": "【卡拉ok/自用】hololive IDOL PROJECT - Ridin' on Dreams",
+      "ktvUrl": "https://www.bilibili.com/video/BV1NhkDzVESN/",
+      "views": 29,
+      "publishDate": "2026-12-10",
+      "memberIds": [],
+      "singerIds": [],
+      "groupIds": [
+        "hololive IDOL PROJECT"
+      ],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "ridinondreams",
+      "ktvRomaji": "ridinondreams",
+      "candidates": [
+        {
+          "video_id": "UA5JjEePTwU",
+          "title_ja": "【MV】ブライダルドリーム／兎田ぺこら・宝鐘マリン（hololive × HoneyWorks）【#ホロハニ Original】",
+          "title_en": "【MV】ブライダルドリーム／兎田ぺこら・宝鐘マリン（hololive × HoneyWorks）【#ホロハニ Original】",
+          "aliases": [
+            "Bridal Dream (ブライダルドリーム)"
+          ],
+          "memberIds": [
+            "marine",
+            "pekora"
+          ],
+          "members": [
+            "Usada Pekora",
+            "Houshou Marine"
+          ],
+          "views": 5308466,
+          "youtubeUrl": "https://youtu.be/UA5JjEePTwU",
+          "score": 0.617,
+          "confidence": "medium",
+          "memberMatch": "group",
+          "matchReason": "fuzzy_romaji_sim (ridinondreams vs bridardream)",
+          "matchedToken": "bridaldream",
+          "overrideSnippet": {
+            "BV1NhkDzVESN": "UA5JjEePTwU"
+          }
+        },
+        {
+          "video_id": "K18AokpGnBs",
+          "title_ja": "【ホロドリ】『Holiday Dream』さくらみこ／姫森ルーナ／Ninomae Ina'nis／Shiori Novella (Official Music Video)",
+          "title_en": "【holodori】\"Holiday Dream\" (Official Music Video)",
+          "aliases": [
+            "Holiday Dream"
+          ],
+          "memberIds": [
+            "shiori"
+          ],
+          "members": [
+            "Shiori Novella"
+          ],
+          "views": 103488,
+          "youtubeUrl": "https://youtu.be/K18AokpGnBs",
+          "score": 0.59,
+          "confidence": "low",
+          "memberMatch": "group",
+          "matchReason": "fuzzy_romaji_sim (ridinondreams vs horidaydream)",
+          "matchedToken": "holidaydream",
+          "overrideSnippet": {
+            "BV1NhkDzVESN": "K18AokpGnBs"
+          }
+        },
+        {
+          "video_id": "lLwe7ZQESUo",
+          "title_ja": "LIVING DEAD",
+          "title_en": "LIVING DEAD",
+          "aliases": [],
+          "memberIds": [
+            "irys"
+          ],
+          "members": [
+            "IRyS"
+          ],
+          "views": 138281,
+          "youtubeUrl": "https://youtu.be/lLwe7ZQESUo",
+          "score": 0.559,
+          "confidence": "low",
+          "memberMatch": "group",
+          "matchReason": "fuzzy_romaji_sim (ridinondreams vs rivingdead)",
+          "matchedToken": "livingdead",
+          "overrideSnippet": {
+            "BV1NhkDzVESN": "lLwe7ZQESUo"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1YNwizkEW7",
+      "ktvTitle": "【纯k自用】magnet covered by 湊あくあ×犬山たまき",
+      "ktvUrl": "https://www.bilibili.com/video/BV1YNwizkEW7/",
+      "views": 1144,
+      "publishDate": "2026-03-18",
+      "memberIds": [
+        "aqua"
+      ],
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_cover_or_alias",
+      "ktvCore": "magnet",
+      "ktvRomaji": "magnet",
+      "candidates": [
+        {
+          "video_id": "0BBZs5rZktc",
+          "title_ja": "『e-ma e-ma』歌って踊ってみた【ホロライブ / 湊あくあ】",
+          "title_en": "『e-ma e-ma』歌って踊ってみた【ホロライブ / 湊あくあ】",
+          "aliases": [],
+          "memberIds": [
+            "aqua"
+          ],
+          "members": [
+            "Minato Aqua"
+          ],
+          "views": 897353,
+          "youtubeUrl": "https://youtu.be/0BBZs5rZktc",
+          "score": 0.611,
+          "confidence": "medium",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (magnet vs emaemate)",
+          "matchedToken": "emaema歌って",
+          "overrideSnippet": {
+            "BV1YNwizkEW7": "0BBZs5rZktc"
+          }
+        },
+        {
+          "video_id": "I097di5uoBo",
+          "title_ja": "Blue Journey - 僕は独りだ (Official Video) [hololive]",
+          "title_en": "Blue Journey - 僕は独りだ (Official Video) [hololive]",
+          "aliases": [
+            "I Am Alone"
+          ],
+          "memberIds": [
+            "aqua"
+          ],
+          "members": [
+            "Minato Aqua"
+          ],
+          "views": 594671,
+          "youtubeUrl": "https://youtu.be/I097di5uoBo",
+          "score": 0.611,
+          "confidence": "medium",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (magnet vs iamarone)",
+          "matchedToken": "iamalone",
+          "overrideSnippet": {
+            "BV1YNwizkEW7": "I097di5uoBo"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV17GkCzGEne",
+      "ktvTitle": "【KTV字幕/纯k自用】『カイセイノウタ』風真いろは",
+      "ktvUrl": "https://www.bilibili.com/video/BV17GkCzGEne/",
+      "views": 397,
+      "publishDate": "2026-12-03",
+      "memberIds": [
+        "iroha"
+      ],
+      "singerIds": [
+        "Kazama Iroha"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "カイセイノウタ",
+      "ktvRomaji": "kaiseinouta",
+      "candidates": [
+        {
+          "video_id": "er-8qqxSpiE",
+          "title_ja": "風を仰ぎし麗容な / 風真いろは(official)",
+          "title_en": "風を仰ぎし麗容な / 風真いろは(official)",
+          "aliases": [
+            "Kazewo Aogishi Reiyona (風を仰ぎし麗容な)"
+          ],
+          "memberIds": [
+            "iroha"
+          ],
+          "members": [
+            "Kazama Iroha"
+          ],
+          "views": 2117387,
+          "youtubeUrl": "https://youtu.be/er-8qqxSpiE",
+          "score": 0.578,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (kaisenota vs kazeoaogisireyona)",
+          "matchedToken": "kazewoaogishireiyona",
+          "overrideSnippet": {
+            "BV17GkCzGEne": "er-8qqxSpiE"
+          }
+        },
+        {
+          "video_id": "RDobidAdBCA",
+          "title_ja": "風向きエントロピー/ 風真いろは(official)",
+          "title_en": "Kazama Iroha - Entropy of wind direction (Official)",
+          "aliases": [],
+          "memberIds": [
+            "iroha"
+          ],
+          "members": [
+            "Kazama Iroha"
+          ],
+          "views": 439493,
+          "youtubeUrl": "https://youtu.be/RDobidAdBCA",
+          "score": 0.566,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (kaisenota vs kientoropi)",
+          "matchedToken": "風向きエントロピー",
+          "overrideSnippet": {
+            "BV17GkCzGEne": "RDobidAdBCA"
+          }
+        },
+        {
+          "video_id": "lnlyZlIRO1U",
+          "title_ja": "きゅうくらりん - いよわ/ 風真いろは(cover)",
+          "title_en": "きゅうくらりん - いよわ/ 風真いろは(cover)",
+          "aliases": [],
+          "memberIds": [
+            "iroha"
+          ],
+          "members": [
+            "Kazama Iroha"
+          ],
+          "views": 1801837,
+          "youtubeUrl": "https://youtu.be/lnlyZlIRO1U",
+          "score": 0.54,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (kaisenota vs kyukurariniyowa)",
+          "matchedToken": "きゅうくらりんいよわ",
+          "overrideSnippet": {
+            "BV17GkCzGEne": "lnlyZlIRO1U"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV15JJH6BETJ",
+      "ktvTitle": "【カラオケ/Live/中字】サザンクロス - さくらみこ/癒月ちょこ/大空スバル/常闇トワ/沙花叉クロヱ",
+      "ktvUrl": "https://www.bilibili.com/video/BV15JJH6BETJ/",
+      "views": 211,
+      "publishDate": "2026-06-13",
+      "memberIds": [
+        "chloe",
+        "choco",
+        "miko",
+        "subaru",
+        "towa"
+      ],
+      "singerIds": [
+        "Sakura Miko",
+        "Oozora Subaru",
+        "Yuzuki Choco",
+        "Tokoyami Towa",
+        "Sakamata Chloe"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "サザンクロス",
+      "ktvRomaji": "sazankurosu",
+      "candidates": [
+        {
+          "video_id": "7AQi222UFrA",
+          "title_ja": "ダイアモンド クレバス / 常闇トワ×AZKi(cover)",
+          "title_en": "ダイアモンド クレバス / 常闇トワ×AZKi(cover)",
+          "aliases": [
+            "ダイアモンド クレバス (Diamond Crevasse)"
+          ],
+          "memberIds": [
+            "azki",
+            "towa"
+          ],
+          "members": [
+            "AZKi",
+            "Tokoyami Towa"
+          ],
+          "views": 4032887,
+          "youtubeUrl": "https://youtu.be/7AQi222UFrA",
+          "score": 0.571,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (sazankurosu vs daiamondokurebasu)",
+          "matchedToken": "ダイアモンドクレバス",
+          "overrideSnippet": {
+            "BV15JJH6BETJ": "7AQi222UFrA"
+          }
+        },
+        {
+          "video_id": "mFLu8TKDsrk",
+          "title_ja": "【それが私たちのサガだから】徒花ネクロマンシー／Live Cover Clip Ver.【ポルカプロデュース】",
+          "title_en": "【それが私たちのサガだから】徒花ネクロマンシー／Live Cover Clip Ver.【ポルカプロデュース】",
+          "aliases": [
+            "徒花ネクロマンシー (Adabana Necromancy) COVER LIVE Ver."
+          ],
+          "memberIds": [
+            "aqua",
+            "flare",
+            "miko",
+            "polka",
+            "towa",
+            "watame"
+          ],
+          "members": [
+            "Sakura Miko",
+            "Omaru Polka",
+            "Shiranui Flare",
+            "Tsunomaki Watame",
+            "Tokoyami Towa",
+            "Minato Aqua"
+          ],
+          "views": 1055815,
+          "youtubeUrl": "https://youtu.be/mFLu8TKDsrk",
+          "score": 0.545,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (sazankurosu vs nekuromansi)",
+          "matchedToken": "徒花ネクロマンシー",
+          "overrideSnippet": {
+            "BV15JJH6BETJ": "mFLu8TKDsrk"
+          }
+        },
+        {
+          "video_id": "8bkICbOt1ck",
+          "title_ja": "アンノウン・マザーグース / Hoshimatic Project(Cover)",
+          "title_en": "アンノウン・マザーグース / Hoshimatic Project(Cover)",
+          "aliases": [
+            "アンノウン・マザーグース",
+            "アンノウン・マザーグース (Unknown Mother-Goose)"
+          ],
+          "memberIds": [
+            "aki",
+            "chloe",
+            "iroha",
+            "koyori",
+            "matsuri",
+            "nene",
+            "sora",
+            "subaru",
+            "suisei",
+            "towa"
+          ],
+          "members": [
+            "Tokino Sora",
+            "Hoshimachi Suisei",
+            "Natsuiro Matsuri",
+            "Aki Rosenthal",
+            "Oozora Subaru",
+            "Tokoyami Towa",
+            "Momosuzu Nene",
+            "Hakui Koyori",
+            "Kazama Iroha",
+            "Sakamata Chloe"
+          ],
+          "views": 34671506,
+          "youtubeUrl": "https://youtu.be/8bkICbOt1ck",
+          "score": 0.522,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (sazankurosu vs anonmazagusu)",
+          "matchedToken": "アンノウンマザーグース",
+          "overrideSnippet": {
+            "BV15JJH6BETJ": "8bkICbOt1ck"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1hajj6VEZN",
+      "ktvTitle": "【ニコカラ/自用】REDALiCE feat. 兎田ぺこら - ぺこらっぷ とろぴかるはうすリミックス",
+      "ktvUrl": "https://www.bilibili.com/video/BV1hajj6VEZN/",
+      "views": 170,
+      "publishDate": "2026-06-17",
+      "memberIds": [
+        "pekora"
+      ],
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "redaliceぺこらっぷとろぴかるはうすリミックス",
+      "ktvRomaji": "redalicepekorapputoropikaruhausurimikkusu",
+      "candidates": [
+        {
+          "video_id": "yFPiR090asA",
+          "title_ja": "ヒカキン×兎田ぺこら ぺこらっぷスペシャルVer【ホロライブ/兎田ぺこら/ヒカキン】",
+          "title_en": "ヒカキン×兎田ぺこら ぺこらっぷスペシャルVer【ホロライブ/兎田ぺこら/ヒカキン】",
+          "aliases": [],
+          "memberIds": [
+            "pekora"
+          ],
+          "members": [
+            "Usada Pekora"
+          ],
+          "views": 1693177,
+          "youtubeUrl": "https://youtu.be/yFPiR090asA",
+          "score": 0.526,
+          "confidence": "low",
+          "memberMatch": "exact",
+          "matchReason": "fuzzy_romaji_sim (redaricepekoraputoropikaruhausurimikusu vs hikakinpekorapusupesharuhikakin)",
+          "matchedToken": "ヒカキンぺこらっぷスペシャルヒカキン",
+          "overrideSnippet": {
+            "BV1hajj6VEZN": "yFPiR090asA"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1MbJ96QEZR",
+      "ktvTitle": "【KTV字幕/纯k自用】（整活向）Japanese Goblin 白上フブキFull.ver",
+      "ktvUrl": "https://www.bilibili.com/video/BV1MbJ96QEZR/",
+      "views": 933,
+      "publishDate": "2026-10-16",
+      "memberIds": [
+        "fubuki"
+      ],
+      "singerIds": [
+        "Shirakami Fubuki"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "japanesegoblin",
+      "ktvRomaji": "japanesegoblin",
+      "candidates": [
+        {
+          "video_id": "OpveB76DTZk",
+          "title_ja": "【MV】Happiness World【宝鐘マリン/白上フブキ】",
+          "title_en": "【MV】Happiness World【宝鐘マリン/白上フブキ】",
+          "aliases": [],
+          "memberIds": [
+            "fubuki",
+            "marine"
+          ],
+          "members": [
+            "Shirakami Fubuki",
+            "Houshou Marine"
+          ],
+          "views": 1414396,
+          "youtubeUrl": "https://youtu.be/OpveB76DTZk",
+          "score": 0.523,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (japanesegobrin vs hapinesord)",
+          "matchedToken": "happinessworld",
+          "overrideSnippet": {
+            "BV1MbJ96QEZR": "OpveB76DTZk"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV19JJH6qEB4",
+      "ktvTitle": "【カラオケ/Live/中字】光の軌跡 - アキ・ローゼンタール/大空スバル/大神ミオ",
+      "ktvUrl": "https://www.bilibili.com/video/BV19JJH6qEB4/",
+      "views": 397,
+      "publishDate": "2026-06-13",
+      "memberIds": [
+        "aki",
+        "mio",
+        "subaru"
+      ],
+      "singerIds": [
+        "Ookami Mio",
+        "Aki Rosenthal",
+        "Oozora Subaru"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "光の軌跡",
+      "ktvRomaji": "光no軌跡",
+      "candidates": [
+        {
+          "video_id": "tCV4RsWxYMU",
+          "title_ja": "光の礫  /  大神ミオ. official MV",
+          "title_en": "Pebbles of Light / Ookami Mio. official MV",
+          "aliases": [
+            "光の礫"
+          ],
+          "memberIds": [
+            "mio"
+          ],
+          "members": [
+            "Ookami Mio"
+          ],
+          "views": 639490,
+          "youtubeUrl": "https://youtu.be/tCV4RsWxYMU",
+          "score": 0.511,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "kana_cjk_sim (光の軌跡 vs 光の礫)",
+          "matchedToken": "光の礫",
+          "overrideSnippet": {
+            "BV19JJH6qEB4": "tCV4RsWxYMU"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1KhVZ6LEZe",
+      "ktvTitle": "【カラオケ/Live/中字】ひらひら ひらら - 百鬼あやめ/AZKi",
+      "ktvUrl": "https://www.bilibili.com/video/BV1KhVZ6LEZe/",
+      "views": 2581,
+      "publishDate": "2026-06-01",
+      "memberIds": [
+        "ayame",
+        "azki"
+      ],
+      "singerIds": [
+        "AZKi",
+        "Nakiri Ayame"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "ひらひらひらら",
+      "ktvRomaji": "hirahirahirara",
+      "candidates": [
+        {
+          "video_id": "QSyI9C5hXJo",
+          "title_ja": "【SorAZ】光るなら / AZKi ときのそら【歌ってみた】",
+          "title_en": "【SorAZ】光るなら / AZKi ときのそら【歌ってみた】",
+          "aliases": [
+            "(光るなら) Hikaru Nara"
+          ],
+          "memberIds": [
+            "azki",
+            "sora"
+          ],
+          "members": [
+            "Tokino Sora",
+            "AZKi"
+          ],
+          "views": 2267812,
+          "youtubeUrl": "https://youtu.be/QSyI9C5hXJo",
+          "score": 0.5,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (hirahirahirara vs hikarunara)",
+          "matchedToken": "hikarunara",
+          "overrideSnippet": {
+            "BV1KhVZ6LEZe": "QSyI9C5hXJo"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV11uE96rEFP",
+      "ktvTitle": "【カラオケ/Live/中字】ラブソングはいらない - 白上フブキ/兎田ぺこら/雪花ラミィ",
+      "ktvUrl": "https://www.bilibili.com/video/BV11uE96rEFP/",
+      "views": 621,
+      "publishDate": "2026-06-10",
+      "memberIds": [
+        "fubuki",
+        "lamy",
+        "pekora"
+      ],
+      "singerIds": [
+        "Shirakami Fubuki",
+        "Usada Pekora",
+        "Yukihana Lamy"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "ラブソングはいらない",
+      "ktvRomaji": "rabusonguhairanai",
+      "candidates": [
+        {
+          "video_id": "UA5JjEePTwU",
+          "title_ja": "【MV】ブライダルドリーム／兎田ぺこら・宝鐘マリン（hololive × HoneyWorks）【#ホロハニ Original】",
+          "title_en": "【MV】ブライダルドリーム／兎田ぺこら・宝鐘マリン（hololive × HoneyWorks）【#ホロハニ Original】",
+          "aliases": [
+            "Bridal Dream (ブライダルドリーム)"
+          ],
+          "memberIds": [
+            "marine",
+            "pekora"
+          ],
+          "members": [
+            "Usada Pekora",
+            "Houshou Marine"
+          ],
+          "views": 5308466,
+          "youtubeUrl": "https://youtu.be/UA5JjEePTwU",
+          "score": 0.5,
+          "confidence": "low",
+          "memberMatch": "partial",
+          "matchReason": "fuzzy_romaji_sim (rabusonguhairanai vs buraidarudorimuhorohani)",
+          "matchedToken": "ブライダルドリームホロハニ",
+          "overrideSnippet": {
+            "BV11uE96rEFP": "UA5JjEePTwU"
+          }
+        }
+      ]
+    },
+    {
+      "bvid": "BV1bEH8zMEas",
+      "ktvTitle": "【ニコカラ/自用】白上フブキ - We Are Japanese Goblin x Industry Baby",
+      "ktvUrl": "https://www.bilibili.com/video/BV1bEH8zMEas/",
+      "views": 1141,
+      "publishDate": "2025-09-11",
+      "memberIds": [
+        "fubuki"
+      ],
+      "singerIds": [
+        "Shirakami Fubuki"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "wearejapanesegoblinxindustrybaby",
+      "ktvRomaji": "wearejapanesegoblinxindustrybaby",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1HDV86oEAg",
+      "ktvTitle": "【カラオケ/中字】【Sololive】ララララビット！！ - 兎田ぺこら",
+      "ktvUrl": "https://www.bilibili.com/video/BV1HDV86oEAg/",
+      "views": 997,
+      "publishDate": "2026-05-29",
+      "memberIds": [
+        "pekora"
+      ],
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "ララララビット",
+      "ktvRomaji": "rarararabitto",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1oAGi6FE4w",
+      "ktvTitle": "【カラオケ/中字】【Sololive】兎座ストーリー - 兎田ぺこら",
+      "ktvUrl": "https://www.bilibili.com/video/BV1oAGi6FE4w/",
+      "views": 878,
+      "publishDate": "2026-05-23",
+      "memberIds": [
+        "pekora"
+      ],
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "兎座ストーリー",
+      "ktvRomaji": "兎座sutoorii",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1HDV86oEzx",
+      "ktvTitle": "【カラオケ/中字】【Sololive】キミと見たい景色 - 兎田ぺこら",
+      "ktvUrl": "https://www.bilibili.com/video/BV1HDV86oEzx/",
+      "views": 825,
+      "publishDate": "2026-05-29",
+      "memberIds": [
+        "pekora"
+      ],
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "キミと見たい景色",
+      "ktvRomaji": "kimito見tai景色",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1zoA3z9E3i",
+      "ktvTitle": "【纯k自用】愛をこめて花束を covered by 湊あくあ",
+      "ktvUrl": "https://www.bilibili.com/video/BV1zoA3z9E3i/",
+      "views": 768,
+      "publishDate": "2026-03-22",
+      "memberIds": [
+        "aqua"
+      ],
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_cover_or_alias",
+      "ktvCore": "愛をこめて花束を",
+      "ktvRomaji": "愛wokomete花束wo",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1ssgc63EoN",
+      "ktvTitle": "【カラオケ/中字/Hi-Res】キミノスキピ - 白上フブキ",
+      "ktvUrl": "https://www.bilibili.com/video/BV1ssgc63EoN/",
+      "views": 736,
+      "publishDate": "2026-08-14",
+      "memberIds": [
+        "fubuki"
+      ],
+      "singerIds": [
+        "Shirakami Fubuki"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "キミノスキピ",
+      "ktvRomaji": "kiminosukipi",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1HV6ZBcENf",
+      "ktvTitle": "【纯k自用】ひゅるりらぱっぱ covered by Ninomae Ina’nis",
+      "ktvUrl": "https://www.bilibili.com/video/BV1HV6ZBcENf/",
+      "views": 611,
+      "publishDate": "2026-01-11",
+      "memberIds": [
+        "ina"
+      ],
+      "singerIds": [
+        "Ninomae Ina'nis"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_cover_or_alias",
+      "ktvCore": "ひゅるりらぱっぱ",
+      "ktvRomaji": "hyururirapappa",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1rmjA6RE2E",
+      "ktvTitle": "【カラオケ/中字/Hi-Res】白明 - AZKi",
+      "ktvUrl": "https://www.bilibili.com/video/BV1rmjA6RE2E/",
+      "views": 593,
+      "publishDate": "2026-06-18",
+      "memberIds": [
+        "azki"
+      ],
+      "singerIds": [
+        "AZKi"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "白明",
+      "ktvRomaji": "白明",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1sddSBWEWq",
+      "ktvTitle": "【纯k自用】M@GICAL☆CURE! LOVE♥  SHOT!  - Anya Melfissa×Hatsune Miku",
+      "ktvUrl": "https://www.bilibili.com/video/BV1sddSBWEWq/",
+      "views": 562,
+      "publishDate": "2026-04-21",
+      "memberIds": [
+        "anya"
+      ],
+      "singerIds": [
+        "Anya Melfissa"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "m@gicalcureloveshothatsunemiku",
+      "ktvRomaji": "m@gicalcureloveshothatsunemiku",
+      "candidates": []
+    },
+    {
+      "bvid": "BV17kCFzdEhf",
+      "ktvTitle": "【卡拉ok/自用】百鬼あやめ - かわ世",
+      "ktvUrl": "https://www.bilibili.com/video/BV17kCFzdEhf/",
+      "views": 405,
+      "publishDate": "2026-12-10",
+      "memberIds": [
+        "ayame"
+      ],
+      "singerIds": [
+        "Nakiri Ayame"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "かわ世",
+      "ktvRomaji": "kawa世",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1bSCtzRE2s",
+      "ktvTitle": "【KTV字幕/纯k自用】女々しくて  宝鐘マリン2021生诞live ver",
+      "ktvUrl": "https://www.bilibili.com/video/BV1bSCtzRE2s/",
+      "views": 288,
+      "publishDate": "2026-12-11",
+      "memberIds": [
+        "marine"
+      ],
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": [],
+      "reason": "live_or_stream",
+      "ktvCore": "女々しくて2021",
+      "ktvRomaji": "女々shikute2021",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1svygzNEQk",
+      "ktvTitle": "【カラオケ/中字】メルト - 湊あくあ/神楽めあ",
+      "ktvUrl": "https://www.bilibili.com/video/BV1svygzNEQk/",
+      "views": 223,
+      "publishDate": "2026-11-22",
+      "memberIds": [
+        "aqua"
+      ],
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "メルト神楽めあ",
+      "ktvRomaji": "meruto神楽mea",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1Bjnr6NEEi",
+      "ktvTitle": "Baku..Baku..BAKU 四分钟循环自用",
+      "ktvUrl": "https://www.bilibili.com/video/BV1Bjnr6NEEi/",
+      "views": 203,
+      "publishDate": "2026-10-21",
+      "memberIds": [
+        "chloe"
+      ],
+      "singerIds": [
+        "Sakamata Chloe"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "bakubakubaku四分钟循环",
+      "ktvRomaji": "bakubakubaku四分钟循环",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1ukytzWEAE",
+      "ktvTitle": "【纯k自用】CORE／／UNBREAKABLE - Koseki Bijou",
+      "ktvUrl": "https://www.bilibili.com/video/BV1ukytzWEAE/",
+      "views": 183,
+      "publishDate": "2026-11-21",
+      "memberIds": [
+        "bijou"
+      ],
+      "singerIds": [
+        "Koseki Bijou"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "coreunbreakable",
+      "ktvRomaji": "coreunbreakable",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1X5EC64EVj",
+      "ktvTitle": "【カラオケ/Live/中字】夏を許せない - 大神ミオ/猫又おかゆ/鷹嶺ルイ",
+      "ktvUrl": "https://www.bilibili.com/video/BV1X5EC64EVj/",
+      "views": 147,
+      "publishDate": "2026-06-12",
+      "memberIds": [
+        "lui",
+        "mio",
+        "okayu"
+      ],
+      "singerIds": [
+        "Nekomata Okayu",
+        "Ookami Mio",
+        "Takane Lui"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "夏を許せない",
+      "ktvRomaji": "夏wo許senai",
+      "candidates": []
+    },
+    {
+      "bvid": "BV1qt486SEBc",
+      "ktvTitle": "【卡拉ok/自用】兎田ぺこら - 最強女神†ウーサペコラ",
+      "ktvUrl": "https://www.bilibili.com/video/BV1qt486SEBc/",
+      "views": 91,
+      "publishDate": "2026-11-10",
+      "memberIds": [
+        "pekora"
+      ],
+      "singerIds": [
+        "Usada Pekora"
+      ],
+      "groupIds": [],
+      "reason": "likely_missing_song_or_alias",
+      "ktvCore": "最強女神†ウーサペコラ",
+      "ktvRomaji": "最強女神†uusapekora",
+      "candidates": []
+    }
+  ]
+}

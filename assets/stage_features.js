@@ -196,12 +196,12 @@
       return;
     }
 
-    const top3 = rows
+    const top3Pairs = rows
       .slice(0, 3)
-      .map((r) => songsById.get(extractVideoId(r)))
-      .filter(Boolean);
+      .map((r) => ({ row: r, song: songsById.get(extractVideoId(r)) }))
+      .filter((x) => Boolean(x.song));
 
-    if (top3.length < 3) {
+    if (top3Pairs.length < 3) {
       if (spotEl) spotEl.remove();
       songList.classList.remove("vb-has-spotlight");
       return;
@@ -216,7 +216,8 @@
 
     songList.classList.add("vb-has-spotlight");
 
-    const buildCard = (song, rank, isPrimary) => {
+    const buildCard = (pair, rank, isPrimary) => {
+      const song = pair.song;
       const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(song.id)}`;
       const thumbUrl = isPrimary
         ? `https://i.ytimg.com/vi/${encodeURIComponent(song.id)}/hqdefault.jpg`
@@ -228,6 +229,10 @@
         song.type === "original"
           ? `<span class="badge badge-original">原创</span>`
           : `<span class="badge badge-cover">翻唱</span>`;
+      const verBadgeEl = pair.row ? pair.row.querySelector(".badge-ver-topic, .badge-ver-live, .badge-ver-short") : null;
+      const verBadge = verBadgeEl ? verBadgeEl.outerHTML : "";
+      const verGroupEl = pair.row ? pair.row.querySelector("[data-ver-pop]") : null;
+      const verGroupBtn = verGroupEl ? verGroupEl.outerHTML : "";
       const ktvBadge = renderSpotlightKtvBadge(song);
       const zhHtml = shouldShowZh(song) ? `<div class="vb-spot-zh">${escapeHtml(song._zhTitle)}</div>` : "";
       const singers = renderSingerChips(song, 2);
@@ -264,6 +269,8 @@
               </div>
               <div class="meta-tags">
                 ${typeBadge}
+                ${verBadge}
+                ${verGroupBtn}
                 ${ktvBadge}
                 ${singers}
               </div>
@@ -289,6 +296,8 @@
             ${zhHtml}
             <div class="meta-tags">
               ${typeBadge}
+              ${verBadge}
+              ${verGroupBtn}
               ${ktvBadge}
               ${singers}
             </div>
@@ -298,10 +307,10 @@
     };
 
     spotEl.innerHTML = `
-      ${buildCard(top3[0], 1, true)}
+      ${buildCard(top3Pairs[0], 1, true)}
       <div class="vb-spot-stack">
-        ${buildCard(top3[1], 2, false)}
-        ${buildCard(top3[2], 3, false)}
+        ${buildCard(top3Pairs[1], 2, false)}
+        ${buildCard(top3Pairs[2], 3, false)}
       </div>
     `;
   }
@@ -358,10 +367,20 @@
       if (match) visible++;
     });
     const hint = document.getElementById("memberCollabCountHint");
-    if (hint && activePartnerId) {
-      const pm = membersById.get(activePartnerId);
-      const pName = pm ? pm.zhName || pm.name : activePartnerId;
-      hint.textContent = `与 ${pName} 合作 ${visible} 首`;
+    if (hint) {
+      if (!activePartnerId) {
+        if (hint.dataset.origHint) {
+          hint.textContent = hint.dataset.origHint;
+          delete hint.dataset.origHint;
+        }
+      } else {
+        if (!hint.dataset.origHint && !hint.textContent.startsWith("与 ")) {
+          hint.dataset.origHint = hint.textContent;
+        }
+        const pm = membersById.get(activePartnerId);
+        const pName = pm ? pm.zhName || pm.name : activePartnerId;
+        hint.textContent = `与 ${pName} 合作 ${visible} 首`;
+      }
     }
   }
 

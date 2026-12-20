@@ -282,6 +282,9 @@ OFFICIAL_GROUP_CHANNELS = {
     "hololive DEV_IS FLOW GLOW",
     "hololive IDOL PROJECT",
     "Blue Journey",
+    "Midnight Grand Orchestra",
+    "THE FIRST TAKE",
+    "hololive Records",
 }
 
 # 6 大 Hololive 官方总频道（用于直扫所有团体合唱/企划原创与翻唱）
@@ -292,7 +295,60 @@ OFFICIAL_GROUP_HANDLES: list[tuple[str, str]] = [
     ("@hololiveDEV_IS", ""),
     ("@hololiveDEV_IS_ReGLOSS", ""),
     ("@hololiveDEV_IS_FLOWGLOW", ""),
+    ("@BlueJourney_hololive", ""),
+    ("@MidnightGrandOrchestra", ""),
 ]
+
+# 已人工确认的非 hololive 误入视频 ID（防止外部频道检索或历史缓存再次拉入）
+CONFIRMED_NON_HOLO_VIDEO_IDS: set[str] = {
+    "EaA6NlH80wg",  # YOASOBI - Yasashii Suisei / THE FIRST TAKE（仅因歌名含 Suisei 子串误入）
+}
+
+# 外部频道严格准入时的无歧义独立艺名白名单（严禁加入 Suisei/Sora/Aqua/Marine/Luna/Flare/Noel 等常用单名！）
+STRICT_UNIQUE_STAGE_NAMES: set[str] = {
+    "azki",
+    "irys",
+    "fuwamoco",
+    "haachama",
+    "akirose",
+    "roboco",
+    "robocosan",
+    "roboco-san",
+}
+
+# 外部唱片公司与音乐企划频道（频道内精准检索 Hololive 成员与企划曲目，0 误收外社无关视频）
+EXTERNAL_LABEL_SEARCH_TARGETS: list[tuple[str, list[str]]] = [
+    ("@The_FirstTake", ["hololive", "Hoshimachi Suisei", "星街すいせい", "Mori Calliope", "Tokino Sora", "AZKi"]),
+    ("@DECO27", ["holo*27", "ホロライブ", "hololive"]),
+    ("@HoneyWorksOfficial", ["ホロライブ", "hololive", "ホロハニ"]),
+    ("@toysfactoryjp", ["星街すいせい", "Midnight Grand Orchestra", "hololive", "ホロライブ"]),
+    ("@VictorMusicChannel", ["ときのそら", "AZKi", "hololive", "ホロライブ"]),
+    ("@universalmusicjapan", ["Mori Calliope", "Blue Journey", "hololive", "ホロライブ"]),
+    ("@BUSTER_BROS_DUMMY_NONE", []),  # 占位说明：下面为企划独立频道
+    ("@hololiverecords", ["hololive", "ホロライブ"]),
+]
+EXTERNAL_LABEL_SEARCH_TARGETS = [x for x in EXTERNAL_LABEL_SEARCH_TARGETS if x[1]]
+
+# 已知特殊修正表（沉淀自 clean_and_audit.py，避免全量重抓冲掉人工修正）
+MANUAL_SONG_FIXES: dict[str, dict[str, Any]] = {
+    "I1cdQp5uz5s": {
+        "type": "cover",
+        "isCollab": True,
+        "members": ["Mori Calliope", "Takanashi Kiara", "Ninomae Ina'nis", "Gawr Gura", "Watson Amelia"],
+    },
+    "akfBMR6p0vA": {"isCollab": False, "members": ["Sakamata Chloe"]},
+    "CfUIwzDo4HE": {"isCollab": False, "members": ["Hoshimachi Suisei"]},
+    "ZwX8qpi54vI": {"isCollab": False, "members": ["Nekomata Okayu"]},
+    "uQQunuGbvtU": {"isCollab": False, "members": ["Kazama Iroha"]},
+    "twUFbqyul_M": {"isCollab": False, "members": ["Gawr Gura"]},
+    "LfI8sxSFtuE": {"isCollab": False, "members": ["Pavolia Reine"]},
+    "RsJY8bli86s": {"isCollab": False, "members": ["Mori Calliope"]},
+    "N9cflnJYZ9c": {"isCollab": False, "members": ["Mori Calliope"]},
+    "XEHbF1PsLI4": {"isCollab": False, "members": ["Mori Calliope"]},
+    "41f02t3Yg40": {"isCollab": False, "members": ["Mori Calliope"]},
+    "zpv1HPrSS5U": {"isCollab": False, "members": ["Houshou Marine"]},
+    "q4O-JlmrdQA": {"isCollab": False, "members": ["Tsunomaki Watame"]},
+}
 
 # 极少数 Wiki Infobox 模板写法特殊的成员兜底 Channel ID
 FALLBACK_MEMBER_CHANNELS: dict[str, str] = {
@@ -671,6 +727,63 @@ def extract_mentioned_members(text: str, lookup: dict[str, str]) -> list[str]:
             if re.search(r"(?<![a-z0-9])" + re.escape(name_low) + r"(?![a-z0-9])", low):
                 seen.add(mid)
                 found.append(mid)
+    return found
+
+
+def extract_strict_holo_members(text: str, members: dict[str, dict[str, Any]]) -> list[str]:
+    """
+    面向 YouTube 标题与外部频道的严格 Hololive 成员识别：
+      - 彻底废除 Suisei / Sora / Aqua / Marine / Luna / Flare / Noel / Polka 等单名/昵称子串匹配；
+      - 仅认完整英文全名（正序/倒序，带单词边界）、3 字以上日文/中文官方全名，以及极少数无歧义唯一艺名（AZKi/IRyS/FUWAMOCO/Haachama 等）。
+    """
+    if not text or not members:
+        return []
+    low = text.lower()
+    found: list[str] = []
+    seen: set[str] = set()
+
+    # 1. 官方成员表中的英文全名、中文全名（>=3字）与唯一艺名
+    for mid, m in members.items():
+        if mid in seen:
+            continue
+        name = str(m.get("name") or mid).strip()
+        zh = str(m.get("zhName") or "").strip()
+        nlow = name.lower()
+        matched = False
+        if " " in nlow or nlow in STRICT_UNIQUE_STAGE_NAMES:
+            if re.search(r"(?<![a-z0-9])" + re.escape(nlow) + r"(?![a-z0-9])", low):
+                matched = True
+            elif " " in nlow:
+                parts = nlow.split()
+                if len(parts) == 2:
+                    rev = f"{parts[1]} {parts[0]}"
+                    if re.search(r"(?<![a-z0-9])" + re.escape(rev) + r"(?![a-z0-9])", low):
+                        matched = True
+        if not matched and zh and len(zh) >= 3 and zh.lower() in low:
+            matched = True
+        if matched:
+            seen.add(mid)
+            found.append(mid)
+
+    # 2. 仅限 MEMBER_ALIASES 中的 3 字以上日文全名、带空格英文全名或无歧义唯一艺名
+    for alias, target in MEMBER_ALIASES.items():
+        if target not in members or target in seen:
+            continue
+        al = alias.strip()
+        if not al:
+            continue
+        is_cjk = any("\u3040" <= ch <= "\u9fff" for ch in al)
+        if is_cjk:
+            if len(al) >= 3 and al.lower() in low:
+                seen.add(target)
+                found.append(target)
+        else:
+            al_low = al.lower()
+            if " " in al_low or al_low in STRICT_UNIQUE_STAGE_NAMES:
+                if re.search(r"(?<![a-z0-9])" + re.escape(al_low) + r"(?![a-z0-9])", low):
+                    seen.add(target)
+                    found.append(target)
+
     return found
 
 
@@ -1258,14 +1371,320 @@ def parse_duration_text(text: str) -> int:
     return sec
 
 
+# 统一 YouTube InnerTube 客户端上下文：强制锁定日文 locale（获取原生主标题与简介，避免美区英文/罗马音本地化）
+YT_CLIENT_CTX: dict[str, Any] = {
+    "client": {
+        "clientName": "WEB",
+        "clientVersion": "2.20260401.01.00",
+        "hl": "ja",
+        "gl": "JP",
+    }
+}
+
+_DESC_SKIP_LINE_RE = re.compile(
+    r"https?://|lnk\.to|youtu\.be|twitter\.com|x\.com|instagram\.com|tiktok\.com|dropbox\.com|drive\.google\.com|"
+    r"\btwitter\b|\bspotify\b|\bitunes\b|\bapple\s*music\b|\bstreaming\b|\bdownload\b|＜\s*dl|\bdl\s*[/／>＞]|"
+    r"provided\s+to\s+youtube|auto-generated\s+by\s+youtube|"
+    r"作詞|作曲|編曲|ミックス|マスタリング|イラスト|動画編集|映像|監督|絵コンテ|作監|原画|背景|制作進行|ロゴデザイン|作画|"
+    r"クレジット|credit|lyrics\s*by|music\s*(?:by|[,/&:])|composed\s*by|arranged\s*by|arrangement|mix(?:ed|ing)?\s*by|master(?:ed|ing)?\s*by|"
+    r"produced\s*by|producer|composer|art\s*by|video\s*by|animation\s*[:：]|"
+    r"vocal\s*[:：/／]|guitar|bass|drum|piano|keyboard|trumpet|saxophone|strings|chorus|movie\s*[:：]|director|illustration|illust|"
+    r"グッズ|merch|チケット|ticket|ライブ|concert|sololive|3d\s*live|アンコール|super\s*expo|fes\.|メンバーシップ|membership|メン限|"
+    r"サブスク|ハッシュタグ|hashtag|モーション|パスワード|\bpass\b|振付|dance\s*shot|チャンネル登録|高評価|概要欄|お願い|注意|規約|"
+    r"アルバム|album|\bep\b|mini\s*album|1st\s*single|2nd\s*single|3rd\s*single|the\s*first\s*take|"
+    r"元動画|生配信|生誕祭|誕生祭|卒業|周年|他チャンネル|年後|前作|次回|最新|movie\s*by|special\s*thanks|"
+    r"映画『|アニメ『|テレビアニメ|cmソング|タイアップ|配信リンク|配信開始|リリース|発売|購入はこちら",
+    flags=re.I,
+)
+_DESC_EXPLICIT_LABEL_RE = re.compile(
+    r"^\s*(?:[♪♫♬★☆♦❖◆●•・\s]*)(?:title|song\s*title|song|track|曲名|楽曲名?|楽曲|タイトル|original\s*song|original|原曲|本家様?)\s*[:：]\s*(.+?)\s*$",
+    flags=re.I,
+)
+_DESC_QUOTED_RE = re.compile(r"『([^『』\n]{1,55})』|「([^「」\n]{1,55})」|\"([^\"\n]{2,55})\"|“([^“”\n]{2,55})”")
+_DESC_NOISE_ALIAS_RE = re.compile(
+    r"^(?:official|music\s*video|mv|pv|original|original\s*song|cover|hololive|ホロライブ|"
+    r"hololive\s*(?:english|indonesia|japan|jp|en|id|dev_is|production)|"
+    r"youtube|twitter|spotify|apple\s*music|itunes|remix|instrumental|off\s*vocal|on\s*vocal|short\s*ver\.?|full\s*ver\.?|"
+    r"streaming|download|dl|streaming/dl|download/stream|the\s*first\s*take|video|audio|song|track|title|mix|master|vocal|vocals|lyrics|me!|"
+    r"配信|リリース|購入|ダウンロード|概要欄|チャンネル登録|公式|公式sns|楽曲|音楽|音楽配信|動画|歌|music|"
+    r"live|live\s*ver\.?|3d\s*live|ver\.?|english|japanese|jp|en|id|dev_is|regloss|flow\s*glow|"
+    r"holox|gamers|myth|promise|advent|justice|prod\.?|feat\.?)$",
+    flags=re.I,
+)
+_DESC_MEMBER_NAME_KEYS: set[str] = {
+    re.sub(r"[\s・･·\-_./／]+", "", k).lower()
+    for k in (list(ZH_NAME_MAP.keys()) + list(ZH_NAME_MAP.values()) + list(MEMBER_ALIASES.keys()))
+    if k
+}
+
+
+def _clean_alias_candidate(raw: str) -> str:
+    s = html.unescape(str(raw or "")).replace("\u200b", "").replace("\u200c", "").replace("\ufeff", "").strip()
+    # 去掉首尾装饰符号、常见 emoji（U+1F000-U+1FAFF / U+2600-U+27BF）与箭头/引号
+    s = re.sub(
+        r"^[\s\-–—―~～♪♫♬★☆♡♥✨•・◆◇■□●○▶▷▼▽⇩⬇➡→＜＞<>【】\[\]「」『』\"'“”‘’/／:：\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]+",
+        "",
+        s,
+    )
+    s = re.sub(
+        r"[\s\-–—―~～♪♫♬★☆♡♥✨•・◆◇■□●○▶▷▼▽⇩⬇➡→＜＞<>【】\[\]「」『』\"'“”‘’/／:：\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]+$",
+        "",
+        s,
+    )
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _has_cjk(text: str) -> bool:
+    return any(("\u3040" <= ch <= "\u30ff") or ("\u4e00" <= ch <= "\u9fff") for ch in text)
+
+
+def _has_latin(text: str) -> bool:
+    return any(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
+
+
+def _compact_cmp(text: str) -> str:
+    return re.sub(r"[\s\-–—―_./／|｜・･·!！?？,，。.、:：;；'\"“”‘’()（）\[\]【】「」『』~～♡♥☆★♪♫♬＆&×*#＋+]+", "", text or "").lower()
+
+
+def _is_valid_alias_candidate(cand: str, existing_norms: set[str]) -> bool:
+    if not cand or len(cand) > 55:
+        return False
+    # 拒绝截断的嵌入卡片标题或 URL/账号/媒体提示
+    if "..." in cand or "…" in cand or "\xa0" in cand:
+        return False
+    if re.search(r"https?://|www\.|lnk\.to|youtu\.be|@|#|://|\.com\b|\.jp\b|\.net\b", cand, flags=re.I):
+        return False
+    if re.search(r"\b(?:twitter|spotify|itunes|streaming|download|provided\s+to\s+youtube|release|the\s*first\s*take|composed\s+by|produced\s+by|arranged\s+by|mixed\s+by|art\s+by|video\s+by|original\s+by|thumbnail\s+by|singer\s*:|vocals\s*:|lyrics\s*:|rap\s*・)\b", cand, flags=re.I):
+        return False
+    if re.search(r"(?:様|さん)$", cand):
+        return False
+    if re.fullmatch(r"[\d\s/:.,\-~～年月日祝時分秒]+", cand):
+        return False
+    # 过滤纯表情/符号或过短 ASCII
+    non_sym = re.sub(r"[\W_]+", "", cand)
+    if not non_sym:
+        return False
+    has_non_ascii = any(ord(ch) > 127 for ch in cand)
+    if not has_non_ascii and len(non_sym) < 2:
+        return False
+    # 过滤明显整句文案/口号/感叹句（如英文长句或日文口语整句）
+    if not has_non_ascii and len(cand.split()) >= 7:
+        return False
+    if has_non_ascii and len(cand) >= 14 and re.search(r"(?:ます|です|ください|ありがとう|よろしく|ぜひ|あがります|疲|染まれ|空くよ|生きたい)[！!。]?$", cand):
+        return False
+    if _DESC_NOISE_ALIAS_RE.fullmatch(cand):
+        return False
+    if re.search(r"(?:リリース|配信|発売|開催|公開|販売|購入|予約|告知|お知らせ|こちら|コチラ|ください|ありがとう|よろしく|チケット|グッズ|ライブ|生誕祭|誕生祭|周年|卒業|アルバム|歌集|チャンネル|アンコール|モーション|動画|インスト)", cand):
+        return False
+    compact = re.sub(r"[\s・･·\-_./／]+", "", cand).lower()
+    if compact in _DESC_MEMBER_NAME_KEYS:
+        return False
+    norm_key = re.sub(r"\s+", " ", cand).strip().lower()
+    if norm_key in existing_norms:
+        return False
+    return True
+
+
+def extract_description_aliases(description: str, title_ja: str = "", title_en: str = "") -> list[str]:
+    """
+    从 YouTube 视频简介开头高精度提取「本曲双语歌名 / 原曲名」别名（严格去噪、防止他曲/专辑/制作人污染，最多返回 5 条）。
+    """
+    if not description:
+        return []
+    raw_desc = str(description).replace("\r\n", "\n").replace("\r", "\n")
+    # Topic 自动生成简介（Provided to YouTube by ...）不含手工双语歌名，直接跳过
+    if raw_desc.lstrip().lower().startswith("provided to youtube by"):
+        return []
+
+    head = raw_desc[:700]
+    raw_lines = [ln for ln in head.split("\n") if ln.strip() and not re.fullmatch(r"[\-=~_*・•\s]{3,}", ln.strip())]
+    raw_lines = raw_lines[:8]
+
+    existing_norms: set[str] = set()
+    base_compacts: list[str] = []
+    for base in (title_ja, title_en):
+        b = _clean_alias_candidate(base)
+        if b:
+            existing_norms.add(b.lower())
+            bc = _compact_cmp(b)
+            if bc:
+                base_compacts.append(bc)
+
+    base_has_cjk = any(_has_cjk(t) for t in (title_ja, title_en) if t)
+    base_has_latin = any(_has_latin(t) for t in (title_ja, title_en) if t)
+
+    aliases: list[str] = []
+
+    def _add_clean(cand_raw: str) -> None:
+        if len(aliases) >= 5:
+            return
+        p = re.sub(r"\s*(?:feat\.?|ft\.?|covered\s+by|official\s+music\s+video|music\s+video|\bmv\b).*$", "", cand_raw, flags=re.I).strip()
+        p = _clean_alias_candidate(p)
+        if _is_valid_alias_candidate(p, existing_norms):
+            existing_norms.add(p.lower())
+            aliases.append(p)
+
+    def _extract_bilingual_pair(text: str, allow_single_left: bool = False) -> None:
+        """
+        从明确歌名片段提取本曲名或双语对译：
+        - 优先拆 "A (B)" / "A（B）"；
+        - 若含 "A / B" 或 "A , B"：只有当 A/B 呈异脚本双语对译时两边都收；否则（如 "曲名 / 原唱作者"）仅在 allow_single_left=True 时收左侧曲名，防止原唱作者名混入！
+        """
+        cand = _clean_alias_candidate(text)
+        if not cand or "..." in cand or "…" in cand:
+            return
+
+        # 1. 括号双语形式：如 "ディスコミュ星人(Discommunication alien)" 或 "Bunny Girl (バニーガール)"
+        m_par = re.match(r"^(.+?)\s*[\(（]([^()（）]{2,50})[\)）]$", cand)
+        if m_par:
+            p1 = _clean_alias_candidate(m_par.group(1))
+            p2 = _clean_alias_candidate(m_par.group(2))
+            if p1:
+                _add_clean(p1)
+            if p2 and not re.search(r"official|mv|cover|original|ver\.?|remix|live|short|full|prod\.?|feat\.?|release|\d{4}", p2, flags=re.I):
+                # 仅在双语互补或非作者名时保留括号内别名
+                if (_has_cjk(p1) != _has_cjk(p2)) or (base_compacts and any(_compact_cmp(p1) in bc for bc in base_compacts)):
+                    _add_clean(p2)
+            return
+
+        # 2. 斜杠/逗号并列形式：如 "Bishoujo Muzai Pirates / 美少女無罪パイレーツ" 或 "曲名 / 原唱"
+        if re.search(r"\s+[/／|｜]\s+", cand):
+            parts = [_clean_alias_candidate(x) for x in re.split(r"\s+[/／|｜]\s+", cand) if _clean_alias_candidate(x)]
+            if len(parts) == 2:
+                left, right = parts[0], parts[1]
+                # 过滤 "Artist - Song" 拆出来的右半边是成员名/作者名（含 様 或为成员名）
+                right_is_author = bool(re.search(r"(?:様|さん)$", right)) or (_compact_cmp(right) in _DESC_MEMBER_NAME_KEYS)
+                left_is_author = bool(re.search(r"(?:様|さん)$", left)) or (_compact_cmp(left) in _DESC_MEMBER_NAME_KEYS)
+                # 如果一侧为成员名（如 "宝鐘マリン / 曲名"），只取另一侧且仅当与主标题相关或异脚本
+                if left_is_author and not right_is_author:
+                    _extract_bilingual_pair(right, allow_single_left=True)
+                    return
+                if right_is_author and not left_is_author:
+                    _extract_bilingual_pair(left, allow_single_left=True)
+                    return
+                # 只有明确的「日文/CJK <-> 纯拉丁」双语并列且其中一侧已匹配主标题时，才两边都纳入
+                is_cross_script = (_has_cjk(left) and not _has_cjk(right) and _has_latin(right)) or (
+                    _has_cjk(right) and not _has_cjk(left) and _has_latin(left)
+                )
+                one_matches_base = any(
+                    (_compact_cmp(side) and len(_compact_cmp(side)) >= 2 and any(_compact_cmp(side) in bc for bc in base_compacts))
+                    for side in (left, right)
+                )
+                if is_cross_script and (allow_single_left or one_matches_base):
+                    _extract_bilingual_pair(left, allow_single_left=True)
+                    _extract_bilingual_pair(right, allow_single_left=True)
+                    return
+                if allow_single_left:
+                    # 显式 "原曲：曲名 / 原唱" 场景：只取左侧曲名，绝不把右侧原唱歌手当成别名！
+                    _extract_bilingual_pair(left, allow_single_left=True)
+                return
+
+        if allow_single_left:
+            _add_clean(cand)
+
+    for idx, raw_line in enumerate(raw_lines):
+        # 过滤 YouTube 渲染的嵌入视频卡片 / 社媒短链接行（带 \xa0•\xa0 或 \xa0/\xa0）
+        if "\xa0" in raw_line and ("•" in raw_line or "/" in raw_line):
+            continue
+        line = raw_line.strip()
+        if not line or line.startswith(("•", "・twitter", "twitter", "x.com", "https://", "http://")):
+            continue
+        if re.search(r"https?://|lnk\.to|youtu\.be", line, flags=re.I):
+            line = re.sub(r"https?://\S+", " ", line).strip()
+            if not line:
+                continue
+
+        # 1. 最高置信：显式歌名标签行（Title: / Song: / 曲名： / 原曲： / 本家様：）
+        m_lbl = _DESC_EXPLICIT_LABEL_RE.match(line)
+        if m_lbl:
+            val = m_lbl.group(1).strip()
+            # 跳过纯日期/版权/制作人员值
+            if re.search(r"https?://|@|\.{3}|…", val):
+                continue
+            # 若显式行里带书名号/引号（如 原曲：TK from 凛として時雨 『unravel』），优先只提取引号内的歌名！
+            q_hits = [
+                (mq.group(1) or mq.group(2) or mq.group(3) or mq.group(4) or "").strip()
+                for mq in _DESC_QUOTED_RE.finditer(val)
+            ]
+            q_hits = [q for q in q_hits if q]
+            if q_hits:
+                for q in q_hits:
+                    _extract_bilingual_pair(q, allow_single_left=True)
+            else:
+                _extract_bilingual_pair(val, allow_single_left=True)
+            continue
+
+        # 非显式标签行：严格执行跳过列表（跳过专辑、LIVE、制作人员、社媒、下载链接、前作推荐等）
+        if _DESC_SKIP_LINE_RE.search(line):
+            continue
+
+        # 2. 引号内双语歌名（仅前 4 行）：
+        #    - 引号内本身含双语括号（如 『ディスコミュ星人(Discommunication alien)』）
+        #    - 或引号内文本是主标题纯净子串（帮主标题脱壳）或与主标题跨脚本互补（且不包含他曲推荐特征）
+        if idx < 4:
+            for mq in _DESC_QUOTED_RE.finditer(line):
+                inner = (mq.group(1) or mq.group(2) or mq.group(3) or mq.group(4) or "").strip()
+                if not inner or "..." in inner or "…" in inner:
+                    continue
+                ic = _compact_cmp(inner)
+                if not ic:
+                    continue
+                is_sub_of_base = any(ic in bc for bc in base_compacts)
+                has_inner_bilingual = bool(re.search(r"[\(（][^()（）]{2,40}[\)）]", inner)) or bool(re.search(r"\s+[/／]\s+", inner))
+                is_complementary_script = (
+                    (base_has_latin and not base_has_cjk and _has_cjk(inner))
+                    or (base_has_cjk and not base_has_latin and _has_latin(inner) and not _has_cjk(inner))
+                )
+                if has_inner_bilingual:
+                    _extract_bilingual_pair(inner, allow_single_left=True)
+                elif is_sub_of_base or is_complementary_script:
+                    _add_clean(inner)
+
+        # 3. 简介最开头 3 行中的双语并列歌名行（必须满足跨脚本且一侧命中主标题，或 "成员名 / 曲名"）
+        if idx < 3 and len(line) <= 90 and (
+            re.search(r"\s+[/／|｜]\s+", line) or re.search(r"^.{2,40}\s*[\(（][^()（）]{2,40}[\)）]$", line)
+        ):
+            _extract_bilingual_pair(line, allow_single_left=False)
+
+    return aliases
+
+
+def merge_song_aliases(*sources: Any) -> list[str]:
+    """合并多来源别名列表并按大小写/空白去重，保留首次出现顺序。"""
+    out: list[str] = []
+    seen: set[str] = set()
+    for src in sources:
+        if not src:
+            continue
+        items = [src] if isinstance(src, str) else list(src)
+        for raw in items:
+            s = _clean_alias_candidate(str(raw or ""))
+            if not s or len(s) > 80:
+                continue
+            key = re.sub(r"\s+", " ", s).strip().lower()
+            if key not in seen:
+                seen.add(key)
+                out.append(s)
+    return out
+
+
 def parse_english_date(text: str) -> str:
-    """将 'Premiered Aug 11, 2026' / 'Aug 15, 2026' 等转为 'YYYY-MM-DD'。"""
+    """将中/英/日 YouTube 日期文本（如 '2024/03/22に公開済み' / '2024年3月22日' / 'Aug 15, 2026'）转为 'YYYY-MM-DD'。"""
     if not text:
         return ""
+    # 1. 日文/ISO 斜杠或连字符格式：2024/03/22、2024/3/5、2024-03-22
+    m_ymd = re.search(r"(\d{4})[/\-](\d{1,2})[/\-](\d{1,2})", text)
+    if m_ymd:
+        return f"{int(m_ymd.group(1)):04d}-{int(m_ymd.group(2)):02d}-{int(m_ymd.group(3)):02d}"
+    # 2. 日文/中文年月日格式：2024年3月22日
+    m_jp = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
+    if m_jp:
+        return f"{int(m_jp.group(1)):04d}-{int(m_jp.group(2)):02d}-{int(m_jp.group(3)):02d}"
+    # 3. 英文月份格式：Premiered Aug 11, 2026 / Aug 15, 2026
     m = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),\s*(\d{4})", text)
     if not m:
-        m2 = re.search(r"(\d{4}-\d{2}-\d{2})", text)
-        return m2.group(1) if m2 else ""
+        return ""
     months = {
         "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
         "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
@@ -1274,10 +1693,17 @@ def parse_english_date(text: str) -> str:
 
 
 def parse_compact_views(text: str) -> int:
-    """将 YouTube 列表卡片的 '8.1M views' / '542K views' / '12,345 views' 解析为整数播放量。"""
+    """将 YouTube 列表卡片的中/英/日播放量（'8.1M views' / '1098万回視聴' / '1.8億回視聴' / '12,345 回視聴'）解析为整数。"""
     if not text:
         return 0
     t = text.strip().replace(",", "")
+    # 日文格式：1.8億回視聴 / 1098万回視聴 / 12345回視聴
+    m_ja = re.search(r"([\d.]+)\s*(億|万)?\s*回視聴", t)
+    if m_ja:
+        val = float(m_ja.group(1))
+        unit = m_ja.group(2) or ""
+        mult = {"万": 10_000, "億": 100_000_000}.get(unit, 1)
+        return int(round(val * mult))
     m = re.search(r"([\d.]+)\s*([KMB])?\s*views?", t, flags=re.I)
     if not m:
         return 0
@@ -1288,15 +1714,23 @@ def parse_compact_views(text: str) -> int:
 
 
 def parse_relative_date(text: str) -> str:
-    """将 '4 months ago' / '2 years ago' 粗略换算为 YYYY-MM 供无精确日期时保底展示。"""
+    """将 '4 months ago' / '2 年前' / '3 か月前' / '5 日前' 粗略换算为 YYYY-MM-DD 供无精确日期时保底展示。"""
     if not text:
         return ""
-    m = re.search(r"(\d+)\s*(year|month|week|day)", text, flags=re.I)
+    m_ja = re.search(r"(\d+)\s*(年|か月|ヶ月|週間|日|時間)\s*前", text)
+    if m_ja:
+        n = int(m_ja.group(1))
+        unit = m_ja.group(2)
+        days_map = {"年": 365, "か月": 30, "ヶ月": 30, "週間": 7, "日": 1, "時間": 0}
+        days = n * days_map.get(unit, 1)
+        dt = datetime.fromtimestamp(time.time() - days * 86400, tz=timezone.utc)
+        return dt.strftime("%Y-%m-%d")
+    m = re.search(r"(\d+)\s*(year|month|week|day|hour)", text, flags=re.I)
     if not m:
         return ""
     n = int(m.group(1))
     unit = m.group(2).lower()
-    days = n * {"year": 365, "month": 30, "week": 7, "day": 1}[unit]
+    days = n * {"year": 365, "month": 30, "week": 7, "day": 1, "hour": 0}[unit]
     dt = datetime.fromtimestamp(time.time() - days * 86400, tz=timezone.utc)
     return dt.strftime("%Y-%m-%d")
 
@@ -1324,13 +1758,13 @@ def extract_browse_video_hints(obj: Any, hints: dict[str, dict[str, Any]]) -> No
                         ptxt = part.get("text", {}).get("content", "").strip()
                         if not ptxt:
                             continue
-                        if "view" in ptxt.lower():
+                        if "view" in ptxt.lower() or "回視聴" in ptxt:
                             v = parse_compact_views(ptxt)
                             if v > 0:
                                 views = v
-                        elif "ago" in ptxt.lower():
+                        elif "ago" in ptxt.lower() or "前" in ptxt:
                             pub_date = parse_relative_date(ptxt)
-                        elif r_idx == 0 and not ch_name and "view" not in ptxt.lower() and "ago" not in ptxt.lower():
+                        elif r_idx == 0 and not ch_name and "view" not in ptxt.lower() and "回視聴" not in ptxt and "ago" not in ptxt.lower() and "前" not in ptxt:
                             ch_name = ptxt
 
                 dur_sec = 0
@@ -1399,16 +1833,145 @@ def extract_browse_video_hints(obj: Any, hints: dict[str, dict[str, Any]]) -> No
             extract_browse_video_hints(v, hints)
 
 
+def fetch_youtube_title_ja_oembed(vid: str) -> tuple[bool, str, str]:
+    """
+    通过 YouTube 公开 oEmbed 接口 + Accept-Language: ja 获取视频日文原生标题。
+    轻量且几乎不触发 InnerTube 403 限流，返回 (ok, title_ja, author_name)。
+    """
+    url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={urllib.parse.quote(vid)}&format=json"
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept-Language": "ja,ja-JP;q=0.9",
+        "Accept-Encoding": "gzip",
+    }
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with YT_OPENER.open(req, timeout=10) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                obj = json.loads(raw.decode("utf-8", errors="ignore"))
+                title = str(obj.get("title") or "").strip()
+                author = str(obj.get("author_name") or "").strip()
+                if title:
+                    return True, title, author
+                return False, "", ""
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 404):
+                return False, "", f"HTTP {e.code}"
+            time.sleep(0.8 * (attempt + 1))
+        except Exception:
+            time.sleep(0.5 * (attempt + 1))
+    return False, "", "oembed_failed"
+
+
+def _extract_next_description(data: Any) -> str:
+    """从 InnerTube WEB 或 MWEB `next` 响应中提取视频简介正文。"""
+    desc = ""
+
+    def walk(o: Any) -> None:
+        nonlocal desc
+        if desc:
+            return
+        if isinstance(o, dict):
+            if "videoSecondaryInfoRenderer" in o and isinstance(o["videoSecondaryInfoRenderer"], dict):
+                sec = o["videoSecondaryInfoRenderer"]
+                d = (
+                    (sec.get("attributedDescription") or {}).get("content")
+                    or "".join(r.get("text", "") for r in (sec.get("description") or {}).get("runs", []))
+                    or ""
+                )
+                if d:
+                    desc = d
+                    return
+            if "expandableVideoDescriptionBodyRenderer" in o and isinstance(o["expandableVideoDescriptionBodyRenderer"], dict):
+                d = (o["expandableVideoDescriptionBodyRenderer"].get("attributedDescriptionBodyText") or {}).get("content", "")
+                if d:
+                    desc = d
+                    return
+            if "attributedDescription" in o and isinstance(o["attributedDescription"], dict):
+                d = o["attributedDescription"].get("content", "")
+                if d:
+                    desc = d
+                    return
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(data)
+    return desc
+
+
+def fetch_youtube_desc_aliases_via_next(vid: str, title_ja: str = "", title_en: str = "") -> tuple[bool, str, list[str]]:
+    """
+    温和拉取单个视频的日文简介（WEB 优先，遇到 403 自动切换 MWEB 客户端重试），
+    提取简介开头双语歌名别名列表，返回 (ok, title_ja_found, aliases)。
+    """
+    clients = [
+        (
+            "MWEB",
+            {"client": {"clientName": "MWEB", "clientVersion": "2.20260401.01.00", "hl": "ja", "gl": "JP"}},
+            {"Origin": "https://m.youtube.com", "Referer": f"https://m.youtube.com/watch?v={vid}"},
+        ),
+        (
+            "WEB",
+            YT_CLIENT_CTX,
+            {"Origin": "https://www.youtube.com", "Referer": f"https://www.youtube.com/watch?v={vid}"},
+        ),
+    ]
+    for attempt in range(2):
+        cname, ctx, extra_h = clients[attempt % len(clients)]
+        try:
+            data = yt_innertube_post("next", {"videoId": vid, "context": ctx}, extra_headers=extra_h)
+            desc_text = _extract_next_description(data)
+            found_title = ""
+            if cname == "WEB":
+                prim = None
+
+                def _find_prim(o: Any) -> None:
+                    nonlocal prim
+                    if prim is not None:
+                        return
+                    if isinstance(o, dict):
+                        if "videoPrimaryInfoRenderer" in o:
+                            prim = o["videoPrimaryInfoRenderer"]
+                            return
+                        for v in o.values():
+                            _find_prim(v)
+                    elif isinstance(o, list):
+                        for v in o:
+                            _find_prim(v)
+
+                _find_prim(data)
+                if prim:
+                    found_title = "".join(r.get("text", "") for r in prim.get("title", {}).get("runs", [])).strip()
+
+            aliases = extract_description_aliases(desc_text, title_ja=found_title or title_ja, title_en=title_en)
+            return True, found_title, aliases
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                time.sleep(0.8 * (attempt + 1))
+            else:
+                time.sleep(0.4 * (attempt + 1))
+        except Exception:
+            time.sleep(0.4 * (attempt + 1))
+    return False, "", []
+
+
 def fetch_youtube_meta_via_next(vid: str, hint_duration: int = 0) -> dict[str, Any]:
     """
-    通过 YouTube InnerTube `next` (WEB) 接口抓取单个视频精确播放量、标题、频道名与发布日期。
+    通过 YouTube InnerTube `next` (WEB, hl=ja / gl=JP) 接口抓取单个视频原生播放量、日文主标题、简介双语别名、频道名与发布日期。
     完全免疫 `player` 接口的 BotGuard / LOGIN_REQUIRED 拦截！
     """
-    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20260401.01.00", "hl": "en", "gl": "US"}}
+    ctx = YT_CLIENT_CTX
+    extra_h = {"Origin": "https://www.youtube.com", "Referer": f"https://www.youtube.com/watch?v={vid}"}
     last_err = ""
     for attempt in range(3):
         try:
-            data = yt_innertube_post("next", {"videoId": vid, "context": ctx})
+            data = yt_innertube_post("next", {"videoId": vid, "context": ctx}, extra_headers=extra_h)
             prim = None
             sec = None
 
@@ -1432,21 +1995,32 @@ def fetch_youtube_meta_via_next(vid: str, hint_duration: int = 0) -> dict[str, A
                 # 真正私密或已删除的视频在 next 中不含 videoPrimaryInfoRenderer
                 return {"videoId": vid, "ok": False, "reason": "truly_unavailable"}
 
-            yt_title = "".join(r.get("text", "") for r in prim.get("title", {}).get("runs", []))
+            yt_title_ja = "".join(r.get("text", "") for r in prim.get("title", {}).get("runs", [])).strip()
             vc_obj = prim.get("viewCount", {}).get("videoViewCountRenderer", {})
-            vc_str = (
-                vc_obj.get("originalViewCount")
-                or vc_obj.get("viewCount", {}).get("simpleText", "")
-                or vc_obj.get("extraShortViewCount", {}).get("simpleText", "")
-            )
-            digits = re.sub(r"[^\d]", "", str(vc_str))
-            views = int(digits) if digits else 0
+            views = 0
+            # 1. 优先精确数字字段（跳过 "0" 占位）
+            orig_vc = str(vc_obj.get("originalViewCount") or "").strip()
+            if orig_vc and orig_vc != "0":
+                d_orig = re.sub(r"[^\d]", "", orig_vc)
+                if d_orig:
+                    views = int(d_orig)
+            # 2. 其次解析完整 viewCount.simpleText（如 "188,162,414回視聴" 或 "188,162,414 views"）
             if views <= 0:
-                # 兜底：尝试从 viewCount.simpleText 解析（当 originalViewCount 为 "0" 时）
-                st_str = vc_obj.get("viewCount", {}).get("simpleText", "")
-                digits2 = re.sub(r"[^\d]", "", str(st_str))
-                if digits2:
-                    views = int(digits2)
+                st_str = str(vc_obj.get("viewCount", {}).get("simpleText", "") or "").strip()
+                if st_str and not re.search(r"[万億KMB]", st_str, flags=re.I):
+                    d_st = re.sub(r"[^\d]", "", st_str)
+                    if d_st:
+                        views = int(d_st)
+                elif st_str:
+                    views = parse_compact_views(st_str)
+            # 3. 兜底解析简写播放量（如 "1.8億回視聴" / "22万回視聴" / "1.2M views"）
+            if views <= 0:
+                for short_key in ("shortViewCount", "extraShortViewCount"):
+                    sh_str = str(vc_obj.get(short_key, {}).get("simpleText", "") or "").strip()
+                    if sh_str:
+                        views = parse_compact_views(sh_str)
+                        if views > 0:
+                            break
 
             if views <= 0:
                 return {"videoId": vid, "ok": False, "reason": "no_views_in_next"}
@@ -1455,23 +2029,35 @@ def fetch_youtube_meta_via_next(vid: str, hint_duration: int = 0) -> dict[str, A
             pub_date = parse_english_date(date_raw)
 
             author = ""
+            desc_text = ""
             if sec:
                 own = sec.get("owner", {}).get("videoOwnerRenderer", {})
                 author = "".join(r.get("text", "") for r in own.get("title", {}).get("runs", []))
+                desc_text = (
+                    (sec.get("attributedDescription") or {}).get("content")
+                    or "".join(r.get("text", "") for r in (sec.get("description") or {}).get("runs", []))
+                    or ""
+                )
 
+            desc_aliases = extract_description_aliases(desc_text, title_ja=yt_title_ja)
+            now_ts = int(time.time())
             return {
                 "videoId": vid,
                 "ok": True,
                 "views": views,
-                "ytTitle": yt_title,
+                "ytTitle": yt_title_ja,
+                "titleJa": yt_title_ja,
+                "descAliases": desc_aliases,
+                "descFetchedAt": now_ts,
                 "channel": author,
                 "publishDate": pub_date,
                 "duration": int(hint_duration or 0),
-                "fetchedAt": int(time.time()),
+                "fetchedAt": now_ts,
+                "jaFetchedAt": now_ts,
             }
         except urllib.error.HTTPError as e:
             last_err = f"HTTP {e.code}"
-            time.sleep(1.5 * (attempt + 1) if e.code == 429 else 0.5 * (attempt + 1))
+            time.sleep(1.5 * (attempt + 1) if e.code in (403, 429) else 0.5 * (attempt + 1))
         except Exception as e:
             last_err = str(e)
             time.sleep(0.5 * (attempt + 1))
@@ -1480,21 +2066,28 @@ def fetch_youtube_meta_via_next(vid: str, hint_duration: int = 0) -> dict[str, A
 
 def fetch_youtube_video_meta(vid: str, hint_duration: int = 0) -> dict[str, Any]:
     """
-    抓取单个 YouTube 视频精确播放量、标题、频道名与发布日期：
-    优先走稳定免疫 BotGuard 的 WEB `next` 接口（彻底避免 `player` 接口 LOGIN_REQUIRED 冤杀）。
+    抓取单个 YouTube 视频精确播放量、日文原生标题、简介双语别名、频道名与发布日期：
+    优先走稳定免疫 BotGuard 的 WEB `next` 接口（hl=ja / gl=JP，彻底避免 `player` 接口 LOGIN_REQUIRED 冤杀）。
     """
     return fetch_youtube_meta_via_next(vid, hint_duration=hint_duration)
 
 
-def yt_innertube_post(endpoint: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """调用 YouTube InnerTube 公开 JSON 接口（gzip 压缩）。"""
+def yt_innertube_post(
+    endpoint: str,
+    payload: dict[str, Any],
+    accept_language: str = "ja,ja-JP;q=0.9",
+    extra_headers: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """调用 YouTube InnerTube 公开 JSON 接口（gzip 压缩，默认锁定日文 Accept-Language）。"""
     url = f"https://www.youtube.com/youtubei/v1/{endpoint}?prettyPrint=false"
     headers = {
         "Content-Type": "application/json",
         "User-Agent": USER_AGENT,
-        "Accept-Language": "en-US,en;q=0.9",
+        "Accept-Language": accept_language,
         "Accept-Encoding": "gzip",
     }
+    if extra_headers:
+        headers.update(extra_headers)
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
     with YT_OPENER.open(req, timeout=14) as resp:
         raw_bytes = resp.read()
@@ -1525,7 +2118,7 @@ def fetch_channel_video_ids(
     hints_out: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, list[str]]:
     """通过 YouTube InnerTube browse 拉取频道 Videos 标签页的全部公开上传视频 ID（含完整翻页与标题/时长提示）。"""
-    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20260401.01.00", "hl": "en", "gl": "US"}}
+    ctx = YT_CLIENT_CTX
     bid = channel_id
     if not bid and handle:
         try:
@@ -1723,24 +2316,23 @@ def classify_holo_yt_music(title: str, duration: int, is_official_group: bool = 
     return "original"
 
 
-def get_channel_music_playlists(channel_id: str) -> list[tuple[str, str, str]]:
+def get_channel_music_playlists(
+    channel_id: str,
+    max_pages: int = 8,
+    unmatched_out: list[tuple[str, str]] | None = None,
+) -> list[tuple[str, str, str]]:
     """
-    扫描频道的 Playlists 标签页，识别主播亲自整理的官方音乐歌单（原创曲 / 翻唱曲 / 参加乐曲 / 歌动画等）。
+    完整分页扫描频道的 Playlists 标签页，识别主播亲自整理的官方音乐歌单（原创曲 / 翻唱曲 / 参加乐曲 / 歌动画等）。
     返回 [(playlistId, playlistTitle, hintType)]，其中 hintType 为 "cover" | "original" | "mixed"。
     """
-    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20250401.01.00", "hl": "en", "gl": "US"}}
-    try:
-        br = yt_innertube_post(
-            "browse",
-            {"browseId": channel_id, "params": "EglwbGF5bGlzdHPyBgQKAkIA", "context": ctx},
-        )
-    except Exception:
-        return []
-
+    ctx = YT_CLIENT_CTX
     raw_pls: list[tuple[str, str]] = []
     seen: set[str] = set()
+    used_tokens: set[str] = set()
+    continuation: str | None = None
 
-    def walk(o: Any) -> None:
+    def walk(o: Any) -> int:
+        added_here = 0
         if isinstance(o, dict):
             if "gridPlaylistRenderer" in o:
                 g = o["gridPlaylistRenderer"]
@@ -1749,28 +2341,53 @@ def get_channel_music_playlists(channel_id: str) -> list[tuple[str, str, str]]:
                 if pid and pid not in seen:
                     seen.add(pid)
                     raw_pls.append((pid, t))
+                    added_here += 1
             if "lockupViewModel" in o:
                 lv = o["lockupViewModel"]
                 pid = lv.get("contentId", "")
-                if pid.startswith("PL") and pid not in seen:
+                if (pid.startswith("PL") or pid.startswith("OLAK5uy_")) and pid not in seen:
                     t = lv.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {}).get("content", "")
                     seen.add(pid)
                     raw_pls.append((pid, t))
+                    added_here += 1
             for v in o.values():
-                walk(v)
+                added_here += walk(v)
         elif isinstance(o, list):
             for v in o:
-                walk(v)
+                added_here += walk(v)
+        return added_here
 
-    walk(br)
+    for page_idx in range(max_pages):
+        try:
+            if page_idx == 0:
+                br = yt_innertube_post(
+                    "browse",
+                    {"browseId": channel_id, "params": "EglwbGF5bGlzdHPyBgoKCEIGCgIQaCIA", "context": ctx},
+                )
+            else:
+                if not continuation:
+                    break
+                br = yt_innertube_post("browse", {"continuation": continuation, "context": ctx})
+        except Exception:
+            break
+        added_n = walk(br)
+        next_tok = None
+        for tok in extract_continuation_tokens(br):
+            if tok not in used_tokens:
+                next_tok = tok
+                used_tokens.add(tok)
+                break
+        continuation = next_tok if (next_tok and (page_idx == 0 or added_n > 0)) else None
+        if not continuation:
+            break
 
     # 仅保留音乐类播放列表，严格排除游戏/歌枠/动画/3D整场/广播/短视频歌单
     exclude_pl = re.compile(
-        r"歌枠|karaoke|singing stream|stream|3d\s*live|live\s*archive|shorts|ショート|ゲーム|game|雑談|talk|asmr|切り抜き|clip|animation|アニメ|漫画|radio|ラジオ|music\s*space|rhythm\s*game|minecraft|dance|踊って|お知らせ|告知|コラボ配信|コラボ(?!.*(?:歌|曲|cover|mv|music))",
+        r"歌枠|karaoke|singing\s*stream|stream|3d\s*live|live\s*archive|shorts|ショート|ゲーム|game|雑談|talk|asmr|切り抜き|clip|animation|アニメ|漫画|radio|ラジオ|music\s*space|rhythm\s*game|minecraft|dance|踊って|お知らせ|告知|コラボ配信|コラボ(?!.*(?:歌|曲|cover|mv|music))|instrumental|off\s*vocal|bgm|soundtrack|ost\b",
         flags=re.I,
     )
     include_pl = re.compile(
-        r"オリジナル|オリ曲|original|歌ってみた|うたってみた|カバー|cover|music\s*video|\bmv\b|song|音楽|楽曲|歌動画|うた動画|歌(?![枠い])|single|album|discography|midnight\s*grand\s*orchestra|music(?!\s*space)",
+        r"オリジナル|オリ曲|original|歌ってみた|うたってみた|カバー|cover|music\s*video|\bmv\b|song|音楽|楽曲|歌動画|うた動画|うた(?![枠い])|歌(?![枠い])|single|album|ep\b|discography|release|midnight\s*grand\s*orchestra|mgo\b|music(?!\s*space)|参加楽曲|参加曲|タイアップ|コラボ曲|ソロ曲|テーマ曲",
         flags=re.I,
     )
 
@@ -1779,16 +2396,166 @@ def get_channel_music_playlists(channel_id: str) -> list[tuple[str, str, str]]:
         if not title or exclude_pl.search(title):
             continue
         if not include_pl.search(title):
+            if unmatched_out is not None:
+                unmatched_out.append((pid, title))
             continue
         tl = title.lower()
         if re.search(r"カバー|cover|歌ってみた|うたってみた", tl):
             hint = "cover"
-        elif re.search(r"オリジナル|オリ曲|original|midnight\s*grand\s*orchestra", tl):
+        elif re.search(r"オリジナル|オリ曲|original|midnight\s*grand\s*orchestra|single|album|discography|release", tl):
             hint = "original"
         else:
             hint = "mixed"
         music_pls.append((pid, title, hint))
     return music_pls
+
+
+def fetch_channel_releases_video_ids(
+    channel_id: str,
+    max_releases: int = 40,
+    hints_out: dict[str, dict[str, Any]] | None = None,
+) -> list[str]:
+    """
+    扫描成员频道的 Releases 标签页（官方单曲/专辑发行音频），补齐缺少正式 MV 的原创发行曲。
+    """
+    ctx = YT_CLIENT_CTX
+    ol_ids: list[str] = []
+    seen_ol: set[str] = set()
+    used_tokens: set[str] = set()
+    continuation: str | None = None
+
+    for page_idx in range(4):
+        try:
+            if page_idx == 0:
+                br = yt_innertube_post(
+                    "browse",
+                    {"browseId": channel_id, "params": "EghyZWxlYXNlc_IGBQoDsgEA", "context": ctx},
+                )
+            else:
+                if not continuation:
+                    break
+                br = yt_innertube_post("browse", {"continuation": continuation, "context": ctx})
+        except Exception:
+            break
+        txt = json.dumps(br, ensure_ascii=False, separators=(",", ":"))
+        added = 0
+        for pid in re.findall(r'"(OLAK5uy_[A-Za-z0-9_-]+)"', txt):
+            if pid not in seen_ol:
+                seen_ol.add(pid)
+                ol_ids.append(pid)
+                added += 1
+        if len(ol_ids) >= max_releases:
+            break
+        next_tok = None
+        for tok in extract_continuation_tokens(br):
+            if tok not in used_tokens:
+                next_tok = tok
+                used_tokens.add(tok)
+                break
+        continuation = next_tok if (next_tok and (page_idx == 0 or added > 0)) else None
+        if not continuation:
+            break
+
+    rel_vids: list[str] = []
+    seen_v: set[str] = set()
+    for pid in ol_ids[:max_releases]:
+        for vid in fetch_playlist_video_ids(pid, max_pages=2, hints_out=hints_out):
+            if vid not in seen_v:
+                seen_v.add(vid)
+                rel_vids.append(vid)
+    return rel_vids
+
+
+def normalize_title_for_release_dedup(title: str) -> str:
+    """规范化曲名用于 Releases 纯音频与正式 MV 的去重（防止同曲双收）。"""
+    t = (title or "").lower()
+    t = re.sub(r"【[^】]*】|\[[^\]]*\]", " ", t)
+    t = re.sub(r"[（(][^）)]*(?:official|mv|cover|original|ver\.?|short|topic|music\s*video|anime|full|live|3d|4k|prod\.?)[^）)]*[）)]", " ", t)
+    # 去掉 " / 成员名" 尾部
+    t = re.split(r"\s*[/／|｜]\s*", t)[0]
+    t = re.sub(r"[\s\-_/／・♡♥☆!！?？「」『』\"'.,:~～|]+", "", t)
+    return t
+
+
+def scan_external_label_channels(
+    members: dict[str, dict[str, Any]],
+    existing_songs: dict[str, dict[str, Any]],
+    lookup: dict[str, str],
+    browse_hints: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """扫描外部唱片公司与音乐企划频道（THE FIRST TAKE / DECO*27 / HoneyWorks / Victor / TOY'S FACTORY / Universal 等）。"""
+    ctx = YT_CLIENT_CTX
+    found: dict[str, dict[str, Any]] = {}
+    resolved_cache: dict[str, str] = {}
+
+    for handle, queries in EXTERNAL_LABEL_SEARCH_TARGETS:
+        bid = resolved_cache.get(handle, "")
+        if not bid:
+            try:
+                u = "https://www.youtube.com/" + urllib.parse.quote(handle, safe="@.")
+                res = yt_innertube_post("navigation/resolve_url", {"url": u, "context": ctx})
+                bid = res.get("endpoint", {}).get("browseEndpoint", {}).get("browseId", "")
+                resolved_cache[handle] = bid
+            except Exception:
+                continue
+        if not bid:
+            continue
+        for q in queries:
+            try:
+                sres = yt_innertube_post(
+                    "browse",
+                    {"browseId": bid, "params": "EgZzZWFyY2jyBgQKAloA", "query": q, "context": ctx},
+                )
+            except Exception:
+                continue
+            local_hints: dict[str, dict[str, Any]] = {}
+            extract_browse_video_hints(sres, local_hints)
+            for vid, h in local_hints.items():
+                if vid in CONFIRMED_NON_HOLO_VIDEO_IDS:
+                    continue
+                title = (h.get("title") or "").strip()
+                if not title:
+                    continue
+                # 严禁凭单名子串（如 Suisei/Sora/Aqua/Marine）强行归属外部频道视频！仅允许严格全名或官方 Hololive 企划标识
+                mentioned = extract_strict_holo_members(title, members)
+                tl = title.lower()
+                is_holo = bool(mentioned) or any(
+                    k in tl for k in ("hololive", "ホロライブ", "holo*27", "blue journey", "midnight grand orchestra")
+                )
+                if not is_holo:
+                    continue
+                cur_h = browse_hints.setdefault(vid, {"title": "", "duration": 0, "isMusic": False, "views": 0, "channel": "", "publishDate": ""})
+                for k in ("title", "duration", "views", "channel", "publishDate"):
+                    if h.get(k) and not cur_h.get(k):
+                        cur_h[k] = h[k]
+                if h.get("isMusic"):
+                    cur_h["isMusic"] = True
+                if vid in existing_songs:
+                    for mm in mentioned:
+                        if mm in members and mm not in existing_songs[vid]["members"]:
+                            existing_songs[vid]["members"].append(mm)
+                    continue
+                info = found.setdefault(vid, {"owners": [], "from_playlist": True, "pl_hints": {"original"}})
+                for mm in mentioned:
+                    if mm not in info["owners"]:
+                        info["owners"].append(mm)
+                if not info["owners"]:
+                    info["owners"].append(None)
+            time.sleep(0.15)
+    return found
+
+
+def fetch_video_duration_via_search(vid: str) -> tuple[int, int]:
+    """通过免 BotGuard 的 InnerTube search 接口精准补全视频时长 (duration_sec, exact_views)。"""
+    ctx = YT_CLIENT_CTX
+    try:
+        res = yt_innertube_post("search", {"query": vid, "context": ctx})
+        hints: dict[str, dict[str, Any]] = {}
+        extract_browse_video_hints(res, hints)
+        h = hints.get(vid) or {}
+        return int(h.get("duration") or 0), int(h.get("views") or 0)
+    except Exception:
+        return 0, 0
 
 
 def fetch_playlist_video_ids(
@@ -1797,7 +2564,7 @@ def fetch_playlist_video_ids(
     hints_out: dict[str, dict[str, Any]] | None = None,
 ) -> list[str]:
     """拉取单个 YouTube 播放列表内的全部视频 ID（支持超过 100 首的分页与标题/时长提示）。"""
-    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20260401.01.00", "hl": "en", "gl": "US"}}
+    ctx = YT_CLIENT_CTX
     vids: list[str] = []
     seen: set[str] = set()
     used_tokens: set[str] = set()
@@ -1846,12 +2613,15 @@ def scan_holo_youtube_channels(
     workers: int,
     refresh_views: bool,
     ttl_sec: float,
+    scan_releases: bool = True,
+    dump_playlists_path: str = "",
 ) -> list[dict[str, Any]]:
     """
-    第二引擎：直接并发扫描全部 77 位 Hololive 成员官方 YouTube 频道 + 6 大官方总频道的 Videos 标签页，
-    把 Hololive Wiki 未收录或滞后的原创/翻唱 MV 全部补抓进主曲库。
+    三引擎 + 外部唱片补漏：
+    直接并发扫描全部 77 位 Hololive 成员 + 官方总频道（Videos 全分页 + 官方音乐 Playlists 全分页 + Releases 去重补缺）
+    以及外部唱片公司/音乐企划频道，把 Hololive Wiki 漏收录的原创/翻唱全部补齐。
     """
-    print("[3.5/4] 启动三引擎复核：并发直扫全部 77 位成员 + 6 大官方 YouTube 频道（Videos + 官方音乐 Playlists）...", flush=True)
+    print("[3.5/4] 启动全量多引擎复核：并发直扫全部 77 位成员 + 官方总频道（Videos + Playlists + Releases）+ 外部唱片企划...", flush=True)
     targets: list[tuple[str | None, str, str]] = []  # (member_id_or_None, handle, channelId)
     for mid, m in members.items():
         h, cid = extract_member_youtube_channel(mid, member_pages.get(m["wikiTitle"], ""))
@@ -1860,23 +2630,32 @@ def scan_holo_youtube_channels(
     for h, cid in OFFICIAL_GROUP_HANDLES:
         targets.append((None, h, cid))
 
-    # 并发扫所有频道 Videos 列表 + 官方音乐 Playlists（同步收集列表自带的标题与时长，供预过滤）
+    # 并发扫所有频道 Videos 列表 + 官方音乐 Playlists + Releases（同步收集标题/时长/播放量提示）
     scanned_video_count = 0
     scanned_playlist_count = 0
+    scanned_releases_count = 0
     new_vids_meta: dict[str, dict[str, Any]] = {}
     browse_hints: dict[str, dict[str, Any]] = {}
+    unmatched_playlists_all: list[dict[str, str]] = []
     hints_lock = threading.Lock()
 
-    def scan_one(item: tuple[str | None, str, str]) -> tuple[str | None, list[str], list[tuple[str, str]]]:
+    def scan_one(item: tuple[str | None, str, str]) -> tuple[str | None, list[str], list[tuple[str, str]], list[str]]:
         mid, h, cid = item
         local_hints: dict[str, dict[str, Any]] = {}
+        local_unmatched: list[tuple[str, str]] = []
         resolved_cid, vids = fetch_channel_video_ids(h, cid, max_pages=CHANNEL_MAX_PAGES, hints_out=local_hints)
         pl_vids: list[tuple[str, str]] = []  # [(vid, hint)]
+        rel_vids: list[str] = []
         if resolved_cid:
-            for pid, _ptitle, hint in get_channel_music_playlists(resolved_cid):
+            for pid, _ptitle, hint in get_channel_music_playlists(resolved_cid, unmatched_out=local_unmatched):
                 for pv in fetch_playlist_video_ids(pid, max_pages=PLAYLIST_MAX_PAGES, hints_out=local_hints):
                     pl_vids.append((pv, hint))
+            if scan_releases and mid is not None:
+                rel_vids = fetch_channel_releases_video_ids(resolved_cid, max_releases=35, hints_out=local_hints)
         with hints_lock:
+            if local_unmatched:
+                for pid, ptitle in local_unmatched:
+                    unmatched_playlists_all.append({"member": mid or h, "playlistId": pid, "title": ptitle})
             for k, v in local_hints.items():
                 cur = browse_hints.setdefault(k, {"title": "", "duration": 0, "isMusic": False, "views": 0, "channel": "", "publishDate": ""})
                 if v["title"] and not cur["title"]:
@@ -1891,12 +2670,14 @@ def scan_holo_youtube_channels(
                     cur["channel"] = v["channel"]
                 if v.get("publishDate") and not cur["publishDate"]:
                     cur["publishDate"] = v["publishDate"]
-        return (mid, vids, pl_vids)
+        return (mid, vids, pl_vids, rel_vids)
 
+    release_candidates: list[tuple[str, str]] = []  # [(member_id, vid)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-        for mid, vids, pl_vids in ex.map(scan_one, targets):
+        for mid, vids, pl_vids, rel_vids in ex.map(scan_one, targets):
             scanned_video_count += len(vids)
             scanned_playlist_count += len(pl_vids)
+            scanned_releases_count += len(rel_vids)
             for vid in vids:
                 if vid not in existing_songs:
                     info = new_vids_meta.setdefault(vid, {"owners": [], "from_playlist": False, "pl_hints": set()})
@@ -1915,6 +2696,69 @@ def scan_holo_youtube_channels(
                         info["owners"].append(mid)
                     info["from_playlist"] = True
                     info["pl_hints"].add(hint)
+            if mid and rel_vids:
+                for rv in rel_vids:
+                    if rv not in existing_songs and rv not in new_vids_meta:
+                        release_candidates.append((mid, rv))
+
+    if dump_playlists_path and unmatched_playlists_all:
+        Path(dump_playlists_path).write_text(
+            json.dumps(unmatched_playlists_all, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"      已导出未命中规则的播放列表 {len(unmatched_playlists_all)} 个至 {dump_playlists_path}", flush=True)
+
+    # 外部唱片公司与音乐企划频道精准检索补漏
+    ext_found = scan_external_label_channels(members, existing_songs, lookup, browse_hints)
+    if ext_found:
+        print(f"      外部唱片/企划频道检索新增候选：{len(ext_found)} 首", flush=True)
+        for vid, info in ext_found.items():
+            if vid not in existing_songs and vid not in new_vids_meta:
+                new_vids_meta[vid] = info
+
+    # Releases 音频去重补缺：先构建每个成员已有正式曲目的规范化曲名集合，避免与正式 MV 重复两遍
+    if release_candidates:
+        existing_norm_by_member: dict[str, set[str]] = {}
+        for vid, s in existing_songs.items():
+            yt_c = cache.get(vid) or {}
+            t_set = {
+                normalize_title_for_release_dedup(s.get("title", "")),
+                normalize_title_for_release_dedup(yt_c.get("ytTitle", "")),
+            }
+            for mm in s.get("members") or []:
+                existing_norm_by_member.setdefault(mm, set()).update(x for x in t_set if len(x) >= 3)
+        for vid, info in new_vids_meta.items():
+            ht = normalize_title_for_release_dedup(browse_hints.get(vid, {}).get("title", ""))
+            if len(ht) >= 3:
+                for mm in info["owners"]:
+                    if mm:
+                        existing_norm_by_member.setdefault(mm, set()).add(ht)
+
+        rel_exclude_pat = re.compile(
+            r"instrumental|off\s*vocal|オフボーカル|inst\.|カラオケ|karaoke|remix|short\s*ver|tv\s*size|sped\s*up|slowed|8bit|piano\s*ver|acoustic\s*ver|live\s*ver|commentary|トーク|ドラマ|voice\s*drama|bgm|ost\b",
+            flags=re.I,
+        )
+        rel_added = 0
+        for mid, rv in release_candidates:
+            if rv in new_vids_meta:
+                continue
+            h = browse_hints.get(rv, {})
+            htitle = (h.get("title") or "").strip()
+            hdur = int(h.get("duration") or 0)
+            if not htitle or rel_exclude_pat.search(htitle):
+                continue
+            if hdur and (hdur < 75 or hdur > 600):
+                continue
+            norm_t = normalize_title_for_release_dedup(htitle)
+            if len(norm_t) < 3:
+                continue
+            member_known = existing_norm_by_member.get(mid, set())
+            if norm_t in member_known or any((norm_t in kt or kt in norm_t) for kt in member_known if len(kt) >= 4):
+                continue
+            member_known.add(norm_t)
+            new_vids_meta[rv] = {"owners": [mid], "from_playlist": True, "pl_hints": {"original"}}
+            rel_added += 1
+        print(f"      Releases 音频去重补缺（无 MV 发行单曲/专辑曲）：+{rel_added} 首（已过滤伴奏与已有 MV 重复项）", flush=True)
 
     # 先用 browse 列表自带的标题、时长与 YouTube 官方 MUSIC 徽章做精准预过滤，彻底剔除数千条杂谈/游戏/HoloGra/会员限定！
     pl_hard_exclude = (
@@ -1923,6 +2767,10 @@ def scan_holo_youtube_channels(
         "お知らせ", "告知", "short ver", "cm】", "【cm", "宝くじ", "コラボ配信",
         "ホロぐら", "hologra", "切り抜き", "clip", "asmr", "雑談", "talk",
         "メン限", "メンバー限定", "members only", "member only", "instrumental",
+        "off vocal", "オフボーカル", "コール練習", "call practice", "舞台裏",
+        "#holoenomen", "#holoenprelude", "#holocouncil", "デビューpv", "debut pv",
+        "enreco", "enigmatic recollection", "original soundtrack", "【ost】",
+        "bars & beatdowns", "30分耐久", "耐久", "celebration video",
     )
     filtered_candidates: dict[str, dict[str, Any]] = {}
     for vid, info in new_vids_meta.items():
@@ -1943,7 +2791,7 @@ def scan_holo_youtube_channels(
 
     candidate_vids = list(filtered_candidates.keys())
     print(
-        f"      频道复核共扫出 Videos {scanned_video_count} 条 + 官方音乐歌单 {scanned_playlist_count} 条，预筛真音乐候选：{len(candidate_vids)} 个",
+        f"      频道复核共扫出 Videos {scanned_video_count} 条 + 官方音乐歌单 {scanned_playlist_count} 条 + Releases {scanned_releases_count} 条，预筛真音乐候选：{len(candidate_vids)} 个",
         flush=True,
     )
 
@@ -1962,11 +2810,17 @@ def scan_holo_youtube_channels(
         if not refresh_views and int(h.get("views") or 0) > 0 and h.get("title"):
             owners = filtered_candidates[vid]["owners"]
             ch_fallback = h.get("channel") or (members[owners[0]]["name"] if owners and owners[0] in members else "")
+            prev_cache = cache.get(vid) or {}
+            preserved_en = (prev_cache.get("titleEn") or "").strip()
+            if not preserved_en and prev_cache.get("ytTitle") and prev_cache.get("ytTitle") != h["title"]:
+                preserved_en = str(prev_cache.get("ytTitle")).strip()
             cache[vid] = {
                 "videoId": vid,
                 "ok": True,
                 "views": int(h["views"]),
                 "ytTitle": h["title"],
+                "titleJa": h["title"],
+                **({"titleEn": preserved_en} if preserved_en else {}),
                 "channel": ch_fallback,
                 "publishDate": h.get("publishDate", ""),
                 "duration": int(h.get("duration") or 0),
@@ -1996,6 +2850,12 @@ def scan_holo_youtube_channels(
                 vid = fmap[fut]
                 meta = fut.result()
                 with lock:
+                    prev_c = cache.get(vid) or {}
+                    if meta.get("ok"):
+                        if prev_c.get("titleEn") and not meta.get("titleEn"):
+                            meta["titleEn"] = prev_c["titleEn"]
+                        elif prev_c.get("ytTitle") and prev_c.get("ytTitle") != meta.get("titleJa") and not meta.get("titleEn"):
+                            meta["titleEn"] = prev_c["ytTitle"]
                     cache[vid] = meta
                     done += 1
                     if meta.get("ok"):
@@ -2048,8 +2908,10 @@ def scan_holo_youtube_channels(
         if not song_type:
             continue
 
+        if vid in CONFIRMED_NON_HOLO_VIDEO_IDS:
+            continue
         song_members = [o for o in owners if o and o in members]
-        for mm in extract_mentioned_members(yt_title, lookup):
+        for mm in extract_strict_holo_members(yt_title, members):
             if mm not in song_members:
                 song_members.append(mm)
 
@@ -2248,19 +3110,20 @@ def is_true_multi_vocal_collab(
     tl = t_no_tags.lower()
 
     # 1. 明确的多人团体 / 全员大合唱标识（只对去除 hashtag 与分部尾缀后的正文生效）
+    # 注意：不硬判「おちゃめ機能」「ホロライブ言えるかな」——单人翻唱/原唱归个人，多人版自然会命中 >=2 成员或「全員」「合唱」
     multi_group_pat = re.compile(
         r"全員|(?<!\d)[2-9]\d*人で|合唱|hoshimatic\s*project|umisea|micomet|startend|soraz|"
         r"blue\s*journey|negi☆u|shiranui\s*kensetsu|しらけん|いろはにほへっと|あやふぶみ|"
-        r"hololive\s*idol\s*project|hololive\s*summer|can\s*you\s*do\s*the\s*hololive|ホロライブ言えるかな|"
-        r"shiny\s*smily\s*story|our\s*bright\s*parade|dreaming\s*days|prism\s*melody|おちゃめ機能|"
-        r"ほろふぁいぶ|weatherplanet",
+        r"hololive\s*idol\s*project|hololive\s*summer|can\s*you\s*do\s*the\s*hololive|"
+        r"shiny\s*smily\s*story|our\s*bright\s*parade|dreaming\s*days|prism\s*melody|"
+        r"ほろふぁいぶ|weatherplanet|beyond\s*the\s*stage\s*ver",
         flags=re.I,
     )
     if multi_group_pat.search(t_no_tags):
         return True
 
-    # 2. 与外社歌手的明确双人/多人合唱翻唱（如「星街すいせい×葛葉」「戌亥とこ × 星街すいせい」「96猫＆百鬼あやめ」）
-    #    严格排除纯制作人/编曲人合作及歌名自带 ×（如 Gimme×Gimme），绝不因片假名中点「・」或「/4K」误判！
+    # 2. 与外社歌手的明确双人/多人合唱（如「星街すいせい×葛葉」「戌亥とこ × 星街すいせい」「96猫＆百鬼あやめ」）
+    #    严格排除纯制作人/编曲人/Remix/品牌联名及歌名自带 ×（如 Gimme×Gimme），单 Vocal 一律归个人！
     producer_kws = (
         "taku inoue", "maisondes", "deco*27", "syudou", "sasakure", "giga", "teddyloid",
         "midnight grand orchestra", "natori", "なとり", "ayase", "kanaria", "pinocchiop",
@@ -2268,11 +3131,13 @@ def is_true_multi_vocal_collab(
         "hachioji", "八王子p", "ナユタン星人", "キノシタ", "iosys", "まふまふ", "honeyworks",
         "夏代孝明", "camellia", "かめりあ", "ナナヲアカリ", "zutomayo", "ずっと真夜中でいいのに",
         "boogey voxx", "エンターグラム", "るるどらいおん",
+        "casey edwards", "redshift", "kira", "fake type", "takuya yamanaka", "assc",
+        "collaboration", "remix", "prod.", "arranged by", "feat. 初音ミク", "feat. miku",
     )
     ch_low = (channel or "").lower()
+    if any(p in tl or p in ch_low for p in producer_kws):
+        return False
     if song.get("type") == "cover":
-        if any(p in tl or p in ch_low for p in producer_kws):
-            return False
         no_song_x = re.sub(r"gimme\s*[×x]\s*gimme|w/x/y|spy\s*[×x]\s*family", "", tl, flags=re.I)
         # 仅当标题中明确有「人名 × 人名」或「人名 ＆ 人名」（如 星街すいせい×葛葉、96猫＆百鬼あやめ）才视为跨社双人合唱
         if re.search(r"[^\s/]\s*[×＆]\s*[^\s/]", no_song_x):
@@ -2291,9 +3156,13 @@ def refine_collab_by_yt_meta(
     yt_title = yt.get("ytTitle", "") or ""
     channel = yt.get("channel", "") or ""
 
-    # 1. 从 YouTube 标题中补全识别所有参与的 Hololive 成员（含日文名/英文名）
+    # 1. 从 YouTube 标题中严格补全参与的 Hololive 成员（仅限完整全名/日文全名，废除单名子串防撞车）
     if yt_title:
-        title_members = extract_mentioned_members(yt_title, lookup)
+        title_members = (
+            extract_strict_holo_members(yt_title, members)
+            if members is not None
+            else []
+        )
         for m in title_members:
             if m not in song["members"]:
                 song["members"].append(m)
@@ -2317,6 +3186,8 @@ def is_likely_mislinked_original_mv(
     过滤极少数 Wiki 编辑在 Cover box 的 Main Link 中误贴了“原曲作者官方 MV”的脏条目。
     仅检查翻唱曲（type == 'cover'）：若频道不属于 Hololive 体系且标题不含翻唱/Hololive/成员特征，则判定为误贴原曲。
     """
+    if song.get("id") in CONFIRMED_NON_HOLO_VIDEO_IDS:
+        return True
     if song["type"] != "cover":
         return False
     ch = (yt.get("channel") or "").strip()
@@ -2328,23 +3199,17 @@ def is_likely_mislinked_original_mv(
         return False
     if any(
         kw in ch_low
-        for kw in ("hololive", "ホロライブ", "ch.", "dev_is", "regloss", "flow glow", "suisei", "azki", "irys", "fuwamoco", "calliope", "gura", "marine", "pekora", "miko", "fubuki", "aqua", "towa", "watame", "kanata", "sora", "okayu", "korone", "subaru", "mio", "ayame", "shion", "choco", "flare", "noel", "lamy", "nene", "botan", "polka", "matsuri", "laplus", "lui", "koyori", "chloe", "iroha", "kobo", "moona", "risu", "iofi", "ollie", "anya", "reine", "zeta", "kaela", "kiara", "ina", "amelia", "fauna", "kronii", "mumei", "baelz", "shiori", "bijou", "nerissa", "elizabeth", "gigi", "cecilia", "raora", "roboco", "haachama", "haato", "akirose", "aki ", "mel ", "rushia", "coco ", "luna ", "aloe", "sana ", "raden", "kanade", "ririka", "hajime", "ao ", "riona", "niko ", "su ", "chihaya", "vivi ")
+        for kw in ("hololive", "ホロライブ", "dev_is", "regloss", "flow glow", "azki", "irys", "fuwamoco")
     ):
         return False
-    # 标题带明显翻唱 / 合唱 / hololive 标识则放行（例如发在外社合作 VTuber 频道上的合唱翻唱）
-    if any(kw in t_low for kw in ("cover", "歌ってみた", "歌ってみ", "hololive", "ホロライブ", "合唱", "covered", "翻唱", "コラボ")):
+    # 频道名包含已知成员严格全名/日文全名时放行
+    if extract_strict_holo_members(ch, members):
         return False
-    # 标题中含相关成员名字的任意词段则放行
-    for mid in song.get("members", []):
-        m = members.get(mid)
-        if not m:
-            continue
-        for token in re.split(r"[\s\-']+ ", m["name"].lower()):
-            if len(token) >= 4 and token in t_low:
-                return False
-        for token in m["name"].lower().split():
-            if len(token) >= 4 and token in t_low:
-                return False
+    # 标题带明显翻唱 / 合唱 / hololive 官方标识且同时出现严格成员全名或 hololive 字样才放行
+    has_cover_kw = any(kw in t_low for kw in ("cover", "歌ってみた", "歌ってみ", "合唱", "covered", "翻唱", "コラボ"))
+    has_holo_kw = any(kw in t_low for kw in ("hololive", "ホロライブ")) or bool(extract_strict_holo_members(yt_title, members))
+    if has_holo_kw and (has_cover_kw or "hololive" in t_low or "ホロライブ" in t_low):
+        return False
     return True
 
 
@@ -2356,6 +3221,18 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="仅测试抓取前 N 个视频（0 表示全量）")
     parser.add_argument("--akatsuki-only", action="store_true", help="仅刷新晓组织模块，复用已有 songs.json 主榜单")
     parser.add_argument("--max-pages", type=int, default=12, help="每个频道 Videos 标签最大翻页数（默认 12，0 表示翻到底）")
+    parser.add_argument("--refine-approx", action="store_true", help="对所有 fromBrowse 粗略播放量/近似日期与 duration=0 条目温和精准刷新")
+    parser.add_argument("--no-releases", action="store_true", help="跳过频道 Releases 标签页音频补全")
+    parser.add_argument("--dump-playlists", default="", help="将全部未命中音乐规则的播放列表导出至指定 JSON 供人工审阅")
+    parser.add_argument(
+        "--backfill-ja",
+        action="store_true",
+        help="无损回填现有 data/songs.json：先用 oEmbed(ja) 全量高速补全 title_ja，再用温和并发 InnerTube next(hl=ja/gl=JP) 提取简介双语 aliases，不删改任何原始记录",
+    )
+    parser.add_argument("--force-backfill-ja", action="store_true", help="配合 --backfill-ja 强制重新拉取已有缓存的曲目")
+    parser.add_argument("--reclean-desc", action="store_true", help="配合 --backfill-ja 仅重新拉取并高精度清洗已含 descAliases 的曲目简介")
+    parser.add_argument("--desc-limit", type=int, default=0, help="配合 --backfill-ja 限制简介抓取条数（0 表示全量）")
+    parser.add_argument("--desc-workers", type=int, default=5, help="配合 --backfill-ja 简介 InnerTube 并发数（默认 5，防 403）")
     args = parser.parse_args()
 
     global CHANNEL_MAX_PAGES, PLAYLIST_MAX_PAGES
@@ -2367,6 +3244,270 @@ def main() -> None:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     print(f"[1/4] 初始化完成，代理设置：{PROXY_URL or '直连'}", flush=True)
+
+    if args.backfill_ja:
+        if not OUTPUT_PATH.exists():
+            raise FileNotFoundError(f"未找到 {OUTPUT_PATH}，请先运行全量抓取。")
+        payload = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        songs_list: list[dict[str, Any]] = payload.get("songs") or []
+        cache: dict[str, dict[str, Any]] = {}
+        if CACHE_PATH.exists():
+            try:
+                cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                cache = {}
+
+        target_songs = songs_list[: args.limit] if args.limit > 0 else songs_list
+        lock_ja = threading.Lock()
+
+        def save_cache_ja() -> None:
+            tmp = CACHE_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(CACHE_PATH)
+
+        # Phase 1: oEmbed (Accept-Language: ja) 全量极速获取日文原生标题（0 限流）
+        to_fetch_titles: list[str] = []
+        for s in target_songs:
+            vid = str(s.get("id") or "")
+            if not vid:
+                continue
+            ce = cache.get(vid) or {}
+            if args.force_backfill_ja or not ce.get("jaFetchedAt") or not ce.get("titleJa"):
+                to_fetch_titles.append(vid)
+
+        title_workers = max(4, min(args.workers, 16))
+        print(
+            f"[Backfill-JA Phase 1/2] 主曲库共 {len(songs_list)} 首（本次范围 {len(target_songs)} 首），"
+            f"命中 title_ja 缓存 {len(target_songs) - len(to_fetch_titles)} 首，待 oEmbed(ja) 拉取 {len(to_fetch_titles)} 首（{title_workers} 并发）...",
+            flush=True,
+        )
+        done_t = 0
+        ok_t = 0
+        t_t = time.time()
+        if to_fetch_titles:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=title_workers) as ex:
+                fmap = {ex.submit(fetch_youtube_title_ja_oembed, vid): vid for vid in to_fetch_titles}
+                for fut in concurrent.futures.as_completed(fmap):
+                    vid = fmap[fut]
+                    ok, title_ja, _author = fut.result()
+                    with lock_ja:
+                        prev = cache.get(vid) or {}
+                        if ok and title_ja:
+                            old_yt = (prev.get("ytTitle") or "").strip()
+                            prev_en = (prev.get("titleEn") or "").strip()
+                            updated = dict(prev)
+                            if not prev_en and old_yt and old_yt != title_ja:
+                                updated["titleEn"] = old_yt
+                            updated["titleJa"] = title_ja
+                            updated["jaFetchedAt"] = int(time.time())
+                            updated.pop("jaLastError", None)
+                            cache[vid] = updated
+                            ok_t += 1
+                        else:
+                            updated = dict(prev)
+                            updated["jaLastError"] = _author or "oembed_failed"
+                            cache[vid] = updated
+                        done_t += 1
+                        if done_t % 250 == 0 or done_t == len(to_fetch_titles):
+                            rate = done_t / max(time.time() - t_t, 0.1)
+                            print(
+                                f"      [Phase 1 title_ja] 进度 {done_t}/{len(to_fetch_titles)} ({done_t*100/len(to_fetch_titles):.1f}%) | "
+                                f"成功 {ok_t} | 速度 {rate:.1f}/s",
+                                flush=True,
+                            )
+                            save_cache_ja()
+
+        # Phase 2: 温和并发 InnerTube next (hl=ja/gl=JP, WEB+MWEB 双栈容错) 提取简介开头双语别名
+        # 优先排序：本次标题发生本地化变化(title_ja != old_title) > 缺少 ytTitle/原纯ASCII > 播放量高
+        def _desc_priority(s: dict[str, Any]) -> tuple[int, int, int]:
+            vid = str(s.get("id") or "")
+            ce = cache.get(vid) or {}
+            old_t = (s.get("title") or "").strip()
+            new_ja = (ce.get("titleJa") or "").strip()
+            changed = 1 if (new_ja and new_ja != old_t) else 0
+            ascii_old = 1 if (old_t and all(ord(c) < 128 for c in old_t)) else 0
+            return (-changed, -ascii_old, -int(s.get("views") or 0))
+
+        desc_candidates = sorted(target_songs, key=_desc_priority)
+        to_fetch_desc: list[tuple[str, str, str]] = []
+        for s in desc_candidates:
+            vid = str(s.get("id") or "")
+            if not vid:
+                continue
+            ce = cache.get(vid) or {}
+            need_desc = False
+            if args.reclean_desc:
+                need_desc = bool(ce.get("descAliases")) and bool(ce.get("descLastError"))
+            elif args.force_backfill_ja or not ce.get("descFetchedAt"):
+                need_desc = True
+            if need_desc:
+                t_ja = (ce.get("titleJa") or s.get("title_ja") or s.get("title") or "").strip()
+                t_en = (s.get("title_en") or s.get("title") or "").strip()
+                to_fetch_desc.append((vid, t_ja, t_en))
+
+        if args.desc_limit > 0:
+            to_fetch_desc = to_fetch_desc[: args.desc_limit]
+
+        desc_workers = max(1, min(args.desc_workers, 8))
+        print(
+            f"[Backfill-JA Phase 2/2] 简介双语别名提取：待拉取 {len(to_fetch_desc)} 首（{desc_workers} 并发，WEB/MWEB 双栈防 403）...",
+            flush=True,
+        )
+        done_d = 0
+        ok_d = 0
+        alias_hits_d = 0
+        t_d = time.time()
+
+        def _fetch_desc_paced(item: tuple[str, str, str]) -> tuple[str, bool, str, list[str]]:
+            vid, t_ja, t_en = item
+            time.sleep(0.08)
+            ok, found_title, als = fetch_youtube_desc_aliases_via_next(vid, title_ja=t_ja, title_en=t_en)
+            return vid, ok, found_title, als
+
+        if to_fetch_desc:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=desc_workers) as ex:
+                fmap = {ex.submit(_fetch_desc_paced, item): item[0] for item in to_fetch_desc}
+                for fut in concurrent.futures.as_completed(fmap):
+                    vid, ok, found_title, als = fut.result()
+                    with lock_ja:
+                        prev = cache.get(vid) or {}
+                        updated = dict(prev)
+                        if ok:
+                            updated["descAliases"] = als
+                            updated["descFetchedAt"] = int(time.time())
+                            updated.pop("descLastError", None)
+                            if found_title and not updated.get("titleJa"):
+                                updated["titleJa"] = found_title
+                                updated["jaFetchedAt"] = int(time.time())
+                            ok_d += 1
+                            if als:
+                                alias_hits_d += 1
+                        else:
+                            updated["descLastError"] = "next_403_or_err"
+                        cache[vid] = updated
+                        done_d += 1
+                        if done_d % 50 == 0 or done_d == len(to_fetch_desc):
+                            rate = done_d / max(time.time() - t_d, 0.1)
+                            print(
+                                f"      [Phase 2 aliases] 进度 {done_d}/{len(to_fetch_desc)} ({done_d*100/len(to_fetch_desc):.1f}%) | "
+                                f"成功 {ok_d} | 含简介别名 {alias_hits_d} | 速度 {rate:.1f}/s",
+                                flush=True,
+                            )
+                            save_cache_ja()
+
+        # 预构建同成员主标题紧凑索引，防止把 Wiki 历史错行污染的 ytTitle（如 Soar 的 ytTitle="ZIG-ZAG"）混入 aliases
+        member_primary_compacts: dict[str, list[tuple[str, str]]] = {}
+        for s in songs_list:
+            vid_i = str(s.get("id") or "")
+            ce_i = cache.get(vid_i) or {}
+            tja_i = (ce_i.get("titleJa") or s.get("title_ja") or s.get("title") or "").strip()
+            # 去掉常见括注与 " / 成员" 尾部得到主歌名紧凑串
+            base_i = re.sub(r"【[^】]*】|\[[^\]]*\]|\([^)]*\)|（[^）]*）", " ", tja_i)
+            base_i = re.split(r"\s*[/／|｜]\s*", base_i)[0]
+            comp_i = _compact_cmp(base_i)
+            if len(comp_i) >= 3:
+                for mm in (s.get("members") or []):
+                    member_primary_compacts.setdefault(mm, []).append((vid_i, comp_i))
+
+        populated_ja = 0
+        changed_primary_title = 0
+        populated_aliases = 0
+        desc_alias_songs = 0
+        enriched_aliases_total = 0
+
+        for s in songs_list:
+            vid = str(s.get("id") or "")
+            ce = cache.get(vid) or {}
+            old_title = (s.get("title") or "").strip()
+            old_title_en = (s.get("title_en") or "").strip()
+            old_yt_sub = (s.get("ytTitle") or "").strip()
+
+            fetched_ja = (ce.get("titleJa") or "").strip()
+            if fetched_ja:
+                title_ja = fetched_ja
+                populated_ja += 1
+            else:
+                title_ja = (s.get("title_ja") or old_title).strip()
+
+            # 保留原英文/罗马音标题到 title_en
+            if old_title_en:
+                title_en = old_title_en
+            elif old_title and old_title != title_ja:
+                title_en = old_title
+            elif (ce.get("titleEn") or "").strip():
+                title_en = (ce.get("titleEn") or "").strip()
+            else:
+                title_en = old_title
+
+            if title_ja and title_ja != old_title:
+                changed_primary_title += 1
+
+            raw_desc_aliases = ce.get("descAliases") or []
+            # 二次兜底校验：确保即使旧缓存未重抓也能过滤掉噪声/非法别名（如 Provided to YouTube / MIX / Singer:）
+            seen_da: set[str] = set()
+            for base_t in (title_ja, title_en):
+                bt = _clean_alias_candidate(base_t)
+                if bt:
+                    seen_da.add(bt.lower())
+            desc_aliases = []
+            for da in raw_desc_aliases:
+                cda = _clean_alias_candidate(str(da or ""))
+                if _is_valid_alias_candidate(cda, seen_da):
+                    seen_da.add(cda.lower())
+                    desc_aliases.append(cda)
+            if desc_aliases:
+                desc_alias_songs += 1
+
+            # 校验历史 ytTitle 是否撞车同成员另一首歌的主标题（防 Wiki 历史错链污染 aliases）
+            extra_sub: list[str] = []
+            if old_yt_sub and old_yt_sub.lower() != title_ja.lower():
+                ytt_head = re.split(r"\s*[\(（]", old_yt_sub)[0]
+                ytt_c = _compact_cmp(ytt_head)
+                self_c = _compact_cmp(title_ja) + " " + _compact_cmp(title_en)
+                conflicts_other = False
+                if len(ytt_c) >= 3 and ytt_c not in self_c:
+                    for mm in (s.get("members") or []):
+                        for other_vid, other_comp in member_primary_compacts.get(mm, []):
+                            if other_vid != vid and other_comp == ytt_c:
+                                conflicts_other = True
+                                break
+                        if conflicts_other:
+                            break
+                if not conflicts_other:
+                    extra_sub.append(old_yt_sub)
+
+            # 仅合并经过高精度校验的简介别名与无冲突副标题，彻底清除旧版本遗留的脏别名
+            merged_aliases = merge_song_aliases(desc_aliases, extra_sub)
+            ja_norm = re.sub(r"\s+", " ", title_ja).strip().lower()
+            merged_aliases = [a for a in merged_aliases if re.sub(r"\s+", " ", a).strip().lower() != ja_norm]
+
+            s["title"] = title_ja or old_title
+            s["title_ja"] = title_ja
+            s["title_en"] = title_en
+            s["aliases"] = merged_aliases
+            if merged_aliases:
+                populated_aliases += 1
+                enriched_aliases_total += len(merged_aliases)
+
+        payload["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        tmp_json = OUTPUT_PATH.with_suffix(".json.tmp")
+        tmp_json.write_text(json_text, encoding="utf-8")
+        tmp_json.replace(OUTPUT_PATH)
+        safe_js = json_text.replace("</", "<\\/")
+        tmp_js = (DATA_DIR / "songs.js").with_suffix(".js.tmp")
+        tmp_js.write_text(f"window.__HOLO_MUSIC_DATA__={safe_js};\n", encoding="utf-8")
+        tmp_js.replace(DATA_DIR / "songs.js")
+        save_cache_ja()
+
+        print(
+            f"[Backfill-JA] 完成！总曲目保持 {len(songs_list)} 首（0 删改）；\n"
+            f"  - 成功获取原生 title_ja：{populated_ja} 首（其中主标题由英文/本地化修正为日文原生：{changed_primary_title} 首）\n"
+            f"  - 简介提取出双语别名曲目：{desc_alias_songs} 首\n"
+            f"  - 合并后具备 aliases 曲目：{populated_aliases} 首（累计别名 {enriched_aliases_total} 条）",
+            flush=True,
+        )
+        return
 
     if args.akatsuki_only and OUTPUT_PATH.exists():
         cache: dict[str, dict[str, Any]] = {}
@@ -2468,6 +3609,12 @@ def main() -> None:
                 vid = future_map[fut]
                 meta = fut.result()
                 with lock:
+                    prev_c = cache.get(vid) or {}
+                    if meta.get("ok"):
+                        if prev_c.get("titleEn") and not meta.get("titleEn"):
+                            meta["titleEn"] = prev_c["titleEn"]
+                        elif prev_c.get("ytTitle") and prev_c.get("ytTitle") != meta.get("titleJa") and not meta.get("titleEn"):
+                            meta["titleEn"] = prev_c["ytTitle"]
                     cache[vid] = meta
                     done_cnt += 1
                     if meta.get("ok"):
@@ -2481,7 +3628,7 @@ def main() -> None:
                         )
                         save_cache()
 
-    # Step 3.5: 双引擎补漏 — 直接扫描全员 77 官方 YouTube 频道 + 6 大官方总频道，补齐 Wiki 漏收录曲目
+    # Step 3.5: 多引擎补漏 — 全员 77 官方频道 + 官方总频道（Videos + Playlists + Releases）+ 外部唱片企划频道
     yt_extra_records = scan_holo_youtube_channels(
         members=members,
         member_pages=member_pages,
@@ -2491,12 +3638,83 @@ def main() -> None:
         workers=args.workers,
         refresh_views=args.refresh_views,
         ttl_sec=ttl_sec,
+        scan_releases=not args.no_releases,
+        dump_playlists_path=args.dump_playlists,
     )
     if yt_extra_records:
         raw_records.extend(yt_extra_records)
         songs_map = merge_song_records(raw_records, members)
         all_vids = list(songs_map.keys())
         save_cache()
+
+    # Step 3.8: 精准刷新所有 fromBrowse 粗略播放量/近似日期与缺失时长（duration=0）
+    if args.refine_approx:
+        approx_vids: list[str] = []
+        for vid in all_vids:
+            yt = cache.get(vid)
+            if not yt or not yt.get("ok"):
+                continue
+            v_num = int(yt.get("views") or 0)
+            pub = str(yt.get("publishDate") or "")
+            is_approx_views = bool(yt.get("fromBrowse")) or (v_num >= 100_000 and v_num % 10_000 == 0)
+            is_missing_date = not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub)
+            if is_approx_views or is_missing_date:
+                approx_vids.append(vid)
+
+        if approx_vids:
+            gentle_w = min(args.workers, 6)
+            print(f"[3.8a] 正在精准刷新 {len(approx_vids)} 首粗略播放量/近似日期曲目（{gentle_w} 并发，保留已有时长）...", flush=True)
+            done_a = 0
+            ok_a = 0
+            t_a = time.time()
+            with concurrent.futures.ThreadPoolExecutor(max_workers=gentle_w) as ex:
+                fmap = {
+                    ex.submit(fetch_youtube_video_meta, vid, int(cache.get(vid, {}).get("duration") or 0)): vid
+                    for vid in approx_vids
+                }
+                for fut in concurrent.futures.as_completed(fmap):
+                    vid = fmap[fut]
+                    meta = fut.result()
+                    with lock:
+                        if meta.get("ok") and int(meta.get("views") or 0) > 0:
+                            old_dur = int(cache.get(vid, {}).get("duration") or 0)
+                            if not meta.get("duration") and old_dur:
+                                meta["duration"] = old_dur
+                            meta.pop("fromBrowse", None)
+                            cache[vid] = meta
+                            ok_a += 1
+                        done_a += 1
+                        if done_a % 100 == 0 or done_a == len(approx_vids):
+                            rate = done_a / max(time.time() - t_a, 0.1)
+                            print(f"      精准播放量进度 {done_a}/{len(approx_vids)} ({done_a*100/len(approx_vids):.1f}%) | 成功 {ok_a} | 速度 {rate:.1f}/s", flush=True)
+                            save_cache()
+
+        dur_zero_vids = [
+            vid for vid in all_vids
+            if cache.get(vid, {}).get("ok") and int(cache.get(vid, {}).get("duration") or 0) <= 0
+        ]
+        if dur_zero_vids:
+            gentle_w = min(args.workers, 6)
+            print(f"[3.8b] 正在为 {len(dur_zero_vids)} 首缺失时长曲目补全精确 duration（{gentle_w} 并发）...", flush=True)
+            done_d = 0
+            ok_d = 0
+            t_d = time.time()
+            with concurrent.futures.ThreadPoolExecutor(max_workers=gentle_w) as ex:
+                fmap = {ex.submit(fetch_video_duration_via_search, vid): vid for vid in dur_zero_vids}
+                for fut in concurrent.futures.as_completed(fmap):
+                    vid = fmap[fut]
+                    dur_s, exact_v = fut.result()
+                    with lock:
+                        if dur_s > 0:
+                            cache[vid]["duration"] = dur_s
+                            ok_d += 1
+                        if exact_v > 0 and cache[vid].get("fromBrowse"):
+                            cache[vid]["views"] = exact_v
+                        done_d += 1
+                        if done_d % 60 == 0 or done_d == len(dur_zero_vids):
+                            rate = done_d / max(time.time() - t_d, 0.1)
+                            print(f"      时长补全进度 {done_d}/{len(dur_zero_vids)} ({done_d*100/len(dur_zero_vids):.1f}%) | 成功 {ok_d} | 速度 {rate:.1f}/s", flush=True)
+                            save_cache()
 
     # Step 4: 组装最终排序后的 songs.json
     # 先根据所有单人曲统计出已知的 Hololive 成员频道白名单（出现 >=2 次即视为成员官方频道）
@@ -2512,13 +3730,22 @@ def main() -> None:
     skipped_unavailable = 0
     skipped_mislinked: list[tuple[str, str, str, int]] = []
 
+    # 绝对排除的非音乐强黑名单（即使命中 MV/Full ver 等词也不放行）
+    hard_non_music_override = re.compile(
+        r"コール練習|call\s*practice|デビュー\s*pv|debut\s*pv|#holoenomen|#holoenprelude|#holocouncil|"
+        r"bars\s*&\s*beatdowns|original\s*soundtrack|【ost】|\[ost\]|舞台裏|30分耐久|耐久動画|"
+        r"enigmatic\s*recollection|#enreco|celebration\s*video|fes\.[^\n]*pv\b|クロスフェード|crossfade|\bxfd\b|"
+        r"instrumental|off\s*vocal|オフボーカル|album\s*-\s*「[^」]+」[^\n]*release\s*\(",
+        flags=re.I,
+    )
     # 明确的“非音乐视频”黑名单（防止 YouTube 因背景 BGM 挂 MUSIC 音符徽章把服装披露/预告/总集篇/游戏集锦误收进来）
     strong_music_guard = re.compile(
         r"\bmv\b|【mv|\[mv|\(mv|music video|lyric video|performance video|歌ってみた|うたってみた|歌ってみ|"
         r"cover|カバー|オリジナル曲|オリジナルソング|オリジナル楽曲|original song|original mv|original anime|"
         r"1st single|2nd single|3rd single|theme song|テーマソング|主題歌|\(official\)|（official）|"
         r"【official】|\[official\]|\(original\)|（original）|【オリジナル|\[original|full mv|full ver|"
-        r"合唱|アカペラ|1chorus|band live|ライブ映像|歌って(?:mmdで)?踊ってみた|cooking song|ソング|song♪|acoustic version",
+        r"合唱|アカペラ|1chorus|band live|ライブ映像|歌って(?:mmdで)?踊ってみた|cooking song|ソング|song♪|acoustic version|"
+        r"the\s*first\s*take",
         flags=re.I,
     )
     non_music_blacklist = re.compile(
@@ -2542,6 +3769,8 @@ def main() -> None:
             continue
 
         yt_t = (yt.get("ytTitle") or song.get("title") or "").strip()
+        if hard_non_music_override.search(yt_t):
+            continue
         if non_music_blacklist.search(yt_t) and not strong_music_guard.search(yt_t):
             continue
 
@@ -2551,17 +3780,31 @@ def main() -> None:
 
         refine_collab_by_yt_meta(song, yt, lookup, members=members)
 
+        # 应用人工精确兜底表（优先于自动猜测）
+        if vid in MANUAL_SONG_FIXES:
+            fix = MANUAL_SONG_FIXES[vid]
+            for fk, fv in fix.items():
+                song[fk] = list(fv) if isinstance(fv, list) else fv
+            song["collabNote"] = ("合作原创" if song["type"] == "original" else "合作翻唱") if song["isCollab"] else ""
+
         # 如果合作曲归属成员列表为空但有明确单人归属且不是官方合集，保留；单人曲必须有唯一成员
         solo_member = song["members"][0] if (not song["isCollab"] and len(song["members"]) == 1) else None
         if not song["isCollab"] and not solo_member:
             song["isCollab"] = True
 
-        # 主标题严格使用 YouTube 官方原标题（100% 与视频一致，杜绝 Wiki 错名或模板吞日文）
-        # 干净的 Wiki 曲名放在 ytTitle 副标题字段供中英双语检索与参考
-        yt_official_title = (yt.get("ytTitle") or "").strip()
+        # 主标题严格锁定 YouTube 日文原生标题（title_ja），同时保留原英文/罗马音标题（title_en）与简介双语别名（aliases）
+        yt_official_title = (yt.get("titleJa") or yt.get("ytTitle") or "").strip()
         wiki_clean = (song["title"] or "").strip().lstrip("/").strip()
         display_title = yt_official_title or wiki_clean or vid
+        title_ja = yt_official_title or display_title
+        title_en = (yt.get("titleEn") or "").strip() or (
+            wiki_clean if (wiki_clean and wiki_clean != title_ja) else title_ja
+        )
         sub_title = wiki_clean if (wiki_clean and wiki_clean != display_title and wiki_clean.lower() not in display_title.lower()) else ""
+        desc_aliases = yt.get("descAliases") or []
+        merged_aliases = merge_song_aliases(desc_aliases, [sub_title] if sub_title else [])
+        ja_norm = re.sub(r"\s+", " ", title_ja).strip().lower()
+        merged_aliases = [a for a in merged_aliases if re.sub(r"\s+", " ", a).strip().lower() != ja_norm]
         # 优先使用 YouTube 官方发布日期
         pub_date = yt.get("publishDate") or song.get("releaseDate") or ""
 
@@ -2569,6 +3812,9 @@ def main() -> None:
             {
                 "id": vid,
                 "title": display_title,
+                "title_ja": title_ja,
+                "title_en": title_en,
+                "aliases": merged_aliases,
                 "ytTitle": sub_title,
                 "type": song["type"],  # "original" | "cover"
                 "isCollab": bool(song["isCollab"]),
@@ -2639,9 +3885,13 @@ def main() -> None:
     }
 
     json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    OUTPUT_PATH.write_text(json_text, encoding="utf-8")
+    tmp_json = OUTPUT_PATH.with_suffix(".json.tmp")
+    tmp_json.write_text(json_text, encoding="utf-8")
+    tmp_json.replace(OUTPUT_PATH)
     safe_js = json_text.replace("</", "<\\/")
-    (DATA_DIR / "songs.js").write_text(f"window.__HOLO_MUSIC_DATA__={safe_js};\n", encoding="utf-8")
+    tmp_js = (DATA_DIR / "songs.js").with_suffix(".js.tmp")
+    tmp_js.write_text(f"window.__HOLO_MUSIC_DATA__={safe_js};\n", encoding="utf-8")
+    tmp_js.replace(DATA_DIR / "songs.js")
     if skipped_mislinked:
         print(f"  已自动过滤 Wiki 误贴原曲 MV：{len(skipped_mislinked)} 条", flush=True)
         for vid, ch, tit, vw in sorted(skipped_mislinked, key=lambda x: -x[3])[:8]:

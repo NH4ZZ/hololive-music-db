@@ -1,0 +1,12 @@
+{
+  "approved_bvids": [],
+  "rejected_bvids": [],
+  "trusted_uploaders": [
+    {
+      "uid": "510429025",
+      "name": "HanayumeCh",
+      "note": "已核验长期稳定输出 Hololive 卡拉OK 字幕单曲（仍受时长与录播硬排除词约束）"
+    }
+  ],
+  "notes": {}
+}
