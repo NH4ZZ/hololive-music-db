@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 _site/
 .DS_Store
+assets/ktv_videos.*.js
+backfill_ktv_meta.py
+

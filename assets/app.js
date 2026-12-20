@@ -1392,11 +1392,28 @@
     }
   }
 
+  function normalizeKtvDate(val) {
+    if (val == null || val === "") return "";
+    if (typeof val === "number" && Number.isFinite(val)) {
+      if (val > 1e8) {
+        const d = new Date(val * 1000);
+        if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+      }
+      return String(val);
+    }
+    const s = String(val).trim();
+    if (/^\d{9,11}$/.test(s)) {
+      const d = new Date(Number(s) * 1000);
+      if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+    }
+    return s;
+  }
+
   function renderKtvView() {
     renderKtvCoverageStrip();
     const ktv = window.__HOLO_KTV_DATA__ || { uploaders: [], videos: [] };
     const uploaders = ktv.uploaders || [];
-    const videos = ktv.videos || [];
+    const videos = (ktv.videos || []).filter((v) => v && String(v.title || "").trim());
 
     const totalViews = videos.reduce((acc, v) => acc + (Number(v.views) || 0), 0);
     if (els.ktvStatsMeta) {
@@ -1510,9 +1527,9 @@
     if (state.ktvSort === "views_desc") {
       list.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
     } else if (state.ktvSort === "date_asc") {
-      list.sort((a, b) => (a.publishDate || "9999").localeCompare(b.publishDate || "9999"));
+      list.sort((a, b) => (normalizeKtvDate(a.publishDate) || "9999").localeCompare(normalizeKtvDate(b.publishDate) || "9999"));
     } else {
-      list.sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || "") || (Number(b.views) || 0) - (Number(a.views) || 0));
+      list.sort((a, b) => normalizeKtvDate(b.publishDate).localeCompare(normalizeKtvDate(a.publishDate)) || (Number(b.views) || 0) - (Number(a.views) || 0));
     }
 
     els.ktvSummary.textContent = `${list.length.toLocaleString()} 个`;
@@ -1525,8 +1542,9 @@
     els.ktvVideoGrid.innerHTML = list
       .map((v) => {
         const url = v.url || `https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}/`;
-        const cover = v.cover || "";
+        const cover = String(v.cover || "").replace(/^http:\/\//i, "https://");
         const dur = typeof v.duration === "number" ? formatDuration(v.duration) : (v.duration || "");
+        const pubDate = normalizeKtvDate(v.publishDate);
         const spaceUrl = `https://space.bilibili.com/${encodeURIComponent(v.uid)}`;
         const upObj = uploaders.find((u) => String(u.uid) === String(v.uid));
         const isOwner = upObj && upObj.isOwner;
@@ -1543,7 +1561,7 @@
                   <span class="ktv-up-name">${escapeHtml(v.uploader || `UID ${v.uid}`)}</span>
                   ${isOwner ? '<span class="ktv-owner-tag">站长</span>' : ""}
                 </a>
-                <span class="ktv-meta-stat">${v.views ? formatCompactViews(v.views) + " / " : ""}${escapeHtml(v.publishDate || "")}</span>
+                <span class="ktv-meta-stat">${v.views ? formatCompactViews(v.views) + " / " : ""}${escapeHtml(pubDate)}</span>
               </div>
             </div>
           </article>
