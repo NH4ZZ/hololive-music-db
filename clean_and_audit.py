@@ -22,6 +22,8 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from scripts.song_overrides import MANUAL_SONG_FIXES, MYTH_MEMBERS
+
 
 # ===== 1. 组合 / 团体成员名单配置 =====
 UNIT_ROSTERS = {
@@ -51,13 +53,7 @@ UNIT_ROSTERS = {
         "Cecilia Immergreen",
         "Raora Panthera",
     ],
-    "myth": [
-        "Mori Calliope",
-        "Takanashi Kiara",
-        "Ninomae Ina'nis",
-        "Gawr Gura",
-        "Watson Amelia",
-    ],
+    "myth": MYTH_MEMBERS,
     "promise": [
         "IRyS",
         "Ouro Kronii",
@@ -144,63 +140,6 @@ SOLO_OVERRIDE_KEYWORDS = [
     "推しカメラ",
 ]
 
-# 已知特殊修正表（按 videoId 精准兜底）
-MANUAL_SONG_FIXES = {
-    "I1cdQp5uz5s": {
-        "type": "cover",
-        "isCollab": True,
-        "members": UNIT_ROSTERS["myth"],
-    },
-    "akfBMR6p0vA": {
-        "isCollab": False,
-        "members": ["Sakamata Chloe"],
-    },
-    "CfUIwzDo4HE": {
-        "isCollab": False,
-        "members": ["Hoshimachi Suisei"],
-    },
-    "ZwX8qpi54vI": {
-        "isCollab": False,
-        "members": ["Nekomata Okayu"],
-    },
-    "uQQunuGbvtU": {
-        "isCollab": False,
-        "members": ["Kazama Iroha"],
-    },
-    "twUFbqyul_M": {
-        "isCollab": False,
-        "members": ["Gawr Gura"],
-    },
-    "LfI8sxSFtuE": {
-        "isCollab": False,
-        "members": ["Pavolia Reine"],
-    },
-    "RsJY8bli86s": {
-        "isCollab": False,
-        "members": ["Mori Calliope"],
-    },
-    "N9cflnJYZ9c": {
-        "isCollab": False,
-        "members": ["Mori Calliope"],
-    },
-    "XEHbF1PsLI4": {
-        "isCollab": False,
-        "members": ["Mori Calliope"],
-    },
-    "41f02t3Yg40": {
-        "isCollab": False,
-        "members": ["Mori Calliope"],
-    },
-    "zpv1HPrSS5U": {
-        "isCollab": False,
-        "members": ["Houshou Marine"],
-    },
-    "q4O-JlmrdQA": {
-        "isCollab": False,
-        "members": ["Tsunomaki Watame"],
-    },
-}
-
 
 def clean_debut(raw: str) -> str:
     if not raw:
@@ -227,10 +166,10 @@ def normalize_title_for_version_group(title: str) -> str:
         " ",
         t,
     )
-    # 去掉斜杠后的成员/官方标注段（保留主歌名段）
+    # 常见格式为「歌名 / 成员」，FLOW GLOW 的官方 MV 则为「团名 / 歌名」。
     parts = [p.strip() for p in re.split(r"\s*[/／|｜]\s*", t) if p.strip()]
     if len(parts) >= 2:
-        t = parts[0]
+        t = parts[1] if parts[0] == "flow glow" else parts[0]
     t = re.sub(r"[\s\-_/／・♡♥☆!！?？「」『』\"'.,:~～|]+", "", t)
     return t
 
@@ -375,13 +314,14 @@ def assign_version_tags(songs: list[dict]) -> dict[str, int]:
         norm = normalize_title_for_version_group(s.get("title", ""))
         m_key = tuple(sorted(s.get("members") or []))
         if len(norm) >= 3 and m_key:
-            groups.setdefault((m_key, norm), []).append(s)
+            # 站外歌手不在成员表里，合唱版和独唱版可能只列出同一位站内成员。
+            groups.setdefault((m_key, norm, bool(s.get("isCollab"))), []).append(s)
 
     multi_group_count = 0
     secondary_count = 0
     kind_counts = Counter(s["versionKind"] for s in songs)
 
-    for (m_key, norm), grp in groups.items():
+    for grp in groups.values():
         if len(grp) < 2:
             continue
         multi_group_count += 1
