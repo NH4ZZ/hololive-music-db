@@ -58,6 +58,8 @@ python scripts/validate_catalog.py
 
 `--skip-spaces` 单独使用时只读本地来源，重新计算审核结果、覆盖表和待审队列。要从 B 站抓取新视频时使用 `python fetch_bili_ktv.py --discover-top`。需要未关联候选报告时单独运行 `python scripts/ktv_audit.py`。
 
+在线同步时，所有来源都失败会停止任务，保留视频、覆盖表和待审队列。只要取得有效投稿列表或正常搜索结果，即使没有新增字幕也会继续核对本地数据。
+
 只检查现有文件可运行 `python scripts/validate_catalog.py`。自动刷新后加 `--against-head` 与当前提交比较。如果原来收录且仍在人工修正表中的歌曲消失，先按报错的视频 ID 复核来源和修正记录。
 
 ### 验证和发布

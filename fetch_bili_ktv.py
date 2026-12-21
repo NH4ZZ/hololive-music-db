@@ -259,13 +259,20 @@ class BiliClient:
         url = f"https://api.bilibili.com/x/web-interface/wbi/search/type?{qs}"
         try:
             data = self.get_json(url, min_gap=0.75)
+            code = int(data.get("code", -1))
         except Exception:
             return -1, []
-        code = int(data.get("code", -1))
         if code != 0:
             return code, []
-        res = (data.get("data") or {}).get("result") or []
-        return 0, res if isinstance(res, list) else []
+        payload = data.get("data")
+        res = payload.get("result") if isinstance(payload, dict) else None
+        if not isinstance(res, list):
+            return -1, []
+        videos = [v for v in res if isinstance(v, dict) and v.get("bvid") and v.get("title")]
+        # 正常空页算成功，非空却没有视频字段的响应不能证明搜索成功。
+        if res and not videos:
+            return -1, []
+        return 0, videos
 
     def fetch_space_videos(self, uid: str, limit: int = 200) -> tuple[bool, str, list[dict[str, Any]]]:
         """使用 Wbi 空间投稿接口拉取 UP 主公开视频，自带完整标题、封面、日期与 UP 主名。"""
@@ -280,17 +287,21 @@ class BiliClient:
             url = f"https://api.bilibili.com/x/space/wbi/arc/search?{qs}"
             try:
                 data = self.get_json(url, min_gap=0.8)
+                code = int(data.get("code", -1))
             except Exception:
                 return False, up_name, []
-            code = int(data.get("code", -1))
             if code != 0:
                 if pn == 1:
                     return False, up_name, []
                 break
-            vlist = (((data.get("data") or {}).get("list") or {}).get("vlist")) or []
-            if not vlist:
+            payload = data.get("data")
+            listing = payload.get("list") if isinstance(payload, dict) else None
+            vlist = listing.get("vlist") if isinstance(listing, dict) else None
+            if not isinstance(vlist, list) or not vlist:
                 break
             for v in vlist:
+                if not isinstance(v, dict):
+                    continue
                 bvid = str(v.get("bvid") or "").strip()
                 title = strip_html_tags(v.get("title") or "")
                 author = str(v.get("author") or "").strip()
@@ -627,12 +638,13 @@ def discover_broad_ktv_videos(
     gap_min_views: int = 5_000_000,
     gap_limit: int = 120,
     tag_pages: int = 2,
-) -> list[dict[str, Any]]:
-    """
+) -> tuple[bool, list[dict[str, Any]]]:
+    """返回是否取得有效搜索页和新增视频。正常的空结果也算一次成功。
     扩大范围在 B 站全站搜索 Hololive KTV / ニコカラ / 字幕视频：
     1. 按 KTV / ニコカラ / 练歌 标签宽泛搜 Hololive；
     2. 针对排行榜高播放缺口曲（views >= gap_min_views 且尚无同版 KTV）逐首精准检索。
     """
+    search_ok = False
     discovered: dict[str, dict[str, Any]] = {}
 
     # 通道 A：KTV / ニコカラ / 字幕 标签宽泛检索
@@ -658,6 +670,7 @@ def discover_broad_ktv_videos(
                     break
                 time.sleep(2.5)
                 continue
+            search_ok = True
             for raw in res:
                 cand = candidate_from_search_item(raw)
                 if not cand:
@@ -676,7 +689,7 @@ def discover_broad_ktv_videos(
     # 通道 B：针对排行榜高播放缺口曲定向检索（独立风控计数器，不受通道 A 影响）
     songs_path = ROOT_DIR / "data" / "songs.json"
     if not songs_path.exists():
-        return list(discovered.values())
+        return search_ok, list(discovered.values())
 
     scripts_dir = str(ROOT_DIR / "scripts")
     if scripts_dir not in sys.path:
@@ -733,9 +746,10 @@ def discover_broad_ktv_videos(
                 gap_rate_limited += 1
                 if gap_rate_limited >= 5:
                     print("  [警告] 通道 B（缺口曲检索）触发频控，提前结束定向检索，保留已抓成果。", flush=True)
-                    return list(discovered.values())
+                    return search_ok, list(discovered.values())
                 time.sleep(2.5)
                 continue
+            search_ok = True
             for raw in res:
                 cand = candidate_from_search_item(raw)
                 if not cand or cand["bvid"] in seen_q_bvids:
@@ -787,7 +801,7 @@ def discover_broad_ktv_videos(
                 flush=True,
             )
 
-    return list(discovered.values())
+    return search_ok, list(discovered.values())
 
 
 def validate_payload_or_raise(videos_out: list[dict[str, Any]], old_count: int, allow_shrink: bool = False) -> None:
@@ -824,7 +838,8 @@ def main() -> None:
     old_updated, old_names, old_videos = load_existing_ktv_data(out_path)
     print(f"已加载历史 KTV 基线：{len(old_videos)} 条有效视频（原时间戳 {old_updated or '无'}）", flush=True)
 
-    if args.skip_spaces and not args.discover_top:
+    offline = args.skip_spaces and not args.discover_top
+    if offline:
         if not old_videos:
             raise ValueError("离线重算需要已有 assets/ktv_videos.js")
     else:
@@ -842,6 +857,7 @@ def main() -> None:
     for v in old_videos:
         merged_by_bvid[v["bvid"]] = v
 
+    space_ok = False
     if not args.skip_spaces:
         for idx, entry in enumerate(TARGET_UPLOADERS):
             if idx > 0:
@@ -857,6 +873,7 @@ def main() -> None:
                 print(f"  [保护生效] UID {uid} 未获取到有效列表，已完整保留历史数据。", flush=True)
                 continue
 
+            space_ok = True
             if not is_valid_uploader_name(up_name) and uid in old_names:
                 up_name = old_names[uid]
             added_cnt = 0
@@ -898,8 +915,9 @@ def main() -> None:
                 flush=True,
             )
 
+    search_ok = False
     if args.discover_top:
-        extra_items = discover_broad_ktv_videos(
+        search_ok, extra_items = discover_broad_ktv_videos(
             client=client,
             existing_by_bvid=merged_by_bvid,
             gap_min_views=args.gap_min_views,
@@ -920,6 +938,9 @@ def main() -> None:
             merged_by_bvid[bvid] = item
             added_extra += 1
         print(f"[全站扩展完成] 本次通过全站 KTV / 热门缺口新增：{added_extra} 条（均已附上真实 UP 主来源）", flush=True)
+
+    if not offline and not (space_ok or search_ok):
+        raise SystemExit("B 站同步失败，未取得有效投稿或搜索列表。历史文件未改动，请稍后重试。")
 
     # 汇总所有视频并按规范排序（全部转为 str 比较，彻底杜绝 TypeError）
     videos_out = sorted(
