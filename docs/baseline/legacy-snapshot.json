@@ -1,0 +1,3496 @@
+{
+  "capturedAt": "2026-12-21T02:45:10.453Z",
+  "sourceCommit": "cf73e4b0f42a346b8c708e23426b11dc97b6e676",
+  "browser": "chrome.exe",
+  "note": "旧版前端在默认 localStorage（全新浏览器配置）下的渲染结果；数据随管线更新而变化，对比时须使用同一数据快照。",
+  "data": {
+    "songs": {
+      "updatedAt": "2026-12-20T17:54:15Z",
+      "count": 3534,
+      "members": 77,
+      "stats": {
+        "totalSongs": 3534,
+        "originalSongs": 1743,
+        "coverSongs": 1791,
+        "collabSongs": 908,
+        "soloSongs": 2626,
+        "totalViews": 7271274048,
+        "memberCount": 77,
+        "skippedUnavailable": 85
+      },
+      "songsJsEqualsJson": true,
+      "akatsuki": {
+        "totalSongs": 148,
+        "originalSongs": 20,
+        "coverSongs": 128,
+        "totalViews": 98073009,
+        "memberCount": 10
+      },
+      "versionKinds": {
+        "mv": 3324,
+        "live": 80,
+        "short": 83,
+        "topic": 47
+      },
+      "nonPrimaryVersions": 79
+    },
+    "ktv": {
+      "updatedAt": "2026-12-20T16:10:51Z",
+      "total": 426,
+      "uploaders": 51,
+      "ownerUids": [
+        "399214913 铵盐之主owo"
+      ],
+      "byStatusTier": {
+        "published/core_whitelist": 253,
+        "pending/pending_review": 63,
+        "rejected/tier3_non_ktv": 12,
+        "published/trusted_uploader": 98
+      },
+      "pendingByUploader": {
+        "3707047558253359 苍轮SUN": 1,
+        "18713764 zaohu": 1,
+        "4453855 崩坏的骑士王": 1,
+        "1326466 苜蓿紫_": 4,
+        "491563158 维多利亚雄狮": 1,
+        "296432692 糸诗风雅颂": 1,
+        "620479352 空羽残响": 2,
+        "31995556 zzcl37201": 1,
+        "2132914055 KTV字幕自动生成器": 1,
+        "1304740849 路过的究极生命体": 1,
+        "351441088 muarhy": 1,
+        "14576156 Sairai_MASK": 1,
+        "344465802 lihaonan1998": 2,
+        "53133362 明日原ユウキ": 8,
+        "310629392 NekoNya_222": 1,
+        "188544 帕秋莉大大大": 2,
+        "4866182 第八只羔羊": 1,
+        "453480531 玛琳熊的空闲时光": 5,
+        "87818036 AshBill水表": 1,
+        "3706974868867947 DailyRevo7": 4,
+        "17067541 ようら秋也": 1,
+        "3546803041471366 藤原拓海追不上我": 1,
+        "1538781490 樱野真央": 1,
+        "107947700 KrKree": 1,
+        "3985972 Akashii23": 1,
+        "1689727251 云影-Yunying": 1,
+        "34741473 鸣濑-Shiroha": 1,
+        "602998 不安定兔兔": 2,
+        "6075418 デーモン法尔可阁下": 3,
+        "39804977 宫羽Mayoi": 1,
+        "57709112 吃吃吃suga": 1,
+        "464873 阿カ莉": 1,
+        "31624333 键盘Office": 1,
+        "8536183 思路迷": 1,
+        "1987565093 感覚派": 1,
+        "18720756 rokakoi": 2,
+        "1325310 ただのナミ": 2,
+        "355271846 LaTomoyoCarl": 1
+      },
+      "topGroupIds": [
+        [
+          "秘密結社holoX",
+          8
+        ],
+        [
+          "hololive IDOL PROJECT",
+          8
+        ],
+        [
+          "Startend",
+          5
+        ],
+        [
+          "FLOW GLOW",
+          4
+        ],
+        [
+          "かなけん",
+          3
+        ],
+        [
+          "miComet",
+          2
+        ],
+        [
+          "ねぽらぼ",
+          2
+        ],
+        [
+          "Hoshimatic Project",
+          2
+        ],
+        [
+          "hololive English -Advent-",
+          2
+        ],
+        [
+          "ReGLOSS",
+          2
+        ]
+      ],
+      "auditSummary": {
+        "totalRaw": 426,
+        "published": 351,
+        "pending": 63,
+        "rejected": 12,
+        "tier3NonKtv": 12
+      }
+    },
+    "coverage": {
+      "updatedAt": "2026-12-20T17:57:42Z",
+      "bySongEntries": 516,
+      "songStatusRaw": {
+        "exact": 331,
+        "other": 185,
+        "none": 3018
+      },
+      "summaryTiersAll": {
+        "total": 3534,
+        "exact": 331,
+        "other": 185,
+        "missing": 3018
+      }
+    },
+    "overrides": {
+      "approved_bvids": [],
+      "rejected_bvids": [],
+      "trusted_uploaders": [
+        {
+          "uid": "510429025",
+          "name": "HanayumeCh",
+          "note": "已核验长期稳定输出 Hololive 卡拉OK 字幕单曲（仍受时长与录播硬排除词约束）"
+        }
+      ],
+      "notes": {}
+    }
+  },
+  "scenarios": {
+    "default_no_hash": {
+      "hash": "",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 3,455 首（另折叠 79 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 1,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_all": {
+      "hash": "#tab=all",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 3,455 首（另折叠 79 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 1,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_original": {
+      "hash": "#tab=original",
+      "activeTab": "original",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 1,682 首（另折叠 61 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 1,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "j6P_m6adkgc",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          },
+          {
+            "id": "BXB26PzV31k",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "AAsRtnbDs-0",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "QfGuQELt1Tk",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "hv2vo94FOF4",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "nCQ_zZIiGLA",
+            "rank": "23",
+            "extraVersions": 1,
+            "ktvBadge": "KTV 噶"
+          },
+          {
+            "id": "-AuQZrUHjhg",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "zLak0dxBKpM",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2_opjVlYhi4",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "6ydgEipkUEU",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "twUFbqyul_M",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "pFgUluV_00s",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "r1ZVPTCOCSQ",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_cover": {
+      "hash": "#tab=cover",
+      "activeTab": "cover",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 1,783 首（另折叠 8 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "-wNSFmqhQsU",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2l_6oIGTrbg",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "4muYzftomAE",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z9tsfkdgByA",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "tuZty35Fk7M",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "JGgnJ0XKGN4",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0scxODT68X4",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "3UV8OZj2olg",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0firv69LkgI",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "uFJHdT_ie9U",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "8nI1CDsNZI0",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "lGQDHKzLznE",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "9yBLZKFKXyg",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "RWU3o_kDixc",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "1KUZHKI-BDk",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "NT6Pf28eCgQ",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "BWexRFqs3Wg",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_collab": {
+      "hash": "#tab=collab",
+      "activeTab": "collab",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 897 首（另折叠 11 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-wNSFmqhQsU",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0firv69LkgI",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "uFJHdT_ie9U",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "lGQDHKzLznE",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "9yBLZKFKXyg",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "SirMcRmSEB4",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0LEc7es4_rE",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-Jth3Vp85tA",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "Ix_uXN_ybxc",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "cYfUaHljuKg",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "uRB1G0cKpIk",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "M85xU-tbQ6c",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "mBuHQeL-OO8",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "u4uDiV3u-do",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "9ehwhQJ50gs",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "nbB3KsFRv4U",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "R5yfM_UlucY",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "4w3zoAbxkbo",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "Ur0K2WA67jw",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "68KV7JnrvDo",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0OtNQEpSeIA",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "all_ktv_missing": {
+      "hash": "#tab=all&ktv=missing",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 2,954 首（另折叠 64 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-wNSFmqhQsU",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2l_6oIGTrbg",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "BXB26PzV31k",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "4muYzftomAE",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "tuZty35Fk7M",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "JGgnJ0XKGN4",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "QfGuQELt1Tk",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "hv2vo94FOF4",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0scxODT68X4",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-AuQZrUHjhg",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "3UV8OZj2olg",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "zLak0dxBKpM",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2_opjVlYhi4",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "6ydgEipkUEU",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "twUFbqyul_M",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "all_ktv_other": {
+      "hash": "#tab=all&ktv=other",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 184 首（另折叠 1 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 84 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 1,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "88QKF3yuiyI",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "Ix_uXN_ybxc",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "U2jl3QIoVws",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "QkdDWaBtK04",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "pYNYhSsR8EE",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "Mb2Pdf7P-a4",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "DU0IeW9BCzY",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "qMQ4P-vI3JI",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "9yrHV4Bea5Y",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "s0jypGHFbnA",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "mySACB_aVAE",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AI24NCKB7-k",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "crO0Q4ol97M",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "b2tM4bt4v24",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "jso4f52Pl6Y",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "X5amjklAr-g",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "hU2m_Dh5mS4",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "aozNBX2dF6c",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "TXD4qJHN4ac",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "ZRCzLtCsIQs",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "92tvv7PgKeI",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "aFRbb1pyn5M",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "hfon9YTYKrs",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "Md0TBfwo9rM",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "wxnTKRkpePs",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "all_ktv_exact": {
+      "hash": "#tab=all&ktv=exact",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 321 首（另折叠 10 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "j6P_m6adkgc",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          },
+          {
+            "id": "z9tsfkdgByA",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "AAsRtnbDs-0",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "nCQ_zZIiGLA",
+            "rank": "14",
+            "extraVersions": 1,
+            "ktvBadge": "KTV 噶"
+          },
+          {
+            "id": "uFJHdT_ie9U",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "r1ZVPTCOCSQ",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "1KUZHKI-BDk",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "pMNnZIz6YYM",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 紫"
+          },
+          {
+            "id": "ojZaWERcbaI",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "j2J0_dcHLwo",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "d3UTywBDSW4",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 角"
+          },
+          {
+            "id": "Zc05le75CfI",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 常"
+          },
+          {
+            "id": "Q69V7YYfFHY",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 鹰"
+          },
+          {
+            "id": "wLNTAMY1NZA",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 戌"
+          },
+          {
+            "id": "FzwYKoKN_KE",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 天"
+          },
+          {
+            "id": "-aB6MQU8l1s",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "uRB1G0cKpIk",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "6VGkeUaX-zk",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 角"
+          },
+          {
+            "id": "M85xU-tbQ6c",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "mBuHQeL-OO8",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "all_minViews_10M": {
+      "hash": "#tab=all&minViews=10000000",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 123 首（另折叠 1 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 23 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "all_ktv_missing_minViews_10M": {
+      "hash": "#tab=all&ktv=missing&minViews=10000000",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 81 首",
+        "renderedRows": 81,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-wNSFmqhQsU",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2l_6oIGTrbg",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "BXB26PzV31k",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "4muYzftomAE",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "tuZty35Fk7M",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "JGgnJ0XKGN4",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "QfGuQELt1Tk",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "hv2vo94FOF4",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "0scxODT68X4",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "-AuQZrUHjhg",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "3UV8OZj2olg",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "zLak0dxBKpM",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "2_opjVlYhi4",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "6ydgEipkUEU",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "twUFbqyul_M",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "cover_ktv_exact": {
+      "hash": "#tab=cover&ktv=exact",
+      "activeTab": "cover",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 83 首",
+        "renderedRows": 83,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "01",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "z9tsfkdgByA",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "uFJHdT_ie9U",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 森"
+          },
+          {
+            "id": "1KUZHKI-BDk",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "j2J0_dcHLwo",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "FzwYKoKN_KE",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 天"
+          },
+          {
+            "id": "-aB6MQU8l1s",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "4N_HwrzWCac",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "0OtNQEpSeIA",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          },
+          {
+            "id": "p1lfwyWSGV4",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "AUP3OI9Yhmc",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          },
+          {
+            "id": "rbPa0Qp3zJQ",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "0oMT_6Zu4a4",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "6Wbto57VKWk",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 白"
+          },
+          {
+            "id": "LEr8Z1tCSmk",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 1"
+          },
+          {
+            "id": "ox3mOwzEBWo",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": "KTV A"
+          },
+          {
+            "id": "xTy12kFtmWk",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "pAFgy6hLjqc",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "lpa-OXAukNg",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 1"
+          },
+          {
+            "id": "dHGM8bZ0qfg",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 沙"
+          },
+          {
+            "id": "q_I56SKoMGQ",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 猫"
+          },
+          {
+            "id": "eAk9Vn4psQI",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "0fTmEfBvp50",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "pEIo7LHOxK8",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "EbWme7sDqgU",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UFKpgozTers",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "FG7pCu6ka-E",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "members_directory": {
+      "hash": "#tab=members",
+      "activeTab": "members",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 77,
+        "directoryOrder": [
+          "Hoshimachi Suisei",
+          "Mori Calliope",
+          "Houshou Marine",
+          "Nekomata Okayu",
+          "Minato Aqua",
+          "Amane Kanata",
+          "Shirakami Fubuki",
+          "Tokoyami Towa",
+          "Kobo Kanaeru",
+          "Tsunomaki Watame",
+          "Tokino Sora",
+          "Murasaki Shion",
+          "Omaru Polka",
+          "Takane Lui",
+          "Hakos Baelz",
+          "Gawr Gura",
+          "Sakura Miko",
+          "Ookami Mio",
+          "La+ Darknesss",
+          "Nakiri Ayame",
+          "Otonose Kanade",
+          "Takanashi Kiara",
+          "Nerissa Ravencroft",
+          "AZKi",
+          "Natsuiro Matsuri",
+          "Sakamata Chloe",
+          "Todoroki Hajime",
+          "Moona Hoshinova",
+          "Inugami Korone",
+          "Hakui Koyori"
+        ],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "member_sakura_miko_solo": {
+      "hash": "#tab=members&member=Sakura+Miko",
+      "activeTab": "members",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "51 首",
+        "soloModeCount": "51",
+        "collabEntryMeta": "38",
+        "collabCountHint": "",
+        "soloTop": [
+          "U2jl3QIoVws",
+          "BerwUFzdj4U",
+          "WIZSYTAeoF4",
+          "X9zw0QF12Kc",
+          "TXD4qJHN4ac",
+          "K57XcDsUl6A",
+          "XL1hFQ5EaE8",
+          "IZWuK1ljlS0",
+          "Q2b8Zsui_0Y",
+          "ixSjzx0Q5x4",
+          "zWFoVb2xGaM",
+          "cm0R2rqDJJ4",
+          "Y8o4goeVM0o",
+          "7_DqIBHtxzo",
+          "6UFDwp3EFQY",
+          "8ZVrn4lHLqw",
+          "2dkJB8a201s",
+          "4ZafIoQ_g7Y",
+          "WDGFrUI3zkE",
+          "bKJefYPsJdk",
+          "SsLEYvwSwiE",
+          "hjELFwXCRog",
+          "W9AZc33ybIw",
+          "i5GP5VRzB4E",
+          "z4Md4zHQWJ8",
+          "gF4UwqAvFOE",
+          "glHyHvBk9Ug",
+          "0_SR1givjgA",
+          "HiLnCY9qjSo",
+          "Wy7kZSE4LUI"
+        ],
+        "soloRendered": 51,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "member_sakura_miko_collab": {
+      "hash": "#tab=members&member=Sakura+Miko&memberView=collab",
+      "activeTab": "members",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "51",
+        "collabEntryMeta": "38",
+        "collabCountHint": "38 首",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [
+          "9kQ2GtvDV3s",
+          "9yBLZKFKXyg",
+          "-Jth3Vp85tA",
+          "uRB1G0cKpIk",
+          "gtgME6MJpk4",
+          "4kCzI6xbQoo",
+          "BPI8aQ0xhQg",
+          "7wEkDdBa4QQ",
+          "R7C5Hb4Lp8I",
+          "ESsV1gDBqYI",
+          "O-SXhtYjprc",
+          "Jz2SeJDfml8",
+          "D8pdSRs_C4o",
+          "_ZJ8MrEXIio",
+          "wnjuq2cX2JM",
+          "G9SWOk2J6aw",
+          "4I5JQqYIWBg",
+          "54TvG--sg8c",
+          "BCt3E-FJFdA",
+          "9nD7aQ_cKAM",
+          "Lhu7zb1hers",
+          "yIvcKk4vZ7Y",
+          "UYyzAlbcw8w",
+          "mFLu8TKDsrk",
+          "wlEZTKubQH8",
+          "trKQ_PG4Z98",
+          "pEWPb4ilzxY",
+          "VVrsojWq0Dw",
+          "ITPpK7GXoEc",
+          "k12oVF-o528"
+        ],
+        "collabRendered": 38,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "member_hoshimachi_suisei_solo": {
+      "hash": "#tab=members&member=Hoshimachi+Suisei",
+      "activeTab": "members",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "107 首（+3 版本）",
+        "soloModeCount": "110",
+        "collabEntryMeta": "62",
+        "collabCountHint": "",
+        "soloTop": [
+          "8ZP5eqm4JqM",
+          "N029UUlH1Dc",
+          "a51VH9BYzZA",
+          "5Jja39-69G8",
+          "mRgslQ5Z-kU",
+          "mLwtfg57kbs",
+          "IKKar5SS29E",
+          "UpEPkPg8YP4",
+          "vQHVGXdcqEQ",
+          "z9tsfkdgByA",
+          "tuZty35Fk7M",
+          "AAsRtnbDs-0",
+          "zLak0dxBKpM",
+          "r1ZVPTCOCSQ",
+          "1KUZHKI-BDk",
+          "ojZaWERcbaI",
+          "j2J0_dcHLwo",
+          "29CDyIhI5Pc",
+          "88QKF3yuiyI",
+          "LpkWFnRPd-M",
+          "IqT6cHCT1TE",
+          "UmN7Fr_Kf-8",
+          "BuDK3aiMmIs",
+          "QkdDWaBtK04",
+          "ZfDYRy17CBY",
+          "VPhLXeU25KA",
+          "dPTeBvVJ_xY",
+          "UYEZL13MUFk",
+          "7wbd6ffvXm8",
+          "4uqONJT6G-M"
+        ],
+        "soloRendered": 107,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "legacy_member_without_tab": {
+      "hash": "#member=Usada+Pekora",
+      "activeTab": "members",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "10 首",
+        "soloModeCount": "10",
+        "collabEntryMeta": "30",
+        "collabCountHint": "",
+        "soloTop": [
+          "AAr2lHZLNyU",
+          "_KTwDH_KQ_g",
+          "aozNBX2dF6c",
+          "Yzdie2uH0N4",
+          "tlLo7jypqDI",
+          "75mpgWnhJpo",
+          "yFPiR090asA",
+          "ktu84esKNcY",
+          "qY3i8L-YmPU",
+          "wJHbamGIOVM"
+        ],
+        "soloRendered": 10,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_ktv": {
+      "hash": "#tab=ktv",
+      "activeTab": "ktv",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "351 个",
+        "statsMeta": "收录 UP 主 51 KTV 字幕作品 351 累计播放 17.5 万",
+        "cards": 351,
+        "top": [
+          "BV1hcUszbEyF",
+          "BV1JLUnzYE9t",
+          "BV1UuULzwEfp",
+          "BV1opUaz4Eb4",
+          "BV17hUizBEVt",
+          "BV1mqmdz3Eb5",
+          "BV17Em2zYE43",
+          "BV1xmmUzHEtU",
+          "BV1t8UAzFEWS",
+          "BV1twCdzhEnn",
+          "BV1m2C2zzEre",
+          "BV1mEyPzQEwM",
+          "BV1bSCtzRE2s",
+          "BV1SjCnzPEko",
+          "BV1u8C7zZEeo",
+          "BV17kCFzdEhf",
+          "BV1NKk4zGEf8",
+          "BV1NTk4zrEGU",
+          "BV12fCzz7ELD",
+          "BV1WiCiziE5C",
+          "BV1BLC6ziEui",
+          "BV1ENCVzbEGF",
+          "BV1E4CqzaEk3",
+          "BV1kKC6zkEia",
+          "BV1NnCzz5ETX",
+          "BV1F8CzzME6r",
+          "BV1NhkDzVESN",
+          "BV17RCBzwEa2",
+          "BV1JSCBzvEQD",
+          "BV1GcCNzFEQr"
+        ],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "ktv_performer_sakura_miko": {
+      "hash": "#tab=ktv&ktvPerformer=member%3ASakura+Miko",
+      "activeTab": "ktv",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "16 个",
+        "statsMeta": "收录 UP 主 51 KTV 字幕作品 351 累计播放 17.5 万",
+        "cards": 16,
+        "top": [
+          "BV1hcUszbEyF",
+          "BV1t8UAzFEWS",
+          "BV1dokCz3Ez8",
+          "BV1oT1qzwEnx",
+          "BV1hr1Lz8E2e",
+          "BV1npsQ61EU3",
+          "BV1CY4b64EGD",
+          "BV1u3n76HEue",
+          "BV1V7gj6wEJF",
+          "BV15JJH6BETJ",
+          "BV1FsEv6UEWX",
+          "BV19aE96dEjv",
+          "BV1SQ5c64EVR",
+          "BV1rLGx63EM1",
+          "BV1M7Go63EwH",
+          "BV1z4yVB7EZk"
+        ],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    },
+    "tab_akatsuki": {
+      "hash": "#tab=akatsuki",
+      "activeTab": "akatsuki",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": true,
+        "summary": "",
+        "renderedRows": 0,
+        "paginationHidden": true,
+        "loadMoreText": "再看 100 首",
+        "top": []
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "148 首",
+        "rendered": 148,
+        "top": [
+          "zbWEZDA3xZc",
+          "AaaH4MHfX3Y",
+          "7NBU9-bSKDE",
+          "5GYSzDBntOs",
+          "T25DKDgeLvI",
+          "b_2SKc25JU0",
+          "k3cryiz8nJo",
+          "selokRBLQ88",
+          "QJVtJ3Khscs",
+          "MXN3ZMmyo98",
+          "ELOtbBe_jlc",
+          "1qpikjKkc9U",
+          "cIDWVeAdrdo",
+          "wIprlx8F0M4",
+          "WeYJATRzXUA",
+          "sYuQZBZYPO0",
+          "Pg9KnmhXvIE",
+          "qFmX2B6HlAU",
+          "7iucmGGJAyE",
+          "bSdV5MAx17o",
+          "sHl2-rH6GnU",
+          "uYhi_PQQm1k",
+          "jq6atVSf41Q",
+          "CwX4PwOVYdM",
+          "Kapy4ZGlhpU",
+          "kY-I_BGxpB4",
+          "k1rV8s9wRZA",
+          "aiaQzj0jBFA",
+          "katcVCTMeWA",
+          "wf5ydEWJL1g"
+        ]
+      }
+    },
+    "invalid_tab_fallback": {
+      "hash": "#tab=doesnotexist",
+      "activeTab": "all",
+      "tabCounts": {
+        "tabCountAll": "3,534",
+        "tabCountOrig": "1,743",
+        "tabCountCover": "1,791",
+        "tabCountCollab": "908",
+        "tabCountMembers": "77",
+        "tabCountKtv": "351",
+        "tabCountAkatsuki": "148"
+      },
+      "statViews": "72.71 亿",
+      "ranking": {
+        "viewHidden": false,
+        "summary": "找到 3,455 首（另折叠 79 个同曲版本）",
+        "renderedRows": 100,
+        "paginationHidden": false,
+        "loadMoreText": "再看 100 首",
+        "top": [
+          {
+            "id": "8ZP5eqm4JqM",
+            "rank": "01",
+            "extraVersions": 1,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "KfZR9jVP6tw",
+            "rank": "02",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 宝"
+          },
+          {
+            "id": "N029UUlH1Dc",
+            "rank": "03",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "lUDPjyfmJrs",
+            "rank": "04",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "vV-5W7SFHDc",
+            "rank": "05",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "a51VH9BYzZA",
+            "rank": "06",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "9kQ2GtvDV3s",
+            "rank": "07",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "qNIhngowViI",
+            "rank": "08",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "50Ura_ZcSvY",
+            "rank": "09",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5y3xh8gs24c",
+            "rank": "10",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "5Jja39-69G8",
+            "rank": "11",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "z1W4c7ym49Y",
+            "rank": "12",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "6bnaBnd4kyU",
+            "rank": "13",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 2"
+          },
+          {
+            "id": "mRgslQ5Z-kU",
+            "rank": "14",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "mLwtfg57kbs",
+            "rank": "15",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "IKKar5SS29E",
+            "rank": "16",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "8bkICbOt1ck",
+            "rank": "17",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 时"
+          },
+          {
+            "id": "aetXqd9B8WE",
+            "rank": "18",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "EjlMPu5sEgw",
+            "rank": "19",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "mZ0sJQC8qkE",
+            "rank": "20",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "XpgSrULHibg",
+            "rank": "21",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "iiw9Z1I1AcE",
+            "rank": "22",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e5LaKxJVeVI",
+            "rank": "23",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "yTb_AvLchgY",
+            "rank": "24",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "AAr2lHZLNyU",
+            "rank": "25",
+            "extraVersions": 0,
+            "ktvBadge": "他版 KTV"
+          },
+          {
+            "id": "YFnkzhUyz18",
+            "rank": "26",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "e7VK3pne8N4",
+            "rank": "27",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          },
+          {
+            "id": "O8v5S1nhKzo",
+            "rank": "28",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 凑"
+          },
+          {
+            "id": "UpEPkPg8YP4",
+            "rank": "29",
+            "extraVersions": 0,
+            "ktvBadge": "KTV 星"
+          },
+          {
+            "id": "vQHVGXdcqEQ",
+            "rank": "30",
+            "extraVersions": 0,
+            "ktvBadge": ""
+          }
+        ]
+      },
+      "members": {
+        "directoryCards": 0,
+        "directoryOrder": [],
+        "soloCountHint": "",
+        "soloModeCount": "0",
+        "collabEntryMeta": "0",
+        "collabCountHint": "",
+        "soloTop": [],
+        "soloRendered": 0,
+        "collabTop": [],
+        "collabRendered": 0,
+        "archiveCount": "0"
+      },
+      "ktv": {
+        "summary": "",
+        "statsMeta": "",
+        "cards": 0,
+        "top": [],
+        "hiddenBannerHidden": true
+      },
+      "akatsuki": {
+        "summary": "",
+        "rendered": 0,
+        "top": []
+      }
+    }
+  }
+}
