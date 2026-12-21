@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onUnmounted, watch } from "vue";
+import { computed, onBeforeUnmount, watch } from "vue";
 import { formatCompactViews, formatDuration, normalizeKtvDate } from "@/domain/format";
 import {
   buildKtvReportUrl,
@@ -32,7 +32,6 @@ function clearBodyModalOpen(): void {
 }
 
 onBeforeUnmount(clearBodyModalOpen);
-onUnmounted(clearBodyModalOpen);
 
 interface EnrichedItem {
   video: KtvVideo;

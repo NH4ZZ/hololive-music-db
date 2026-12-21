@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { matchesMultiKeywords } from "@/domain/search";
 import { useCatalogStore } from "@/stores/catalog";
@@ -51,7 +51,6 @@ watch(
 );
 
 onBeforeUnmount(clearBodyPickerOpen);
-onUnmounted(clearBodyPickerOpen);
 
 const membersCount = computed(() => catalog.indexedMembers.length);
 const withKtvMembersCount = computed(() => ktv.performerCounts.singerCountMap.size);

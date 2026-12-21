@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onUnmounted, watch } from "vue";
+import { computed, onBeforeUnmount, watch } from "vue";
 import { formatCompactViews } from "@/domain/format";
 import { useCatalogStore } from "@/stores/catalog";
 import { useStageStore } from "@/stores/stage";
@@ -29,7 +29,6 @@ watch(
 );
 
 onBeforeUnmount(clearBodyDockOpen);
-onUnmounted(clearBodyDockOpen);
 
 const dockStyle = computed(() => {
   if (!song.value) return undefined;

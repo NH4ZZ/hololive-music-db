@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onUnmounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { formatCompactViews, formatDuration } from "@/domain/format";
 import { shouldDisplayZh } from "@/domain/search";
@@ -46,17 +46,13 @@ watch(
 );
 
 watch(
-  () => song.value?.id,
+  () => [song.value?.id, stage.randomRollSeq] as const,
   () => {
     useFallbackCover.value = false;
   }
 );
 
 onBeforeUnmount(() => {
-  clearSpinTimer();
-  restoreBodyOverflow();
-});
-onUnmounted(() => {
   clearSpinTimer();
   restoreBodyOverflow();
 });
