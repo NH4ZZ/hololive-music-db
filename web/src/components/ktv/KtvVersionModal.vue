@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, watch } from "vue";
+import { computed, onBeforeUnmount, onUnmounted, watch } from "vue";
 import { formatCompactViews, formatDuration, normalizeKtvDate } from "@/domain/format";
 import {
   buildKtvReportUrl,
@@ -25,21 +25,14 @@ const ktv = useKtvStore();
 
 const bundle = computed(() => ktv.activeVersionModalBundle);
 
-watch(
-  () => Boolean(bundle.value),
-  (open) => {
-    if (typeof document !== "undefined") {
-      document.body.classList.toggle("ktv-modal-open", open);
-    }
-  },
-  { immediate: true }
-);
-
-onBeforeUnmount(() => {
+function clearBodyModalOpen(): void {
   if (typeof document !== "undefined") {
     document.body.classList.remove("ktv-modal-open");
   }
-});
+}
+
+onBeforeUnmount(clearBodyModalOpen);
+onUnmounted(clearBodyModalOpen);
 
 interface EnrichedItem {
   video: KtvVideo;
@@ -122,6 +115,30 @@ const previewEntry = computed<EnrichedItem | null>(() => {
   const found = list.find((x) => x.video.bvid === ktv.versionModalPreviewBvid);
   return found ?? list[0] ?? enrichedItems.value[0] ?? null;
 });
+
+const isModalRendered = computed(() =>
+  Boolean(bundle.value && (singleItem.value || previewEntry.value))
+);
+
+watch(
+  isModalRendered,
+  (open) => {
+    if (typeof document !== "undefined") {
+      document.body.classList.toggle("ktv-modal-open", open);
+    }
+  },
+  { immediate: true, flush: "sync" }
+);
+
+// 弹窗内隐藏/剔除清空当前语种分组时，若同组仍有其他条目则自动切回「全部」
+watch(
+  () => [filteredMultiItems.value.length, enrichedItems.value.length, ktv.versionModalLangFilter] as const,
+  ([filteredLen, totalLen, langFilter]) => {
+    if (totalLen > 0 && filteredLen === 0 && langFilter !== "ALL") {
+      ktv.setVersionModalLangFilter("ALL");
+    }
+  }
+);
 
 interface DistinctCoverEntry {
   bvid: string;

@@ -209,6 +209,9 @@ export const useKtvStore = defineStore("ktv", () => {
 
   function closePicker(): void {
     pickerOpen.value = false;
+    if (typeof document !== "undefined") {
+      document.body.classList.remove("ktv-picker-open");
+    }
   }
 
   function setPickerSection(sec: KtvPickerSection): void {
@@ -266,6 +269,9 @@ export const useKtvStore = defineStore("ktv", () => {
     versionModalSeed.value = null;
     versionModalLangFilter.value = "ALL";
     versionModalPreviewBvid.value = "";
+    if (typeof document !== "undefined") {
+      document.body.classList.remove("ktv-modal-open");
+    }
   }
 
   function setVersionModalLangFilter(filter: KtvModalLangFilter): void {

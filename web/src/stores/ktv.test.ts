@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
+import { parseHashRoute, serializeHashRoute } from "@/composables/useHashRoute";
 import { STORAGE_KEYS } from "@/composables/useLocalStorageRef";
 import { useCatalogStore } from "./catalog";
 import { useKtvStore } from "./ktv";
@@ -194,5 +195,72 @@ describe("useKtvStore", () => {
     expect(ranking.ktvStatus).toBe("missing");
     expect(ranking.minViews).toBe(10_000_000);
     expect(ranking.filterDrawerOpen).toBe(true);
+  });
+
+  it("clears body overlay classes on close and keeps hash route contract consistent when leaving ktv", () => {
+    const classes = new Set<string>(["ktv-modal-open", "ktv-picker-open"]);
+    const prevDoc = globalThis.document;
+    Object.defineProperty(globalThis, "document", {
+      value: {
+        body: {
+          classList: {
+            remove: (cls: string) => classes.delete(cls),
+            add: (cls: string) => classes.add(cls),
+            toggle: (cls: string, force?: boolean) => {
+              if (force) classes.add(cls);
+              else classes.delete(cls);
+            },
+          },
+        },
+      },
+      configurable: true,
+    });
+    try {
+      const ktv = useKtvStore();
+      const ui = useUiStore();
+      const catalog = useCatalogStore();
+
+      ktv.openPicker(false);
+      ktv.closePicker();
+      expect(classes.has("ktv-picker-open")).toBe(false);
+
+      ktv.openVersionModal("BV1AAA");
+      ktv.closeVersionModal();
+      expect(classes.has("ktv-modal-open")).toBe(false);
+
+      ui.activeTab = "ktv";
+      ui.ktvPerformer = "member:suisei";
+      expect(
+        serializeHashRoute({
+          tab: ui.activeTab,
+          selectedMemberId: null,
+          memberViewMode: "solo",
+          ktvStatus: "ALL",
+          minViews: 0,
+          ktvPerformer: ui.ktvPerformer,
+          akatsukiMember: "ALL",
+        })
+      ).toBe("#tab=ktv&ktvPerformer=member%3Asuisei");
+
+      // 切出 ktv 时不向其他 Tab 泄漏 ktvPerformer；浏览器后退回 #tab=ktv 时按契约恢复 ALL
+      ui.activeTab = "all";
+      expect(
+        serializeHashRoute({
+          tab: ui.activeTab,
+          selectedMemberId: null,
+          memberViewMode: "solo",
+          ktvStatus: "ALL",
+          minViews: 0,
+          ktvPerformer: ui.ktvPerformer,
+          akatsukiMember: "ALL",
+        })
+      ).toBe("#tab=all");
+      expect(parseHashRoute("#tab=ktv", catalog.membersById).ktvPerformer).toBe("ALL");
+    } finally {
+      Object.defineProperty(globalThis, "document", {
+        value: prevDoc,
+        configurable: true,
+      });
+    }
   });
 });

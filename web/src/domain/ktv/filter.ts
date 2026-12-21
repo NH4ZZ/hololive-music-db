@@ -92,3 +92,22 @@ export function groupKtvVideosByUploader(
     (a, b) => b.videos.length - a.videos.length || b.totalViews - a.totalViews
   );
 }
+
+/**
+ * 为 KTV 来源 UP 主二级栏选择展示胶囊：
+ * - 默认取前 `limit`（18）位；
+ * - 若当前选中的 `activeUploaderUid` 落在前 `limit` 位之后，则将其显式置于首位，
+ *   避免出现“已选中该 UP 但筛选栏里看不到选中态”的问题。
+ */
+export function selectVisibleUploaderPills(
+  groups: readonly KtvUploaderGroup[],
+  activeUploaderUid: string,
+  limit = 18
+): KtvUploaderGroup[] {
+  const top = groups.slice(0, limit);
+  if (!activeUploaderUid || activeUploaderUid === "ALL") return top;
+  if (top.some((g) => g.uid === activeUploaderUid)) return top;
+  const active = groups.find((g) => g.uid === activeUploaderUid);
+  if (!active) return top;
+  return [active, ...top];
+}

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { selectVisibleUploaderPills } from "@/domain/ktv/filter";
 import { useKtvStore } from "@/stores/ktv";
 
 const ktv = useKtvStore();
 
-const topUploaders = computed(() => ktv.uploaderGroups.slice(0, 18));
+const displayedUploaders = computed(() =>
+  selectVisibleUploaderPills(ktv.uploaderGroups, String(ktv.uploader || "ALL"), 18)
+);
 </script>
 
 <template>
@@ -21,7 +24,7 @@ const topUploaders = computed(() => ktv.uploaderGroups.slice(0, 18));
           全部 UP 主 ({{ ktv.uploaderGroups.length }})
         </button>
         <button
-          v-for="g in topUploaders"
+          v-for="g in displayedUploaders"
           :key="g.uid"
           type="button"
           class="ktv-sub-pill"

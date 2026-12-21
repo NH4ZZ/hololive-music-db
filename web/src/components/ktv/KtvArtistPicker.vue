@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onUnmounted, ref, watch } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { matchesMultiKeywords } from "@/domain/search";
 import { useCatalogStore } from "@/stores/catalog";
@@ -19,6 +19,16 @@ const BRANCHES = ["ALL", "JP", "DEV_IS", "ID", "EN"] as const;
 
 let focusTimer: ReturnType<typeof setTimeout> | null = null;
 
+function clearBodyPickerOpen(): void {
+  if (focusTimer) {
+    clearTimeout(focusTimer);
+    focusTimer = null;
+  }
+  if (typeof document !== "undefined") {
+    document.body.classList.remove("ktv-picker-open");
+  }
+}
+
 watch(
   () => ktv.pickerOpen,
   (open) => {
@@ -37,15 +47,11 @@ watch(
       });
     }
   },
-  { immediate: true }
+  { immediate: true, flush: "sync" }
 );
 
-onBeforeUnmount(() => {
-  if (focusTimer) clearTimeout(focusTimer);
-  if (typeof document !== "undefined") {
-    document.body.classList.remove("ktv-picker-open");
-  }
-});
+onBeforeUnmount(clearBodyPickerOpen);
+onUnmounted(clearBodyPickerOpen);
 
 const membersCount = computed(() => catalog.indexedMembers.length);
 const withKtvMembersCount = computed(() => ktv.performerCounts.singerCountMap.size);

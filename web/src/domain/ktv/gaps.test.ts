@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { KtvCoverageData, KtvVideo, Member, Song } from "@/types";
+import { selectVisibleUploaderPills, type KtvUploaderGroup } from "./filter";
 import { filterKtvGapSongs } from "./gaps";
 import {
   buildKtvReportUrl,
@@ -183,5 +184,35 @@ describe("domain/ktv/helpers", () => {
     expect(url).toContain("template=ktv-report.md");
     expect(url).toContain("labels=ktv-review");
     expect(url).toContain("BV1TEST");
+  });
+});
+
+describe("domain/ktv/filter selectVisibleUploaderPills", () => {
+  const makeGroups = (n: number): KtvUploaderGroup[] =>
+    Array.from({ length: n }, (_, i) => ({
+      uid: String(1000 + i),
+      name: `UP_${i + 1}`,
+      isOwner: i === 0,
+      totalViews: (n - i) * 100,
+      videos: [],
+    }));
+
+  it("returns top 18 when ALL or when active uploader is already inside top 18", () => {
+    const groups = makeGroups(22);
+    const allPills = selectVisibleUploaderPills(groups, "ALL", 18);
+    expect(allPills).toHaveLength(18);
+    expect(allPills[0]?.uid).toBe("1000");
+
+    const topHit = selectVisibleUploaderPills(groups, "1005", 18);
+    expect(topHit).toHaveLength(18);
+    expect(topHit.filter((g) => g.uid === "1005")).toHaveLength(1);
+  });
+
+  it("pins an active uploader ranked beyond top 18 to the front without duplicates", () => {
+    const groups = makeGroups(22);
+    const pills = selectVisibleUploaderPills(groups, "1020", 18);
+    expect(pills[0]?.uid).toBe("1020");
+    expect(pills).toHaveLength(19);
+    expect(new Set(pills.map((g) => g.uid)).size).toBe(19);
   });
 });

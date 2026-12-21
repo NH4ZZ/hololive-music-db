@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AkatsukiView from "@/components/akatsuki/AkatsukiView.vue";
 import AppToast from "@/components/common/AppToast.vue";
 import SongPopover from "@/components/common/SongPopover.vue";
@@ -40,14 +40,17 @@ const { initTheme } = useTheme();
 
 const hashRestored = ref(false);
 let suppressHashSync = false;
+let restoreSeq = 0;
 
 const showRankingView = computed(() => isRankingTab(ui.activeTab));
 
-function restoreFromCurrentHash(): void {
+function restoreFromCurrentHash(opts: { normalizeReplace?: boolean } = {}): void {
   if (!catalog.loaded) return;
+  const seq = ++restoreSeq;
   suppressHashSync = true;
   const parsed = parseHashRoute(window.location.hash, catalog.membersById);
   ui.activeTab = parsed.tab;
+  ui.closePopover();
   members.selectedMemberId = parsed.selectedMemberId;
   members.memberViewMode = parsed.memberViewMode;
   ranking.ktvStatus = parsed.ktvStatus;
@@ -61,8 +64,25 @@ function restoreFromCurrentHash(): void {
     ktv.closePicker();
     ktv.closeVersionModal();
   }
-  suppressHashSync = false;
   hashRestored.value = true;
+  if (opts.normalizeReplace) {
+    const normalizedHash = serializeHashRoute({
+      tab: ui.activeTab,
+      selectedMemberId: members.selectedMemberId,
+      memberViewMode: members.memberViewMode,
+      ktvStatus: ranking.ktvStatus,
+      minViews: ranking.minViews,
+      ktvPerformer: ui.ktvPerformer,
+      akatsukiMember: akatsuki.memberId,
+    });
+    applyHashToHistory(normalizedHash, false);
+  }
+  // 等本轮同步赋值触发的异步 watch 队列全部 flush 完毕后再解除抑制，避免 hashchange 误触发 pushState 破坏浏览器前进/后退栈
+  void nextTick(() => {
+    if (seq === restoreSeq) {
+      suppressHashSync = false;
+    }
+  });
 }
 
 function syncCurrentHash(usePush = false): void {
@@ -99,8 +119,7 @@ watch(
   () => catalog.loaded,
   (isLoaded) => {
     if (!isLoaded) return;
-    restoreFromCurrentHash();
-    syncCurrentHash(false);
+    restoreFromCurrentHash({ normalizeReplace: true });
   },
   { immediate: true }
 );
