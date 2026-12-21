@@ -5,7 +5,6 @@ import { useTheme } from "@/composables/useTheme";
 import { resolveLegacyHomeUrl } from "@/data/loaders/loadJson";
 import { formatCompactViews } from "@/domain/format";
 import { useCatalogStore } from "@/stores/catalog";
-import { useUiStore } from "@/stores/ui";
 import MainTabs from "./MainTabs.vue";
 
 const emit = defineEmits<{
@@ -14,7 +13,6 @@ const emit = defineEmits<{
 }>();
 
 const catalog = useCatalogStore();
-const ui = useUiStore();
 const { toggleTheme } = useTheme();
 
 const logoLoaded = ref(false);
@@ -32,7 +30,6 @@ const legacyHomeUrl = computed(() => {
 
 function onRandomClick(): void {
   emit("open-random");
-  ui.showToast("随机抽歌弹窗将在 P5 阶段接入");
 }
 </script>
 
@@ -98,7 +95,7 @@ function onRandomClick(): void {
           id="randomDiceBtn"
           class="icon-btn"
           type="button"
-          title="随机抽一首歌（P5 接入）"
+          title="随机抽一首歌"
           aria-label="随机抽一首歌"
           @click="onRandomClick"
         >

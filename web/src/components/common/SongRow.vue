@@ -5,6 +5,7 @@ import type { VersionGroupEntry } from "@/domain/ranking/collapse";
 import { shouldDisplayZh } from "@/domain/search";
 import { useCatalogStore } from "@/stores/catalog";
 import { useMembersStore } from "@/stores/members";
+import { useStageStore } from "@/stores/stage";
 import { useUiStore } from "@/stores/ui";
 import type { Song } from "@/types";
 import AvatarBadge from "./AvatarBadge.vue";
@@ -19,18 +20,25 @@ const props = withDefaults(
     hideSelfMemberId?: string;
     hideKtvBadge?: boolean;
     versionBundle?: VersionGroupEntry | null;
+    queueIds?: readonly string[];
+    enableStagePlay?: boolean;
   }>(),
   {
     hideRank: false,
     hideSelfMemberId: "",
     hideKtvBadge: false,
     versionBundle: null,
+    queueIds: undefined,
+    enableStagePlay: true,
   }
 );
 
 const catalog = useCatalogStore();
 const membersStore = useMembersStore();
+const stage = useStageStore();
 const ui = useUiStore();
+
+const isPlaying = computed(() => props.enableStagePlay && stage.playingSongId === props.song.id);
 
 const ytUrl = computed(() => `https://www.youtube.com/watch?v=${encodeURIComponent(props.song.id)}`);
 const thumbUrl = computed(
@@ -107,8 +115,9 @@ function openVersionPop(e: MouseEvent): void {
 <template>
   <article
     class="song-row"
-    :class="[penlight.cls, rank <= 3 ? `is-top-${rank}` : '']"
+    :class="[penlight.cls, rank <= 3 ? `is-top-${rank}` : '', { 'vb-is-playing': isPlaying }]"
     :style="penlight.style"
+    :data-vb-song="enableStagePlay ? song.id : undefined"
   >
     <div class="rank-col">
       <span :class="rankClass">{{ hideRank ? "—" : padRank(rank) }}</span>
@@ -128,6 +137,20 @@ function openVersionPop(e: MouseEvent): void {
         </svg>
       </span>
       <span v-if="durationText" class="duration-tag">{{ durationText }}</span>
+      <button
+        v-if="enableStagePlay"
+        type="button"
+        class="vb-dock-trigger"
+        :data-vb-play="song.id"
+        title="迷你舞台连播"
+        aria-label="迷你舞台连播"
+        @click.prevent.stop="stage.playSong(song.id, queueIds)"
+      >
+        <span v-if="isPlaying" class="vb-eq" aria-hidden="true"><i /><i /><i /></span>
+        <svg v-else viewBox="0 0 14 14" width="12" height="12" fill="currentColor" aria-hidden="true">
+          <polygon points="3,2 12,7 3,12" />
+        </svg>
+      </button>
     </a>
 
     <div class="song-info">

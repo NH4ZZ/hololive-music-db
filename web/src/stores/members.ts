@@ -1,4 +1,4 @@
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { defineStore } from "pinia";
 import type { MemberViewMode } from "@/composables/useHashRoute";
 import { collapseVersionRows } from "@/domain/ranking/collapse";
@@ -11,6 +11,7 @@ import {
 } from "@/domain/ranking/filter";
 import type { MemberSortKey, SongSortKey } from "@/domain/ranking/sort";
 import { matchesMultiKeywords } from "@/domain/search";
+import { computeTopCollabPartners } from "@/domain/stage";
 import type { Member } from "@/types";
 import { useCatalogStore } from "./catalog";
 import { useModerationStore } from "./moderation";
@@ -45,6 +46,12 @@ export const useMembersStore = defineStore("members", () => {
   const collabSearch = ref("");
   const collabKtv = ref<KtvStatusFilter>("ALL");
   const collabSort = ref<SongSortKey>("views_desc");
+  // 常驻搭档筛选（原 stage_features.js，切成员时自动重置）
+  const activePartnerId = ref<string | null>(null);
+
+  watch(selectedMemberId, () => {
+    activePartnerId.value = null;
+  });
 
   const filteredMembers = computed(() =>
     filterMemberDirectory(catalog.indexedMembers, {
@@ -162,11 +169,32 @@ export const useMembersStore = defineStore("members", () => {
     collapseVersionRows(collabRaw.value, ranking.collapseVersions)
   );
 
+  const topCollabPartners = computed(() =>
+    computeTopCollabPartners(allMemberCollabs.value, selectedMemberId.value, catalog.membersById, 6)
+  );
+
+  const collabDisplayedSongs = computed(() => {
+    const items = collabCollapsed.value.items;
+    const pid = activePartnerId.value;
+    if (!pid) return items;
+    return items.filter((s) => (s.members || []).includes(pid));
+  });
+
   const collabCountHint = computed(() => {
+    const pid = activePartnerId.value;
+    if (pid) {
+      const pm = catalog.membersById.get(pid);
+      const pName = pm ? pm.zhName || pm.name : pid;
+      return `与 ${pName} 合作 ${collabDisplayedSongs.value.length} 首`;
+    }
     const shown = collabCollapsed.value.items.length;
     const extra = collabRaw.value.length - shown;
     return extra > 0 ? `${shown} 首（+${extra} 版本）` : `${shown} 首`;
   });
+
+  function toggleCollabPartner(partnerId: string): void {
+    activePartnerId.value = activePartnerId.value === partnerId ? null : partnerId;
+  }
 
   function openMember(mid: string, mode: MemberViewMode = "solo"): void {
     if (!catalog.membersById.has(mid)) return;
@@ -182,6 +210,7 @@ export const useMembersStore = defineStore("members", () => {
     collabSearch.value = "";
     collabKtv.value = "ALL";
     collabSort.value = "views_desc";
+    activePartnerId.value = null;
     ui.closePopover();
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -192,6 +221,7 @@ export const useMembersStore = defineStore("members", () => {
     selectedMemberId.value = null;
     memberViewMode.value = "solo";
     memberBioOpen.value = false;
+    activePartnerId.value = null;
     ui.setPageStageAccent("");
   }
 
@@ -211,6 +241,7 @@ export const useMembersStore = defineStore("members", () => {
     collabSearch,
     collabKtv,
     collabSort,
+    activePartnerId,
     filteredMembers,
     selectedMember,
     membersGroupedByBranch,
@@ -225,7 +256,10 @@ export const useMembersStore = defineStore("members", () => {
     collabStats,
     collabRaw,
     collabCollapsed,
+    topCollabPartners,
+    collabDisplayedSongs,
     collabCountHint,
+    toggleCollabPartner,
     openMember,
     backToDirectory,
   };

@@ -7,6 +7,7 @@ import { useMembersStore } from "@/stores/members";
 import { useUiStore } from "@/stores/ui";
 import MemberProfileBand from "./MemberProfileBand.vue";
 import MemberSongPanel from "./MemberSongPanel.vue";
+import CollabPartnerBar from "@/components/stage/CollabPartnerBar.vue";
 
 const catalog = useCatalogStore();
 const membersStore = useMembersStore();
@@ -230,6 +231,8 @@ onBeforeUnmount(() => {
         <span>累计播放 <strong>{{ formatCompactViews(membersStore.collabStats.totalViews) }}</strong></span>
       </div>
 
+      <CollabPartnerBar />
+
       <MemberSongPanel
         list-id="memberCollabList"
         count-hint-id="memberCollabCountHint"
@@ -243,7 +246,7 @@ onBeforeUnmount(() => {
         :search="membersStore.collabSearch"
         :ktv-filter="membersStore.collabKtv"
         :sort="membersStore.collabSort"
-        :songs="membersStore.collabCollapsed.items"
+        :songs="membersStore.collabDisplayedSongs"
         :group-map="membersStore.collabCollapsed.groupMap"
         @update:subtype="membersStore.collabSubtype = $event"
         @update:search="membersStore.collabSearch = $event"

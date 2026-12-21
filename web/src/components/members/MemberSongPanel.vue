@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import SongRow from "@/components/common/SongRow.vue";
 import { useDebouncedInput } from "@/composables/useDebouncedInput";
 import type { VersionGroupEntry } from "@/domain/ranking/collapse";
@@ -38,6 +38,7 @@ const emit = defineEmits<{
 }>();
 
 const localSearch = ref(props.search);
+const queueIds = computed(() => props.songs.map((s) => s.id));
 watch(
   () => props.search,
   (v) => {
@@ -145,6 +146,7 @@ function handleCompositionEnd(e: Event): void {
         :key="song.id"
         :song="song"
         :rank="idx + 1"
+        :queue-ids="queueIds"
         :hide-self-member-id="hideSelfMemberId"
         :version-bundle="groupMap.get(song.id) ?? null"
       />

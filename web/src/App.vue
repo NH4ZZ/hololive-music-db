@@ -13,6 +13,8 @@ import SiteFooter from "@/components/layout/SiteFooter.vue";
 import SiteHeader from "@/components/layout/SiteHeader.vue";
 import MembersView from "@/components/members/MembersView.vue";
 import RankingView from "@/components/ranking/RankingView.vue";
+import MiniStageDock from "@/components/stage/MiniStageDock.vue";
+import RandomSongModal from "@/components/stage/RandomSongModal.vue";
 import {
   applyHashToHistory,
   isRankingTab,
@@ -27,6 +29,7 @@ import { useKtvStore } from "@/stores/ktv";
 import { useMembersStore } from "@/stores/members";
 import { useModerationStore } from "@/stores/moderation";
 import { useRankingStore } from "@/stores/ranking";
+import { useStageStore } from "@/stores/stage";
 import { useUiStore } from "@/stores/ui";
 
 const catalog = useCatalogStore();
@@ -36,6 +39,7 @@ const ranking = useRankingStore();
 const members = useMembersStore();
 const ktv = useKtvStore();
 const akatsuki = useAkatsukiStore();
+const stage = useStageStore();
 const { initTheme } = useTheme();
 
 const hashRestored = ref(false);
@@ -175,6 +179,9 @@ function onGlobalKeydown(e: KeyboardEvent): void {
       return;
     }
     ui.closePopover();
+    if (stage.randomModalOpen) {
+      stage.closeRandomModal();
+    }
   }
 }
 
@@ -196,7 +203,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <SiteHeader @select-tab="handleSelectTab" />
+    <SiteHeader @select-tab="handleSelectTab" @open-random="stage.rollRandomSong()" />
 
     <main class="container stage-main">
       <DataWarningsBanner />
@@ -223,6 +230,8 @@ onBeforeUnmount(() => {
     <KtvArtistPicker />
     <KtvVersionModal />
     <KtvAdminDock />
+    <MiniStageDock />
+    <RandomSongModal />
     <AppToast />
   </div>
 </template>
