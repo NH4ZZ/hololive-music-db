@@ -55,7 +55,7 @@ export function getSongVersionKind(song: Song | null | undefined): NormalizedVer
 }
 
 /**
- * 同曲多版本折叠（逐字对齐 app.js `collapseVersionRows` L1273–1308）。
+ * 折叠已排序的曲目，主版本被筛掉时保留组内第一首。
  */
 export function collapseVersionRows(
   list: readonly Song[],
@@ -67,38 +67,22 @@ export function collapseVersionRows(
   }
 
   const buckets = new Map<string, Song[]>();
-  const order: Array<{ type: "single"; song: Song } | { type: "group"; vg: string }> = [];
-
-  for (const s of list) {
-    const vg = s && s.versionGroup ? String(s.versionGroup) : "";
-    if (!vg) {
-      order.push({ type: "single", song: s });
-    } else {
-      let bucket = buckets.get(vg);
-      if (!bucket) {
-        bucket = [];
-        buckets.set(vg, bucket);
-        order.push({ type: "group", vg });
-      }
-      bucket.push(s);
-    }
+  for (const song of list) {
+    const key = song.versionGroup;
+    if (!key) continue;
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(song);
+    else buckets.set(key, [song]);
   }
 
-  const items: Song[] = [];
-  for (const entry of order) {
-    if (entry.type === "single") {
-      items.push(entry.song);
-      continue;
-    }
-    const grp = buckets.get(entry.vg) || [];
-    if (grp.length === 0) continue;
-    const primary = grp.find((x) => x.isPrimaryVersion) || grp[0]!;
-    items.push(primary);
-    if (grp.length > 1) {
-      const others = grp.filter((x) => x.id !== primary.id);
-      groupMap.set(primary.id, { primary, all: [primary, ...others], others });
-    }
+  // 保留主版本自己的排序位置，不能让它占用更靠前的其他版本的位置。
+  const hidden = new Set<string>();
+  for (const group of buckets.values()) {
+    if (group.length < 2) continue;
+    const primary = group.find((song) => song.isPrimaryVersion) || group[0]!;
+    const others = group.filter((song) => song.id !== primary.id);
+    for (const song of others) hidden.add(song.id);
+    groupMap.set(primary.id, { primary, all: [primary, ...others], others });
   }
-
-  return { items, groupMap };
+  return { items: list.filter((song) => !hidden.has(song.id)), groupMap };
 }
