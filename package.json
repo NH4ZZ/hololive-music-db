@@ -10,6 +10,7 @@
     "typecheck": "vue-tsc -p web/tsconfig.json --noEmit",
     "test": "vitest run --config web/vite.config.ts",
     "test:watch": "vitest --config web/vite.config.ts",
+    "refresh:music": "python scripts/fetch_hololive_music.py --workers 12 --max-pages 0 --refine-approx && python clean_and_audit.py && python fetch_bili_ktv.py --skip-spaces",
     "baseline:capture": "node docs/baseline/capture-baseline.mjs"
   },
   "dependencies": {

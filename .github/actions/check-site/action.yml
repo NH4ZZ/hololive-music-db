@@ -1,0 +1,22 @@
+name: Check site
+description: 核对抓取产物并用锁定依赖构建网站，供两个刷新流程共同调用
+runs:
+  using: composite
+  steps:
+    - name: Verify catalog and KTV files
+      shell: bash
+      run: |
+        node --check data/songs.js
+        node --check assets/ktv_videos.js
+        node --check assets/ktv_coverage.js
+        python scripts/validate_catalog.py --against-head
+    - name: Test and build web app
+      shell: bash
+      run: |
+        npm ci
+        npm run typecheck
+        npm run test
+        npm run build
+        for f in data/songs.json data/songs.js data/ktv_overrides.json assets/ktv_videos.js assets/ktv_coverage.js; do
+          cmp "$f" "web/dist/$f"
+        done

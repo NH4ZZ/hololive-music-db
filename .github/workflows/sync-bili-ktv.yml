@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,17 +29,19 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
 
       - name: Install yt-dlp
         run: python -m pip install -U yt-dlp
 
       - name: Write Bilibili cookie from Secret (optional)
-        if: ${{ secrets.BILI_COOKIES != '' }}
         env:
           BILI_COOKIES: ${{ secrets.BILI_COOKIES }}
         run: |
-          printf '%s' "$BILI_COOKIES" > cookies.txt
+          if [ -n "$BILI_COOKIES" ]; then
+            printf '%s' "$BILI_COOKIES" > cookies.txt
+          fi
 
       - name: Run fetch_bili_ktv.py
         run: python fetch_bili_ktv.py --discover-top
@@ -47,34 +50,8 @@ jobs:
         if: always()
         run: rm -f cookies.txt
 
-      - name: Validate KTV data integrity gate
-        run: |
-          node --check assets/ktv_videos.js
-          node --check assets/ktv_coverage.js
-          git diff --quiet -- data/ktv_overrides.json
-          python - <<'PY'
-          import json, re, subprocess
-          from pathlib import Path
-          def load_var_js(text, var_name):
-              m = re.search(rf"window\.{re.escape(var_name)}\s*=\s*(\{{.*\}})\s*;?\s*$", text, re.S)
-              assert m, f"Invalid {var_name} JS format"
-              return json.loads(m.group(1))
-          cur = load_var_js(Path("assets/ktv_videos.js").read_text(encoding="utf-8"), "__HOLO_KTV_DATA__")
-          head_txt = subprocess.check_output(["git", "show", "HEAD:assets/ktv_videos.js"], text=True, encoding="utf-8")
-          old = load_var_js(head_txt, "__HOLO_KTV_DATA__")
-          vids = cur.get("videos", [])
-          assert len(vids) >= len(old.get("videos", [])), f"Refuse shrink: {len(vids)} < {len(old.get('videos', []))}"
-          assert all(str(v.get("title") or "").strip() for v in vids), "Empty title found"
-          assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v.get("publishDate") or "")) for v in vids), "Invalid publishDate found"
-          assert all(str(v.get("cover") or "").startswith("https://") for v in vids), "Non-HTTPS or missing cover found"
-          assert all(str(v.get("uploader") or "").strip() and not str(v.get("uploader")).startswith("UID ") for v in vids), "Invalid uploader name found"
-          cov = load_var_js(Path("assets/ktv_coverage.js").read_text(encoding="utf-8"), "__HOLO_KTV_COVERAGE__")
-          assert isinstance(cov.get("bySong"), dict) and len(cov["bySong"]) > 0, "Empty ktv_coverage bySong"
-          assert isinstance(((cov.get("summary") or {}).get("tiers") or {}).get("all"), dict), "Missing ktv_coverage summary.tiers.all"
-          q = json.loads(Path("scripts/ktv_review_queue.json").read_text(encoding="utf-8"))
-          assert isinstance(q.get("groups"), list) and isinstance(q.get("summary"), dict), "Invalid ktv_review_queue.json"
-          print(f"Gate PASSED: {len(vids)} raw KTV videos (baseline {len(old.get('videos', []))}), coverage entries {len(cov['bySong'])}, pending queue {q['summary'].get('total_pending', 0)}")
-          PY
+      - name: Validate data and build site before publishing
+        uses: ./.github/actions/check-site
 
       - name: Commit and push if changed
         run: |
@@ -84,8 +61,8 @@ jobs:
           git add assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync bilibili ktv videos"
-            git pull --rebase --autostash origin main
-            git push
+            # 若 main 已更新，停止并重新运行，避免混合未经验证的两批数据。
+            git push origin HEAD:main
           else
             echo "No changes to commit."
           fi
