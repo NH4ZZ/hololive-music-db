@@ -39,9 +39,14 @@ export interface ArchivedSong {
 
 export type ArchivedSongMap = Record<string, ArchivedSong[]>;
 
+export interface SongTranslationEntry {
+  zh: string;
+  aliases?: string[];
+}
+
 export interface SongTranslations {
-  byId: Record<string, string>;
-  byBaseTitle: Record<string, string>;
+  byId: Record<string, SongTranslationEntry>;
+  byBaseTitle: Record<string, SongTranslationEntry>;
 }
 
 export interface AvatarStore {

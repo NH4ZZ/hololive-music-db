@@ -7,7 +7,7 @@ describe("loadJson & URL helpers", () => {
     expect(resolveRuntimeAssetUrl("/data/ktv_overrides.json")).toBe("./data/ktv_overrides.json");
   });
 
-  it("resolveLegacyHomeUrl 在无尾斜杠、带尾斜杠及带仓库前缀子路径下均不跳偏", () => {
+  it("resolveLegacyHomeUrl 在无尾斜杠、带尾斜杠、带仓库前缀与同名父目录边界下均准确", () => {
     expect(resolveLegacyHomeUrl("/next")).toBe("/");
     expect(resolveLegacyHomeUrl("/next/")).toBe("/");
     expect(resolveLegacyHomeUrl("/next/index.html")).toBe("/");
@@ -16,6 +16,11 @@ describe("loadJson & URL helpers", () => {
     expect(resolveLegacyHomeUrl("/hololive-music-db/next/index.html")).toBe("/hololive-music-db/");
     expect(resolveLegacyHomeUrl("/")).toBe("./");
     expect(resolveLegacyHomeUrl("/hololive-music-db/")).toBe("./");
+    // 同名父目录或深层子路径不误匹配
+    expect(resolveLegacyHomeUrl("/next/next")).toBe("./");
+    expect(resolveLegacyHomeUrl("/next/next/")).toBe("./");
+    expect(resolveLegacyHomeUrl("/a/b/next/")).toBe("./");
+    expect(resolveLegacyHomeUrl("/next-gen/")).toBe("./");
   });
 
   it("正常返回解析后的 JSON 并标记 loaded=true", async () => {

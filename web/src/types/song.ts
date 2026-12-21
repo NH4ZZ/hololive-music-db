@@ -24,6 +24,7 @@ export interface Song {
   aliases?: string[];
   /** 运行时由搜索索引构建器附加，非原始 JSON 字段 */
   _zhTitle?: string;
+  _zhAliases?: string[];
   _searchKey?: string;
 }
 
@@ -50,6 +51,7 @@ export interface AkatsukiSong {
   channel?: string;
   duration?: number;
   _zhTitle?: string;
+  _zhAliases?: string[];
   _searchKey?: string;
 }
 

@@ -21,14 +21,16 @@ export function resolveRuntimeAssetUrl(relPath: string): string {
 
 /**
  * 计算从 `/next` 或 `/next/`（含 GitHub Pages 仓库前缀子路径）返回旧版稳定站根路径的显式 URL。
- * 避免无尾斜杠 `/repo/next` 时 `../` 误跳到站点根目录 `/` 丢失仓库前缀。
+ * 严格约束：仅匹配根级 `/next` 或单级仓库前缀 `/<repo>/next`（且父目录自身不能同名 `next`），
+ * 避免无尾斜杠 `/repo/next` 时 `../` 跳偏，也避免未来深层或同名父目录误匹配。
  */
 export function resolveLegacyHomeUrl(pathname: string): string {
   const normalized = pathname || "/";
-  // 匹配 `/next`、`/next/`、`/hololive-music-db/next`、`/hololive-music-db/next/`、`/next/index.html`
-  const match = normalized.match(/^(.*)\/next(?:\/(?:index\.html)?)?$/);
+  // 匹配 `/next`、`/next/`、`/next/index.html` 或 `/<single-segment>/next`（可选尾斜杠 / index.html）
+  const match = normalized.match(/^(\/[^/]+)?\/next(?:\/(?:index\.html)?)?$/);
   if (match) {
     const prefix = match[1] || "";
+    if (prefix === "/next") return "./";
     return `${prefix}/`;
   }
   return "./";
