@@ -40,15 +40,15 @@ class SongLinks(NamedTuple):
 # Only add verified mappings here when automated matching cannot resolve reliably
 # (e.g., incomplete member lists on group MVs in data/songs.json, self-titled songs, or title typos).
 MANUAL_LINKS: dict[str, dict[str, Any]] = {
-    "BV1E4CqzaEk3": {"exact": ["Mfcj1AdnzhQ"]},  # FLOW GLOW - BOUNCE BACK! (songs.json lists 2/5 members)
-    "BV1kKC6zkEia": {"exact": ["FLuj-J_8OrQ"]},  # hololive Promise - La Mascarade (songs.json lists 1/5)
-    "BV1mQnL6LEfT": {"exact": ["iSQYbf9XFg8"]},  # nepolabo x holoX - Watcha Gatcha! (songs.json lists 2/9)
+    "BV1E4CqzaEk3": {"exact": ["Mfcj1AdnzhQ"]},  # FLOW GLOW - BOUNCE BACK!
+    "BV1kKC6zkEia": {"exact": ["FLuj-J_8OrQ"]},  # hololive Promise - La Mascarade
+    "BV1mQnL6LEfT": {"exact": ["iSQYbf9XFg8"]},  # nepolabo x holoX - Watcha Gatcha!
     "BV1QstT6jEiW": {"exact": ["2rSsMNrsDXE"]},  # holoX Lui x Iroha - Private EyeZ (KTV tag pulls all 5 holoX)
-    "BV1WFh56tEsE": {"exact": ["mQy7pgEslwM"]},  # Hoshimatic Project - GET THE CROWN (songs.json lists 1/9)
-    "BV15YgV6sE9h": {"exact": ["hpZUwzlOBOY"]},  # hololive English -Advent- - Spotlight (songs.json lists 2/4)
+    "BV1WFh56tEsE": {"exact": ["mQy7pgEslwM"]},  # Hoshimatic Project - GET THE CROWN
+    "BV15YgV6sE9h": {"exact": ["hpZUwzlOBOY"]},  # hololive English -Advent- - Spotlight
     "BV1jTJK6hEWR": {"exact": ["xtYdo3HteYU"]},  # Minato Aqua - キズナトキセキ with hololive JP
     "BV1BFe6z5ECK": {"exact": ["R7C5Hb4Lp8I"]},  # Ookami Mio feat. Fubuki/Subaru/Miko - ドッタバッタ珍道中!
-    "BV114tWzFEcw": {"exact": ["jAOqZqQXbqM"]},  # ReGLOSS - サクラミラージュ (songs.json lists 2/5)
+    "BV114tWzFEcw": {"exact": ["jAOqZqQXbqM"]},  # ReGLOSS - サクラミラージュ
     "BV1EuwdzrEu7": {"exact": ["oA0CpI0vCK4"]},  # Nanashi Mumei - mumei (self-titled)
     "BV1n7gs6PE2o": {"exact": ["rZURT15BljE"]},  # Aqua x Mea - おおかみは赤ずきんに恋をした (KTV typo 赤ずさん)
     "BV1mwHK6QEqS": {"other": ["Mb2Pdf7P-a4"]},  # 晴る: Kanaken KTV vs ReGLOSS cover in songs.json
