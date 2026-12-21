@@ -41,7 +41,7 @@ async function loadMusicCatalog(): Promise<MusicCatalogData> {
   } catch {
     // file:// 或 fetch 受限时回退到传统 script 产物 data/songs.js
   }
-  const fallback = await loadLegacyGlobal("data/songs.js", "__HOLO_MUSIC_DATA__");
+  const fallback = await loadLegacyGlobal("data/songs.js", "__HOLO_MUSIC_DATA__", { optional: true });
   if (!fallback) {
     throw new Error("曲库加载失败，请刷新页面再试。");
   }
