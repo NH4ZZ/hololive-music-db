@@ -17,12 +17,8 @@ import {
 import { getSongKtvInfo, type SongKtvInfo } from "@/domain/ktv/coverage";
 import {
   DEFAULT_PENDING_POLICY,
-  filterVisibleKtvVideos,
-  getHiddenKtvBvidSet,
-  getOverridesApprovedBvids,
+  createKtvVisibility,
   getOwnerUidSet,
-  getTrustedUploaderUidSet,
-  resolveKtvVisibility,
   type KtvVisibilityResult,
   type PendingPolicy,
 } from "@/domain/ktv/visibility";
@@ -62,23 +58,8 @@ export const useModerationStore = defineStore("moderation", () => {
   const editOverridesUrl = computed<string | null>(() => moderationRepo.value.getEditOverridesUrl());
 
   const ownerUids = computed<Set<string>>(() => getOwnerUidSet(catalog.ktv.uploaders));
-  const trustedUploaderUids = computed<Set<string>>(() =>
-    getTrustedUploaderUidSet(catalog.overrides)
-  );
-  const approvedOverrideBvids = computed<Set<string>>(
-    () => new Set(getOverridesApprovedBvids(catalog.overrides))
-  );
-
-  const hiddenBvidSet = computed<Set<string>>(() =>
-    getHiddenKtvBvidSet({
-      overrides: catalog.overrides,
-      adminStagedRejected: adminStagedRejected.value,
-      userHiddenBvids: userHiddenBvids.value,
-    })
-  );
-
-  const visibleKtvVideos = computed<KtvVideo[]>(() =>
-    filterVisibleKtvVideos(catalog.ktv.videos, {
+  const visibility = computed(() =>
+    createKtvVisibility({
       overrides: catalog.overrides,
       adminStagedRejected: adminStagedRejected.value,
       userHiddenBvids: userHiddenBvids.value,
@@ -86,6 +67,12 @@ export const useModerationStore = defineStore("moderation", () => {
       pendingPolicy: pendingPolicy.value,
     })
   );
+  const trustedUploaderUids = computed(() => visibility.value.trustedUids);
+  const approvedOverrideBvids = computed(() => visibility.value.approvedBvids);
+  const hiddenBvidSet = computed(() => visibility.value.hiddenBvidSet);
+  const selection = computed(() => visibility.value.select(catalog.ktv.videos));
+  const visibleKtvVideos = computed(() => selection.value.visible);
+  const pendingKtvCount = computed(() => selection.value.pendingCount);
 
   const visibleKtvMap = computed<Map<string, KtvVideo>>(() => {
     const map = new Map<string, KtvVideo>();
@@ -96,25 +83,8 @@ export const useModerationStore = defineStore("moderation", () => {
   });
 
   function getVideoVisibility(video: KtvVideo | null | undefined): KtvVisibilityResult {
-    return resolveKtvVisibility(video, {
-      overrides: catalog.overrides,
-      adminStagedRejected: adminStagedRejected.value,
-      userHiddenBvids: userHiddenBvids.value,
-      ownerUids: ownerUids.value,
-      pendingPolicy: pendingPolicy.value,
-    });
+    return visibility.value.resolve(video);
   }
-
-  const pendingKtvCount = computed<number>(() => {
-    let count = 0;
-    const approved = approvedOverrideBvids.value;
-    for (const v of visibleKtvVideos.value) {
-      if (v.reviewStatus === "pending" && !approved.has(String(v.bvid || "").trim())) {
-        count++;
-      }
-    }
-    return count;
-  });
 
   function getSongKtv(songId: string): SongKtvInfo {
     return getSongKtvInfo(songId, catalog.coverage, hiddenBvidSet.value);
