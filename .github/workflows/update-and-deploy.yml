@@ -7,6 +7,10 @@ on:
   schedule:
     # 每周日 UTC 02:00（北京时间周日 10:00）自动刷新最新播放量并重新发布
     - cron: "0 2 * * 0"
+  workflow_run:
+    # 修复隐患 2：KTV 同步工作流通过 GITHUB_TOKEN 推送不会触发 push，这里在其成功后自动重新部署 Pages
+    workflows: ["Sync Bilibili KTV Videos"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -19,8 +23,11 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    # 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    # 1. 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
+    # 2. workflow_run 仅在 Sync Bilibili KTV Videos 成功完成时执行部署（且下方不会触发播放量刷新）
+    if: >-
+      (github.event_name != 'push' || github.actor != 'github-actions[bot]') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -28,16 +35,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
 
       - name: Setup Python & Node
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Setup Node.js (for Wiki fallback)
+      - name: Setup Node.js (for Wiki fallback & Vue 3 build)
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+          cache: "npm"
 
       - name: Refresh YouTube Views (scheduled or manual trigger)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -74,17 +84,36 @@ jobs:
             git push
           fi
 
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Typecheck & Test web app
+        run: |
+          npm run typecheck
+          npm run test
+
+      - name: Build Vue 3 web app
+        run: npm run build
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare static artifact
+      - name: Prepare static artifact (dual-track: root=legacy, /next/=Vue 3)
         run: |
+          rm -rf _site
           mkdir -p _site
+          # 根路径保留旧版稳定站（迁移期零影响）
           cp index.html _site/
           cp -r assets _site/
+          rm -f _site/assets/ktv_videos.*.js
           mkdir -p _site/data
           cp data/songs.json _site/data/
           cp data/songs.js _site/data/
+          # 修复隐患 1：同步发布人工覆写层，避免线上 fetch("data/ktv_overrides.json") 404
+          cp data/ktv_overrides.json _site/data/
+          # 双轨预览：/next/ 部署新版 Vue 3 产物（内含白名单静态数据与头像）
+          mkdir -p _site/next
+          cp -r web/dist/. _site/next/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -16,3 +16,10 @@ assets/ktv_videos.*.js
 backfill_ktv_meta.py
 backups/
 
+# 前端工程（Vue 3 + Vite）
+node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+
