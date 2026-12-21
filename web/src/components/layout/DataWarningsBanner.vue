@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { useCatalogStore } from "@/stores/catalog";
 
 const catalog = useCatalogStore();
 const dismissed = ref(false);
+
+// 当告警列表更新或触发重载时重置关闭态，避免后续新告警被旧状态吞掉
+watch(
+  () => [catalog.warnings, catalog.loading] as const,
+  () => {
+    dismissed.value = false;
+  }
+);
 </script>
 
 <template>

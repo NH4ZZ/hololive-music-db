@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { AppTab } from "@/composables/useHashRoute";
 import { useSlidingIndicator } from "@/composables/useSlidingIndicator";
 import { useCatalogStore } from "@/stores/catalog";
@@ -22,16 +22,25 @@ const stats = computed(() => catalog.music?.stats ?? null);
 const akatsukiCount = computed(() => catalog.music?.akatsuki?.stats?.totalSongs ?? 0);
 const ktvCount = computed(() => moderation.visibleKtvVideos.length);
 
+// 计数与加载完成仅同步滑动指示条位置，不触碰横向滚动条
 watch(
   () => [ui.activeTab, catalog.loaded, ktvCount.value] as const,
   (_val, prev) => {
     sync(!prev?.[1]);
-    if (navRef.value) {
-      const btn = navRef.value.querySelector<HTMLElement>(".tab-btn.active");
+  },
+  { immediate: true }
+);
+
+// 仅在 activeTab 切换时将当前 Tab 滚入可视区，避免 ktvCount 变化打断移动端横向滚动
+watch(
+  () => ui.activeTab,
+  () => {
+    void nextTick(() => {
+      const btn = navRef.value?.querySelector<HTMLElement>(".tab-btn.active");
       if (btn && typeof btn.scrollIntoView === "function") {
         btn.scrollIntoView({ inline: "center", block: "nearest" });
       }
-    }
+    });
   },
   { immediate: true }
 );

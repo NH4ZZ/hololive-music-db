@@ -1,18 +1,28 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onBeforeUnmount, ref } from "vue";
 import { useRankingStore } from "@/stores/ranking";
 
 const ranking = useRankingStore();
 const copied = ref(false);
+const copyTimer = ref<ReturnType<typeof setTimeout> | null>(null);
+
+function clearCopyTimer(): void {
+  if (copyTimer.value !== null) {
+    clearTimeout(copyTimer.value);
+    copyTimer.value = null;
+  }
+}
 
 async function copyMarkdown(): Promise<void> {
   const text = ranking.buildMarkdownExport();
   if (!text) return;
 
   const markDone = () => {
+    clearCopyTimer();
     copied.value = true;
-    setTimeout(() => {
+    copyTimer.value = setTimeout(() => {
       copied.value = false;
+      copyTimer.value = null;
     }, 1600);
   };
 
@@ -54,6 +64,8 @@ function downloadCsv(): void {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+onBeforeUnmount(clearCopyTimer);
 </script>
 
 <template>

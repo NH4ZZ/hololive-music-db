@@ -27,6 +27,8 @@ watch(
   ([m, color, tab]) => {
     if (tab === "members" && m) {
       ui.setPageStageAccent(color);
+    } else {
+      ui.setPageStageAccent("");
     }
   },
   { immediate: true }
@@ -54,6 +56,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize);
+  ui.setPageStageAccent("");
 });
 </script>
 

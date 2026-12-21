@@ -92,6 +92,16 @@ watch(
   { immediate: true }
 );
 
+// 离开成员页或回到成员目录时兜底清理舞台强调色，避免路由跳转后残留
+watch(
+  () => [ui.activeTab, members.selectedMemberId] as const,
+  ([tab, mid]) => {
+    if (tab !== "members" || !mid) {
+      ui.setPageStageAccent("");
+    }
+  }
+);
+
 // 切成员 / 成员单人合作页 → pushState（支持浏览器后退）
 watch(
   () => [members.selectedMemberId, members.memberViewMode],

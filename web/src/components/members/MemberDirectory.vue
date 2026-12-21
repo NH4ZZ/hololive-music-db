@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { useDebouncedInput } from "@/composables/useDebouncedInput";
 import { formatCompactViews } from "@/domain/format";
@@ -31,6 +31,18 @@ function handleCompositionEnd(e: Event): void {
   localSearch.value = (e.target as HTMLInputElement | null)?.value ?? "";
   onCompositionEnd(e);
 }
+
+/** 一次性收敛每张成员卡片的头像、配色与补档计数，避免模板内重复查询 */
+const memberCards = computed(() =>
+  membersStore.filteredMembers.map((m) => ({
+    member: m,
+    primary: m.zhName || m.name,
+    secondary: m.zhName && m.zhName !== m.name ? m.name : m.gen || "",
+    color: catalog.getMemberColor(m.id),
+    avatar: catalog.getMemberAvatarUrl(m.id),
+    archivedCount: catalog.getMemberArchivedSongs(m.id).length,
+  }))
+);
 </script>
 
 <template>
@@ -92,45 +104,43 @@ function handleCompositionEnd(e: Event): void {
     </div>
 
     <div id="memberGrid" class="member-grid">
-      <div v-if="membersStore.filteredMembers.length === 0" class="empty-state">
+      <div v-if="memberCards.length === 0" class="empty-state">
         未找到匹配的 Hololive 成员。
       </div>
       <button
-        v-for="m in membersStore.filteredMembers"
-        :key="m.id"
+        v-for="card in memberCards"
+        :key="card.member.id"
         type="button"
         class="member-card"
-        :data-open-member="m.id"
-        :style="catalog.getMemberColor(m.id) ? { '--member-color': catalog.getMemberColor(m.id) } : undefined"
-        @click="membersStore.openMember(m.id, 'solo')"
+        :data-open-member="card.member.id"
+        :style="card.color ? { '--member-color': card.color } : undefined"
+        @click="membersStore.openMember(card.member.id, 'solo')"
       >
         <div class="member-card-top">
           <AvatarBadge
-            :url="catalog.getMemberAvatarUrl(m.id)"
-            :label="m.zhName || m.name"
-            :color="catalog.getMemberColor(m.id)"
+            :url="card.avatar"
+            :label="card.primary"
+            :color="card.color"
             size-class="av-card"
           />
           <div class="member-names">
-            <div class="member-primary-name">{{ m.zhName || m.name }}</div>
-            <div class="member-secondary-name">
-              {{ m.zhName && m.zhName !== m.name ? m.name : m.gen }}
-            </div>
+            <div class="member-primary-name">{{ card.primary }}</div>
+            <div class="member-secondary-name">{{ card.secondary }}</div>
           </div>
         </div>
         <div class="member-card-meta">
-          <span class="badge badge-branch">{{ m.gen }}</span>
-          <span v-if="m.status === 'graduated'" class="badge badge-grad">已毕业</span>
-          <span
-            v-if="catalog.getMemberArchivedSongs(m.id).length > 0"
-            class="badge badge-bili"
-          >
-            补档 {{ catalog.getMemberArchivedSongs(m.id).length }}
+          <span class="badge badge-branch">{{ card.member.gen }}</span>
+          <span v-if="card.member.status === 'graduated'" class="badge badge-grad">已毕业</span>
+          <span v-if="card.archivedCount > 0" class="badge badge-bili">
+            补档 {{ card.archivedCount }}
           </span>
         </div>
         <div class="member-card-stats">
-          <span>单人 {{ m.soloCount }} 首（原 {{ m.soloOriginalCount }} / 翻 {{ m.soloCoverCount }}）</span>
-          <strong>{{ formatCompactViews(m.soloViews) }}</strong>
+          <span>
+            单人 {{ card.member.soloCount }} 首（原 {{ card.member.soloOriginalCount }} / 翻
+            {{ card.member.soloCoverCount }}）
+          </span>
+          <strong>{{ formatCompactViews(card.member.soloViews) }}</strong>
         </div>
       </button>
     </div>
