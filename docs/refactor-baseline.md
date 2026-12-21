@@ -10,7 +10,8 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 ```
 
 - 脚本在本进程内起只读静态服务器，用无头 Chrome **真实运行旧版页面**，按 20 个 hash 场景抓取渲染后 DOM，输出机器可读快照 [legacy-snapshot.json](baseline/legacy-snapshot.json)（含每个列表前 30 项顺序、排名号、同曲版本数、KTV 徽章文本）。
-- 采集使用全新浏览器配置（localStorage 为空），即默认偏好、无本地隐藏、非站长模式。
+- 采集使用全新浏览器配置（`localStorage` 为空），记录的是**无本地隐藏、无站长暂存、非站长模式下的基线值**。
+- **运行环境说明**：脚本依赖本机 Chrome / Edge（按默认安装路径自动探测，也可通过环境变量 `CHROME_PATH` 显式指定）。在无浏览器环境或常规 CI 中默认不运行本脚本；若后续在 GitHub Actions 中纳入回归对比，需显式安装 Chromium 并传入 `CHROME_PATH`（或在无浏览器时跳过）。
 - **数据会随管线更新漂移**（`sync-bili-ktv.yml` 每 12h 提交）。新旧版对比必须基于**同一数据快照**；若分支 rebase 到更新的 main，先在旧版上重跑本脚本刷新基线，再对比新版。
 
 ## 1. 数据快照（直接读取管线产物）
@@ -57,7 +58,7 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 一致性自检：`exact 321+10 = 331`、`other 184+1 = 185`、`missing 2,954+64 = 3,018`，与覆盖率数据吻合。
 
 > [!NOTE]
-> 旧版"收录 UP 主 51"统计的是 `uploaders` 全量（含只有 pending 视频的外部 UP），而卡片只显示 351 条 published。P6 启用"pending 默认显示并标待核验"后，KTV 可见数预期变为 **351 + 63 = 414**（rejected 12 条仍不显示），这是**有意的行为变更**，不视为回归。
+> 旧版"收录 UP 主 51"统计的是 `uploaders` 全量（含只有 pending 视频的外部 UP），而卡片只显示 351 条 published。P6 启用"pending 默认显示并标待核验"后，按当前快照估算 KTV 可见数为 **351 + 63 = 414**（前提是 63 条 pending 与现有 rejected / 去重规则无重叠，实际以 P6 跑完后的快照对账为准；rejected 12 条仍不显示），这是**有意的行为变更**，不视为回归。
 
 ## 3. 必须保持的对外契约
 
@@ -75,7 +76,7 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 | `ktvPerformer` | `member:<id>` / `unit:<groupId>` | KTV tab |
 | `akatsukiMember` | 晓组织成员 id | 晓组织 tab |
 
-查询串：`?admin=1` 进入站长模式。
+查询串：`?admin=1` 进入站长模式。**站长模式开关本身不写入 `localStorage` / `sessionStorage`**（仅在当前内存状态生效；刷新后仅当 URL 仍带 `?admin=1` 才保持开启，不过已暂存的 `ktv_admin_staged_rejected_bvids` 会保留在 `localStorage`）。
 
 ### 3.2 localStorage 键（改名即丢失用户数据）
 
@@ -88,12 +89,13 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 | `ktv_user_hidden_bvids` | JSON 数组，访客本地隐藏 |
 | `ktv_admin_staged_rejected_bvids` | JSON 数组，站长暂存剔除 |
 
-### 3.3 交互契约
+### 3.3 交互与 KTV 隐藏/剔除合并契约
 
-- `Ctrl/⌘ + Shift + M`：切换站长模式；`Esc`：关闭弹层/浮层/点歌台。
+- `Ctrl/⌘ + Shift + M`：切换站长模式（纯内存态，刷新不保留）；`Esc`：关闭弹层/浮层/点歌台。
 - 搜索建议：`↑/↓` 选择、`Enter` 应用、`Esc` 关闭；输入 150ms 防抖。
 - KTV 卡片：无修饰键点击 → 打开版本选择弹窗；带修饰键 → 浏览器默认行为（新标签打开 B 站）。
-- 站长导出 `ktv_overrides.json`：字段 `approved_bvids` / `rejected_bvids`（文件 ∪ 暂存，去重保序）/ `trusted_uploaders` / `notes`，`JSON.stringify(_, null, 2) + "\n"`。
+- **KTV 三层隐藏/剔除合并规则**（旧版 `getHiddenKtvBvidSet()`）：前端统一合并 `data/ktv_overrides.json` 的 `rejected_bvids` ∪ `ktv_admin_staged_rejected_bvids` ∪ `ktv_user_hidden_bvids`，同时作用于 KTV 列表、Tab 计数、`getSongKtvInfo()`（总榜/成员 KTV 徽章与筛选）及版本弹窗剩余项。
+- **站长导出 `ktv_overrides.json` 去重保序规则**：先遍历已有 `overrides.rejected_bvids`，再追加 `ktv_admin_staged_rejected_bvids`，每条做 `String(id).trim()`，过滤空串并用 `Set` 去重，**保留首次出现顺序**；其余字段固定保底为数组/对象（`approved_bvids`、`trusted_uploaders`、`notes`），输出格式为 `JSON.stringify(payload, null, 2) + "\n"`。
 - 报错入口：`https://github.com/NH4ZZ/hololive-music-db/issues/new?template=ktv-report.md&labels=ktv-review&title=…&body=…`。
 - 分页：每页 100；剩余 ≤500 时显示"展开全部"。
 
