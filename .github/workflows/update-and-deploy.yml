@@ -98,7 +98,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare static artifact (P7 switch: root=Vue 3, /legacy/=legacy fallback)
+      - name: "Prepare static artifact (root=Vue 3, /legacy/=legacy fallback)"
         run: |
           rm -rf _site
           mkdir -p _site
