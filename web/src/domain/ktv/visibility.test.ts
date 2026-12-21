@@ -130,9 +130,16 @@ describe("domain/ktv/visibility", () => {
       })
     ).toMatchObject({ visible: false, reason: "override-rejected" });
 
-    // 8. overrides.approved_bvids 优先于 pending 状态（即使在 hide 策略下也可见且不再标待核验）
+    // 8. overrides.approved_bvids 优先于 pending 与管线误判的 raw-rejected（消除待核验且不被误剔除）
     const approvedPending = mk({ bvid: "BV_APP_1", uid: "123456", reviewStatus: "pending" });
     expect(resolveKtvVisibility(approvedPending, baseCtx)).toMatchObject({
+      visible: true,
+      reason: null,
+      isPendingReview: false,
+      isOverrideApproved: true,
+    });
+    const approvedRawRejected = mk({ bvid: "BV_APP_1", uid: "123456", reviewStatus: "rejected" });
+    expect(resolveKtvVisibility(approvedRawRejected, baseCtx)).toMatchObject({
       visible: true,
       reason: null,
       isPendingReview: false,
@@ -162,11 +169,16 @@ describe("domain/ktv/visibility", () => {
       { bvid: "BV_PUB", uid: "399214913", title: "A", reviewStatus: "published" },
       { bvid: "BV_PEND", uid: "888", title: "B", reviewStatus: "pending" },
       { bvid: "BV_APP_1", uid: "888", title: "B2", reviewStatus: "pending" },
+      { bvid: "BV_APP_REJ", uid: "888", title: "B3", reviewStatus: "rejected" },
       { bvid: "BV_REJ", uid: "888", title: "C", reviewStatus: "rejected" },
       { bvid: "BV_USER", uid: "399214913", title: "D", reviewStatus: "published" },
     ];
+    const overridesWithBoth: KtvOverrides = {
+      ...BASE_OVERRIDES,
+      approved_bvids: ["BV_APP_1", "BV_APP_REJ"],
+    };
     const ctxHide = {
-      overrides: BASE_OVERRIDES,
+      overrides: overridesWithBoth,
       adminStagedRejected: [],
       userHiddenBvids: ["BV_USER"],
       pendingPolicy: "hide" as const,
@@ -174,10 +186,11 @@ describe("domain/ktv/visibility", () => {
     expect(filterVisibleKtvVideos(videos, ctxHide).map((v) => v.bvid)).toEqual([
       "BV_PUB",
       "BV_APP_1",
+      "BV_APP_REJ",
     ]);
 
     const ctxDefault = {
-      overrides: BASE_OVERRIDES,
+      overrides: overridesWithBoth,
       adminStagedRejected: [],
       userHiddenBvids: ["BV_USER"],
     };
@@ -185,6 +198,7 @@ describe("domain/ktv/visibility", () => {
       "BV_PUB",
       "BV_PEND",
       "BV_APP_1",
+      "BV_APP_REJ",
     ]);
   });
 
@@ -207,6 +221,22 @@ describe("domain/ktv/visibility", () => {
     expect(merged.notes).toEqual({ BV_OV_REJ_1: "非KTV" });
     // 不修改原始对象
     expect(BASE_OVERRIDES.rejected_bvids).toEqual(["BV_OV_REJ_1", "BV_OV_REJ_2"]);
+
+    // 若站长暂存剔除了原本在 approved_bvids 中的 BV，导出时自动互斥移出并保持去重保序
+    const mutexMerged = buildMergedKtvOverridesPayload(
+      {
+        ...BASE_OVERRIDES,
+        approved_bvids: [" BV_APP_1 ", "BV_APP_2", "BV_APP_1"],
+      },
+      ["BV_APP_1", "BV_STAGED_C"]
+    );
+    expect(mutexMerged.approved_bvids).toEqual(["BV_APP_2"]);
+    expect(mutexMerged.rejected_bvids).toEqual([
+      "BV_OV_REJ_1",
+      "BV_OV_REJ_2",
+      "BV_APP_1",
+      "BV_STAGED_C",
+    ]);
 
     // 远端覆写未加载时：不硬编码任何 trusted_uploaders
     const fallbackMerged = buildMergedKtvOverridesPayload(null, ["BV_X"]);

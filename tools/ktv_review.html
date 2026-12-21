@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>Hololive KTV 字幕本地审核台</title>
+  <title>Hololive KTV 字幕本地审批台</title>
   <style>
     :root {
       --bg: #0b1117;
@@ -30,6 +30,13 @@
       line-height: 1.5;
     }
     a { color: inherit; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+    }
     .wrap {
       max-width: 1380px;
       margin: 0 auto;
@@ -74,25 +81,31 @@
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+      transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
     }
-    .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #07131a;
     }
-    .btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); background: var(--accent); }
     .btn-ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .btn-ok.active, .btn-ok:hover { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #d1fae5; }
+    .btn-ok.active, .btn-ok:hover:not(:disabled) { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #d1fae5; }
     .btn-bad { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
-    .btn-bad.active, .btn-bad:hover { background: rgba(239, 68, 68, 0.22); border-color: var(--bad); color: #fee2e2; }
+    .btn-bad.active, .btn-bad:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); border-color: var(--bad); color: #fee2e2; }
+    .btn-undo { border-color: rgba(148, 163, 184, 0.38); color: var(--ink-2); }
+    .btn-undo:hover:not(:disabled) { border-color: var(--ink-2); background: rgba(148, 163, 184, 0.14); }
     .btn-trust { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
-    .btn-trust.active, .btn-trust:hover { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: #fef3c7; }
+    .btn-trust.active, .btn-trust:hover:not(:disabled) { background: rgba(245, 158, 11, 0.22); border-color: var(--warn); color: #fef3c7; }
 
     .dropzone {
       margin-top: 16px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       border: 1.5px dashed var(--line-strong);
       border-radius: 14px;
       background: rgba(19, 28, 38, 0.72);
@@ -107,8 +120,18 @@
       border-color: var(--accent);
       background: rgba(34, 211, 238, 0.08);
     }
+    .drop-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
     .drop-info strong { font-size: 0.9rem; }
-    .drop-info span { display: block; font-size: 0.78rem; color: var(--ink-3); margin-top: 2px; }
+    .drop-info .sub { font-size: 0.78rem; color: var(--ink-3); }
+    .overrides-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
     .drop-inputs { display: flex; gap: 8px; flex-wrap: wrap; }
     .file-label {
       display: inline-flex;
@@ -128,7 +151,7 @@
     .stats-bar {
       margin-top: 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
     .stat-card {
@@ -139,10 +162,12 @@
     }
     .stat-card .k { font-size: 0.74rem; color: var(--ink-3); }
     .stat-card .v { font-size: 1.25rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-card .hint { font-size: 0.7rem; color: var(--ink-3); margin-top: 2px; }
     .stat-card .v.is-gap { color: #f472b6; }
+    .stat-card .v.is-pending { color: #fbbf24; }
     .stat-card .v.is-ok { color: #34d399; }
     .stat-card .v.is-bad { color: #f87171; }
-    .stat-card .v.is-trust { color: #fbbf24; }
+    .stat-card .v.is-trust { color: #38bdf8; }
 
     .controls {
       margin-top: 16px;
@@ -154,7 +179,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: rgba(19, 28, 38, 0.92);
       position: sticky;
       top: 10px;
       z-index: 20;
@@ -180,6 +205,9 @@
     }
     .search-input:focus { border-color: var(--accent); }
     .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
@@ -190,10 +218,22 @@
       cursor: pointer;
       font-family: inherit;
     }
+    .pill:hover { border-color: var(--line-strong); }
     .pill.active {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
+    }
+    .pill.is-gap-toggle.active {
+      background: rgba(236, 72, 153, 0.24);
+      border-color: rgba(236, 72, 153, 0.65);
+      color: #fbcfe8;
+    }
+    .pill em {
+      font-style: normal;
+      font-size: 0.72rem;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
     }
 
     .group-section {
@@ -237,6 +277,9 @@
     .tag-strong { background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.34); }
     .tag-muted { background: rgba(148, 163, 184, 0.14); color: var(--ink-3); border: 1px solid var(--line); }
     .tag-trust { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.42); }
+    .tag-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .tag-bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .tag-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
 
     .group-actions {
       display: flex;
@@ -247,7 +290,7 @@
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 14px;
       padding: 16px;
     }
@@ -258,10 +301,10 @@
       border: 1px solid var(--line);
       background: var(--bg);
       overflow: hidden;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
     }
-    .card.is-approved { border-color: rgba(16, 185, 129, 0.75); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.45); }
-    .card.is-rejected { border-color: rgba(239, 68, 68, 0.75); opacity: 0.68; }
+    .card.is-approved { border-color: rgba(16, 185, 129, 0.78); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.42); }
+    .card.is-rejected { border-color: rgba(239, 68, 68, 0.78); opacity: 0.74; }
     .cover-link {
       position: relative;
       display: block;
@@ -297,6 +340,31 @@
       color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
+    }
+    .cover-status-badge {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .cover-status-badge.is-pending {
+      background: rgba(180, 83, 9, 0.92);
+      color: #fffbeb;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+    }
+    .cover-status-badge.is-approved {
+      background: rgba(5, 150, 105, 0.92);
+      color: #ecfdf5;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+    }
+    .cover-status-badge.is-rejected {
+      background: rgba(220, 38, 38, 0.92);
+      color: #fef2f2;
+      border: 1px solid rgba(254, 202, 202, 0.45);
     }
     .card-body {
       padding: 11px 12px 12px;
@@ -335,29 +403,46 @@
     .card-reason {
       font-size: 0.73rem;
       color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-reason .strong-flag { color: #67e8f9; font-weight: 700; }
+    .card-note-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .card-note-label {
+      font-size: 0.7rem;
+      color: var(--ink-3);
     }
     .card-note {
       width: 100%;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 6px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
+      outline: none;
     }
+    .card-note:focus { border-color: var(--accent); }
     .card-actions {
       margin-top: auto;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr auto;
       align-items: center;
       gap: 6px;
       padding-top: 6px;
     }
     .card-actions .btn {
-      flex: 1;
       justify-content: center;
-      padding: 6px 8px;
-      font-size: 0.78rem;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      white-space: nowrap;
     }
     .empty-box {
       margin-top: 24px;
@@ -390,8 +475,8 @@
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1>Hololive KTV 字幕本地审核台</h1>
-        <p>零后端离线审核 · 逐条 bvid 保留/剔除 · UP 主仅做“信任加权”不封杀整个人 · 一键导出 data/ktv_overrides.json</p>
+        <h1>Hololive KTV 字幕本地审批台</h1>
+        <p>零后端离线闭环 · 支持 pending / approved / rejected 状态筛选与 notes 备注 · 去重保序合并导出 data/ktv_overrides.json</p>
       </div>
       <div class="top-actions">
         <button id="copyJsonBtn" class="btn" type="button">复制 overrides JSON</button>
@@ -401,8 +486,9 @@
 
     <div id="dropzone" class="dropzone">
       <div class="drop-info">
-        <strong id="loadStatus">请拖入或选择 <code>scripts/ktv_review_queue.json</code>（可同时拖入现有 <code>data/ktv_overrides.json</code> 做增量合并）</strong>
-        <span>离线双击本页即可使用；导出新文件覆盖 <code>data/ktv_overrides.json</code> 后，运行 <code>python scripts/ktv_audit.py</code> 生效。</span>
+        <strong id="loadStatus">请拖入或选择 scripts/ktv_review_queue.json（可同时导入现有 data/ktv_overrides.json 做去重保序合并）</strong>
+        <span class="sub">离线双击或本地 HTTP 打开均可使用；导出覆盖 <code>data/ktv_overrides.json</code> 后前端即刻按覆写生效（消除「待核验」或剔除），再按需运行 <code>python scripts/ktv_audit.py</code> 同步管线产物。</span>
+        <div id="overridesMeta" class="overrides-meta"></div>
       </div>
       <div class="drop-inputs">
         <label class="file-label">
@@ -410,7 +496,7 @@
           <input id="queueFileInput" type="file" accept=".json,application/json" />
         </label>
         <label class="file-label">
-          <span>合并现有 ktv_overrides.json</span>
+          <span>导入现有 ktv_overrides.json</span>
           <input id="overridesFileInput" type="file" accept=".json,application/json" />
         </label>
       </div>
@@ -420,11 +506,14 @@
 
     <div class="controls">
       <div class="controls-left">
-        <input id="searchInput" class="search-input" type="search" placeholder="搜标题、UP 主、BV 号或匹配歌名" />
-        <button type="button" class="pill active" data-filter="all">全部</button>
-        <button type="button" class="pill" data-filter="gap">仅填补空白</button>
-        <button type="button" class="pill" data-filter="undecided">仅未决定</button>
-        <button type="button" class="pill" data-filter="decided">仅已标记</button>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜标题、UP 主、BV 号、匹配歌名或备注" aria-label="搜索待审视频" />
+        <div id="statusFilterGroup" role="group" aria-label="按审批状态筛选" style="display:inline-flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pill active" data-status-filter="all">全部 <em data-count-for="all">0</em></button>
+          <button type="button" class="pill" data-status-filter="pending">待审 pending <em data-count-for="pending">0</em></button>
+          <button type="button" class="pill" data-status-filter="approved">已通过 approved <em data-count-for="approved">0</em></button>
+          <button type="button" class="pill" data-status-filter="rejected">已驳回 rejected <em data-count-for="rejected">0</em></button>
+        </div>
+        <button id="gapOnlyBtn" type="button" class="pill is-gap-toggle" aria-pressed="false">仅填补空白新歌 <em id="gapOnlyCount">0</em></button>
       </div>
       <div class="controls-right">
         <button type="button" class="pill active" data-layout="grouped">按 UP 主分组</button>
@@ -432,24 +521,33 @@
       </div>
     </div>
 
-    <main id="contentRoot">
-      <div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>
-    </main>
+    <main id="contentRoot"></main>
   </div>
 
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
+      const RESERVED_KEYS = new Set(["approved_bvids", "rejected_bvids", "trusted_uploaders", "notes"]);
+
       const state = {
         queue: null,
+        queueSourceName: "",
+        overridesSourceName: "",
+        // 无损保留导入的 data/ktv_overrides.json 中其余扩展字段（如 bvid_to_video_id / bvid_to_song_id）
+        extraOverrideFields: {},
         overrides: {
           approved_bvids: [],
           rejected_bvids: [],
           trusted_uploaders: [],
           notes: {},
         },
-        filter: "all", // all | gap | undecided | decided
+        // 本会话显式撤销过的 bvid，防止再次导入同一旧基线文件时意外拉回
+        revokedBvids: new Set(),
+        // 本会话显式清空过的备注 bvid
+        clearedNotes: new Set(),
+        statusFilter: "all", // all | pending | approved | rejected
+        gapOnly: false,
         layout: "grouped", // grouped | flat
         search: "",
       };
@@ -457,60 +555,66 @@
       const els = {
         dropzone: document.getElementById("dropzone"),
         loadStatus: document.getElementById("loadStatus"),
+        overridesMeta: document.getElementById("overridesMeta"),
         queueFileInput: document.getElementById("queueFileInput"),
         overridesFileInput: document.getElementById("overridesFileInput"),
         statsBar: document.getElementById("statsBar"),
         searchInput: document.getElementById("searchInput"),
+        gapOnlyBtn: document.getElementById("gapOnlyBtn"),
+        gapOnlyCount: document.getElementById("gapOnlyCount"),
         contentRoot: document.getElementById("contentRoot"),
         exportJsonBtn: document.getElementById("exportJsonBtn"),
         copyJsonBtn: document.getElementById("copyJsonBtn"),
         toast: document.getElementById("toast"),
       };
 
-      function escapeHtml(str) {
-        return String(str == null ? "" : str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
       let toastTimer = null;
       function showToast(msg) {
         els.toast.textContent = msg;
         els.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2800);
       }
 
-      function normalizeOverrides(raw) {
-        const out = {
-          approved_bvids: [],
-          rejected_bvids: [],
-          trusted_uploaders: [],
-          notes: {},
-        };
-        if (!raw || typeof raw !== "object") return out;
-        const appSet = new Set((raw.approved_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
-        const rejSet = new Set((raw.rejected_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
-        for (const b of rejSet) appSet.delete(b);
-        out.approved_bvids = Array.from(appSet);
-        out.rejected_bvids = Array.from(rejSet);
+      function sanitizeHttpUrl(raw, fallback) {
+        const s = String(raw || "").trim();
+        if (/^https?:\/\//i.test(s)) return s;
+        return fallback;
+      }
 
+      /**
+       * 去重保序清洗 BV 号列表（与前端 visibility.ts `normalizeBvidList` 严格对齐）。
+       */
+      function normalizeBvidList(list) {
+        if (!Array.isArray(list)) return [];
+        const seen = new Set();
+        const out = [];
+        for (const item of list) {
+          const id = String(item == null ? "" : item).trim();
+          if (id && !seen.has(id)) {
+            seen.add(id);
+            out.push(id);
+          }
+        }
+        return out;
+      }
+
+      function normalizeTrustedUploaders(list) {
+        if (!Array.isArray(list)) return [];
         const seenUid = new Set();
-        for (const entry of (raw.trusted_uploaders || [])) {
+        const out = [];
+        for (const entry of list) {
           if (typeof entry === "string") {
             const uid = entry.trim();
             if (uid && !seenUid.has(uid)) {
               seenUid.add(uid);
-              out.trusted_uploaders.push({ uid, name: "", note: "本地审核台标记信任 UP 主（仅常规单曲加权）" });
+              out.push({ uid, name: "", note: "本地审批台标记信任 UP 主（仅常规单曲加权）" });
             }
           } else if (entry && typeof entry === "object") {
-            const uid = String(entry.uid || "").trim();
+            const uid = String(entry.uid == null ? "" : entry.uid).trim();
             if (uid && !seenUid.has(uid)) {
               seenUid.add(uid);
-              out.trusted_uploaders.push({
+              out.push({
                 uid,
                 name: String(entry.name || "").trim(),
                 note: String(entry.note || "").trim(),
@@ -518,25 +622,115 @@
             }
           }
         }
-        if (raw.notes && typeof raw.notes === "object") {
-          for (const [k, v] of Object.entries(raw.notes)) {
-            if (k && String(v || "").trim()) out.notes[String(k)] = String(v).trim();
-          }
+        return out;
+      }
+
+      function normalizeNotes(rawNotes) {
+        const out = {};
+        if (!rawNotes || typeof rawNotes !== "object" || Array.isArray(rawNotes)) return out;
+        for (const [k, v] of Object.entries(rawNotes)) {
+          const key = String(k || "").trim();
+          const val = String(v == null ? "" : v).trim();
+          if (key && val) out[key] = val;
         }
         return out;
       }
 
-      function getDecision(bvid) {
-        if (state.overrides.approved_bvids.includes(bvid)) return "approved";
+      function extractExtraFields(raw) {
+        const extra = {};
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return extra;
+        for (const [k, v] of Object.entries(raw)) {
+          if (!RESERVED_KEYS.has(k)) {
+            extra[k] = JSON.parse(JSON.stringify(v));
+          }
+        }
+        return extra;
+      }
+
+      /**
+       * 规范化单个覆写对象：去重保序，且单文件内冲突时 `rejected_bvids` 优先于 `approved_bvids`（与前端一致）。
+       */
+      function normalizeOverrides(raw) {
+        const rejected = normalizeBvidList(raw && raw.rejected_bvids);
+        const rejSet = new Set(rejected);
+        const approved = normalizeBvidList(raw && raw.approved_bvids).filter((id) => !rejSet.has(id));
+        return {
+          approved_bvids: approved,
+          rejected_bvids: rejected,
+          trusted_uploaders: normalizeTrustedUploaders(raw && raw.trusted_uploaders),
+          notes: normalizeNotes(raw && raw.notes),
+        };
+      }
+
+      /**
+       * 合并导入的现有 `data/ktv_overrides.json` 与当前审批台本地操作：
+       * - 先保留导入基线的原始条目顺序，再追加本会话新增条目（去重保序）；
+       * - 本会话已显式通过/驳回/撤销的条目优先于旧文件，确保互斥且不被旧文件覆盖。
+       */
+      function mergeImportedOverrides(parsed) {
+        const incoming = normalizeOverrides(parsed);
+        const incomingExtra = extractExtraFields(parsed);
+
+        const localAppSet = new Set(state.overrides.approved_bvids);
+        const localRejSet = new Set(state.overrides.rejected_bvids);
+
+        const mergedApproved = normalizeBvidList([
+          ...incoming.approved_bvids.filter((id) => !localRejSet.has(id) && !state.revokedBvids.has(id)),
+          ...state.overrides.approved_bvids,
+        ]);
+        const mergedApprovedSet = new Set(mergedApproved);
+
+        const mergedRejected = normalizeBvidList([
+          ...incoming.rejected_bvids.filter((id) => !localAppSet.has(id) && !mergedApprovedSet.has(id) && !state.revokedBvids.has(id)),
+          ...state.overrides.rejected_bvids,
+        ]);
+
+        // 二次互斥兜底：若仍意外重叠，以 localAppSet / rejected 规则收敛
+        const finalRejSet = new Set(mergedRejected);
+        const finalApproved = mergedApproved.filter((id) => !finalRejSet.has(id));
+
+        const mergedTrusted = normalizeTrustedUploaders([
+          ...incoming.trusted_uploaders,
+          ...state.overrides.trusted_uploaders,
+        ]);
+
+        const mergedNotes = {};
+        for (const [k, v] of Object.entries(incoming.notes)) {
+          if (!state.clearedNotes.has(k)) mergedNotes[k] = v;
+        }
+        for (const [k, v] of Object.entries(state.overrides.notes)) {
+          if (v) mergedNotes[k] = v;
+        }
+
+        state.extraOverrideFields = Object.assign({}, incomingExtra, state.extraOverrideFields);
+        state.overrides = {
+          approved_bvids: finalApproved,
+          rejected_bvids: mergedRejected,
+          trusted_uploaders: mergedTrusted,
+          notes: mergedNotes,
+        };
+      }
+
+      function getStatus(bvid) {
         if (state.overrides.rejected_bvids.includes(bvid)) return "rejected";
-        return "none";
+        if (state.overrides.approved_bvids.includes(bvid)) return "approved";
+        return "pending";
       }
 
       function setDecision(bvid, next) {
-        state.overrides.approved_bvids = state.overrides.approved_bvids.filter((x) => x !== bvid);
-        state.overrides.rejected_bvids = state.overrides.rejected_bvids.filter((x) => x !== bvid);
-        if (next === "approved") state.overrides.approved_bvids.push(bvid);
-        if (next === "rejected") state.overrides.rejected_bvids.push(bvid);
+        const id = String(bvid || "").trim();
+        if (!id) return;
+        state.overrides.approved_bvids = state.overrides.approved_bvids.filter((x) => x !== id);
+        state.overrides.rejected_bvids = state.overrides.rejected_bvids.filter((x) => x !== id);
+        if (next === "approved") {
+          state.overrides.approved_bvids.push(id);
+          state.revokedBvids.delete(id);
+        } else if (next === "rejected") {
+          state.overrides.rejected_bvids.push(id);
+          state.revokedBvids.delete(id);
+        } else {
+          state.revokedBvids.add(id);
+        }
       }
 
       function isTrustedUid(uid) {
@@ -551,8 +745,8 @@
         } else {
           state.overrides.trusted_uploaders.push({
             uid: sUid,
-            name: name || "",
-            note: "审核台标记：常规单曲免审加权（仍受时长与录播硬排除词约束）",
+            name: String(name || "").trim(),
+            note: "审批台标记：常规单曲免审加权（仍受时长与录播硬排除词约束）",
           });
           showToast(`已标为信任 UP 主（加权）：${name || sUid}`);
         }
@@ -566,154 +760,444 @@
       }
 
       function matchesItem(item) {
-        const dec = getDecision(item.bvid);
-        if (state.filter === "gap" && !item.is_missing_gap) return false;
-        if (state.filter === "undecided" && dec !== "none") return false;
-        if (state.filter === "decided" && dec === "none") return false;
+        const st = getStatus(item.bvid);
+        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+        if (state.gapOnly && !item.is_missing_gap) return false;
         const q = state.search.trim().toLowerCase();
         if (q) {
-          const hay = `${item.title || ""} ${item.uploader || ""} ${item.uid || ""} ${item.bvid || ""} ${(item.matched_song_titles || []).join(" ")}`.toLowerCase();
+          const note = state.overrides.notes[item.bvid] || "";
+          const hay = [
+            item.title || "",
+            item.uploader || "",
+            item.uid || "",
+            item.bvid || "",
+            (item.matched_song_titles || []).join(" "),
+            note,
+          ].join(" ").toLowerCase();
           if (!q.split(/\s+/).every((tok) => hay.includes(tok))) return false;
         }
         return true;
       }
 
-      function renderCard(item) {
-        const dec = getDecision(item.bvid);
-        const note = state.overrides.notes[item.bvid] || "";
-        const cover = String(item.cover || "").replace(/^http:\/\//i, "https://");
-        const url = item.url || `https://www.bilibili.com/video/${encodeURIComponent(item.bvid)}/`;
-        const matchedHtml =
-          item.matched_song_titles && item.matched_song_titles.length
-            ? `<div class="card-matched">${item.is_missing_gap ? "填补空白主曲：" : "关联主曲："}${escapeHtml(item.matched_song_titles.join(" / "))}</div>`
-            : "";
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === undefined || v === null || v === false) continue;
+            if (k === "className") node.className = String(v);
+            else if (k === "textContent") node.textContent = String(v);
+            else if (k === "disabled") node.disabled = Boolean(v);
+            else if (k === "value") node.value = String(v);
+            else node.setAttribute(k, v === true ? "" : String(v));
+          }
+        }
+        if (Array.isArray(children)) {
+          for (const child of children) {
+            if (child == null || child === false) continue;
+            if (typeof child === "string") node.appendChild(document.createTextNode(child));
+            else node.appendChild(child);
+          }
+        }
+        return node;
+      }
 
-        return `
-          <article class="card${dec === "approved" ? " is-approved" : ""}${dec === "rejected" ? " is-rejected" : ""}" data-bvid="${escapeHtml(item.bvid)}">
-            <a class="cover-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-              ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
-              ${item.is_missing_gap ? '<span class="cover-gap-badge">填补空白新歌</span>' : ""}
-              ${item.durationText ? `<span class="cover-dur">${escapeHtml(item.durationText)}</span>` : ""}
-            </a>
-            <div class="card-body">
-              <a class="card-title" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</a>
-              <div class="card-meta">
-                <span>${escapeHtml(item.uploader || "UID " + item.uid)} · ${escapeHtml(item.bvid)}</span>
-                <span>${formatViews(item.views)} · ${escapeHtml(item.publishDate || "")}</span>
-              </div>
-              ${matchedHtml}
-              <div class="card-reason">${escapeHtml(item.reason || "")}${item.has_strong_ktv ? ' · <span style="color:#67e8f9">含强KTV词</span>' : ""}</div>
-              <input class="card-note" type="text" data-note-bvid="${escapeHtml(item.bvid)}" value="${escapeHtml(note)}" placeholder="可选备注（写入 notes）" />
-              <div class="card-actions">
-                <button type="button" class="btn btn-ok${dec === "approved" ? " active" : ""}" data-decide="approved" data-bvid="${escapeHtml(item.bvid)}">✓ 保留</button>
-                <button type="button" class="btn btn-bad${dec === "rejected" ? " active" : ""}" data-decide="rejected" data-bvid="${escapeHtml(item.bvid)}">× 剔除</button>
-              </div>
-            </div>
-          </article>
-        `;
+      function buildStatusLabel(st) {
+        if (st === "approved") return "已通过";
+        if (st === "rejected") return "已驳回";
+        return "待审";
+      }
+
+      function createCardNode(item) {
+        const st = getStatus(item.bvid);
+        const note = state.overrides.notes[item.bvid] || "";
+        const cover = sanitizeHttpUrl(String(item.cover || "").replace(/^http:\/\//i, "https://"), "");
+        const fallbackUrl = `https://www.bilibili.com/video/${encodeURIComponent(item.bvid)}/`;
+        const videoUrl = sanitizeHttpUrl(item.url, fallbackUrl);
+
+        const coverChildren = [];
+        if (cover) {
+          coverChildren.push(
+            el("img", {
+              src: cover,
+              alt: item.title || item.bvid,
+              loading: "lazy",
+              referrerpolicy: "no-referrer",
+            })
+          );
+        }
+        if (item.is_missing_gap) {
+          coverChildren.push(el("span", { className: "cover-gap-badge", textContent: "填补空白新歌" }));
+        }
+        coverChildren.push(
+          el("span", {
+            className: `cover-status-badge is-${st}`,
+            "data-card-status": st,
+            textContent: buildStatusLabel(st),
+          })
+        );
+        if (item.durationText) {
+          coverChildren.push(el("span", { className: "cover-dur", textContent: item.durationText }));
+        }
+
+        const coverLink = el(
+          "a",
+          {
+            className: "cover-link",
+            href: videoUrl,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
+          coverChildren
+        );
+
+        const bodyChildren = [
+          el("a", {
+            className: "card-title",
+            href: videoUrl,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            title: item.title || item.bvid,
+            textContent: item.title || item.bvid,
+          }),
+          el("div", { className: "card-meta" }, [
+            el("span", { textContent: `${item.uploader || "UID " + item.uid} · ${item.bvid}` }),
+            el("span", { textContent: `${formatViews(item.views)} · ${item.publishDate || ""}` }),
+          ]),
+        ];
+
+        if (Array.isArray(item.matched_song_titles) && item.matched_song_titles.length > 0) {
+          bodyChildren.push(
+            el("div", {
+              className: "card-matched",
+              textContent: `${item.is_missing_gap ? "填补空白主曲：" : "关联主曲："}${item.matched_song_titles.join(" / ")}`,
+            })
+          );
+        }
+
+        const reasonChildren = [];
+        if (item.reason) reasonChildren.push(el("span", { textContent: item.reason }));
+        if (item.has_strong_ktv) {
+          reasonChildren.push(el("span", { className: "strong-flag", textContent: "含强KTV词" }));
+        }
+        if (reasonChildren.length > 0) {
+          bodyChildren.push(el("div", { className: "card-reason" }, reasonChildren));
+        }
+
+        const noteId = `note-${item.bvid}`;
+        bodyChildren.push(
+          el("div", { className: "card-note-wrap" }, [
+            el("label", {
+              className: "card-note-label",
+              for: noteId,
+              textContent: "审核备注（写入 notes）",
+            }),
+            el("input", {
+              id: noteId,
+              className: "card-note",
+              type: "text",
+              "data-note-bvid": item.bvid,
+              value: note,
+              placeholder: "可选备注，例如：双语精校字幕 / 非KTV录播",
+            }),
+          ])
+        );
+
+        bodyChildren.push(
+          el("div", { className: "card-actions" }, [
+            el("button", {
+              type: "button",
+              className: `btn btn-ok${st === "approved" ? " active" : ""}`,
+              "data-decide": "approved",
+              "data-bvid": item.bvid,
+              "aria-pressed": st === "approved" ? "true" : "false",
+              textContent: "✓ 通过",
+            }),
+            el("button", {
+              type: "button",
+              className: `btn btn-bad${st === "rejected" ? " active" : ""}`,
+              "data-decide": "rejected",
+              "data-bvid": item.bvid,
+              "aria-pressed": st === "rejected" ? "true" : "false",
+              textContent: "× 不通过/驳回",
+            }),
+            el("button", {
+              type: "button",
+              className: "btn btn-undo",
+              "data-decide": "undo",
+              "data-bvid": item.bvid,
+              disabled: st === "pending",
+              title: st === "pending" ? "当前为待审状态" : "撤销审批决定，恢复为待审 pending",
+              textContent: "↺ 撤销",
+            }),
+          ])
+        );
+
+        return el(
+          "article",
+          {
+            className: `card${st === "approved" ? " is-approved" : ""}${st === "rejected" ? " is-rejected" : ""}`,
+            "data-bvid": item.bvid,
+            "data-status": st,
+          },
+          [coverLink, el("div", { className: "card-body" }, bodyChildren)]
+        );
+      }
+
+      function renderStatsAndMeta() {
+        const allItems = state.queue && Array.isArray(state.queue.items) ? state.queue.items : [];
+        const queueBvidSet = new Set(allItems.map((x) => x.bvid));
+        const gapCnt = allItems.filter((x) => x.is_missing_gap).length;
+        const appInQueue = allItems.filter((x) => getStatus(x.bvid) === "approved").length;
+        const rejInQueue = allItems.filter((x) => getStatus(x.bvid) === "rejected").length;
+        const pendingInQueue = allItems.length - appInQueue - rejInQueue;
+
+        const extraApproved = state.overrides.approved_bvids.filter((id) => !queueBvidSet.has(id)).length;
+        const extraRejected = state.overrides.rejected_bvids.filter((id) => !queueBvidSet.has(id)).length;
+        const notesCount = Object.keys(state.overrides.notes).length;
+
+        const countMap = {
+          all: allItems.length,
+          pending: pendingInQueue,
+          approved: appInQueue,
+          rejected: rejInQueue,
+        };
+        document.querySelectorAll("[data-count-for]").forEach((node) => {
+          const key = node.getAttribute("data-count-for");
+          if (key && key in countMap) node.textContent = String(countMap[key]);
+        });
+        els.gapOnlyCount.textContent = String(gapCnt);
+
+        // 顶部覆写合并摘要
+        els.overridesMeta.textContent = "";
+        const metaTags = [];
+        metaTags.push(
+          el("span", {
+            className: "tag tag-muted",
+            textContent: state.overridesSourceName
+              ? `已导入覆写基线：${state.overridesSourceName}`
+              : "覆写基线：未导入（将从空基线导出）",
+          })
+        );
+        metaTags.push(
+          el("span", {
+            className: "tag tag-ok",
+            textContent: `导出 approved ${state.overrides.approved_bvids.length}`,
+          })
+        );
+        metaTags.push(
+          el("span", {
+            className: "tag tag-bad",
+            textContent: `导出 rejected ${state.overrides.rejected_bvids.length}`,
+          })
+        );
+        metaTags.push(
+          el("span", {
+            className: "tag tag-trust",
+            textContent: `信任 UP ${state.overrides.trusted_uploaders.length}`,
+          })
+        );
+        metaTags.push(
+          el("span", {
+            className: "tag tag-muted",
+            textContent: `备注 notes ${notesCount}`,
+          })
+        );
+        if (extraApproved > 0 || extraRejected > 0) {
+          metaTags.push(
+            el("span", {
+              className: "tag tag-pending",
+              textContent: `含队列外历史覆写：通过 ${extraApproved} / 驳回 ${extraRejected}（导出保留）`,
+            })
+          );
+        }
+        metaTags.forEach((t) => els.overridesMeta.appendChild(t));
+
+        // 统计卡片区
+        const stats = [
+          { k: "待审队列总数", v: String(allItems.length), cls: "" },
+          { k: "待审 (pending)", v: String(pendingInQueue), cls: "is-pending" },
+          {
+            k: "已通过 (approved)",
+            v: String(appInQueue),
+            cls: "is-ok",
+            hint: extraApproved > 0 ? `导出总计 ${state.overrides.approved_bvids.length} 条` : "",
+          },
+          {
+            k: "已驳回 (rejected)",
+            v: String(rejInQueue),
+            cls: "is-bad",
+            hint: extraRejected > 0 ? `导出总计 ${state.overrides.rejected_bvids.length} 条` : "",
+          },
+          { k: "填补空白新歌", v: String(gapCnt), cls: "is-gap" },
+          { k: "已填备注 (notes)", v: String(notesCount), cls: "is-trust" },
+        ];
+        els.statsBar.textContent = "";
+        for (const s of stats) {
+          const children = [
+            el("div", { className: "k", textContent: s.k }),
+            el("div", { className: `v${s.cls ? " " + s.cls : ""}`, textContent: s.v }),
+          ];
+          if (s.hint) children.push(el("div", { className: "hint", textContent: s.hint }));
+          els.statsBar.appendChild(el("div", { className: "stat-card" }, children));
+        }
       }
 
       function render() {
-        const allItems = state.queue && Array.isArray(state.queue.items) ? state.queue.items : [];
-        const gapCnt = allItems.filter((x) => x.is_missing_gap).length;
-        const appCnt = allItems.filter((x) => getDecision(x.bvid) === "approved").length;
-        const rejCnt = allItems.filter((x) => getDecision(x.bvid) === "rejected").length;
-        const undecidedCnt = allItems.length - appCnt - rejCnt;
-
-        els.statsBar.innerHTML = `
-          <div class="stat-card"><div class="k">待审队列总数</div><div class="v">${allItems.length}</div></div>
-          <div class="stat-card"><div class="k">填补空白新歌</div><div class="v is-gap">${gapCnt}</div></div>
-          <div class="stat-card"><div class="k">已标记保留</div><div class="v is-ok">${appCnt}</div></div>
-          <div class="stat-card"><div class="k">已标记剔除</div><div class="v is-bad">${rejCnt}</div></div>
-          <div class="stat-card"><div class="k">待决定</div><div class="v">${undecidedCnt}</div></div>
-          <div class="stat-card"><div class="k">信任 UP 主（加权）</div><div class="v is-trust">${state.overrides.trusted_uploaders.length}</div></div>
-        `;
+        renderStatsAndMeta();
+        els.contentRoot.textContent = "";
 
         if (!state.queue) {
-          els.contentRoot.innerHTML = `<div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>`;
+          els.contentRoot.appendChild(
+            el("div", { className: "empty-box" }, [
+              "尚未加载待审队列，请拖入 ",
+              el("code", { textContent: "scripts/ktv_review_queue.json" }),
+              " 或点击上方按钮选择文件。",
+            ])
+          );
           return;
         }
+
+        const allItems = Array.isArray(state.queue.items) ? state.queue.items : [];
 
         if (state.layout === "flat") {
           const shown = allItems.filter(matchesItem);
           if (!shown.length) {
-            els.contentRoot.innerHTML = `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+            els.contentRoot.appendChild(
+              el("div", { className: "empty-box", textContent: "当前筛选条件下暂无符合条件的条目。" })
+            );
             return;
           }
-          els.contentRoot.innerHTML = `<section class="group-section"><div class="card-grid">${shown.map(renderCard).join("")}</div></section>`;
+          const grid = el("div", { className: "card-grid" }, shown.map(createCardNode));
+          els.contentRoot.appendChild(el("section", { className: "group-section" }, [grid]));
           return;
         }
 
         const groups = Array.isArray(state.queue.groups) ? state.queue.groups : [];
-        const renderedGroups = groups
-          .map((g) => {
-            const visibleItems = (g.items || []).filter(matchesItem);
-            if (!visibleItems.length) return "";
-            const trusted = isTrustedUid(g.uid);
-            const spaceUrl = g.spaceUrl || `https://space.bilibili.com/${encodeURIComponent(g.uid)}`;
-            return `
-              <section class="group-section" data-group-uid="${escapeHtml(g.uid)}">
-                <div class="group-head">
-                  <div class="group-title-wrap">
-                    <a class="group-up-link" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.uploader)}</a>
-                    <span class="tag tag-muted">UID ${escapeHtml(g.uid)} · ${visibleItems.length} 条</span>
-                    ${g.missing_gap_count > 0 ? `<span class="tag tag-gap">填补空白 ${g.missing_gap_count} 首</span>` : ""}
-                    ${trusted ? `<span class="tag tag-trust">★ 信任 UP 主（常规单曲加权）</span>` : ""}
-                  </div>
-                  <div class="group-actions">
-                    <button type="button" class="btn btn-trust${trusted ? " active" : ""}" data-trust-uid="${escapeHtml(g.uid)}" data-trust-name="${escapeHtml(g.uploader)}">${trusted ? "★ 已标为信任 UP 主" : "☆ 整组标为信任 UP 主（加权）"}</button>
-                    <button type="button" class="btn btn-ok" data-group-approve="${escapeHtml(g.uid)}">本组全保留</button>
-                    <button type="button" class="btn" data-group-reset="${escapeHtml(g.uid)}">清空本组</button>
-                  </div>
-                </div>
-                <div class="card-grid">${visibleItems.map(renderCard).join("")}</div>
-              </section>
-            `;
-          })
-          .filter(Boolean)
-          .join("");
+        let renderedCount = 0;
 
-        els.contentRoot.innerHTML = renderedGroups || `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+        for (const g of groups) {
+          const visibleItems = (g.items || []).filter(matchesItem);
+          if (!visibleItems.length) continue;
+          renderedCount++;
+
+          const trusted = isTrustedUid(g.uid);
+          const spaceUrl = sanitizeHttpUrl(
+            g.spaceUrl,
+            `https://space.bilibili.com/${encodeURIComponent(String(g.uid || ""))}`
+          );
+
+          const titleWrapChildren = [
+            el("a", {
+              className: "group-up-link",
+              href: spaceUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              textContent: g.uploader || `UID ${g.uid}`,
+            }),
+            el("span", {
+              className: "tag tag-muted",
+              textContent: `UID ${g.uid} · 显示 ${visibleItems.length}/${(g.items || []).length} 条`,
+            }),
+          ];
+          if (g.missing_gap_count > 0) {
+            titleWrapChildren.push(
+              el("span", {
+                className: "tag tag-gap",
+                textContent: `填补空白 ${g.missing_gap_count} 首`,
+              })
+            );
+          }
+          if (trusted) {
+            titleWrapChildren.push(
+              el("span", {
+                className: "tag tag-trust",
+                textContent: "★ 信任 UP 主（常规单曲加权）",
+              })
+            );
+          }
+
+          const head = el("div", { className: "group-head" }, [
+            el("div", { className: "group-title-wrap" }, titleWrapChildren),
+            el("div", { className: "group-actions" }, [
+              el("button", {
+                type: "button",
+                className: `btn btn-trust${trusted ? " active" : ""}`,
+                "data-trust-uid": g.uid,
+                "data-trust-name": g.uploader || "",
+                textContent: trusted ? "★ 已标为信任 UP 主" : "☆ 整组标为信任 UP 主（加权）",
+              }),
+              el("button", {
+                type: "button",
+                className: "btn btn-ok",
+                "data-group-decide": "approved",
+                "data-group-uid": g.uid,
+                textContent: "本组全通过",
+              }),
+              el("button", {
+                type: "button",
+                className: "btn btn-bad",
+                "data-group-decide": "rejected",
+                "data-group-uid": g.uid,
+                textContent: "本组全驳回",
+              }),
+              el("button", {
+                type: "button",
+                className: "btn btn-undo",
+                "data-group-decide": "undo",
+                "data-group-uid": g.uid,
+                textContent: "撤销本组",
+              }),
+            ]),
+          ]);
+
+          const grid = el("div", { className: "card-grid" }, visibleItems.map(createCardNode));
+          els.contentRoot.appendChild(
+            el("section", { className: "group-section", "data-group-uid": g.uid }, [head, grid])
+          );
+        }
+
+        if (renderedCount === 0) {
+          els.contentRoot.appendChild(
+            el("div", { className: "empty-box", textContent: "当前筛选条件下暂无符合条件的条目。" })
+          );
+        }
+      }
+
+      function buildExportPayload() {
+        const clean = normalizeOverrides(state.overrides);
+        return Object.assign({}, state.extraOverrideFields, clean);
       }
 
       function buildExportJson() {
-        const clean = normalizeOverrides(state.overrides);
-        return JSON.stringify(clean, null, 2) + "\n";
+        return JSON.stringify(buildExportPayload(), null, 2) + "\n";
       }
 
       function handleLoadedJson(text, fileName) {
         let parsed;
         try {
           parsed = JSON.parse(text);
-        } catch (err) {
-          showToast(`解析失败：${fileName}`);
+        } catch (_err) {
+          showToast(`JSON 解析失败：${fileName}`);
           return;
         }
         if (parsed && Array.isArray(parsed.groups) && Array.isArray(parsed.items)) {
           state.queue = parsed;
+          state.queueSourceName = fileName;
           els.loadStatus.textContent = `已加载待审队列：${fileName}（共 ${parsed.items.length} 条，${parsed.groups.length} 个 UP 主分组）`;
           showToast(`已载入 ${parsed.items.length} 条待审视频`);
           render();
           return;
         }
-        if (parsed && ("approved_bvids" in parsed || "rejected_bvids" in parsed || "trusted_uploaders" in parsed)) {
-          const merged = normalizeOverrides(parsed);
-          // 保留本地尚未导出的决定并合并
-          const app = new Set([...merged.approved_bvids, ...state.overrides.approved_bvids]);
-          const rej = new Set([...merged.rejected_bvids, ...state.overrides.rejected_bvids]);
-          for (const b of state.overrides.rejected_bvids) app.delete(b);
-          for (const b of state.overrides.approved_bvids) rej.delete(b);
-          const trustMap = new Map();
-          for (const u of [...merged.trusted_uploaders, ...state.overrides.trusted_uploaders]) {
-            trustMap.set(u.uid, u);
-          }
-          state.overrides = {
-            approved_bvids: Array.from(app),
-            rejected_bvids: Array.from(rej),
-            trusted_uploaders: Array.from(trustMap.values()),
-            notes: Object.assign({}, merged.notes, state.overrides.notes),
-          };
-          showToast(`已合并现有覆写表：${fileName}`);
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          ("approved_bvids" in parsed || "rejected_bvids" in parsed || "trusted_uploaders" in parsed || "notes" in parsed)
+        ) {
+          mergeImportedOverrides(parsed);
+          state.overridesSourceName = fileName;
+          showToast(
+            `已合并现有覆写表：${fileName}（通过 ${state.overrides.approved_bvids.length} / 驳回 ${state.overrides.rejected_bvids.length}）`
+          );
           render();
           return;
         }
@@ -728,8 +1212,14 @@
         });
       }
 
-      els.queueFileInput.addEventListener("change", (e) => readFiles(e.target.files));
-      els.overridesFileInput.addEventListener("change", (e) => readFiles(e.target.files));
+      els.queueFileInput.addEventListener("change", (e) => {
+        readFiles(e.target.files);
+        e.target.value = "";
+      });
+      els.overridesFileInput.addEventListener("change", (e) => {
+        readFiles(e.target.files);
+        e.target.value = "";
+      });
 
       ["dragenter", "dragover"].forEach((ev) => {
         els.dropzone.addEventListener(ev, (e) => {
@@ -750,53 +1240,66 @@
         render();
       });
 
+      els.gapOnlyBtn.addEventListener("click", () => {
+        state.gapOnly = !state.gapOnly;
+        els.gapOnlyBtn.classList.toggle("active", state.gapOnly);
+        els.gapOnlyBtn.setAttribute("aria-pressed", state.gapOnly ? "true" : "false");
+        render();
+      });
+
       document.addEventListener("click", (e) => {
-        const fBtn = e.target.closest("[data-filter]");
-        if (fBtn) {
-          state.filter = fBtn.getAttribute("data-filter") || "all";
-          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === fBtn));
+        const statusBtn = e.target.closest("[data-status-filter]");
+        if (statusBtn) {
+          state.statusFilter = statusBtn.getAttribute("data-status-filter") || "all";
+          document.querySelectorAll("[data-status-filter]").forEach((b) => {
+            b.classList.toggle("active", b === statusBtn);
+          });
           render();
           return;
         }
-        const lBtn = e.target.closest("[data-layout]");
-        if (lBtn) {
-          state.layout = lBtn.getAttribute("data-layout") || "grouped";
-          document.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("active", b === lBtn));
+
+        const layoutBtn = e.target.closest("[data-layout]");
+        if (layoutBtn) {
+          state.layout = layoutBtn.getAttribute("data-layout") || "grouped";
+          document.querySelectorAll("[data-layout]").forEach((b) => {
+            b.classList.toggle("active", b === layoutBtn);
+          });
           render();
           return;
         }
+
         const decBtn = e.target.closest("[data-decide]");
         if (decBtn) {
           const bvid = decBtn.getAttribute("data-bvid");
-          const want = decBtn.getAttribute("data-decide");
-          const cur = getDecision(bvid);
-          setDecision(bvid, cur === want ? "none" : want);
+          const action = decBtn.getAttribute("data-decide");
+          if (action === "undo") {
+            setDecision(bvid, "pending");
+            showToast(`已撤销 ${bvid}，恢复为待审 pending`);
+          } else {
+            setDecision(bvid, action);
+            showToast(action === "approved" ? `已通过 ${bvid}（写入 approved_bvids）` : `已驳回 ${bvid}（写入 rejected_bvids）`);
+          }
           render();
           return;
         }
+
         const trustBtn = e.target.closest("[data-trust-uid]");
         if (trustBtn) {
           toggleTrustedUid(trustBtn.getAttribute("data-trust-uid"), trustBtn.getAttribute("data-trust-name"));
           return;
         }
-        const grpApprove = e.target.closest("[data-group-approve]");
-        if (grpApprove && state.queue) {
-          const uid = grpApprove.getAttribute("data-group-uid") || grpApprove.getAttribute("data-group-approve");
+
+        const grpBtn = e.target.closest("[data-group-decide]");
+        if (grpBtn && state.queue) {
+          const uid = grpBtn.getAttribute("data-group-uid");
+          const action = grpBtn.getAttribute("data-group-decide");
           const grp = (state.queue.groups || []).find((g) => String(g.uid) === String(uid));
           if (grp) {
-            (grp.items || []).forEach((it) => setDecision(it.bvid, "approved"));
-            showToast(`已将 ${grp.uploader} 本组 ${grp.items.length} 条标为保留`);
-            render();
-          }
-          return;
-        }
-        const grpReset = e.target.closest("[data-group-reset]");
-        if (grpReset && state.queue) {
-          const uid = grpReset.getAttribute("data-group-reset");
-          const grp = (state.queue.groups || []).find((g) => String(g.uid) === String(uid));
-          if (grp) {
-            (grp.items || []).forEach((it) => setDecision(it.bvid, "none"));
-            showToast(`已清空 ${grp.uploader} 本组标记`);
+            const items = grp.items || [];
+            const next = action === "undo" ? "pending" : action;
+            items.forEach((it) => setDecision(it.bvid, next));
+            const label = next === "approved" ? "全部通过" : next === "rejected" ? "全部驳回" : "全部撤销为待审";
+            showToast(`已将 ${grp.uploader} 本组 ${items.length} 条${label}`);
             render();
           }
         }
@@ -806,13 +1309,22 @@
         const noteInput = e.target.closest("[data-note-bvid]");
         if (!noteInput) return;
         const bvid = noteInput.getAttribute("data-note-bvid");
+        if (!bvid) return;
         const val = (noteInput.value || "").trim();
-        if (val) state.overrides.notes[bvid] = val;
-        else delete state.overrides.notes[bvid];
+        if (val) {
+          state.overrides.notes[bvid] = val;
+          state.clearedNotes.delete(bvid);
+        } else {
+          delete state.overrides.notes[bvid];
+          state.clearedNotes.add(bvid);
+        }
+        renderStatsAndMeta();
       });
 
       els.exportJsonBtn.addEventListener("click", () => {
-        const blob = new Blob([buildExportJson()], { type: "application/json;charset=utf-8" });
+        const payload = buildExportPayload();
+        const text = buildExportJson();
+        const blob = new Blob([text], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -820,20 +1332,34 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
-        showToast("已导出 ktv_overrides.json，请覆盖 data/ktv_overrides.json 后运行 scripts/ktv_audit.py");
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(
+          `已导出 ktv_overrides.json（通过 ${payload.approved_bvids.length} / 驳回 ${payload.rejected_bvids.length} / 备注 ${Object.keys(payload.notes).length}）`
+        );
       });
 
       els.copyJsonBtn.addEventListener("click", async () => {
+        const text = buildExportJson();
         try {
-          await navigator.clipboard.writeText(buildExportJson());
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
           showToast("已复制 overrides JSON 到剪贴板");
         } catch (_err) {
           showToast("复制失败，请使用导出按钮下载文件");
         }
       });
 
-      // 若通过本地 HTTP 服务打开，尝试自动预加载队列与现有覆写表（file:// 下静默忽略）
+      // 若通过本地 HTTP 服务打开，自动预加载现有覆写表与待审队列（file:// 下静默忽略）
       async function tryAutoLoad() {
         if (location.protocol === "file:") return;
         try {
@@ -845,6 +1371,20 @@
           if (qResp.ok) handleLoadedJson(await qResp.text(), "scripts/ktv_review_queue.json");
         } catch (_e) {}
       }
+
+      // 暴露纯只读快照供自动化验证与站长控制台排查
+      window.__KTV_REVIEW_DEBUG__ = {
+        getExportPayload: buildExportPayload,
+        getExportJson: buildExportJson,
+        getState: () => ({
+          statusFilter: state.statusFilter,
+          gapOnly: state.gapOnly,
+          layout: state.layout,
+          overridesSourceName: state.overridesSourceName,
+          queueSourceName: state.queueSourceName,
+          overrides: buildExportPayload(),
+        }),
+      };
 
       render();
       tryAutoLoad();
