@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VideoCover from "@/components/common/VideoCover.vue";
 import { ref, watch } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { useDebouncedInput } from "@/composables/useDebouncedInput";
@@ -152,11 +153,7 @@ function rankClass(rank: number): string {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            :src="`https://i.ytimg.com/vi/${encodeURIComponent(song.id)}/mqdefault.jpg`"
-            :alt="song.title"
-            loading="lazy"
-          />
+          <VideoCover :src="`https://i.ytimg.com/vi/${encodeURIComponent(song.id)}/mqdefault.jpg`" :alt="song.title" />
           <span class="thumb-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
               <polygon points="7,4 21,12 7,20" />

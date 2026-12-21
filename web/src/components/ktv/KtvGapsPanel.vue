@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VideoCover from "@/components/common/VideoCover.vue";
 import { computed } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import { formatCompactViews, formatDuration } from "@/domain/format";
@@ -47,17 +48,20 @@ function getMemberBadges(memberIds: readonly string[]) {
 </script>
 
 <template>
-  <section class="ktv-picker-section ktv-picker-gaps-section" aria-label="热门缺口">
+  <section v-if="!catalog.coverage" class="ktv-picker-section ktv-picker-gaps-section" role="status">
+    字幕覆盖数据暂不可用。
+  </section>
+  <section v-else class="ktv-picker-section ktv-picker-gaps-section" aria-label="热门缺口">
     <div class="ktv-picker-sec-head">
       <div class="ktv-gaps-head-left">
         <h3 class="ktv-picker-sec-title">热门缺口</h3>
-        <span class="ktv-picker-sec-count">缺口 {{ totalCount.toLocaleString() }} 首</span>
+        <span class="ktv-picker-sec-count">{{ totalCount.toLocaleString() }} 首</span>
         <span v-if="performerLabel" class="ktv-gaps-scope-tag">
-          <span>当前范围：{{ performerLabel }}</span>
+          <span>{{ performerLabel }}</span>
           <button
             type="button"
             class="ktv-gaps-scope-clear"
-            title="改为查看全部演唱者缺口"
+            title="清除演唱者筛选"
             @click="ktv.clearPerformer()"
           >
             看全部
@@ -99,14 +103,14 @@ function getMemberBadges(memberIds: readonly string[]) {
             :data-open-gap-min="ktv.gapMinViews"
             @click="ktv.openRankingGaps(ktv.gapMinViews)"
           >
-            去主榜查看完整筛选
+            在主榜查看
           </button>
         </div>
       </div>
     </div>
 
     <div v-if="shownItems.length === 0" class="empty-state ktv-picker-empty">
-      当前条件下暂无未做 KTV 的缺口曲目。
+      没有匹配的歌曲。
     </div>
 
     <div v-else class="ktv-gap-list">
@@ -118,12 +122,7 @@ function getMemberBadges(memberIds: readonly string[]) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            :src="getThumbUrl(item.song.id)"
-            :alt="item.song.title"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-          />
+          <VideoCover :src="getThumbUrl(item.song.id)" :alt="item.song.title" />
           <span v-if="item.song.duration && item.song.duration > 0" class="duration-tag">
             {{ formatDuration(item.song.duration) }}
           </span>
@@ -184,13 +183,38 @@ function getMemberBadges(memberIds: readonly string[]) {
       </article>
 
       <div v-if="totalCount > MAX_KTV_GAPS" class="ktv-gap-tail">
-        已展示前 {{ MAX_KTV_GAPS }} 首热门缺口（共 {{ totalCount }} 首），可收窄门槛或点击右上角“去主榜查看完整筛选”。
+        这里只显示前 {{ MAX_KTV_GAPS }} 首，可在主榜查看全部 {{ totalCount }} 首。
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.ktv-gap-list {
+  gap: 0;
+}
+.ktv-gap-row {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.ktv-gap-row:hover {
+  background: var(--surface-2);
+}
+@media (max-width: 480px) {
+  .ktv-gap-row { grid-template-columns: 22px 78px minmax(0, 1fr); gap: 8px; }
+  .ktv-gap-title {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .ktv-gap-tags { flex-wrap: wrap; }
+}
+
 .ktv-gaps-head-left {
   display: inline-flex;
   align-items: center;

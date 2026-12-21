@@ -26,8 +26,9 @@ jobs:
     # 1. 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
     # 2. workflow_run 仅在 Sync Bilibili KTV Videos 成功完成时执行部署（且下方不会触发播放量刷新）
     if: >-
+      github.ref == 'refs/heads/main' &&
       (github.event_name != 'push' || github.actor != 'github-actions[bot]') &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,9 +37,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
+          ref: main
 
-      - name: Setup Python & Node
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,49 +52,10 @@ jobs:
 
       - name: Refresh YouTube Views (scheduled or manual trigger)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          python3 scripts/fetch_hololive_music.py --workers 12 --max-pages 0 --refine-approx
-          python3 clean_and_audit.py
-          python3 scripts/build_ktv_coverage.py
+        run: npm run refresh:music
 
-      - name: Validate Music DB integrity gate
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          node --check data/songs.js
-          node --check assets/ktv_coverage.js
-          python3 - <<'PY'
-          import json, subprocess
-          from pathlib import Path
-          cur = json.loads(Path("data/songs.json").read_text(encoding="utf-8"))
-          old = json.loads(subprocess.check_output(["git", "show", "HEAD:data/songs.json"], text=True, encoding="utf-8"))
-          cur_n, old_n = len(cur.get("songs", [])), len(old.get("songs", []))
-          assert cur_n >= int(old_n * 0.95), f"Refuse shrink: {cur_n} < 95% of {old_n}"
-          assert len(cur.get("members", [])) >= 77, "Member count dropped"
-          print(f"Music DB Gate PASSED: {cur_n} songs (baseline {old_n})")
-          PY
-
-      - name: Commit updated songs.json
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/songs.json data/songs.js assets/ktv_coverage.js
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Hololive YouTube music views"
-            git pull --rebase --autostash origin main
-            git push
-          fi
-
-      - name: Install web dependencies
-        run: npm ci
-
-      - name: Typecheck & Test web app
-        run: |
-          npm run typecheck
-          npm run test
-
-      - name: Build Vue 3 web app
-        run: npm run build
+      - name: Validate data and build site before publishing
+        uses: ./.github/actions/check-site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -127,6 +89,23 @@ jobs:
             _site/legacy/assets/member_profiles.js; do
             test -f "$f" || { echo "Missing required Pages artifact file: $f" >&2; exit 1; }
           done
+
+          for f in data/songs.json data/songs.js data/ktv_overrides.json assets/ktv_videos.js assets/ktv_coverage.js; do
+            cmp "$f" "_site/$f"
+            cmp "$f" "_site/legacy/$f"
+          done
+
+      - name: Commit validated refresh
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/songs.json data/songs.js assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh Hololive YouTube music views"
+            # 刷新期间 main 若已前进，普通推送会拒绝这批旧结果，后续部署随即停止。
+            git push origin HEAD:main
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

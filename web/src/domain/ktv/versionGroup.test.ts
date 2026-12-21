@@ -179,7 +179,7 @@ describe("domain/ktv/versionGroup 正则与分组快照", () => {
 
     expect(bundle).not.toBeNull();
     expect(bundle!.items.map((x) => x.bvid)).toEqual(["BV_HIGH", "BV_LOW"]);
-    expect(bundle!.isOutOfCatalog).toBe(false);
+    expect(bundle!.matchedSongs.map((s) => s.id)).toEqual(["SONG_FR"]);
     expect(bundle!.headingTitle).toBe("flower rhapsody");
   });
 });

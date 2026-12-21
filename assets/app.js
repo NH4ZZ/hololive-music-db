@@ -929,7 +929,7 @@
       writeBvidArrayStorage(KTV_USER_HIDDEN_KEY, state.ktvUserHiddenBvids);
     }
     refreshAfterKtvFilterChange();
-    showKtvToast(`已本地隐藏 ${id}（可在顶部随时恢复）`);
+    showKtvToast(`已在本机隐藏 ${id}，可在列表顶部恢复`);
   }
 
   function restoreAllUserHiddenKtv() {
@@ -938,7 +938,7 @@
     state.ktvUserHiddenBvids = [];
     writeBvidArrayStorage(KTV_USER_HIDDEN_KEY, []);
     refreshAfterKtvFilterChange();
-    showKtvToast(`已恢复全部 ${count} 条本地隐藏的 KTV`);
+    showKtvToast(`已恢复 ${count} 条隐藏的字幕`);
   }
 
   function stageAdminRejectKtv(bvid) {
@@ -949,7 +949,7 @@
       writeBvidArrayStorage(KTV_ADMIN_STAGED_KEY, state.ktvAdminStagedRejected);
     }
     refreshAfterKtvFilterChange();
-    showKtvToast(`已暂存全站剔除 ${id}（共 ${state.ktvAdminStagedRejected.length} 条）`);
+    showKtvToast(`已将 ${id} 加入剔除列表，暂存 ${state.ktvAdminStagedRejected.length} 条`);
   }
 
   function undoLastAdminRejectKtv() {
@@ -974,7 +974,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showKtvToast(`已导出 ktv_overrides.json（含 ${payload.rejected_bvids.length} 条 rejected_bvids）`);
+    showKtvToast(`已导出 ktv_overrides.json，含 ${payload.rejected_bvids.length} 条剔除记录`);
   }
 
   async function copyRejectedBvidsJson() {
@@ -993,7 +993,7 @@
         document.execCommand("copy");
         ta.remove();
       }
-      showKtvToast(`已复制 ${payload.rejected_bvids.length} 条 rejected_bvids`);
+      showKtvToast(`已复制 ${payload.rejected_bvids.length} 个待剔除的 BV 号`);
     } catch {
       showKtvToast("复制失败，请使用「导出 ktv_overrides.json」");
     }
@@ -1010,7 +1010,7 @@
       renderKtvView();
     }
     renderKtvAdminDock();
-    showKtvToast(next ? "已开启站长管理模式（可全站剔除并导出覆写表）" : "已退出站长管理模式");
+    showKtvToast(next ? "已开启站长模式，剔除记录暂存在本机" : "已退出站长模式");
   }
 
   function renderKtvHiddenBanner() {
@@ -1026,7 +1026,6 @@
     els.ktvHiddenBanner.classList.remove("hidden");
     els.ktvHiddenBanner.innerHTML = `
       <span class="ktv-hidden-banner-text">已隐藏 <strong>${userHiddenCount}</strong> 条</span>
-      <span class="ktv-hidden-banner-sep" aria-hidden="true">·</span>
       <button type="button" class="ktv-hidden-restore-btn" data-ktv-restore-hidden="1">恢复</button>
     `;
   }
@@ -1055,13 +1054,13 @@
     dock.innerHTML = `
       <div class="ktv-admin-dock-head">
         <span class="ktv-admin-badge">站长模式</span>
-        <span class="ktv-admin-stat">暂存剔除 <strong>${stagedCount}</strong> 条${mergedCount > stagedCount ? ` · 合计 ${mergedCount}` : ""}</span>
+        <span class="ktv-admin-stat">暂存剔除 <strong>${stagedCount}</strong> 条${mergedCount > stagedCount ? `，共 ${mergedCount} 条` : ""}</span>
         <button type="button" class="ktv-admin-close" data-ktv-admin-toggle="0" title="退出站长模式 (Ctrl+Shift+M)" aria-label="退出站长管理模式">×</button>
       </div>
       <div class="ktv-admin-dock-actions">
         <button type="button" class="ktv-admin-btn" data-ktv-admin-undo="1"${stagedCount === 0 ? " disabled" : ""} title="${lastStaged ? `撤销 ${escapeHtml(lastStaged)}` : "暂无可撤销项"}">撤销上一条</button>
         <button type="button" class="ktv-admin-btn is-primary" data-ktv-admin-export="1">导出 ktv_overrides.json</button>
-        <button type="button" class="ktv-admin-btn" data-ktv-admin-copy="1">复制 rejected_bvids</button>
+        <button type="button" class="ktv-admin-btn" data-ktv-admin-copy="1">复制剔除列表</button>
         <a class="ktv-admin-btn is-link" href="${KTV_OVERRIDES_EDIT_URL}" target="_blank" rel="noopener noreferrer">GitHub 编辑页</a>
       </div>
     `;
@@ -1151,7 +1150,7 @@
       }
       return `<button type="button" class="badge badge-ktv-exact" data-ktv-pop="${escapeHtml(song.id)}" title="查看关联的 KTV 字幕视频">KTV ${info.exact.length}</button>`;
     }
-    return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同演唱者版本，点击查看同曲其他版本">他版 KTV</button>`;
+    return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同一演唱者的版本，查看其他版本">他版 KTV</button>`;
   }
 
   function closeKtvPopover() {
@@ -1276,35 +1275,24 @@
       return { items: list, groupMap };
     }
     const buckets = new Map();
-    const order = [];
-    for (const s of list) {
-      const vg = s && s.versionGroup ? String(s.versionGroup) : "";
-      if (!vg) {
-        order.push({ type: "single", song: s });
-      } else {
-        if (!buckets.has(vg)) {
-          buckets.set(vg, []);
-          order.push({ type: "group", vg });
-        }
-        buckets.get(vg).push(s);
-      }
+    for (const song of list) {
+      const key = song.versionGroup;
+      if (!key) continue;
+      const bucket = buckets.get(key);
+      if (bucket) bucket.push(song);
+      else buckets.set(key, [song]);
     }
-    const items = [];
-    for (const entry of order) {
-      if (entry.type === "single") {
-        items.push(entry.song);
-        continue;
-      }
-      const grp = buckets.get(entry.vg) || [];
-      if (grp.length === 0) continue;
-      const primary = grp.find((x) => x.isPrimaryVersion) || grp[0];
-      items.push(primary);
-      if (grp.length > 1) {
-        const others = grp.filter((x) => x.id !== primary.id);
-        groupMap.set(primary.id, { primary, all: [primary, ...others], others });
-      }
+
+    // 保留主版本自己的排序位置，不能让它占用更靠前的其他版本的位置。
+    const hidden = new Set();
+    for (const group of buckets.values()) {
+      if (group.length < 2) continue;
+      const primary = group.find((song) => song.isPrimaryVersion) || group[0];
+      const others = group.filter((song) => song.id !== primary.id);
+      for (const song of others) hidden.add(song.id);
+      groupMap.set(primary.id, { primary, all: [primary, ...others], others });
     }
-    return { items, groupMap };
+    return { items: list.filter((song) => !hidden.has(song.id)), groupMap };
   }
 
   function openVersionPopover(songId, anchorEl) {
@@ -1328,7 +1316,7 @@
             <div class="ktv-pop-top">
               ${verTag}
               ${primaryTag}
-              <span class="ktv-pop-meta">${escapeHtml(metaParts.join(" · "))}</span>
+              <span class="ktv-pop-meta">${escapeHtml(metaParts.join("　"))}</span>
             </div>
             <div class="ktv-pop-title">${escapeHtml(v.title || v.id)}</div>
           </a>
@@ -1500,9 +1488,7 @@
           <span class="ktv-cov-title">曲库字幕覆盖</span>
           <span class="ktv-cov-brief">
             <span>全库 <strong>${fmtPct(tAll)}%</strong><em>(${tAll.exact}/${tAll.total})</em></span>
-            <span class="ktv-cov-sep">·</span>
             <span>30M+ <strong>${fmtPct(t30)}%</strong></span>
-            <span class="ktv-cov-sep">·</span>
             <span>10M+ <strong>${fmtPct(t10)}%</strong></span>
           </span>
         </span>
@@ -2375,7 +2361,7 @@
     }
     if (rejectBtnEl) {
       rejectBtnEl.setAttribute("data-ktv-admin-reject", v.bvid);
-      rejectBtnEl.title = `暂存全站剔除 ${v.bvid} 到 rejected_bvids`;
+      rejectBtnEl.title = `暂存全站剔除 ${v.bvid}`;
     }
     if (imgEl && cover) {
       imgEl.src = cover;
@@ -2394,7 +2380,7 @@
         <div class="ktv-preview-title" title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</div>
         <div class="ktv-preview-meta">
           <span>来源：${escapeHtml(upName)}${isOwner ? ' <span class="ktv-owner-tag">站长</span>' : ""}</span>
-          <span>${ICONS.play}${formatCompactViews(v.views || 0)}${pubDate ? ` · ${escapeHtml(pubDate)}` : ""}</span>
+          <span>${ICONS.play}${formatCompactViews(v.views || 0)}${pubDate ? `　${escapeHtml(pubDate)}` : ""}</span>
         </div>
       `;
     }
@@ -2425,7 +2411,7 @@
     const performerLine = [...groupNames, ...singerNames].slice(0, 5).join(" / ");
 
     const outOfCatalogHtml = isOutOfCatalog
-      ? `<div class="ktv-modal-notice" role="status">库外 / 主曲库暂未收录该正式翻唱或原曲，仍可直接前往 B 站观看</div>`
+      ? `<div class="ktv-modal-notice" role="status">主曲库暂未匹配到这个版本，可前往 B 站观看。</div>`
       : "";
 
     // ===== 情况 A：单曲单来源（1 条）— 垂直大封面海报布局 =====
@@ -2466,7 +2452,7 @@
               </div>
               <div class="ktv-modal-field-row">
                 ${langTagHtml}
-                <span class="ktv-modal-ver">version：<strong>${escapeHtml(versionLabel)}</strong></span>
+                <span class="ktv-modal-ver">版本 <strong>${escapeHtml(versionLabel)}</strong></span>
                 <div class="ktv-modal-vocals">${vocalHtml}</div>
               </div>
               <div class="ktv-single-foot">
@@ -2492,11 +2478,11 @@
                   <button type="button" class="ktv-foot-act-btn" data-ktv-user-hide="${escapeHtml(v.bvid)}" title="仅在当前浏览器隐藏 ${escapeHtml(v.bvid)}">对我隐藏</button>
                   ${
                     state.ktvAdminMode
-                      ? `<button type="button" class="ktv-foot-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除 ${escapeHtml(v.bvid)} 到 rejected_bvids">全站剔除</button>`
+                      ? `<button type="button" class="ktv-foot-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除 ${escapeHtml(v.bvid)}">暂存剔除</button>`
                       : ""
                   }
                 </div>
-                <a class="ktv-report-link" href="${escapeHtml(buildKtvReportUrl(v))}" target="_blank" rel="noopener noreferrer" title="反馈 ${escapeHtml(v.bvid)} 非 KTV 或信息有误">报错 / 非 KTV</a>
+                <a class="ktv-report-link" href="${escapeHtml(buildKtvReportUrl(v))}" target="_blank" rel="noopener noreferrer" title="反馈 ${escapeHtml(v.bvid)} 非 KTV 或信息有误">反馈问题</a>
               </div>
             </div>
           </div>
@@ -2590,7 +2576,7 @@
 
     const rowsHtml =
       filtered.length === 0
-        ? `<div class="empty-state" style="padding:28px 16px;">当前版本筛选下暂无条目</div>`
+        ? `<div class="empty-state" style="padding:28px 16px;">没有符合条件的版本</div>`
         : filtered
             .map(({ video: v, langTag, versionLabel, vocalTags }) => {
               const url = v.url || `https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}/`;
@@ -2612,7 +2598,7 @@
                   <div class="ktv-modal-item-main">
                     <div class="ktv-modal-field-row">
                       ${langTagHtml}
-                      <span class="ktv-modal-ver">version：<strong>${escapeHtml(versionLabel)}</strong></span>
+                      <span class="ktv-modal-ver">版本 <strong>${escapeHtml(versionLabel)}</strong></span>
                       <div class="ktv-modal-vocals">${vocalHtml}</div>
                     </div>
                     <div class="ktv-modal-author-row">
@@ -2636,7 +2622,7 @@
                       <button type="button" class="ktv-foot-act-btn is-xs" data-ktv-user-hide="${escapeHtml(v.bvid)}" title="仅在当前浏览器隐藏 ${escapeHtml(v.bvid)}">对我隐藏</button>
                       ${
                         state.ktvAdminMode
-                          ? `<button type="button" class="ktv-foot-act-btn is-xs is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除 ${escapeHtml(v.bvid)}">全站剔除</button>`
+                          ? `<button type="button" class="ktv-foot-act-btn is-xs is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除 ${escapeHtml(v.bvid)}">暂存剔除</button>`
                           : ""
                       }
                     </div>
@@ -2658,8 +2644,8 @@
           <div class="ktv-modal-titles">
             <h3 id="ktvModalTitle" class="ktv-modal-title">${escapeHtml(headingTitle)}</h3>
             <div class="ktv-modal-sub">
-              ${performerLine ? `<span>${escapeHtml(performerLine)}</span><span>·</span>` : ""}
-              <span>共 ${items.length} 个 B 站字幕版本（按播放量排序）</span>
+              ${performerLine ? `<span>${escapeHtml(performerLine)}</span>` : ""}
+              <span>${items.length} 个字幕版本，按播放量排序</span>
             </div>
           </div>
           <button type="button" class="ktv-modal-close" data-ktv-modal-close="1" title="关闭 (Esc)" aria-label="关闭弹窗">×</button>
@@ -2683,11 +2669,11 @@
                 <button id="ktvModalHideBtn" type="button" class="ktv-foot-act-btn" data-ktv-user-hide="${escapeHtml(pv.bvid)}" title="仅在当前浏览器隐藏 ${escapeHtml(pv.bvid)}">对我隐藏</button>
                 ${
                   state.ktvAdminMode
-                    ? `<button id="ktvModalRejectBtn" type="button" class="ktv-foot-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(pv.bvid)}" title="暂存全站剔除 ${escapeHtml(pv.bvid)} 到 rejected_bvids">全站剔除</button>`
+                    ? `<button id="ktvModalRejectBtn" type="button" class="ktv-foot-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(pv.bvid)}" title="暂存全站剔除 ${escapeHtml(pv.bvid)}">暂存剔除</button>`
                     : ""
                 }
               </div>
-              <a id="ktvModalReportLink" class="ktv-report-link" href="${escapeHtml(buildKtvReportUrl(pv))}" target="_blank" rel="noopener noreferrer" title="反馈当前预览条非 KTV 或信息有误">报错 / 非 KTV</a>
+              <a id="ktvModalReportLink" class="ktv-report-link" href="${escapeHtml(buildKtvReportUrl(pv))}" target="_blank" rel="noopener noreferrer" title="反馈此视频非 KTV 或信息有误">反馈问题</a>
             </div>
           </div>
         </div>
@@ -2754,13 +2740,13 @@
               <span class="ktv-up-name">${escapeHtml(v.uploader || `UID ${v.uid}`)}</span>
               ${isOwner ? '<span class="ktv-owner-tag">站长</span>' : ""}
             </a>
-            <span class="ktv-meta-stat">${v.views ? formatCompactViews(v.views) + " / " : ""}${escapeHtml(pubDate)}</span>
+            <span class="ktv-meta-stat">${v.views ? formatCompactViews(v.views) + "　" : ""}${escapeHtml(pubDate)}</span>
           </div>
           <div class="ktv-card-actions">
             <button type="button" class="ktv-card-act-btn" data-ktv-user-hide="${escapeHtml(v.bvid)}" title="仅在当前浏览器隐藏此条">对我隐藏</button>
             ${
               state.ktvAdminMode
-                ? `<button type="button" class="ktv-card-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除到 rejected_bvids">全站剔除</button>`
+                ? `<button type="button" class="ktv-card-act-btn is-danger" data-ktv-admin-reject="${escapeHtml(v.bvid)}" title="暂存全站剔除记录">暂存剔除</button>`
                 : ""
             }
           </div>
@@ -2781,8 +2767,8 @@
               <rect x="6.5" y="2.2" width="5" height="8.2" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
               <path d="M4 8.6a5 5 0 0 0 10 0M9 13.6v2.2M6.4 15.8h5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
-            <span class="ktv-picker-trigger-label">选择演唱者 / 团体</span>
-            <span class="ktv-picker-trigger-meta">${membersCount} 成员 · ${unitsCount} 组合</span>
+            <span class="ktv-picker-trigger-label">选择成员或组合</span>
+            <span class="ktv-picker-trigger-meta">${membersCount} 位成员　${unitsCount} 个组合</span>
             <svg class="ktv-picker-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
               <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -2807,7 +2793,7 @@
         }
         els.ktvArtistPickerSlot.innerHTML = `
           <div class="ktv-picker-selected-group">
-            <button type="button" class="ktv-picker-trigger is-selected" data-ktv-picker-open="1" aria-haspopup="dialog" title="点击重新选择演唱者或团体">
+            <button type="button" class="ktv-picker-trigger is-selected" data-ktv-picker-open="1" aria-haspopup="dialog" title="重新选择成员或组合">
               ${visualHtml}
               <span class="ktv-picker-trigger-label">${escapeHtml(label)}</span>
               <span class="ktv-picker-trigger-meta">${subCount} 首 KTV</span>
@@ -2941,7 +2927,7 @@
                 .filter(Boolean);
               const memberSummary = uMembers.length
                 ? uMembers.slice(0, 5).join(" / ") + (uMembers.length > 5 ? " 等" : "")
-                : (getUnitLogoUrl(unit) ? "官方企划 / 组合频道" : "Hololive 组合 / 团体");
+                : (getUnitLogoUrl(unit) ? "官方企划或组合频道" : "Hololive 组合");
               return `
                 <button type="button" class="ktv-unit-card${isSelected ? " is-selected" : ""}" data-ktv-picker-select="${escapeHtml(key)}">
                   ${renderUnitCollage(unit, "is-lg")}
@@ -2961,7 +2947,7 @@
       html += `
         <section class="ktv-picker-section" aria-label="组合与团体">
           <div class="ktv-picker-sec-head">
-            <h3 class="ktv-picker-sec-title">组合 / 团体</h3>
+            <h3 class="ktv-picker-sec-title">组合</h3>
             <span class="ktv-picker-sec-count">${filteredUnits.length} 组</span>
           </div>
           <div class="ktv-picker-unit-grid">${unitCards}</div>
@@ -3015,8 +3001,8 @@
               <span>返回 KTV 列表</span>
             </button>
             <div class="ktv-picker-heading">
-              <h2>点歌台 · 选择演唱者 / 团体</h2>
-              <span class="ktv-picker-heading-sub">${withKtvMembers}/${membersCount} 位成员有收录 · ${unitsCount} 组团体 · 共 ${videos.length} 条字幕</span>
+              <h2>选择成员或组合</h2>
+              <span class="ktv-picker-heading-sub">${withKtvMembers}/${membersCount} 位成员有字幕　${unitsCount} 个组合　共 ${videos.length} 条</span>
             </div>
           </div>
           <div class="ktv-picker-header-right">
@@ -3030,7 +3016,7 @@
             <div class="ktv-picker-sec-tabs" role="tablist" aria-label="艺人分区">
               <button type="button" class="ktv-picker-sec-tab${state.ktvPickerSection === "all" ? " active" : ""}" data-ktv-picker-sec="all" role="tab" aria-selected="${state.ktvPickerSection === "all"}">全部</button>
               <button type="button" class="ktv-picker-sec-tab${state.ktvPickerSection === "members" ? " active" : ""}" data-ktv-picker-sec="members" role="tab" aria-selected="${state.ktvPickerSection === "members"}">个人主播 (${membersCount})</button>
-              <button type="button" class="ktv-picker-sec-tab${state.ktvPickerSection === "units" ? " active" : ""}" data-ktv-picker-sec="units" role="tab" aria-selected="${state.ktvPickerSection === "units"}">组合 / 团体 (${unitsCount})</button>
+              <button type="button" class="ktv-picker-sec-tab${state.ktvPickerSection === "units" ? " active" : ""}" data-ktv-picker-sec="units" role="tab" aria-selected="${state.ktvPickerSection === "units"}">组合 (${unitsCount})</button>
             </div>
             <div class="ktv-picker-top-right">
               <div class="ktv-picker-search-wrap">
@@ -3038,7 +3024,7 @@
                   <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
                   <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                 </svg>
-                <input id="ktvPickerSearchInput" type="search" value="${escapeHtml(state.ktvPickerSearch)}" placeholder="搜中文名、日/英文名、期数或组合名（如 星街 / Startend / holoX）" autocomplete="off" />
+                <input id="ktvPickerSearchInput" type="search" value="${escapeHtml(state.ktvPickerSearch)}" placeholder="成员、期数或组合" autocomplete="off" />
               </div>
               <button type="button" class="ktv-picker-only-btn${state.ktvPickerOnlyWithKtv ? " active" : ""}${state.ktvPickerSection === "units" ? " hidden" : ""}" data-ktv-picker-only-ktv="1" aria-pressed="${state.ktvPickerOnlyWithKtv}">
                 <span class="ktv-picker-only-switch" aria-hidden="true"></span>
@@ -3184,7 +3170,7 @@
     els.ktvVideoGrid.className = "ktv-gap-list";
 
     if (filtered.length === 0) {
-      els.ktvVideoGrid.innerHTML = `<div class="empty-state">当前条件下暂无未做 KTV 的缺口曲目。</div>`;
+      els.ktvVideoGrid.innerHTML = `<div class="empty-state">没有符合条件的缺字幕歌曲。</div>`;
       return;
     }
 
@@ -3269,12 +3255,11 @@
 
     if (videos.length === 0) {
       if (els.ktvSubBar) els.ktvSubBar.classList.add("hidden");
-      els.ktvSummary.textContent = "尚未导入 B 站 KTV 字幕视频数据";
+      els.ktvSummary.textContent = "0 条";
       els.ktvVideoGrid.className = "ktv-grid";
       els.ktvVideoGrid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <p><strong>还没有导入 B 站 KTV 字幕视频数据</strong></p>
-          <p>请在项目根目录运行 <code>python fetch_bili_ktv.py</code>，脚本会自动抓取指定 UP 主的 Hololive KTV 字幕视频并写入 <code>assets/ktv_videos.js</code>，完成后刷新本页即可展示！</p>
+          <p>暂时没有 KTV 字幕视频。</p>
         </div>
       `;
       return;
@@ -3348,21 +3333,21 @@
       }
 
       if (groups.length === 0) {
-        els.ktvSummary.textContent = "0 个";
+        els.ktvSummary.textContent = "0 条";
         els.ktvVideoGrid.className = "ktv-grid";
-        els.ktvVideoGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">当前筛选条件下暂无匹配的 KTV 字幕视频。</div>`;
+        els.ktvVideoGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">没有找到符合条件的字幕视频。</div>`;
         return;
       }
 
       if (state.ktvUploader !== "ALL") {
         const picked = groupMap.get(String(state.ktvUploader));
-        els.ktvSummary.textContent = `${picked.videos.length.toLocaleString()} 个 · ${picked.name}`;
+        els.ktvSummary.textContent = `${picked.name} 的 ${picked.videos.length.toLocaleString()} 条字幕`;
         els.ktvVideoGrid.className = "ktv-grid";
         els.ktvVideoGrid.innerHTML = picked.videos.map((v) => renderKtvCardHtml(v, ownerUids)).join("");
         return;
       }
 
-      els.ktvSummary.textContent = `${list.length.toLocaleString()} 个 · ${groups.length} 位 UP`;
+      els.ktvSummary.textContent = `${groups.length} 位 UP 主共 ${list.length.toLocaleString()} 条`;
       els.ktvVideoGrid.className = "ktv-uploader-groups";
       els.ktvVideoGrid.innerHTML = groups
         .map((g) => {
@@ -3373,9 +3358,9 @@
                 <div class="ktv-up-section-title">
                   <a class="ktv-up-section-name" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)}</a>
                   ${g.isOwner ? '<span class="ktv-owner-tag">站长</span>' : ""}
-                  <span class="ktv-up-section-meta">${g.videos.length} 条字幕 · 累计 ${formatCompactViews(g.totalViews)} 播放</span>
+                  <span class="ktv-up-section-meta">${g.videos.length} 条字幕，共播放 ${formatCompactViews(g.totalViews)} 次</span>
                 </div>
-                <button type="button" class="ktv-up-focus-btn" data-ktv-uploader="${escapeHtml(g.uid)}">只看该 UP</button>
+                <button type="button" class="ktv-up-focus-btn" data-ktv-uploader="${escapeHtml(g.uid)}">只看这位 UP 主</button>
               </div>
               <div class="ktv-grid">
                 ${g.videos.map((v) => renderKtvCardHtml(v, ownerUids)).join("")}
@@ -3392,11 +3377,11 @@
       els.ktvSubBar.classList.add("hidden");
       els.ktvSubBar.innerHTML = "";
     }
-    els.ktvSummary.textContent = `${list.length.toLocaleString()} 个`;
+    els.ktvSummary.textContent = `${list.length.toLocaleString()} 条`;
     els.ktvVideoGrid.className = "ktv-grid";
 
     if (list.length === 0) {
-      els.ktvVideoGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">当前筛选条件下暂无匹配的 KTV 字幕视频。</div>`;
+      els.ktvVideoGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">没有找到符合条件的字幕视频。</div>`;
       return;
     }
 
@@ -4450,6 +4435,8 @@
     });
 
     window.addEventListener("hashchange", () => {
+      closeKtvArtistPicker();
+      closeKtvVersionModal();
       restoreFromHash();
       renderAll({ skipHash: true });
     });

@@ -47,6 +47,30 @@ export const useUiStore = defineStore("ui", () => {
     }, 2400);
   }
 
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // 浏览器不允许直接写入时，尝试选中文本复制。
+    }
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    try {
+      field.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+    }
+  }
+
   function openKtvPopover(songId: string, anchorEl: HTMLElement): void {
     const r = anchorEl.getBoundingClientRect();
     activePopover.value = {
@@ -95,6 +119,7 @@ export const useUiStore = defineStore("ui", () => {
     activePopover,
     setViewMode,
     showToast,
+    copyText,
     openKtvPopover,
     openVersionPopover,
     closePopover,

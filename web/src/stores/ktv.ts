@@ -33,7 +33,6 @@ interface VersionModalSeed {
   clicked: KtvVideo;
   orderedBvids: string[];
   matchedSongs: KtvVersionGroupBundle["matchedSongs"];
-  isOutOfCatalog: boolean;
   headingTitle: string;
 }
 
@@ -115,16 +114,16 @@ export const useKtvStore = defineStore("ktv", () => {
 
   const summaryText = computed<string>(() => {
     if (moderation.visibleKtvVideos.length === 0) {
-      return "尚未导入 B 站 KTV 字幕视频数据";
+      return "暂无可显示的字幕";
     }
     if (mode.value === "uploader") {
-      if (uploaderGroups.value.length === 0) return "0 个";
+      if (uploaderGroups.value.length === 0) return "0 条字幕";
       if (activeUploaderGroup.value) {
-        return `${activeUploaderGroup.value.videos.length.toLocaleString()} 个 · ${activeUploaderGroup.value.name}`;
+        return `${activeUploaderGroup.value.name} 的 ${activeUploaderGroup.value.videos.length.toLocaleString()} 条字幕`;
       }
-      return `${filteredSortedVideos.value.length.toLocaleString()} 个 · ${uploaderGroups.value.length} 位 UP`;
+      return `${uploaderGroups.value.length} 位 UP 主共 ${filteredSortedVideos.value.length.toLocaleString()} 条字幕`;
     }
-    return `${filteredSortedVideos.value.length.toLocaleString()} 个`;
+    return `${filteredSortedVideos.value.length.toLocaleString()} 条字幕`;
   });
 
   // 本地隐藏条计数（仅统计在原始 KTV 曲库中存在的 BV，对齐旧版 app.js L1018–1020）
@@ -176,7 +175,6 @@ export const useKtvStore = defineStore("ktv", () => {
       clicked: visMap.get(seed.clicked.bvid) ?? items[0] ?? seed.clicked,
       items,
       matchedSongs: seed.matchedSongs,
-      isOutOfCatalog: seed.isOutOfCatalog,
       headingTitle: seed.headingTitle,
       uploaders: [...catalog.ktv.uploaders],
     };
@@ -267,7 +265,6 @@ export const useKtvStore = defineStore("ktv", () => {
       clicked: bundle.clicked,
       orderedBvids: bundle.items.map((v) => v.bvid),
       matchedSongs: bundle.matchedSongs,
-      isOutOfCatalog: bundle.isOutOfCatalog,
       headingTitle: bundle.headingTitle,
     };
   }
@@ -293,13 +290,13 @@ export const useKtvStore = defineStore("ktv", () => {
     const id = String(bvid || "").trim();
     if (!id) return;
     moderation.hideForUser(id);
-    ui.showToast(`已本地隐藏 ${id}（可在顶部随时恢复）`);
+    ui.showToast("已隐藏，可在顶部恢复");
   }
 
   function restoreAllUserHidden(): void {
     const count = moderation.restoreAllUserHidden();
     if (count > 0) {
-      ui.showToast(`已恢复全部 ${count} 条本地隐藏的 KTV`);
+      ui.showToast(`已恢复 ${count} 条字幕`);
     }
   }
 
@@ -318,16 +315,18 @@ export const useKtvStore = defineStore("ktv", () => {
     }
   }
 
-  /**
-   * 跳转至主榜按播放量门槛查看未做同版 KTV 的缺口曲目（对齐旧版 `data-open-gap-min` L4391–4413）。
-   */
   function openRankingGaps(minViews: number): void {
+    const fromPicker = pickerOpen.value && pickerShowGaps.value;
     closePicker();
     closeVersionModal();
     ui.closePopover();
     ui.activeTab = "all";
     ranking.resetFilters();
-    ranking.ktvStatus = "missing";
+    ranking.ktvStatus = fromPicker && gapIncludeOther.value ? "noExact" : "missing";
+    if (fromPicker) {
+      ranking.gapPerformer = ui.ktvPerformer;
+      ranking.search = pickerSearch.value;
+    }
     ranking.minViews = Number.isFinite(minViews) && minViews > 0 ? minViews : 0;
     ranking.filterDrawerOpen = true;
     if (typeof window !== "undefined") {

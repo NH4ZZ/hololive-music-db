@@ -84,6 +84,33 @@ describe("useStageStore & collab partners", () => {
     seed();
   });
 
+  it.each([false, true])("sorts visible ranking and member rows by their own values (collab=%s)", (isCollab) => {
+    const catalog = useCatalogStore();
+    const ranking = useRankingStore();
+    const members = useMembersStore();
+    const base = isCollab ? TEST_SONGS[2]! : TEST_SONGS[0]!;
+    catalog.indexedSongs = [
+      { ...base, id: "alt", views: 1, publishDate: "2025-03-01", versionGroup: "g", isPrimaryVersion: false },
+      { ...base, id: "other", views: 2, publishDate: "2025-02-01" },
+      { ...base, id: "main", views: 3, publishDate: "2025-01-01", versionGroup: "g" },
+    ];
+    members.selectedMemberId = "suisei";
+
+    for (const key of ["views_asc", "date_desc"] as const) {
+      ranking.sort = members.soloSort = members.collabSort = key;
+      expect(ranking.visibleItems.map(s => s.id)).toEqual(["other", "main"]);
+      expect(ranking.collapsed.groupMap.get("main")?.others.map(s => s.id)).toEqual(["alt"]);
+      const rows = isCollab ? members.collabDisplayedSongs : members.soloCollapsed.items;
+      expect(rows.map(s => s.id)).toEqual(["other", "main"]);
+    }
+    ranking.collapseVersions = false;
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["alt", "other", "main"]);
+    ranking.collapseVersions = true;
+    ranking.minViews = 2;
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["other", "main"]);
+    expect(ranking.collapsed.groupMap.size).toBe(0);
+  });
+
   it("manages MiniStageDock queue cycling, minimize and close cleanup", () => {
     const classes = new Set<string>(["vb-dock-open"]);
     const prevDoc = globalThis.document;

@@ -188,6 +188,25 @@ describe("domain/ktv/visibility", () => {
     ]);
   });
 
+  it.each(["show", "hide"] as const)("keeps the same decision per video and in bulk under %s", (pendingPolicy) => {
+    const ctx = {
+      overrides: BASE_OVERRIDES,
+      adminStagedRejected: ["BV_OV_REJ_1", "BV_APP_1"],
+      userHiddenBvids: ["BV_APP_1", "BV_OTHER"],
+      pendingPolicy,
+    };
+    const videos = ["BV_OV_REJ_1", " BV_APP_1 ", "BV_OTHER", "BV_NEW"].map((bvid): KtvVideo => ({
+      bvid, uid: "510429025", title: "KTV", reviewStatus: "pending",
+    }));
+    const expected = pendingPolicy === "show" ? ["BV_NEW"] : [];
+    const single = videos.map((video) => resolveKtvVisibility(video, ctx));
+    expect(single.map((it) => it.reason)).toEqual([
+      "override-rejected", "admin-staged", "user-hidden", pendingPolicy === "show" ? null : "pending-hidden",
+    ]);
+    expect(single.map((it) => it.isPendingReview)).toEqual([false, false, false, true]);
+    expect(filterVisibleKtvVideos(videos, ctx).map((video) => video.bvid)).toEqual(expected);
+  });
+
   it("buildMergedKtvOverridesPayload 遵循去重保序且不硬编码 trusted_uploaders 兜底", () => {
     const merged = buildMergedKtvOverridesPayload(BASE_OVERRIDES, [
       " BV_STAGED_A ",

@@ -31,12 +31,12 @@ const ktv = useKtvStore();
             v-if="g.pendingCount > 0"
             class="ktv-pending-tag"
             data-ktv-pending-badge="1"
-            title="含外部 UP 主自动抓取待核验条目"
+            title="部分字幕还未核验"
           >
             {{ g.pendingCount === g.videos.length ? "待核验" : `含 ${g.pendingCount} 条待核验` }}
           </span>
           <span class="ktv-up-section-meta">
-            {{ g.videos.length }} 条字幕 · 累计 {{ formatCompactViews(g.totalViews) }} 播放
+            {{ g.videos.length }} 条字幕，共播放 {{ formatCompactViews(g.totalViews) }} 次
           </span>
         </div>
         <button
@@ -56,17 +56,6 @@ const ktv = useKtvStore();
 </template>
 
 <style scoped>
-.ktv-trusted-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .ktv-pending-tag {
   font-size: 0.7rem;
   font-weight: 700;
@@ -79,12 +68,7 @@ const ktv = useKtvStore();
   flex-shrink: 0;
 }
 
-:global([data-theme="dark"]) .ktv-trusted-tag {
-  background: rgba(52, 211, 153, 0.18);
-  color: #6ee7b7;
-}
-
-:global([data-theme="dark"]) .ktv-pending-tag {
+[data-theme="dark"] .ktv-pending-tag {
   background: rgba(245, 158, 11, 0.2);
   color: #fcd34d;
   border-color: rgba(245, 158, 11, 0.42);

@@ -24,9 +24,9 @@ const legacyFallbackUrl = computed(() => {
           class="footer-legacy-link"
           data-legacy-fallback-link="1"
           :href="legacyFallbackUrl"
-          title="若新版界面存在异常，可切换至旧版静态页面应急入口"
+          title="打开旧版音乐库"
         >
-          旧版应急入口
+          旧版
         </a>
       </div>
     </div>

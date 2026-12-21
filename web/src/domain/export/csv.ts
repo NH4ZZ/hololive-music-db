@@ -1,6 +1,6 @@
 import type { Song } from "@/types";
-import { getSongKtvInfo } from "@/domain/ktv/coverage";
-import type { KtvStatusFilter } from "@/domain/ranking/filter";
+import { getSongKtvInfo, SONG_KTV_LABEL } from "@/domain/ktv/coverage";
+import type { RankingKtvFilter } from "@/domain/ranking/filter";
 import type { ExportSongContext } from "./markdown";
 
 function csvCell(val: unknown): string {
@@ -31,8 +31,7 @@ export function formatSongsCsv(list: readonly Song[], ctx: ExportSongContext): s
 
   list.forEach((s, idx) => {
     const ktvSt = getSongKtvInfo(s.id, ctx.coverage, ctx.hiddenKtvSet).status;
-    const stLabel =
-      ktvSt === "exact" ? "已有同版" : ktvSt === "other" ? "仅有他版" : "未做 KTV";
+    const stLabel = SONG_KTV_LABEL[ktvSt];
     const singers = (s.members || [])
       .map((mid) => {
         const m = ctx.membersById.get(mid);
@@ -61,6 +60,6 @@ export function formatSongsCsv(list: readonly Song[], ctx: ExportSongContext): s
   return `\uFEFF${rows.join("\r\n")}`;
 }
 
-export function getSongsCsvFilename(ktvStatus: KtvStatusFilter): string {
+export function getSongsCsvFilename(ktvStatus: RankingKtvFilter): string {
   return `hololive-songs-${ktvStatus === "ALL" ? "filtered" : ktvStatus}.csv`;
 }

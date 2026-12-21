@@ -60,6 +60,15 @@ const SONGS: Song[] = [
 ];
 
 describe("domain/export (markdown & csv)", () => {
+  it("覆盖文件缺失时，CSV 和 Markdown 的状态保持未知", () => {
+    const ctx = { membersById: MEMBERS, coverage: null, hiddenKtvSet: new Set<string>() };
+    const csv = formatSongsCsv(SONGS, ctx);
+    const md = formatSongsMarkdown(SONGS, { ktvStatus: "ALL", minViews: 0 }, ctx);
+    expect(csv.match(/,"未知",/g)).toHaveLength(2);
+    expect(md.match(/\| 未知 \|/g)).toHaveLength(2);
+    expect(csv + md).not.toContain("未做 KTV");
+  });
+
   it("formatSongsMarkdown 正确输出表头、管道符转义与隐藏后的 KTV 状态", () => {
     const md = formatSongsMarkdown(
       SONGS,

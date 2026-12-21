@@ -45,6 +45,14 @@ describe("useHashRoute（严格对齐基线 §3.1）", () => {
     expect(serializeHashRoute(r4)).toBe("#tab=akatsuki&akatsukiMember=sakuna");
   });
 
+  it("保留点歌台缺口来源、仅有他版、搜索词和成员，普通总榜链接保持原样", () => {
+    const hash = "#tab=all&ktv=noExact&minViews=10000000&gap=member%3ASakura+Miko&q=Ghost";
+    const state = parseHashRoute(hash, MEMBERS);
+    expect(serializeHashRoute(state)).toBe(hash);
+    expect(serializeHashRoute({ ...state, tab: "ktv" })).toBe("#tab=ktv");
+    expect(serializeHashRoute(parseHashRoute("#tab=all&q=Ghost", MEMBERS))).toBe("#tab=all");
+  });
+
   it("detectInitialAdminMode 仅在 ?admin=1 时返回 true", () => {
     expect(detectInitialAdminMode("?admin=1")).toBe(true);
     expect(detectInitialAdminMode("?foo=1&admin=1")).toBe(true);
