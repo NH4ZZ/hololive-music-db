@@ -1,13 +1,27 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useCatalogStore } from "@/stores/catalog";
+import { useModerationStore } from "@/stores/moderation";
 
 const catalog = useCatalogStore();
+const moderation = useModerationStore();
 const dismissed = ref(false);
+
+const allWarnings = computed<string[]>(() => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const msg of [...catalog.warnings, ...moderation.repositoryWarnings]) {
+    if (msg && !seen.has(msg)) {
+      seen.add(msg);
+      out.push(msg);
+    }
+  }
+  return out;
+});
 
 // 当告警列表更新或触发重载时重置关闭态，避免后续新告警被旧状态吞掉
 watch(
-  () => [catalog.warnings, catalog.loading] as const,
+  () => [allWarnings.value, catalog.loading] as const,
   () => {
     dismissed.value = false;
   }
@@ -16,15 +30,15 @@ watch(
 
 <template>
   <div
-    v-if="!dismissed && catalog.warnings.length > 0"
+    v-if="!dismissed && allWarnings.length > 0"
     class="data-warnings-banner"
     role="status"
     aria-live="polite"
   >
     <div class="data-warnings-body">
-      <strong>数据加载提示（{{ catalog.warnings.length }}）</strong>
+      <strong>数据加载提示（{{ allWarnings.length }}）</strong>
       <ul>
-        <li v-for="(msg, idx) in catalog.warnings" :key="idx">{{ msg }}</li>
+        <li v-for="(msg, idx) in allWarnings" :key="idx">{{ msg }}</li>
       </ul>
     </div>
     <button

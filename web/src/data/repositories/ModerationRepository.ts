@@ -46,8 +46,14 @@ export interface ModerationRepository {
   readPendingRejectsSync(): string[];
   reject(bvid: string, note?: string): Promise<string[]>;
   undoReject(bvid?: string): Promise<UndoRejectResult>;
-  buildExportPayload(baseOverrides?: KtvOverrides | null): Promise<KtvOverrides>;
-  buildExportPayloadSync(baseOverrides?: KtvOverrides | null): KtvOverrides;
+  buildExportPayload(
+    baseOverrides?: KtvOverrides | null,
+    stagedOverride?: readonly string[]
+  ): Promise<KtvOverrides>;
+  buildExportPayloadSync(
+    baseOverrides?: KtvOverrides | null,
+    stagedOverride?: readonly string[]
+  ): KtvOverrides;
   getEditOverridesUrl(): string | null;
 }
 
@@ -132,13 +138,20 @@ export class StaticFileModerationRepository implements ModerationRepository {
     return { removed, remaining };
   }
 
-  buildExportPayloadSync(baseOverrides?: KtvOverrides | null): KtvOverrides {
+  buildExportPayloadSync(
+    baseOverrides?: KtvOverrides | null,
+    stagedOverride?: readonly string[]
+  ): KtvOverrides {
     const base = baseOverrides !== undefined ? baseOverrides : this.cachedOverrides;
-    return buildMergedKtvOverridesPayload(base, this.readPendingRejectsSync());
+    const staged = stagedOverride !== undefined ? stagedOverride : this.readPendingRejectsSync();
+    return buildMergedKtvOverridesPayload(base, staged);
   }
 
-  async buildExportPayload(baseOverrides?: KtvOverrides | null): Promise<KtvOverrides> {
-    return this.buildExportPayloadSync(baseOverrides);
+  async buildExportPayload(
+    baseOverrides?: KtvOverrides | null,
+    stagedOverride?: readonly string[]
+  ): Promise<KtvOverrides> {
+    return this.buildExportPayloadSync(baseOverrides, stagedOverride);
   }
 
   getEditOverridesUrl(): string | null {

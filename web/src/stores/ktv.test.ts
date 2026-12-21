@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { computed } from "vue";
 import { createPinia, setActivePinia } from "pinia";
 import { parseHashRoute, serializeHashRoute } from "@/composables/useHashRoute";
 import { STORAGE_KEYS } from "@/composables/useLocalStorageRef";
@@ -398,5 +399,28 @@ describe("useKtvStore", () => {
       }
     );
     expect(tied.map((v) => v.bvid)).toEqual(["BV_OWN", "BV_TRUST", "BV_EXT"]);
+  });
+
+  it("reactively updates buildExportPayload when staging/undoing rejects over remote overrides", () => {
+    const catalog = useCatalogStore();
+    catalog.overrides = {
+      approved_bvids: [],
+      rejected_bvids: ["BV_REMOTE_1"],
+      trusted_uploaders: [{ uid: "510429025", name: "HanayumeCh" }],
+      notes: {},
+    };
+    const moderation = useModerationStore();
+    const ktv = useKtvStore();
+
+    const mergedCount = computed(() => moderation.buildExportPayload().rejected_bvids.length);
+    expect(mergedCount.value).toBe(1);
+
+    ktv.stageAdminReject("BV1PEND");
+    expect(mergedCount.value).toBe(2);
+    expect(moderation.buildExportPayload().rejected_bvids).toEqual(["BV_REMOTE_1", "BV1PEND"]);
+
+    ktv.undoLastAdminReject();
+    expect(mergedCount.value).toBe(1);
+    expect(moderation.buildExportPayload().rejected_bvids).toEqual(["BV_REMOTE_1"]);
   });
 });

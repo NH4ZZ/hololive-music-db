@@ -194,7 +194,11 @@ export const useModerationStore = defineStore("moderation", () => {
   }
 
   function buildExportPayload(): KtvOverrides {
-    return moderationRepo.value.buildExportPayloadSync(catalog.overrides);
+    // 显式读取响应式 adminStagedRejected.value，保证 KtvAdminDock 的 mergedCount 计算属性实时响应
+    return moderationRepo.value.buildExportPayloadSync(
+      catalog.overrides,
+      adminStagedRejected.value
+    );
   }
 
   function setRepositories(next: {

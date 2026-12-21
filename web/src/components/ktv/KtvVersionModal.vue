@@ -172,6 +172,12 @@ function setPreview(bvid: string): void {
   }
 }
 
+function getRejectButtonTitle(bvid: string): string {
+  return moderation.capabilities.realtime
+    ? `立即全站剔除 ${bvid}`
+    : `暂存全站剔除 ${bvid} 到 rejected_bvids`;
+}
+
 function isThumbActive(c: DistinctCoverEntry): boolean {
   const active = previewEntry.value;
   if (!active) return false;
@@ -339,7 +345,7 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                   type="button"
                   class="ktv-foot-act-btn is-danger"
                   :data-ktv-admin-reject="singleItem.video.bvid"
-                  :title="`暂存全站剔除 ${singleItem.video.bvid} 到 rejected_bvids`"
+                  :title="getRejectButtonTitle(singleItem.video.bvid)"
                   @click="ktv.stageAdminReject(singleItem.video.bvid)"
                 >
                   全站剔除
@@ -643,7 +649,7 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                       type="button"
                       class="ktv-foot-act-btn is-xs is-danger"
                       :data-ktv-admin-reject="item.video.bvid"
-                      :title="`暂存全站剔除 ${item.video.bvid}`"
+                      :title="getRejectButtonTitle(item.video.bvid)"
                       @click.stop="ktv.stageAdminReject(item.video.bvid)"
                     >
                       全站剔除
@@ -671,7 +677,7 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                   type="button"
                   class="ktv-foot-act-btn is-danger"
                   :data-ktv-admin-reject="previewEntry.video.bvid"
-                  :title="`暂存全站剔除 ${previewEntry.video.bvid} 到 rejected_bvids`"
+                  :title="getRejectButtonTitle(previewEntry.video.bvid)"
                   @click="ktv.stageAdminReject(previewEntry.video.bvid)"
                 >
                   全站剔除
