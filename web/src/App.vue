@@ -3,7 +3,10 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AkatsukiView from "@/components/akatsuki/AkatsukiView.vue";
 import AppToast from "@/components/common/AppToast.vue";
 import SongPopover from "@/components/common/SongPopover.vue";
-import KtvViewPlaceholder from "@/components/ktv/KtvViewPlaceholder.vue";
+import KtvAdminDock from "@/components/ktv/KtvAdminDock.vue";
+import KtvArtistPicker from "@/components/ktv/KtvArtistPicker.vue";
+import KtvVersionModal from "@/components/ktv/KtvVersionModal.vue";
+import KtvView from "@/components/ktv/KtvView.vue";
 import BackToTop from "@/components/layout/BackToTop.vue";
 import DataWarningsBanner from "@/components/layout/DataWarningsBanner.vue";
 import SiteFooter from "@/components/layout/SiteFooter.vue";
@@ -20,6 +23,7 @@ import {
 import { useTheme } from "@/composables/useTheme";
 import { useAkatsukiStore } from "@/stores/akatsuki";
 import { useCatalogStore } from "@/stores/catalog";
+import { useKtvStore } from "@/stores/ktv";
 import { useMembersStore } from "@/stores/members";
 import { useModerationStore } from "@/stores/moderation";
 import { useRankingStore } from "@/stores/ranking";
@@ -30,6 +34,7 @@ const moderation = useModerationStore();
 const ui = useUiStore();
 const ranking = useRankingStore();
 const members = useMembersStore();
+const ktv = useKtvStore();
 const akatsuki = useAkatsukiStore();
 const { initTheme } = useTheme();
 
@@ -51,6 +56,10 @@ function restoreFromCurrentHash(): void {
   akatsuki.memberId = parsed.akatsukiMember;
   if (parsed.tab !== "members" || !parsed.selectedMemberId) {
     ui.setPageStageAccent("");
+  }
+  if (parsed.tab !== "ktv") {
+    ktv.closePicker();
+    ktv.closeVersionModal();
   }
   suppressHashSync = false;
   hashRestored.value = true;
@@ -79,6 +88,10 @@ function handleSelectTab(tab: AppTab): void {
   } else {
     members.backToDirectory();
   }
+  if (tab !== "ktv") {
+    ktv.closePicker();
+    ktv.closeVersionModal();
+  }
   syncCurrentHash(true);
 }
 
@@ -92,19 +105,23 @@ watch(
   { immediate: true }
 );
 
-// 离开成员页或回到成员目录时兜底清理舞台强调色，避免路由跳转后残留
+// 离开成员页或回到成员目录时兜底清理舞台强调色；切离 KTV 时关闭点歌台与版本弹窗
 watch(
   () => [ui.activeTab, members.selectedMemberId] as const,
   ([tab, mid]) => {
     if (tab !== "members" || !mid) {
       ui.setPageStageAccent("");
     }
+    if (tab !== "ktv") {
+      ktv.closePicker();
+      ktv.closeVersionModal();
+    }
   }
 );
 
-// 切成员 / 成员单人合作页 → pushState（支持浏览器后退）
+// 切 Tab / 成员 / 成员单人合作页 / KTV 演唱者 → pushState（支持浏览器后退）
 watch(
-  () => [members.selectedMemberId, members.memberViewMode],
+  () => [ui.activeTab, members.selectedMemberId, members.memberViewMode, ui.ktvPerformer],
   () => {
     syncCurrentHash(true);
   }
@@ -112,7 +129,7 @@ watch(
 
 // 筛选参数变动 → replaceState
 watch(
-  () => [ranking.ktvStatus, ranking.minViews, ui.ktvPerformer, akatsuki.memberId],
+  () => [ranking.ktvStatus, ranking.minViews, akatsuki.memberId],
   () => {
     syncCurrentHash(false);
   }
@@ -130,6 +147,14 @@ function onGlobalKeydown(e: KeyboardEvent): void {
     return;
   }
   if (e.key === "Escape") {
+    if (ktv.isVersionModalOpen) {
+      ktv.closeVersionModal();
+      return;
+    }
+    if (ktv.pickerOpen) {
+      ktv.closePicker();
+      return;
+    }
     ui.closePopover();
   }
 }
@@ -168,7 +193,7 @@ onBeforeUnmount(() => {
       <template v-else-if="catalog.loaded">
         <RankingView v-show="showRankingView" />
         <MembersView v-if="ui.activeTab === 'members'" />
-        <KtvViewPlaceholder v-if="ui.activeTab === 'ktv'" />
+        <KtvView v-if="ui.activeTab === 'ktv'" />
         <AkatsukiView v-if="ui.activeTab === 'akatsuki'" />
       </template>
     </main>
@@ -176,6 +201,9 @@ onBeforeUnmount(() => {
     <SiteFooter />
     <BackToTop />
     <SongPopover />
+    <KtvArtistPicker />
+    <KtvVersionModal />
+    <KtvAdminDock />
     <AppToast />
   </div>
 </template>
