@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { computed } from "vue";
+import { computed, effectScope, nextTick } from "vue";
 import { createPinia, setActivePinia } from "pinia";
+import { useKtvVersions } from "@/components/ktv/useKtvVersions";
 import { parseHashRoute, serializeHashRoute } from "@/composables/useHashRoute";
 import { STORAGE_KEYS } from "@/composables/useLocalStorageRef";
 import { useCatalogStore } from "./catalog";
@@ -226,6 +227,58 @@ describe("useKtvStore", () => {
     expect(ktv.filteredSortedVideos).toHaveLength(3);
   });
 
+  it("keeps preview, language counts and report links in sync after filtering, hiding and reopening", async () => {
+    const catalog = useCatalogStore();
+    catalog.ktv = {
+      ...catalog.ktv,
+      videos: catalog.ktv.videos.map((video) => video.bvid === "BV1BBB"
+        ? { ...video, title: "【英语填词】Stellar Stellar 星街彗星" }
+        : video),
+    };
+    const ktv = useKtvStore();
+    const scope = effectScope();
+    const modal = scope.run(useKtvVersions)!;
+    try {
+      ktv.openVersionModal("BV1AAA");
+      expect(modal.languageOptions.value.map(({ key, count }) => [key, count])).toEqual([
+        ["ALL", 2], ["plain", 1], ["en_adapt", 1],
+      ]);
+      ktv.setVersionModalLangFilter("en_adapt");
+      expect(modal.visible.value.map((item) => item.video.bvid)).toEqual(["BV1BBB"]);
+      expect(modal.preview.value?.url).toContain("BV1BBB");
+      expect(modal.preview.value?.reportUrl).toContain("BV1BBB");
+
+      ktv.hideForUser("BV1BBB");
+      await nextTick();
+      expect(ktv.versionModalLangFilter).toBe("ALL");
+      expect(modal.languageOptions.value).toEqual([]);
+      expect(modal.preview.value?.video.bvid).toBe("BV1AAA");
+
+      ktv.closeVersionModal();
+      expect(modal.preview.value).toBeUndefined();
+      ktv.openVersionModal("BV1PEND");
+      expect(modal.preview.value?.isPendingReview).toBe(true);
+      expect(modal.matchNotice.value).toContain("核验");
+      expect(modal.matchNotice.value).not.toContain("库外");
+    } finally {
+      scope.stop();
+    }
+  });
+
+  it("does not count unavailable coverage as gaps, even with other versions included", () => {
+    const catalog = useCatalogStore();
+    const ktv = useKtvStore();
+    const ranking = useRankingStore();
+    catalog.coverage = null;
+    expect(ktv.gapSongs).toHaveLength(0);
+    ktv.gapIncludeOther = true;
+    expect(ktv.gapSongs).toHaveLength(0);
+    ranking.ktvStatus = "missing";
+    expect(ranking.totalCount).toBe(0);
+    ranking.ktvStatus = "noExact";
+    expect(ranking.totalCount).toBe(0);
+  });
+
   it("jumps from gaps to main ranking tab with missing KTV filter and drawer open", () => {
     const ktv = useKtvStore();
     const ui = useUiStore();
@@ -241,6 +294,46 @@ describe("useKtvStore", () => {
     expect(ranking.ktvStatus).toBe("missing");
     expect(ranking.minViews).toBe(10_000_000);
     expect(ranking.filterDrawerOpen).toBe(true);
+  });
+
+  it.each(["member:suisei", "unit:miComet"])("keeps the full gap scope on the ranking for %s", (performer) => {
+    const catalog = useCatalogStore();
+    const ktv = useKtvStore();
+    const ranking = useRankingStore();
+    const ui = useUiStore();
+    const ghost = catalog.indexedSongs[1]!;
+    catalog.indexedSongs = [
+      ghost,
+      { ...ghost, id: "other", title: "GHOST (MV)" },
+      { ...ghost, id: "different", title: "Another Song" },
+      { ...ghost, id: "elsewhere", members: ["other-member"] },
+      { ...ghost, id: "secondary", isPrimaryVersion: false },
+      { ...ghost, id: "too-low", views: 2 },
+    ];
+    catalog.coverage!.bySong.other = { exact: [], other: ["BV1AAA"] };
+    catalog.avatars = { ...catalog.avatars, unitMembers: { miComet: ["suisei", "miko"] } };
+
+    ui.activeTab = "ktv";
+    ui.ktvPerformer = performer;
+    ktv.openPicker(true);
+    ktv.pickerSearch = "ghost";
+    ktv.gapIncludeOther = true;
+    expect(ktv.gapSongs.map((g) => g.song.id)).toEqual(["song-2", "other"]);
+    ktv.openRankingGaps(10_000_000);
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["song-2", "other"]);
+    expect(ranking.search).toBe("ghost");
+    expect(ranking.buildMarkdownExport()).toContain("含仅有他版");
+
+    ranking.ktvStatus = "missing";
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["song-2"]);
+    ranking.search = "";
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["song-2", "different"]);
+    ranking.resetFilters();
+    expect(ranking.totalCount).toBe(6);
+
+    // 从覆盖概览跳转时，不应沿用上一次点歌台的范围。
+    ktv.openRankingGaps(10_000_000);
+    expect(ranking.visibleItems.map(s => s.id)).toEqual(["song-2", "different", "elsewhere", "secondary"]);
   });
 
   it("clears body overlay classes on close and keeps hash route contract consistent when leaving ktv", () => {

@@ -15,7 +15,6 @@ const ktv = useKtvStore();
     <span class="ktv-hidden-banner-text">
       已隐藏 <strong>{{ ktv.userHiddenActiveCount }}</strong> 条
     </span>
-    <span class="ktv-hidden-banner-sep" aria-hidden="true">·</span>
     <button
       type="button"
       class="ktv-hidden-restore-btn"

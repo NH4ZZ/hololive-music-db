@@ -13,9 +13,6 @@ const ui = useUiStore();
 
 const parsedPerformer = computed(() => parseKtvPerformer(ui.ktvPerformer));
 
-const membersCount = computed(() => catalog.indexedMembers.length);
-const unitsCount = computed(() => ktv.performerCounts.unitCountMap.size);
-
 const selectedMeta = computed(() => {
   const p = parsedPerformer.value;
   if (p.scope === "all") return null;
@@ -42,7 +39,6 @@ const selectedMeta = computed(() => {
 </script>
 
 <template>
-  <!-- 紧凑入口行：左侧点歌台触发器 + 右侧仅保留「全部曲目 / 按来源 UP 主」（热门缺口收归点歌台内） -->
   <div id="ktvControlStrip" class="ktv-control-strip">
     <div id="ktvArtistPickerSlot" class="ktv-artist-slot">
       <button
@@ -51,14 +47,14 @@ const selectedMeta = computed(() => {
         class="ktv-picker-trigger"
         data-ktv-picker-open="1"
         aria-haspopup="dialog"
+        aria-label="点歌台，选择成员或组合"
         @click="ktv.openPicker(false)"
       >
         <svg class="ktv-picker-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
           <rect x="6.5" y="2.2" width="5" height="8.2" rx="2.5" stroke="currentColor" stroke-width="1.6" />
           <path d="M4 8.6a5 5 0 0 0 10 0M9 13.6v2.2M6.4 15.8h5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
         </svg>
-        <span class="ktv-picker-trigger-label">选择演唱者 / 团体</span>
-        <span class="ktv-picker-trigger-meta">{{ membersCount }} 成员 · {{ unitsCount }} 组合</span>
+        <span class="ktv-picker-trigger-label">点歌台</span>
         <svg class="ktv-picker-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
           <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -70,7 +66,7 @@ const selectedMeta = computed(() => {
           class="ktv-picker-trigger is-selected"
           data-ktv-picker-open="1"
           aria-haspopup="dialog"
-          title="点击重新选择演唱者或团体"
+          title="更换演唱者或组合"
           @click="ktv.openPicker(false)"
         >
           <AvatarBadge
@@ -123,8 +119,18 @@ const selectedMeta = computed(() => {
         :aria-selected="ktv.mode === 'uploader'"
         @click="ktv.setMode('uploader')"
       >
-        按来源 UP 主
+        按 UP 主
       </button>
     </div>
   </div>
 </template>
+
+<style scoped>
+@media (max-width: 520px) {
+  .ktv-control-strip { gap: 8px; }
+  .ktv-artist-slot { min-width: 0; }
+  .ktv-picker-trigger, .ktv-mode-btn { padding-inline: 9px; }
+  .ktv-mode-btn { font-size: 0.8rem; }
+  .ktv-picker-trigger.is-selected .ktv-picker-switch-hint { display: none; }
+}
+</style>

@@ -78,7 +78,7 @@ const versionRows = computed(() => {
       song: v,
       isPrimary: idx === 0,
       url: `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`,
-      meta: metaParts.join(" · "),
+      meta: metaParts,
     };
   });
 });
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
 
     <template v-else>
       <div class="ktv-pop-head">
-        <span>同曲版本（共 {{ versionRows.length }} 个）</span>
+        <span>{{ versionRows.length }} 个版本</span>
         <button type="button" class="ktv-pop-close" aria-label="关闭" @click="ui.closePopover()">
           ×
         </button>
@@ -193,16 +193,27 @@ onBeforeUnmount(() => {
           <div class="ktv-pop-top">
             <VersionBadge :song="row.song" :show-mv="true" />
             <span v-if="row.isPrimary" class="badge badge-ver-primary">主版本</span>
-            <span class="ktv-pop-meta">{{ row.meta }}</span>
+            <span class="ktv-pop-meta version-info">
+              <span v-for="(part, i) in row.meta" :key="i">{{ part }}</span>
+            </span>
           </div>
           <div class="ktv-pop-title">{{ row.song.title || row.song.id }}</div>
         </a>
       </div>
       <div class="ver-pop-foot">
         <button type="button" class="ver-pop-toggle-btn" @click="onToggleFlat">
-          {{ ranking.collapseVersions ? "切为平铺全部版本" : "切回折叠同曲版本" }}
+          {{ ranking.collapseVersions ? "展开全部版本" : "折叠同曲版本" }}
         </button>
       </div>
     </template>
   </div>
 </template>
+
+<style scoped>
+.ktv-pop-meta.version-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  white-space: normal;
+}
+</style>

@@ -1,10 +1,10 @@
 import type { KtvCoverageData, Member, Song } from "@/types";
 import { formatCompactViews } from "@/domain/format";
-import { getSongKtvInfo } from "@/domain/ktv/coverage";
-import type { KtvStatusFilter } from "@/domain/ranking/filter";
+import { getSongKtvInfo, SONG_KTV_LABEL } from "@/domain/ktv/coverage";
+import type { RankingKtvFilter } from "@/domain/ranking/filter";
 
 export interface ExportMarkdownOptions {
-  ktvStatus: KtvStatusFilter;
+  ktvStatus: RankingKtvFilter;
   minViews: number;
   limit?: number;
 }
@@ -15,11 +15,12 @@ export interface ExportSongContext {
   hiddenKtvSet: ReadonlySet<string>;
 }
 
-const KTV_LABEL_MAP: Record<KtvStatusFilter, string> = {
+const KTV_LABEL_MAP: Record<RankingKtvFilter, string> = {
   ALL: "全部",
   exact: "已有同版 KTV",
   other: "仅有他版 KTV",
   missing: "未做 KTV",
+  noExact: "暂无同版 KTV（含仅有他版）",
 };
 
 /**
@@ -50,8 +51,7 @@ export function formatSongsMarkdown(
 
   list.slice(0, limit).forEach((s, idx) => {
     const ktvSt = getSongKtvInfo(s.id, ctx.coverage, ctx.hiddenKtvSet).status;
-    const stLabel =
-      ktvSt === "exact" ? "已有同版" : ktvSt === "other" ? "仅有他版" : "未做 KTV";
+    const stLabel = SONG_KTV_LABEL[ktvSt];
     const kind = s.type === "original" ? "原创" : "翻唱";
     const singers = (s.members || [])
       .map((mid) => {

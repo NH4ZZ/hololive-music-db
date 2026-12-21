@@ -35,29 +35,17 @@ function exportOverridesJson(): void {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  const suffix = overridesMissing.value ? "；注意远端覆写表未加载，仅含本地暂存" : "";
-  ui.showToast(`已导出 ktv_overrides.json（含 ${payload.rejected_bvids.length} 条 rejected_bvids${suffix}）`);
+  const suffix = overridesMissing.value ? "，仅包含本地暂存" : "";
+  ui.showToast(`已导出 ${payload.rejected_bvids.length} 条剔除记录${suffix}`);
 }
 
 async function copyRejectedBvids(): Promise<void> {
   const payload = moderation.buildExportPayload();
   const text = JSON.stringify(payload.rejected_bvids, null, 2);
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    const suffix = overridesMissing.value ? "（远端覆写表未加载，仅含本地暂存）" : "";
-    ui.showToast(`已复制 ${payload.rejected_bvids.length} 条 rejected_bvids${suffix}`);
-  } catch {
+  if (await ui.copyText(text)) {
+    const suffix = overridesMissing.value ? "，仅包含本地暂存" : "";
+    ui.showToast(`已复制 ${payload.rejected_bvids.length} 个视频编号${suffix}`);
+  } else {
     ui.showToast("复制失败，请使用「导出 ktv_overrides.json」");
   }
 }
@@ -79,7 +67,7 @@ function exitAdminMode(): void {
       <div class="ktv-admin-dock-head">
         <span class="ktv-admin-badge" :title="caps.modeLabel">站长模式</span>
         <span class="ktv-admin-stat">
-          {{ statPrefix }} <strong>{{ stagedCount }}</strong> 条<template v-if="mergedCount > stagedCount"> · 合计 {{ mergedCount }}</template>
+          {{ statPrefix }} <strong>{{ stagedCount }}</strong> 条<template v-if="mergedCount > stagedCount">，共 {{ mergedCount }} 条</template>
         </span>
         <button
           type="button"
@@ -95,10 +83,10 @@ function exitAdminMode(): void {
 
       <div v-if="overridesMissing" class="ktv-admin-warn" role="alert">
         <template v-if="caps.canExportFile">
-          远端 <code>data/ktv_overrides.json</code> 未加载，导出仅包含当前本地暂存项，请先核对后再覆盖仓库文件。
+          未读到原审核记录。导出只含本地暂存，请勿直接覆盖原文件。
         </template>
         <template v-else>
-          远端 <code>data/ktv_overrides.json</code> 基线未加载，当前仅展示增量剔除状态。
+          未读到原审核记录，只显示本次剔除的字幕。
         </template>
       </div>
 
@@ -129,7 +117,7 @@ function exitAdminMode(): void {
           data-ktv-admin-copy="1"
           @click="copyRejectedBvids"
         >
-          复制 rejected_bvids
+          复制剔除编号
         </button>
         <a
           v-if="editOverridesUrl"

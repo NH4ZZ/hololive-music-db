@@ -7,7 +7,7 @@ import { collapseVersionRows } from "@/domain/ranking/collapse";
 import {
   filterRankingSongs,
   type CollabScopeFilter,
-  type KtvStatusFilter,
+  type RankingKtvFilter,
   type RankingTab,
   type SongTypeFilter,
 } from "@/domain/ranking/filter";
@@ -28,7 +28,9 @@ export const useRankingStore = defineStore("ranking", () => {
   const branch = ref("ALL");
   const collab = ref<CollabScopeFilter>("ALL");
   const collabType = ref<SongTypeFilter>("ALL");
-  const ktvStatus = ref<KtvStatusFilter>("ALL");
+  const ktvStatus = ref<RankingKtvFilter>("ALL");
+  // null 表示普通榜单，"ALL" 表示点歌台全部演唱者的主版本。
+  const gapPerformer = ref<string | null>(null);
   const minViews = ref(0);
   const collapseVersions = ref(true);
   const sort = ref<SongSortKey>("views_desc");
@@ -50,12 +52,14 @@ export const useRankingStore = defineStore("ranking", () => {
         collab: collab.value,
         collabType: collabType.value,
         ktvStatus: ktvStatus.value,
+        gapPerformer: gapPerformer.value,
         minViews: minViews.value,
         search: search.value,
         sort: sort.value,
       },
       {
         membersById: catalog.membersById,
+        unitMembersMap: catalog.avatars.unitMembers,
         coverage: catalog.coverage,
         hiddenKtvSet: moderation.hiddenBvidSet,
       }
@@ -80,6 +84,7 @@ export const useRankingStore = defineStore("ranking", () => {
       (!isCollabTab.value && collab.value !== "ALL" ? 1 : 0) +
       (isCollabTab.value && collabType.value !== "ALL" ? 1 : 0) +
       (ktvStatus.value !== "ALL" ? 1 : 0) +
+      (gapPerformer.value ? 1 : 0) +
       (minViews.value > 0 ? 1 : 0) +
       (!collapseVersions.value ? 1 : 0)
   );
@@ -92,6 +97,7 @@ export const useRankingStore = defineStore("ranking", () => {
   );
 
   const summaryText = computed(() => {
+    if (ktvStatus.value !== "ALL" && !catalog.coverage) return "KTV 覆盖筛选暂不可用";
     const total = totalCount.value.toLocaleString();
     const extra = collapsedExtraCount.value;
     return extra > 0
@@ -117,6 +123,7 @@ export const useRankingStore = defineStore("ranking", () => {
     collab.value = "ALL";
     collabType.value = "ALL";
     ktvStatus.value = "ALL";
+    gapPerformer.value = null;
     minViews.value = 0;
     collapseVersions.value = true;
     sort.value = "views_desc";
@@ -157,6 +164,7 @@ export const useRankingStore = defineStore("ranking", () => {
     collab,
     collabType,
     ktvStatus,
+    gapPerformer,
     minViews,
     collapseVersions,
     sort,

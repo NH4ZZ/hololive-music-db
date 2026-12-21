@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from "vue";
 import { useRankingStore } from "@/stores/ranking";
+import { useUiStore } from "@/stores/ui";
 
 const ranking = useRankingStore();
-const copied = ref(false);
+const ui = useUiStore();
+const copyLabel = ref("复制清单");
 const copyTimer = ref<ReturnType<typeof setTimeout> | null>(null);
 
 function clearCopyTimer(): void {
@@ -17,38 +19,14 @@ async function copyMarkdown(): Promise<void> {
   const text = ranking.buildMarkdownExport();
   if (!text) return;
 
-  const markDone = () => {
-    clearCopyTimer();
-    copied.value = true;
-    copyTimer.value = setTimeout(() => {
-      copied.value = false;
-      copyTimer.value = null;
-    }, 1600);
-  };
-
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      markDone();
-      return;
-    }
-  } catch {
-    // 回退至 textarea 复制
-  }
-
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-  } catch {
-    // ignore
-  }
-  ta.remove();
-  markDone();
+  const copied = await ui.copyText(text);
+  clearCopyTimer();
+  copyLabel.value = copied ? "已复制" : "复制失败";
+  if (!copied) ui.showToast("复制失败，可改用「导出 CSV」");
+  copyTimer.value = setTimeout(() => {
+    copyLabel.value = "复制清单";
+    copyTimer.value = null;
+  }, 1600);
 }
 
 function downloadCsv(): void {
@@ -79,7 +57,7 @@ onBeforeUnmount(clearCopyTimer);
         title="复制当前列表为 Markdown 歌单"
         @click="copyMarkdown"
       >
-        {{ copied ? "已复制" : "复制清单" }}
+        {{ copyLabel }}
       </button>
       <button
         id="exportCsvBtn"

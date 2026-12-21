@@ -34,11 +34,54 @@ export interface KtvGapFilterContext {
 
 export interface KtvGapSongItem {
   song: Song;
-  ktvStatus: Exclude<SongKtvStatus, "exact">;
+  ktvStatus: "missing" | "other";
+}
+
+/** 点歌台和从点歌台打开的主榜按同一范围筛选。 */
+export function createGapScope(
+  performer: string,
+  search: string,
+  ctx: Pick<KtvGapFilterContext, "membersById" | "unitMembersMap">
+): (song: Song) => boolean {
+  const perf = parseKtvPerformer(performer);
+  const unitMembersMap = ctx.unitMembersMap ?? {};
+  const query = search.trim();
+  return (song) => {
+    if (song.isPrimaryVersion === false) return false;
+    if (perf.scope === "member") {
+      if (!(song.members || []).includes(perf.key)) return false;
+    } else if (perf.scope === "unit") {
+      const uMems = unitMembersMap[perf.key] || [];
+      const songMembers = song.members || [];
+      if (uMems.length > 0) {
+        if (!songMembers.some((mid) => uMems.includes(mid))) return false;
+      } else {
+        const titleHay = `${song.title || ""} ${song.channel || ""}`.toLowerCase();
+        if (!titleHay.includes(perf.key.toLowerCase())) return false;
+      }
+    }
+
+    if (query) {
+      if (song._searchKey) return matchesMultiKeywords(song._searchKey, query);
+      const mNames = (song.members || [])
+        .map((mid) => {
+          const m = ctx.membersById.get(mid);
+          return m ? `${m.zhName || ""} ${m.name || ""}` : mid;
+        })
+        .join(" ");
+      const hay = `${song.title || ""} ${song.title_ja || ""} ${song.title_en || ""} ${(song.aliases || []).join(" ")} ${song._zhTitle || ""} ${song.channel || ""} ${mNames}`.toLowerCase();
+      if (!matchesMultiKeywords(hay, query)) return false;
+    }
+    return true;
+  };
+}
+
+export function isKtvGap(status: SongKtvStatus, includeOther: boolean): status is KtvGapSongItem["ktvStatus"] {
+  return status === "missing" || (includeOther && status === "other");
 }
 
 /**
- * 筛选未做同版 KTV 的热门缺口曲目（逐字对齐 assets/app.js `renderKtvGapsMode` L3113–3181）。
+ * 筛选未做同版 KTV 的热门缺口曲目。
  * - 仅统计主版本（`isPrimaryVersion !== false`），避免同曲多版本重复出现在缺口清单；
  * - 按播放量降序排列。
  */
@@ -47,42 +90,13 @@ export function filterKtvGapSongs(
   options: KtvGapFilterOptions,
   ctx: KtvGapFilterContext
 ): KtvGapSongItem[] {
-  const perf = parseKtvPerformer(options.performer);
-  const unitMembersMap = ctx.unitMembersMap ?? {};
-  const query = (options.search || "").trim();
+  const inScope = createGapScope(options.performer, options.search, ctx);
   const results: KtvGapSongItem[] = [];
 
   for (const song of songs) {
-    if (!song || song.isPrimaryVersion === false) continue;
-
-    const info = getSongKtvInfo(song.id, ctx.coverage, ctx.hiddenKtvSet);
-    if (info.status === "exact") continue;
-    if (!options.includeOther && info.status !== "missing") continue;
     if ((Number(song.views) || 0) < options.minViews) continue;
-
-    if (perf.scope === "member") {
-      if (!(song.members || []).includes(perf.key)) continue;
-    } else if (perf.scope === "unit") {
-      const uMems = unitMembersMap[perf.key] || [];
-      const songMembers = song.members || [];
-      if (uMems.length > 0) {
-        if (!songMembers.some((mid) => uMems.includes(mid))) continue;
-      } else {
-        const titleHay = `${song.title || ""} ${song.channel || ""}`.toLowerCase();
-        if (!titleHay.includes(perf.key.toLowerCase())) continue;
-      }
-    }
-
-    if (query) {
-      const mNames = (song.members || [])
-        .map((mid) => {
-          const m = ctx.membersById.get(mid);
-          return m ? `${m.zhName || ""} ${m.name || ""}` : mid;
-        })
-        .join(" ");
-      const hay = `${song.title || ""} ${song.title_ja || ""} ${song.title_en || ""} ${(song.aliases || []).join(" ")} ${song._zhTitle || ""} ${song.channel || ""} ${mNames}`.toLowerCase();
-      if (!matchesMultiKeywords(hay, query)) continue;
-    }
+    const info = getSongKtvInfo(song.id, ctx.coverage, ctx.hiddenKtvSet);
+    if (!isKtvGap(info.status, options.includeOther) || !inScope(song)) continue;
 
     results.push({ song, ktvStatus: info.status });
   }

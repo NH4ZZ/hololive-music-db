@@ -43,7 +43,7 @@ async function loadMusicCatalog(): Promise<MusicCatalogData> {
   }
   const fallback = await loadLegacyGlobal("data/songs.js", "__HOLO_MUSIC_DATA__");
   if (!fallback) {
-    throw new Error("无法加载主曲库数据（data/songs.json 与 data/songs.js 均不可用）");
+    throw new Error("曲库加载失败，请刷新页面再试。");
   }
   return fallback;
 }
@@ -87,32 +87,32 @@ export async function loadAllCatalogData(
   let overridesError: string | null = null;
   if (!overridesRes.loaded) {
     overridesError = overridesRes.error ?? "无法加载 data/ktv_overrides.json";
-    warnings.push(`人工覆写层未加载（${overridesError}），将仅使用本地暂存与内嵌状态。`);
+    warnings.push("未能加载最新审核记录，部分字幕状态可能有误。");
   }
 
   if (!ktv) {
-    warnings.push("未能加载 KTV 视频数据（assets/ktv_videos.js），KTV 专区将显示为空。");
+    warnings.push("KTV 字幕列表加载失败。");
   }
-  if (!coverage) {
-    warnings.push("未能加载 KTV 覆盖率映射（assets/ktv_coverage.js），总榜将不显示 KTV 覆盖徽章。");
+  if (!coverage?.bySong) {
+    warnings.push("暂时无法筛选字幕或查看缺口，导出状态将显示为未知。");
   }
   if (!memberProfiles) {
-    warnings.push("未能加载成员档案字典（assets/member_profiles.js），将使用默认配色与基础信息。");
+    warnings.push("部分成员资料暂不可用。");
   }
   if (!songTranslations) {
-    warnings.push("未能加载中文译名字典（assets/song_translations.js），将仅展示原始曲名。");
+    warnings.push("中文译名暂不可用。");
   }
   if (!archivedSongs) {
-    warnings.push("未能加载站外补档字典（assets/archived_songs.js）。");
+    warnings.push("站外补档暂不可用。");
   }
   if (!avatars) {
-    warnings.push("未能加载本地头像映射（assets/member_avatars.js），将回退至文字首字母徽标。");
+    warnings.push("成员头像暂不可用。");
   }
 
   return {
     music,
     ktv: ktv ?? { uploaders: [], videos: [] },
-    coverage: coverage ?? null,
+    coverage: coverage?.bySong ? coverage : null,
     overrides: overridesRes.overrides,
     overridesLoaded: overridesRes.loaded,
     overridesError,

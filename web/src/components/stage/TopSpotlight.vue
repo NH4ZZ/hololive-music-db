@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VideoCover from "@/components/common/VideoCover.vue";
 import { computed } from "vue";
 import AvatarBadge from "@/components/common/AvatarBadge.vue";
 import SongKtvBadge from "@/components/common/SongKtvBadge.vue";
@@ -107,7 +108,7 @@ function openVersionPop(e: MouseEvent, card: SpotlightCardModel): void {
             rel="noopener noreferrer"
             :aria-label="`在 YouTube 打开 ${leadCard.song.title}`"
           >
-            <img :src="leadCard.thumbUrl" :alt="leadCard.song.title" loading="eager" />
+            <VideoCover :src="leadCard.thumbUrl" :alt="leadCard.song.title" loading="eager" />
           </a>
           <button
             type="button"
@@ -193,7 +194,7 @@ function openVersionPop(e: MouseEvent, card: SpotlightCardModel): void {
             rel="noopener noreferrer"
             :aria-label="`在 YouTube 打开 ${card.song.title}`"
           >
-            <img :src="card.thumbUrl" :alt="card.song.title" loading="eager" />
+            <VideoCover :src="card.thumbUrl" :alt="card.song.title" loading="eager" />
           </a>
           <button
             type="button"
@@ -258,3 +259,12 @@ function openVersionPop(e: MouseEvent, card: SpotlightCardModel): void {
     </div>
   </div>
 </template>
+
+<style scoped>
+.vb-spot-stack, .vb-spot-side, .vb-spot-side > div { min-width: 0; }
+@media (max-width: 420px) {
+  .vb-spotlight { grid-template-columns: minmax(0, 1fr); }
+  .vb-spot-side { grid-template-columns: min(34%, 120px) minmax(0, 1fr); }
+  .vb-spot-side .meta-tags { flex-wrap: wrap; }
+}
+</style>
