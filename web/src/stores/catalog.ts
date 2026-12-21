@@ -1,7 +1,11 @@
 import { computed, ref, shallowRef } from "vue";
 import { defineStore } from "pinia";
 import { loadAllCatalogData } from "@/data/loaders/catalogLoader";
+import { resolveRuntimeAssetUrl } from "@/data/loaders/loadJson";
+import { buildSearchIndexes } from "@/domain/search";
 import type {
+  AkatsukiSong,
+  ArchivedSong,
   ArchivedSongMap,
   AvatarStore,
   KtvCoverageData,
@@ -9,8 +13,10 @@ import type {
   KtvOverrides,
   KtvVideo,
   Member,
+  MemberProfile,
   MemberProfileMap,
   MusicCatalogData,
+  Song,
   SongTranslations,
 } from "@/types";
 
@@ -53,6 +59,12 @@ export function computeKtvAuditCounts(videos: readonly KtvVideo[]): KtvAuditCoun
   return counts;
 }
 
+function normalizeAssetUrl(raw: string | undefined): string {
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw) || raw.startsWith("data:")) return raw;
+  return resolveRuntimeAssetUrl(raw);
+}
+
 export const useCatalogStore = defineStore("catalog", () => {
   const loading = ref(false);
   const loaded = ref(false);
@@ -70,17 +82,39 @@ export const useCatalogStore = defineStore("catalog", () => {
   const archivedSongs = shallowRef<ArchivedSongMap>({});
   const avatars = shallowRef<AvatarStore>({});
 
-  const membersById = computed<Map<string, Member>>(() => {
-    const map = new Map<string, Member>();
-    for (const m of music.value?.members ?? []) {
-      map.set(m.id, m);
-    }
-    return map;
-  });
+  const indexedMembers = shallowRef<Member[]>([]);
+  const indexedSongs = shallowRef<Song[]>([]);
+  const indexedAkatsukiSongs = shallowRef<AkatsukiSong[]>([]);
+  const membersById = shallowRef<Map<string, Member>>(new Map());
+  const songsById = shallowRef<Map<string, Song>>(new Map());
 
   const ktvAuditCounts = computed<KtvAuditCounts>(() => computeKtvAuditCounts(ktv.value.videos));
-
   const coverageAllTier = computed(() => coverage.value?.summary?.tiers?.all ?? null);
+
+  function getMemberProfile(mid: string): MemberProfile | null {
+    return memberProfiles.value[mid] ?? null;
+  }
+
+  function getMemberColor(mid: string): string {
+    return memberProfiles.value[mid]?.color ?? "";
+  }
+
+  function getMemberAvatarUrl(mid: string): string {
+    return normalizeAssetUrl(avatars.value.members?.[mid]);
+  }
+
+  function getAkatsukiAvatarUrl(aid: string): string {
+    return normalizeAssetUrl(avatars.value.akatsuki?.[aid]);
+  }
+
+  function getUnitLogoUrl(unitName: string): string {
+    return normalizeAssetUrl(avatars.value.units?.[unitName] ?? avatars.value.brand?.[unitName]);
+  }
+
+  function getMemberArchivedSongs(mid: string): ArchivedSong[] {
+    const arr = archivedSongs.value[mid];
+    return Array.isArray(arr) ? arr : [];
+  }
 
   async function init(): Promise<void> {
     if (loading.value || loaded.value) return;
@@ -100,6 +134,18 @@ export const useCatalogStore = defineStore("catalog", () => {
       archivedSongs.value = bundle.archivedSongs;
       avatars.value = bundle.avatars;
       warnings.value = bundle.warnings;
+
+      const idx = buildSearchIndexes(
+        bundle.music,
+        bundle.memberProfiles,
+        bundle.songTranslations
+      );
+      indexedMembers.value = idx.members;
+      indexedSongs.value = idx.songs;
+      indexedAkatsukiSongs.value = idx.akatsukiSongs;
+      membersById.value = idx.membersById;
+      songsById.value = new Map(idx.songs.map((s) => [s.id, s]));
+
       loaded.value = true;
     } catch (err) {
       error.value = err instanceof Error ? err.message : String(err);
@@ -123,9 +169,19 @@ export const useCatalogStore = defineStore("catalog", () => {
     songTranslations,
     archivedSongs,
     avatars,
+    indexedMembers,
+    indexedSongs,
+    indexedAkatsukiSongs,
     membersById,
+    songsById,
     ktvAuditCounts,
     coverageAllTier,
+    getMemberProfile,
+    getMemberColor,
+    getMemberAvatarUrl,
+    getAkatsukiAvatarUrl,
+    getUnitLogoUrl,
+    getMemberArchivedSongs,
     init,
   };
 });

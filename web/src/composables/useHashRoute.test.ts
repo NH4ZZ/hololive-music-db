@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { parseHashRoute, serializeHashRoute } from "./useHashRoute";
+import { detectInitialAdminMode } from "./useLocalStorageRef";
+
+const MEMBERS = new Set(["Sakura Miko", "Hoshimachi Suisei", "Usada Pekora"]);
+
+describe("useHashRoute（严格对齐基线 §3.1）", () => {
+  it("空 hash 或非法 tab 回退到 all", () => {
+    expect(parseHashRoute("", MEMBERS).tab).toBe("all");
+    expect(parseHashRoute("#tab=doesnotexist", MEMBERS).tab).toBe("all");
+  });
+
+  it("旧式 #member=Usada+Pekora（无 tab）自动进入 members 且选中成员", () => {
+    const r = parseHashRoute("#member=Usada+Pekora", MEMBERS);
+    expect(r.tab).toBe("members");
+    expect(r.selectedMemberId).toBe("Usada Pekora");
+    expect(r.memberViewMode).toBe("solo");
+  });
+
+  it("未知 member id 不覆盖 tab 且不选中成员", () => {
+    const r = parseHashRoute("#tab=cover&member=Unknown+Person", MEMBERS);
+    expect(r.tab).toBe("cover");
+    expect(r.selectedMemberId).toBeNull();
+  });
+
+  it("正确解析并往返序列化全部参数组合", () => {
+    const r1 = parseHashRoute("#tab=members&member=Sakura+Miko&memberView=collab", MEMBERS);
+    expect(r1).toMatchObject({
+      tab: "members",
+      selectedMemberId: "Sakura Miko",
+      memberViewMode: "collab",
+    });
+    expect(serializeHashRoute(r1)).toBe("#tab=members&member=Sakura+Miko&memberView=collab");
+
+    const r2 = parseHashRoute("#tab=all&ktv=missing&minViews=10000000", MEMBERS);
+    expect(r2).toMatchObject({ tab: "all", ktvStatus: "missing", minViews: 10000000 });
+    expect(serializeHashRoute(r2)).toBe("#tab=all&ktv=missing&minViews=10000000");
+
+    const r3 = parseHashRoute("#tab=ktv&ktvPerformer=member%3ASakura+Miko", MEMBERS);
+    expect(r3).toMatchObject({ tab: "ktv", ktvPerformer: "member:Sakura Miko" });
+    expect(serializeHashRoute(r3)).toBe("#tab=ktv&ktvPerformer=member%3ASakura+Miko");
+
+    const r4 = parseHashRoute("#tab=akatsuki&akatsukiMember=sakuna", MEMBERS);
+    expect(r4).toMatchObject({ tab: "akatsuki", akatsukiMember: "sakuna" });
+    expect(serializeHashRoute(r4)).toBe("#tab=akatsuki&akatsukiMember=sakuna");
+  });
+
+  it("detectInitialAdminMode 仅在 ?admin=1 时返回 true", () => {
+    expect(detectInitialAdminMode("?admin=1")).toBe(true);
+    expect(detectInitialAdminMode("?foo=1&admin=1")).toBe(true);
+    expect(detectInitialAdminMode("?admin=0")).toBe(false);
+    expect(detectInitialAdminMode("")).toBe(false);
+  });
+});

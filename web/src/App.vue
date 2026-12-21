@@ -1,193 +1,171 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
-import { resolveLegacyHomeUrl } from "@/data/loaders/loadJson";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import AkatsukiView from "@/components/akatsuki/AkatsukiView.vue";
+import AppToast from "@/components/common/AppToast.vue";
+import SongPopover from "@/components/common/SongPopover.vue";
+import KtvViewPlaceholder from "@/components/ktv/KtvViewPlaceholder.vue";
+import BackToTop from "@/components/layout/BackToTop.vue";
+import DataWarningsBanner from "@/components/layout/DataWarningsBanner.vue";
+import SiteFooter from "@/components/layout/SiteFooter.vue";
+import SiteHeader from "@/components/layout/SiteHeader.vue";
+import MembersView from "@/components/members/MembersView.vue";
+import RankingView from "@/components/ranking/RankingView.vue";
+import {
+  applyHashToHistory,
+  isRankingTab,
+  parseHashRoute,
+  serializeHashRoute,
+  type AppTab,
+} from "@/composables/useHashRoute";
+import { useTheme } from "@/composables/useTheme";
+import { useAkatsukiStore } from "@/stores/akatsuki";
 import { useCatalogStore } from "@/stores/catalog";
+import { useMembersStore } from "@/stores/members";
+import { useModerationStore } from "@/stores/moderation";
+import { useRankingStore } from "@/stores/ranking";
+import { useUiStore } from "@/stores/ui";
 
 const catalog = useCatalogStore();
+const moderation = useModerationStore();
+const ui = useUiStore();
+const ranking = useRankingStore();
+const members = useMembersStore();
+const akatsuki = useAkatsukiStore();
+const { initTheme } = useTheme();
+
+const hashRestored = ref(false);
+let suppressHashSync = false;
+
+const showRankingView = computed(() => isRankingTab(ui.activeTab));
+
+function restoreFromCurrentHash(): void {
+  if (!catalog.loaded) return;
+  suppressHashSync = true;
+  const parsed = parseHashRoute(window.location.hash, catalog.membersById);
+  ui.activeTab = parsed.tab;
+  members.selectedMemberId = parsed.selectedMemberId;
+  members.memberViewMode = parsed.memberViewMode;
+  ranking.ktvStatus = parsed.ktvStatus;
+  ranking.minViews = parsed.minViews;
+  ui.ktvPerformer = parsed.ktvPerformer;
+  akatsuki.memberId = parsed.akatsukiMember;
+  if (parsed.tab !== "members" || !parsed.selectedMemberId) {
+    ui.setPageStageAccent("");
+  }
+  suppressHashSync = false;
+  hashRestored.value = true;
+}
+
+function syncCurrentHash(usePush = false): void {
+  if (!hashRestored.value || suppressHashSync) return;
+  const nextHash = serializeHashRoute({
+    tab: ui.activeTab,
+    selectedMemberId: members.selectedMemberId,
+    memberViewMode: members.memberViewMode,
+    ktvStatus: ranking.ktvStatus,
+    minViews: ranking.minViews,
+    ktvPerformer: ui.ktvPerformer,
+    akatsukiMember: akatsuki.memberId,
+  });
+  applyHashToHistory(nextHash, usePush);
+}
+
+function handleSelectTab(tab: AppTab): void {
+  ui.activeTab = tab;
+  ui.closePopover();
+  if (tab !== "members") {
+    ranking.resetPagination();
+    ui.setPageStageAccent("");
+  } else {
+    members.backToDirectory();
+  }
+  syncCurrentHash(true);
+}
+
+watch(
+  () => catalog.loaded,
+  (isLoaded) => {
+    if (!isLoaded) return;
+    restoreFromCurrentHash();
+    syncCurrentHash(false);
+  },
+  { immediate: true }
+);
+
+// 切成员 / 成员单人合作页 → pushState（支持浏览器后退）
+watch(
+  () => [members.selectedMemberId, members.memberViewMode],
+  () => {
+    syncCurrentHash(true);
+  }
+);
+
+// 筛选参数变动 → replaceState
+watch(
+  () => [ranking.ktvStatus, ranking.minViews, ui.ktvPerformer, akatsuki.memberId],
+  () => {
+    syncCurrentHash(false);
+  }
+);
+
+function onHashChange(): void {
+  restoreFromCurrentHash();
+}
+
+function onGlobalKeydown(e: KeyboardEvent): void {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || "").toLowerCase() === "m") {
+    e.preventDefault();
+    const next = moderation.toggleAdminMode();
+    ui.showToast(next ? "已开启站长管理模式（可全站剔除并导出覆写表）" : "已退出站长管理模式");
+    return;
+  }
+  if (e.key === "Escape") {
+    ui.closePopover();
+  }
+}
 
 onMounted(() => {
+  initTheme();
+  if (moderation.adminMode) {
+    document.body.classList.add("ktv-admin-mode");
+  }
+  window.addEventListener("hashchange", onHashChange);
+  window.addEventListener("keydown", onGlobalKeydown);
   void catalog.init();
 });
 
-const legacyHomeUrl = computed(() =>
-  typeof window !== "undefined" ? resolveLegacyHomeUrl(window.location.pathname) : "./"
-);
-
-const stats = computed(() => catalog.music?.stats ?? null);
-const akatsukiStats = computed(() => catalog.music?.akatsuki?.stats ?? null);
-const avatarCount = computed(() => Object.keys(catalog.avatars.members ?? {}).length);
-const profileCount = computed(() => Object.keys(catalog.memberProfiles).length);
-const zhIdCount = computed(() => Object.keys(catalog.songTranslations.byId ?? {}).length);
-const trustedCount = computed(() => catalog.overrides?.trusted_uploaders?.length ?? 0);
+onBeforeUnmount(() => {
+  window.removeEventListener("hashchange", onHashChange);
+  window.removeEventListener("keydown", onGlobalKeydown);
+});
 </script>
 
 <template>
-  <div class="p1-shell">
-    <header class="site-header">
-      <div class="container header-top">
-        <span class="brand">
-          <span class="brand-wordmark">
-            <span class="brand-en">hololive</span>
-            <span class="brand-zh">音乐库 · Vue 3 双轨预览</span>
-          </span>
-        </span>
-        <div class="header-actions">
-          <a class="control-btn" :href="legacyHomeUrl">返回当前稳定版</a>
-        </div>
+  <div>
+    <SiteHeader @select-tab="handleSelectTab" />
+
+    <main class="container stage-main">
+      <DataWarningsBanner />
+
+      <div v-if="catalog.loading && !catalog.loaded" class="empty-state" data-status="loading">
+        正在加载音乐库数据…
       </div>
-    </header>
 
-    <main class="container stage-main p1-main">
-      <section class="p1-card">
-        <h1 class="p1-title">P1 脚手架与运行时数据桥接验证</h1>
-        <p class="p1-desc">
-          当前处于 Vue 3 + TypeScript + Vite 重构迁移期（<code>/next/</code> 双轨预览），
-          所有静态数据均在运行时直接读取既有管线产物，未打入前端 bundle。
-        </p>
+      <div v-else-if="catalog.error" class="empty-state" data-status="error">
+        数据加载失败：{{ catalog.error }}
+      </div>
 
-        <div v-if="catalog.warnings.length > 0" class="p1-warnings" role="status">
-          <strong>数据加载提示（{{ catalog.warnings.length }}）</strong>
-          <ul>
-            <li v-for="(msg, idx) in catalog.warnings" :key="idx">{{ msg }}</li>
-          </ul>
-        </div>
-
-        <div v-if="catalog.loading" class="p1-status" data-status="loading">
-          正在加载静态数据…
-        </div>
-
-        <div v-else-if="catalog.error" class="p1-status p1-error" data-status="error">
-          数据加载失败：{{ catalog.error }}
-        </div>
-
-        <div v-else-if="catalog.loaded && stats" class="p1-grid" data-status="ready">
-          <div class="p1-metric">
-            <span class="p1-label">总榜曲目</span>
-            <strong data-metric="totalSongs">{{ stats.totalSongs }}</strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">原创 / 翻唱 / 合作</span>
-            <strong>
-              <span data-metric="originalSongs">{{ stats.originalSongs }}</span> /
-              <span data-metric="coverSongs">{{ stats.coverSongs }}</span> /
-              <span data-metric="collabSongs">{{ stats.collabSongs }}</span>
-            </strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">成员数</span>
-            <strong data-metric="memberCount">{{ stats.memberCount }}</strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">总播放量</span>
-            <strong data-metric="totalViews">{{ stats.totalViews }}</strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">KTV 原始 / 已发布 / 待审 / 拒绝</span>
-            <strong>
-              <span data-metric="ktvTotal">{{ catalog.ktvAuditCounts.total }}</span> /
-              <span data-metric="ktvPublished">{{ catalog.ktvAuditCounts.published }}</span> /
-              <span data-metric="ktvPending">{{ catalog.ktvAuditCounts.pending }}</span> /
-              <span data-metric="ktvRejected">{{ catalog.ktvAuditCounts.rejected }}</span>
-            </strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">KTV 覆盖（同版 / 他版 / 未做）</span>
-            <strong v-if="catalog.coverageAllTier">
-              <span data-metric="covExact">{{ catalog.coverageAllTier.exact }}</span> /
-              <span data-metric="covOther">{{ catalog.coverageAllTier.other }}</span> /
-              <span data-metric="covMissing">{{ catalog.coverageAllTier.missing }}</span>
-            </strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">晓组织曲目</span>
-            <strong data-metric="akatsukiSongs">{{ akatsukiStats?.totalSongs ?? 0 }}</strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">人工覆写层（ktv_overrides.json）</span>
-            <strong data-metric="overridesLoaded">
-              {{ catalog.overridesLoaded ? `已加载（信任 UP ${trustedCount}）` : "未加载" }}
-            </strong>
-          </div>
-          <div class="p1-metric">
-            <span class="p1-label">字典挂载（头像 / 档案 / 译名）</span>
-            <strong>
-              <span data-metric="avatarMembers">{{ avatarCount }}</span> /
-              <span data-metric="memberProfiles">{{ profileCount }}</span> /
-              <span data-metric="zhById">{{ zhIdCount }}</span>
-            </strong>
-          </div>
-        </div>
-      </section>
+      <template v-else-if="catalog.loaded">
+        <RankingView v-show="showRankingView" />
+        <MembersView v-if="ui.activeTab === 'members'" />
+        <KtvViewPlaceholder v-if="ui.activeTab === 'ktv'" />
+        <AkatsukiView v-if="ui.activeTab === 'akatsuki'" />
+      </template>
     </main>
+
+    <SiteFooter />
+    <BackToTop />
+    <SongPopover />
+    <AppToast />
   </div>
 </template>
-
-<style scoped>
-.p1-main {
-  padding-top: 24px;
-  padding-bottom: 48px;
-}
-
-.p1-card {
-  background: var(--surface, #fff);
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.p1-title {
-  margin: 0 0 8px;
-  font-size: 1.25rem;
-}
-
-.p1-desc {
-  margin: 0 0 20px;
-  color: var(--text-muted, #64748b);
-  font-size: 0.92rem;
-}
-
-.p1-status {
-  padding: 16px;
-  border-radius: 10px;
-  background: var(--surface-2, #f8fafc);
-}
-
-.p1-error {
-  color: #dc2626;
-}
-
-.p1-warnings {
-  margin-bottom: 16px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #f59e0b;
-  background: rgba(245, 158, 11, 0.08);
-  font-size: 0.86rem;
-}
-
-.p1-warnings ul {
-  margin: 6px 0 0;
-  padding-left: 18px;
-}
-
-.p1-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
-}
-
-.p1-metric {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border, #e5e7eb);
-  background: var(--surface-2, #f8fafc);
-}
-
-.p1-label {
-  font-size: 0.8rem;
-  color: var(--text-muted, #64748b);
-}
-</style>
