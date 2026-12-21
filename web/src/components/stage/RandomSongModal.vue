@@ -18,6 +18,14 @@ const useFallbackCover = ref(false);
 const isSpinning = ref(false);
 let spinTimer: ReturnType<typeof setTimeout> | null = null;
 
+function clearSpinTimer(): void {
+  if (spinTimer) {
+    clearTimeout(spinTimer);
+    spinTimer = null;
+  }
+  isSpinning.value = false;
+}
+
 function restoreBodyOverflow(): void {
   if (typeof document !== "undefined") {
     document.body.style.overflow = "";
@@ -27,6 +35,9 @@ function restoreBodyOverflow(): void {
 watch(
   isOpen,
   (open) => {
+    if (!open) {
+      clearSpinTimer();
+    }
     if (typeof document !== "undefined") {
       document.body.style.overflow = open ? "hidden" : "";
     }
@@ -42,10 +53,13 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  if (spinTimer) clearTimeout(spinTimer);
+  clearSpinTimer();
   restoreBodyOverflow();
 });
-onUnmounted(restoreBodyOverflow);
+onUnmounted(() => {
+  clearSpinTimer();
+  restoreBodyOverflow();
+});
 
 const ytUrl = computed(() =>
   song.value ? `https://www.youtube.com/watch?v=${encodeURIComponent(song.value.id)}` : "#"
@@ -87,11 +101,11 @@ const singerChips = computed(() => {
 const extraMemberCount = computed(() => Math.max(0, (song.value?.members?.length ?? 0) - 8));
 
 function handleReroll(): void {
-  if (spinTimer) clearTimeout(spinTimer);
-  isSpinning.value = false;
+  clearSpinTimer();
   stage.rollRandomSong();
   isSpinning.value = true;
   spinTimer = setTimeout(() => {
+    spinTimer = null;
     isSpinning.value = false;
   }, 400);
 }
