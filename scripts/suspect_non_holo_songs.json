@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T17:10:58Z",
+  "generatedAt": "2026-12-21T12:34:57Z",
   "summary": {
     "total_songs_scanned": 3534,
-    "total_suspects": 328,
-    "high_risk_no_identity": 83,
+    "total_suspects": 334,
+    "high_risk_no_identity": 88,
     "suspects_10m_plus": 6,
     "suspects_1m_plus": 91
   },
@@ -236,9 +236,11 @@
       "channel": "ナキリ(NAKIRI) - official",
       "views": 1353084,
       "type": "original",
-      "isCollab": true,
+      "isCollab": false,
       "publishDate": "2023-03-14",
-      "assigned_member": [],
+      "assigned_member": [
+        "Nakiri Ayame"
+      ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": false,
       "severity": 5,
@@ -451,7 +453,7 @@
       "id": "BHAc9LOPvWE",
       "url": "https://www.youtube.com/watch?v=BHAc9LOPvWE",
       "title": "MINISKIRT - Cover by Pan & @KureijiOllie",
-      "clean_title": "MINISKIRT - Cover by Pan & ‪@KureijiOllie‬",
+      "clean_title": "MINISKIRT - Cover by Pan & @KureijiOllie",
       "channel": "",
       "views": 386746,
       "type": "cover",
@@ -535,7 +537,7 @@
       "id": "_Q-Kq7YvGoA",
       "url": "https://www.youtube.com/watch?v=_Q-Kq7YvGoA",
       "title": "【Cover】Your Idol - Tana Nona, @PiaMeraleo-JKT48V & @MoonaHoshinova",
-      "clean_title": "【Cover】Your Idol - Tana Nona, ‪@PiaMeraleo-JKT48V‬ & ‪@MoonaHoshinova‬",
+      "clean_title": "【Cover】Your Idol - Tana Nona, @PiaMeraleo-JKT48V & @MoonaHoshinova",
       "channel": "",
       "views": 230602,
       "type": "cover",
@@ -704,7 +706,7 @@
       "id": "IRC89HA9pz8",
       "url": "https://www.youtube.com/watch?v=IRC89HA9pz8",
       "title": "Loveit? Cover by @Octavio_en @ShioriNovella @MachinaXFlayon",
-      "clean_title": "Loveit? Cover by ‪@Octavio_en‬ ‪@ShioriNovella‬ ‪@MachinaXFlayon‬",
+      "clean_title": "Loveit? Cover by @Octavio_en @ShioriNovella @MachinaXFlayon",
       "channel": "",
       "views": 124238,
       "type": "cover",
@@ -916,7 +918,7 @@
       "id": "UL4nqrHODow",
       "url": "https://www.youtube.com/watch?v=UL4nqrHODow",
       "title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x @KureijiOllie",
-      "clean_title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x ‪@KureijiOllie‬",
+      "clean_title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x @KureijiOllie",
       "channel": "",
       "views": 52627,
       "type": "cover",
@@ -937,7 +939,7 @@
       "id": "6eVa2Au3F_A",
       "url": "https://www.youtube.com/watch?v=6eVa2Au3F_A",
       "title": "【Cover】GETCHA! - Tana Nona & @KureijiOllie",
-      "clean_title": "【Cover】GETCHA! - Tana Nona & ‪@KureijiOllie‬",
+      "clean_title": "【Cover】GETCHA! - Tana Nona & @KureijiOllie",
       "channel": "Tana Nona - JKT48V",
       "views": 52062,
       "type": "cover",
@@ -964,7 +966,11 @@
       "type": "original",
       "isCollab": true,
       "publishDate": "2021-07-31",
-      "assigned_member": [],
+      "assigned_member": [
+        "Minato Aqua",
+        "Oozora Subaru",
+        "Momosuzu Nene"
+      ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": false,
       "severity": 5,
@@ -1058,6 +1064,27 @@
       ]
     },
     {
+      "id": "fp4S9guqQAs",
+      "url": "https://www.youtube.com/watch?v=fp4S9guqQAs",
+      "title": "【MV】 A Year with You - Bobby | A message from everyone #1stAnniversOLLIE",
+      "clean_title": "【MV】 A Year with You - Bobby | A message from everyone #1stAnniversOLLIE",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 21178,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-12-03",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "Pc8UkmI45QA",
       "url": "https://www.youtube.com/watch?v=Pc8UkmI45QA",
       "title": "ETERNAL HAATO",
@@ -1132,6 +1159,27 @@
       "publishDate": "2021-01-17",
       "assigned_member": [
         "Akai Haato"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
+      "id": "fJtJMgnskws",
+      "url": "https://www.youtube.com/watch?v=fJtJMgnskws",
+      "title": "【MV】No.1 Zombie - BOBAAA | #HOLL13DAY2021",
+      "clean_title": "【MV】No.1 Zombie - BOBAAA | #HOLL13DAY2021",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 5315,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-10-12",
+      "assigned_member": [
+        "Kureiji Ollie"
       ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": false,
@@ -1394,6 +1442,27 @@
       ]
     },
     {
+      "id": "BEDeJhYrrZQ",
+      "url": "https://www.youtube.com/watch?v=BEDeJhYrrZQ",
+      "title": "【Music】 おだいじに (Odaijini) - Bobby ft. Zomrades | Get well soon, Ollie!",
+      "clean_title": "【Music】 おだいじに (Odaijini) - Bobby ft. Zomrades | Get well soon, Ollie!",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 1409,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-06-27",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "rWajiY2YUPs",
       "url": "https://www.youtube.com/watch?v=rWajiY2YUPs",
       "title": "わーぷあらっぷ　Prod. KBOTTL",
@@ -1457,6 +1526,27 @@
       ]
     },
     {
+      "id": "LmSvsuz5yFE",
+      "url": "https://www.youtube.com/watch?v=LmSvsuz5yFE",
+      "title": "For Ollie",
+      "clean_title": "For Ollie",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 928,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-04-04",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "WPHwbi-npjA",
       "url": "https://www.youtube.com/watch?v=WPHwbi-npjA",
       "title": "#HOLL13DAYPRESENT || [FANSONG] Altersky ft. Avilon -Cotton Candy Weather (prod. by wavytrbl)",
@@ -1466,6 +1556,27 @@
       "type": "original",
       "isCollab": false,
       "publishDate": "2022-10-12",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
+      "id": "CY_WcaLkyQU",
+      "url": "https://www.youtube.com/watch?v=CY_WcaLkyQU",
+      "title": "【Music】 CERI(T)A | #AnniversOLLIE",
+      "clean_title": "【Music】 CERI(T)A | #AnniversOLLIE",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 711,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2022-12-03",
       "assigned_member": [
         "Kureiji Ollie"
       ],
@@ -1776,12 +1887,12 @@
     {
       "id": "5Jja39-69G8",
       "url": "https://www.youtube.com/watch?v=5Jja39-69G8",
-      "title": "【Kanaria】Requiem【星街すいせい】",
-      "clean_title": "【Kanaria】Requiem【星街すいせい】",
+      "title": "【Kanaria】レクイエム【星街すいせい】",
+      "clean_title": "【Kanaria】レクイエム【星街すいせい】",
       "channel": "Kanaria",
       "views": 41825975,
       "type": "original",
-      "isCollab": false,
+      "isCollab": true,
       "publishDate": "2023-04-14",
       "assigned_member": [
         "Hoshimachi Suisei"
@@ -1882,8 +1993,8 @@
     {
       "id": "BuDK3aiMmIs",
       "url": "https://www.youtube.com/watch?v=BuDK3aiMmIs",
-      "title": "【Kanaria】NeverFiction【星街すいせい】",
-      "clean_title": "【Kanaria】NeverFiction【星街すいせい】",
+      "title": "【Kanaria】ネバーフィクション【星街すいせい】",
+      "clean_title": "【Kanaria】ネバーフィクション【星街すいせい】",
       "channel": "Kanaria",
       "views": 11191117,
       "type": "original",
@@ -1923,8 +2034,8 @@
     {
       "id": "szONkV3l21g",
       "url": "https://www.youtube.com/watch?v=szONkV3l21g",
-      "title": "Hoshimachi Suisei – Michizure / THE FIRST TAKE",
-      "clean_title": "Hoshimachi Suisei – Michizure / THE FIRST TAKE",
+      "title": "星街すいせい - みちづれ / THE FIRST TAKE",
+      "clean_title": "星街すいせい - みちづれ / THE FIRST TAKE",
       "channel": "THE FIRST TAKE",
       "views": 8516793,
       "type": "original",
@@ -2065,8 +2176,8 @@
     {
       "id": "b2tM4bt4v24",
       "url": "https://www.youtube.com/watch?v=b2tM4bt4v24",
-      "title": "Hoshimachi Suisei – BIBBIDIBA / THE FIRST TAKE",
-      "clean_title": "Hoshimachi Suisei – BIBBIDIBA / THE FIRST TAKE",
+      "title": "星街すいせい - ビビデバ / THE FIRST TAKE",
+      "clean_title": "星街すいせい - ビビデバ / THE FIRST TAKE",
       "channel": "THE FIRST TAKE",
       "views": 5352414,
       "type": "original",
@@ -2085,8 +2196,8 @@
     {
       "id": "di9NZ6ja_mE",
       "url": "https://www.youtube.com/watch?v=di9NZ6ja_mE",
-      "title": "[Original Anime MV] Chatter Chatter [Hoshimachi Suisei×Houshou Marine / hololive]",
-      "clean_title": "[Original Anime MV] Chatter Chatter [Hoshimachi Suisei×Houshou Marine / hololive]",
+      "title": "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
+      "clean_title": "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
       "channel": "",
       "views": 4973975,
       "type": "original",
@@ -2126,8 +2237,8 @@
     {
       "id": "o4ldHxSl6Dk",
       "url": "https://www.youtube.com/watch?v=o4ldHxSl6Dk",
-      "title": "HIMEHINA × Juufutei Raden × Todoroki Hajime - \"Donut Hole\" (Cover)",
-      "clean_title": "HIMEHINA × Juufutei Raden × Todoroki Hajime - \"Donut Hole\" (Cover)",
+      "title": "HIMEHINA×儒烏風亭らでん×轟はじめ『ドーナツホール』Cover",
+      "clean_title": "HIMEHINA×儒烏風亭らでん×轟はじめ『ドーナツホール』Cover",
       "channel": "HIMEHINA Channel",
       "views": 4859723,
       "type": "cover",
@@ -2437,8 +2548,8 @@
     {
       "id": "yhJ1yAqATmQ",
       "url": "https://www.youtube.com/watch?v=yhJ1yAqATmQ",
-      "title": "Tsunomaki Watame - RESPAWN!![Original]",
-      "clean_title": "Tsunomaki Watame - RESPAWN!![Original]",
+      "title": "【Animation MV】リスポーン!!／角巻わため【original】(アニメ「#凶乱令嬢」オープニングテーマ)",
+      "clean_title": "【Animation MV】リスポーン!!／角巻わため【original】(アニメ「#凶乱令嬢」オープニングテーマ)",
       "channel": "",
       "views": 2682042,
       "type": "original",
@@ -2518,8 +2629,8 @@
     {
       "id": "vtEfALKX40E",
       "url": "https://www.youtube.com/watch?v=vtEfALKX40E",
-      "title": "【Suite 2】KAF x Hoshimachi Suisei - SWAY [Music Video]",
-      "clean_title": "【Suite 2】KAF x Hoshimachi Suisei - SWAY [Music Video]",
+      "title": "【組曲2】花譜×星街すいせい # 143「一世風靡」【オリジナルMV】",
+      "clean_title": "【組曲2】花譜×星街すいせい # 143「一世風靡」【オリジナルMV】",
       "channel": "KAF",
       "views": 2595786,
       "type": "original",
@@ -3093,8 +3204,8 @@
     {
       "id": "ql4R-pxbZv0",
       "url": "https://www.youtube.com/watch?v=ql4R-pxbZv0",
-      "title": "ReGLOSS - Flashpoint OFFICIAL MV",
-      "clean_title": "ReGLOSS - Flashpoint OFFICIAL MV",
+      "title": "ReGLOSS 'Flashpoint' OFFICIAL MV",
+      "clean_title": "ReGLOSS 'Flashpoint' OFFICIAL MV",
       "channel": "",
       "views": 1628117,
       "type": "original",
@@ -3175,8 +3286,8 @@
     {
       "id": "PimlbHi8EAE",
       "url": "https://www.youtube.com/watch?v=PimlbHi8EAE",
-      "title": "Explosive Love / Ryushen × Kisaragi Ren × Takane Lui × Higuchi Kaede × Rindo Chihaya (cover)",
-      "clean_title": "Explosive Love / Ryushen × Kisaragi Ren × Takane Lui × Higuchi Kaede × Rindo Chihaya (cover)",
+      "title": "爆裂愛してる / 緑仙×如月れん×鷹嶺ルイ×樋口楓×輪堂千速 (cover)",
+      "clean_title": "爆裂愛してる / 緑仙×如月れん×鷹嶺ルイ×樋口楓×輪堂千速 (cover)",
       "channel": "",
       "views": 1539965,
       "type": "cover",
@@ -3308,7 +3419,11 @@
       "type": "original",
       "isCollab": true,
       "publishDate": "2026-09-19",
-      "assigned_member": [],
+      "assigned_member": [
+        "Mori Calliope",
+        "Takanashi Kiara",
+        "Ninomae Ina'nis"
+      ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": true,
       "severity": 1,
@@ -3344,9 +3459,11 @@
       "channel": "ナキリ(NAKIRI) - official",
       "views": 1353084,
       "type": "original",
-      "isCollab": true,
+      "isCollab": false,
       "publishDate": "2023-03-14",
-      "assigned_member": [],
+      "assigned_member": [
+        "Nakiri Ayame"
+      ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": false,
       "severity": 5,
@@ -3710,8 +3827,8 @@
     {
       "id": "JopgqurdtaU",
       "url": "https://www.youtube.com/watch?v=JopgqurdtaU",
-      "title": "IRIS OUT / Haato Akai x Watame Tsunomaki (cover) [Kenshi Yonezu]",
-      "clean_title": "IRIS OUT / Haato Akai x Watame Tsunomaki (cover) [Kenshi Yonezu]",
+      "title": "IRIS OUT／赤井はあと×角巻わため(cover)【米津玄師】",
+      "clean_title": "IRIS OUT／赤井はあと×角巻わため(cover)【米津玄師】",
       "channel": "",
       "views": 898987,
       "type": "cover",
@@ -3874,8 +3991,8 @@
     {
       "id": "wOd-VRsu7J4",
       "url": "https://www.youtube.com/watch?v=wOd-VRsu7J4",
-      "title": "Hoshimachi Suisei - Stellar Stellar  / Live at CENTRAL26",
-      "clean_title": "Hoshimachi Suisei - Stellar Stellar  / Live at CENTRAL26",
+      "title": "星街すいせい - Stellar Stellar / Live at CENTRAL26",
+      "clean_title": "星街すいせい - Stellar Stellar / Live at CENTRAL26",
       "channel": "",
       "views": 778506,
       "type": "original",
@@ -4200,8 +4317,8 @@
     {
       "id": "-MTbZBYmn7o",
       "url": "https://www.youtube.com/watch?v=-MTbZBYmn7o",
-      "title": "ReGLOSS - Worth it (Juufuutei Raden & Todoroki Hajime) OFFICIAL MV",
-      "clean_title": "ReGLOSS - Worth it (Juufuutei Raden & Todoroki Hajime) OFFICIAL MV",
+      "title": "ReGLOSS 'Worth it' (儒烏風亭らでん&轟はじめ) OFFICIAL MV",
+      "clean_title": "ReGLOSS 'Worth it' (儒烏風亭らでん&轟はじめ) OFFICIAL MV",
       "channel": "",
       "views": 561639,
       "type": "original",
@@ -4433,8 +4550,8 @@
     {
       "id": "ZNlovMQZ83g",
       "url": "https://www.youtube.com/watch?v=ZNlovMQZ83g",
-      "title": "Revolution Journey / Kosai Sawamura x Lui Takane (cover)",
-      "clean_title": "Revolution Journey / Kosai Sawamura x Lui Takane (cover)",
+      "title": "革命道中 / 澤村光彩×鷹嶺ルイ (cover)",
+      "clean_title": "革命道中 / 澤村光彩×鷹嶺ルイ (cover)",
       "channel": "",
       "views": 437611,
       "type": "cover",
@@ -4473,8 +4590,8 @@
     {
       "id": "y8GrlTk3fUU",
       "url": "https://www.youtube.com/watch?v=y8GrlTk3fUU",
-      "title": "FAKE TYPE. \"Nekkyo feat.Mori Calliope\" MV",
-      "clean_title": "FAKE TYPE. \"Nekkyo feat.Mori Calliope\" MV",
+      "title": "FAKE TYPE. \"熱狂 feat.Mori Calliope\"  MV",
+      "clean_title": "FAKE TYPE. \"熱狂 feat.Mori Calliope\"  MV",
       "channel": "",
       "views": 429751,
       "type": "original",
@@ -4615,7 +4732,7 @@
       "id": "BHAc9LOPvWE",
       "url": "https://www.youtube.com/watch?v=BHAc9LOPvWE",
       "title": "MINISKIRT - Cover by Pan & @KureijiOllie",
-      "clean_title": "MINISKIRT - Cover by Pan & ‪@KureijiOllie‬",
+      "clean_title": "MINISKIRT - Cover by Pan & @KureijiOllie",
       "channel": "",
       "views": 386746,
       "type": "cover",
@@ -5001,8 +5118,8 @@
     {
       "id": "L-ND7zsl0d4",
       "url": "https://www.youtube.com/watch?v=L-ND7zsl0d4",
-      "title": "【Suite 2】KAF × Mori Calliope #153 - Light [Music Video]",
-      "clean_title": "【Suite 2】KAF × Mori Calliope #153 - Light [Music Video]",
+      "title": "【組曲2】花譜×Mori Calliope #153 「光」【オリジナルMV】",
+      "clean_title": "【組曲2】花譜×Mori Calliope #153 「光」【オリジナルMV】",
       "channel": "KAF",
       "views": 289470,
       "type": "original",
@@ -5286,7 +5403,7 @@
       "id": "_Q-Kq7YvGoA",
       "url": "https://www.youtube.com/watch?v=_Q-Kq7YvGoA",
       "title": "【Cover】Your Idol - Tana Nona, @PiaMeraleo-JKT48V & @MoonaHoshinova",
-      "clean_title": "【Cover】Your Idol - Tana Nona, ‪@PiaMeraleo-JKT48V‬ & ‪@MoonaHoshinova‬",
+      "clean_title": "【Cover】Your Idol - Tana Nona, @PiaMeraleo-JKT48V & @MoonaHoshinova",
       "channel": "",
       "views": 230602,
       "type": "cover",
@@ -5528,8 +5645,8 @@
     {
       "id": "HiUctpL9TEw",
       "url": "https://www.youtube.com/watch?v=HiUctpL9TEw",
-      "title": "[MV] Secret Society holoX (La+ Darknesss, Hakui Koyori) - SUKIDEKA!!~BIGLOVE????~ [#SSholoX]",
-      "clean_title": "[MV] Secret Society holoX (La+ Darknesss, Hakui Koyori) - SUKIDEKA!!~BIGLOVE????~ [#SSholoX]",
+      "title": "【MV】スキデカ！~スキはデカく回顧録？~ / 秘密結社holoX ラプラス・ダークネス×博衣こより【#SSholoX】",
+      "clean_title": "【MV】スキデカ！~スキはデカく回顧録？~ / 秘密結社holoX ラプラス・ダークネス×博衣こより【#SSholoX】",
       "channel": "",
       "views": 197092,
       "type": "original",
@@ -5901,7 +6018,7 @@
       "id": "oU7VpykoIBk",
       "url": "https://www.youtube.com/watch?v=oU7VpykoIBk",
       "title": "Octavio x @holoen_erbloodflame   - Stay With Me (Miki Matsubara) Cover",
-      "clean_title": "Octavio x ‪@holoen_erbloodflame‬   - Stay With Me (Miki Matsubara) Cover",
+      "clean_title": "Octavio x @holoen_erbloodflame   - Stay With Me (Miki Matsubara) Cover",
       "channel": "Octavio Ch. HOLOSTARS-EN",
       "views": 147844,
       "type": "cover",
@@ -5940,8 +6057,8 @@
     {
       "id": "VgkvRRcI6F4",
       "url": "https://www.youtube.com/watch?v=VgkvRRcI6F4",
-      "title": "Samza / Lui Takane × Leona Shishigami (cover)",
-      "clean_title": "Samza / Lui Takane × Leona Shishigami (cover)",
+      "title": "ザムザ / 鷹嶺ルイ×獅子神レオナ (cover)",
+      "clean_title": "ザムザ / 鷹嶺ルイ×獅子神レオナ (cover)",
       "channel": "",
       "views": 137282,
       "type": "cover",
@@ -6022,7 +6139,7 @@
       "id": "IRC89HA9pz8",
       "url": "https://www.youtube.com/watch?v=IRC89HA9pz8",
       "title": "Loveit? Cover by @Octavio_en @ShioriNovella @MachinaXFlayon",
-      "clean_title": "Loveit? Cover by ‪@Octavio_en‬ ‪@ShioriNovella‬ ‪@MachinaXFlayon‬",
+      "clean_title": "Loveit? Cover by @Octavio_en @ShioriNovella @MachinaXFlayon",
       "channel": "",
       "views": 124238,
       "type": "cover",
@@ -6124,8 +6241,8 @@
     {
       "id": "DQK5686ju5I",
       "url": "https://www.youtube.com/watch?v=DQK5686ju5I",
-      "title": "【holodori】\"NEVERLAND\" Hakos Baelz (Official Music Video)",
-      "clean_title": "【holodori】\"NEVERLAND\" Hakos Baelz (Official Music Video)",
+      "title": "【ホロドリ】『NEVERLAND』Hakos Baelz (Official Music Video)",
+      "clean_title": "【ホロドリ】『NEVERLAND』Hakos Baelz (Official Music Video)",
       "channel": "",
       "views": 118829,
       "type": "original",
@@ -6678,7 +6795,7 @@
       "id": "UL4nqrHODow",
       "url": "https://www.youtube.com/watch?v=UL4nqrHODow",
       "title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x @KureijiOllie",
-      "clean_title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x ‪@KureijiOllie‬",
+      "clean_title": "【HATSUNE MIKU: COLORFUL STAGE】NEW WORLDS - Covered by Octavio x @KureijiOllie",
       "channel": "",
       "views": 52627,
       "type": "cover",
@@ -6699,7 +6816,7 @@
       "id": "6eVa2Au3F_A",
       "url": "https://www.youtube.com/watch?v=6eVa2Au3F_A",
       "title": "【Cover】GETCHA! - Tana Nona & @KureijiOllie",
-      "clean_title": "【Cover】GETCHA! - Tana Nona & ‪@KureijiOllie‬",
+      "clean_title": "【Cover】GETCHA! - Tana Nona & @KureijiOllie",
       "channel": "Tana Nona - JKT48V",
       "views": 52062,
       "type": "cover",
@@ -6726,7 +6843,11 @@
       "type": "original",
       "isCollab": true,
       "publishDate": "2021-07-31",
-      "assigned_member": [],
+      "assigned_member": [
+        "Minato Aqua",
+        "Oozora Subaru",
+        "Momosuzu Nene"
+      ],
       "in_holo_channel_whitelist": false,
       "has_strict_holo_identity": false,
       "severity": 5,
@@ -7020,6 +7141,27 @@
       ]
     },
     {
+      "id": "fp4S9guqQAs",
+      "url": "https://www.youtube.com/watch?v=fp4S9guqQAs",
+      "title": "【MV】 A Year with You - Bobby | A message from everyone #1stAnniversOLLIE",
+      "clean_title": "【MV】 A Year with You - Bobby | A message from everyone #1stAnniversOLLIE",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 21178,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-12-03",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "TXOV0_U2k_Y",
       "url": "https://www.youtube.com/watch?v=TXOV0_U2k_Y",
       "title": "KUREIJI OLLIE - JOLLIE JOLLIE Prod. KOTONOHOUSE Yamamoto P Bootleg Remix",
@@ -7284,6 +7426,27 @@
       ]
     },
     {
+      "id": "fJtJMgnskws",
+      "url": "https://www.youtube.com/watch?v=fJtJMgnskws",
+      "title": "【MV】No.1 Zombie - BOBAAA | #HOLL13DAY2021",
+      "clean_title": "【MV】No.1 Zombie - BOBAAA | #HOLL13DAY2021",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 5315,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-10-12",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "HMbSGtLLWpo",
       "url": "https://www.youtube.com/watch?v=HMbSGtLLWpo",
       "title": "[#holo_remix] HAACHAMA - 単位なんてくそくらえRAP (LFF Daydream Remix) / はあちゃま",
@@ -7376,6 +7539,26 @@
       "type": "original",
       "isCollab": false,
       "publishDate": "2021-10-13",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": true,
+      "severity": 1,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单"
+      ]
+    },
+    {
+      "id": "wFNkaJ8EZ8U",
+      "url": "https://www.youtube.com/watch?v=wFNkaJ8EZ8U",
+      "title": "It's Happy Day - Bobby / Zen / Evelyn / Sena / Ruuko / Nemu / Occha (Kureiji Ollie Birthday)【オリ曲】",
+      "clean_title": "It's Happy Day - Bobby / Zen / Evelyn / Sena / Ruuko / Nemu / Occha (Kureiji Ollie Birthday)【オリ曲】",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 3542,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2022-10-12",
       "assigned_member": [
         "Kureiji Ollie"
       ],
@@ -7777,6 +7960,27 @@
       ]
     },
     {
+      "id": "BEDeJhYrrZQ",
+      "url": "https://www.youtube.com/watch?v=BEDeJhYrrZQ",
+      "title": "【Music】 おだいじに (Odaijini) - Bobby ft. Zomrades | Get well soon, Ollie!",
+      "clean_title": "【Music】 おだいじに (Odaijini) - Bobby ft. Zomrades | Get well soon, Ollie!",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 1409,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-06-27",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "rWajiY2YUPs",
       "url": "https://www.youtube.com/watch?v=rWajiY2YUPs",
       "title": "わーぷあらっぷ　Prod. KBOTTL",
@@ -7960,6 +8164,27 @@
       ]
     },
     {
+      "id": "LmSvsuz5yFE",
+      "url": "https://www.youtube.com/watch?v=LmSvsuz5yFE",
+      "title": "For Ollie",
+      "clean_title": "For Ollie",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 928,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2021-04-04",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
+      ]
+    },
+    {
       "id": "WPHwbi-npjA",
       "url": "https://www.youtube.com/watch?v=WPHwbi-npjA",
       "title": "#HOLL13DAYPRESENT || [FANSONG] Altersky ft. Avilon -Cotton Candy Weather (prod. by wavytrbl)",
@@ -8018,6 +8243,27 @@
       "severity": 1,
       "reasons": [
         "频道不在已知 hololive 官方与成员白名单"
+      ]
+    },
+    {
+      "id": "CY_WcaLkyQU",
+      "url": "https://www.youtube.com/watch?v=CY_WcaLkyQU",
+      "title": "【Music】 CERI(T)A | #AnniversOLLIE",
+      "clean_title": "【Music】 CERI(T)A | #AnniversOLLIE",
+      "channel": "Bobby Ch. 月光ボビー",
+      "views": 711,
+      "type": "original",
+      "isCollab": false,
+      "publishDate": "2022-12-03",
+      "assigned_member": [
+        "Kureiji Ollie"
+      ],
+      "in_holo_channel_whitelist": false,
+      "has_strict_holo_identity": false,
+      "severity": 5,
+      "reasons": [
+        "频道不在已知 hololive 官方与成员白名单",
+        "标题与频道均无明确 hololive 成员全名或官方标识（疑似弱子串撞车）"
       ]
     },
     {
