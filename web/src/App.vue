@@ -70,10 +70,8 @@ function restoreFromCurrentHash(opts: { normalizeReplace?: boolean } = {}): void
   if (parsed.tab !== "members" || !parsed.selectedMemberId) {
     ui.setPageStageAccent("");
   }
-  if (parsed.tab !== "ktv") {
-    ktv.closePicker();
-    ktv.closeVersionModal();
-  }
+  ktv.closePicker();
+  ktv.closeVersionModal();
   hashRestored.value = true;
   if (opts.normalizeReplace) {
     applyHashToHistory(currentHash(), false);

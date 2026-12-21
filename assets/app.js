@@ -4435,6 +4435,8 @@
     });
 
     window.addEventListener("hashchange", () => {
+      closeKtvArtistPicker();
+      closeKtvVersionModal();
       restoreFromHash();
       renderAll({ skipHash: true });
     });
