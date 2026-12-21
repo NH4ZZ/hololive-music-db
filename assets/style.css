@@ -16,7 +16,7 @@
   --float: #ffffff;
   --ink: #161614;
   --ink-2: #52524c;
-  --ink-3: #85857c;
+  --ink-3: #686862;
   --line: rgba(22, 22, 20, 0.09);
   --line-strong: rgba(22, 22, 20, 0.17);
 
@@ -55,8 +55,8 @@
   --surface-hover: #15171d;
   --float: #1a1d25;
   --ink: #f2f1ed;
-  --ink-2: #a3a29c;
-  --ink-3: #6f6e68;
+  --ink-2: #bebdb8;
+  --ink-3: #a3a29c;
   --line: rgba(242, 241, 237, 0.08);
   --line-strong: rgba(242, 241, 237, 0.16);
 
@@ -978,7 +978,7 @@ select:focus {
 }
 
 .vb-side-cover {
-  width: 204px;
+  width: 100%;
 }
 
 .vb-side-body {
@@ -1272,6 +1272,11 @@ select:focus {
 }
 
 .badge-more {
+  min-height: 22px;
+  height: auto;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
   background: var(--surface-2);
   color: var(--ink-2);
   font-family: var(--font-num);
@@ -2570,7 +2575,6 @@ select:focus {
   .vb-spot-views { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; }
   .vb-spot-views strong { font-size: 1.06rem; }
   .vb-spot-side { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; }
-  .vb-side-cover { width: 124px; }
   .vb-spot-title { font-size: 0.9rem; }
   .vb-side-views { font-size: 0.94rem; }
 
@@ -3955,7 +3959,7 @@ body.ktv-modal-open {
 .ktv-cov-brief {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 6px 14px;
   flex-wrap: wrap;
   font-size: 0.79rem;
   color: var(--ink-2);
@@ -3971,11 +3975,6 @@ body.ktv-modal-open {
   color: var(--ink-3);
   margin-left: 2px;
   font-size: 0.74rem;
-}
-
-.ktv-cov-sep {
-  color: var(--ink-3);
-  opacity: 0.6;
 }
 
 .ktv-cov-toggle-hint {
@@ -5179,10 +5178,6 @@ body.ktv-picker-open {
 .ktv-hidden-banner strong {
   color: var(--ink);
   font-weight: 800;
-}
-
-.ktv-hidden-banner-sep {
-  color: var(--ink-3);
 }
 
 .ktv-hidden-restore-btn {

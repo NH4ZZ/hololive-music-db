@@ -1,6 +1,13 @@
 import type { KtvCoverageData } from "@/types";
 
-export type SongKtvStatus = "exact" | "other" | "missing";
+export type SongKtvStatus = "exact" | "other" | "missing" | "unknown";
+
+export const SONG_KTV_LABEL: Record<SongKtvStatus, string> = {
+  exact: "已有同版",
+  other: "仅有他版",
+  missing: "未做 KTV",
+  unknown: "未知",
+};
 
 export interface SongKtvInfo {
   status: SongKtvStatus;
@@ -21,7 +28,8 @@ export function getSongKtvInfo(
   coverage: KtvCoverageData | null | undefined,
   hiddenSet: ReadonlySet<string>
 ): SongKtvInfo {
-  const entry = coverage?.bySong?.[songId];
+  if (!coverage?.bySong) return { status: "unknown", exact: [], other: [] };
+  const entry = coverage.bySong[songId];
   if (!entry) return { status: "missing", exact: [], other: [] };
 
   const exact = (Array.isArray(entry.exact) ? entry.exact : []).filter(

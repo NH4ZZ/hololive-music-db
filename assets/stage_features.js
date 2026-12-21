@@ -173,7 +173,7 @@
       return `<button type="button" class="badge badge-ktv-exact" data-ktv-pop="${escapeHtml(song.id)}" title="查看关联的 KTV 字幕视频">KTV ${exact.length}</button>`;
     }
     if (other.length > 0) {
-      return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同演唱者版本，点击查看同曲其他版本">他版 KTV</button>`;
+      return `<button type="button" class="badge badge-ktv-other" data-ktv-pop="${escapeHtml(song.id)}" title="暂无同一演唱者的版本，查看其他版本">他版 KTV</button>`;
     }
     return "";
   }
@@ -506,7 +506,7 @@
         <button id="vbDockNext" class="vb-dock-btn" type="button" title="下一首" aria-label="下一首">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M10.5 3.5H12v9h-1.5v-9ZM3.5 3.9 9.8 8l-6.3 4.1V3.9Z"/></svg>
         </button>
-        <button id="vbDockMin" class="vb-dock-btn" type="button" title="收起 / 展开画面" aria-label="收起或展开画面">
+        <button id="vbDockMin" class="vb-dock-btn" type="button" title="收起或展开画面" aria-label="收起或展开画面">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M3.5 10.5h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
         <a id="vbDockExt" class="vb-dock-btn" href="#" target="_blank" rel="noopener noreferrer" title="在 YouTube 打开" aria-label="在 YouTube 打开">

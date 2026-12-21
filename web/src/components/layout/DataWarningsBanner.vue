@@ -7,17 +7,9 @@ const catalog = useCatalogStore();
 const moderation = useModerationStore();
 const dismissed = ref(false);
 
-const allWarnings = computed<string[]>(() => {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const msg of [...catalog.warnings, ...moderation.repositoryWarnings]) {
-    if (msg && !seen.has(msg)) {
-      seen.add(msg);
-      out.push(msg);
-    }
-  }
-  return out;
-});
+const allWarnings = computed(() =>
+  [...new Set([...catalog.warnings, ...moderation.repositoryWarnings].filter(Boolean))]
+);
 
 // 当告警列表更新或触发重载时重置关闭态，避免后续新告警被旧状态吞掉
 watch(
@@ -36,9 +28,8 @@ watch(
     aria-live="polite"
   >
     <div class="data-warnings-body">
-      <strong>数据加载提示（{{ allWarnings.length }}）</strong>
       <ul>
-        <li v-for="(msg, idx) in allWarnings" :key="idx">{{ msg }}</li>
+        <li v-for="msg in allWarnings" :key="msg">{{ msg }}</li>
       </ul>
     </div>
     <button
@@ -67,8 +58,9 @@ watch(
 }
 
 .data-warnings-body ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .data-warnings-close {

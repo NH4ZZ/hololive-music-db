@@ -30,8 +30,6 @@ function fmtPct(t: KtvCoverageTierStats | undefined): string {
 }
 
 const tAll = computed(() => tiers.value?.all ?? EMPTY_TIER);
-const t30 = computed(() => tiers.value?.["30m"] ?? EMPTY_TIER);
-const t10 = computed(() => tiers.value?.["10m"] ?? EMPTY_TIER);
 
 const tierCells = computed(() => {
   const map = tiers.value;
@@ -67,19 +65,14 @@ const tierCells = computed(() => {
       @click="ktv.covExpanded = !ktv.covExpanded"
     >
       <span class="ktv-cov-summary-left">
-        <span class="ktv-cov-title">曲库字幕覆盖</span>
+        <span class="ktv-cov-title">同版字幕覆盖率</span>
         <span class="ktv-cov-brief">
-          <span>
-            全库 <strong>{{ fmtPct(tAll) }}%</strong><em>({{ tAll.exact }}/{{ tAll.total }})</em>
-          </span>
-          <span class="ktv-cov-sep">·</span>
-          <span>30M+ <strong>{{ fmtPct(t30) }}%</strong></span>
-          <span class="ktv-cov-sep">·</span>
-          <span>10M+ <strong>{{ fmtPct(t10) }}%</strong></span>
+          <strong>{{ fmtPct(tAll) }}%</strong>
+          <span>{{ tAll.exact }} / {{ tAll.total }} 首</span>
         </span>
       </span>
       <span class="ktv-cov-toggle-hint">
-        <span>{{ ktv.covExpanded ? "收起详情" : "展开 5 档详情" }}</span>
+        <span>{{ ktv.covExpanded ? "收起" : "按播放量查看" }}</span>
         <svg class="ktv-cov-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
           <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -98,7 +91,7 @@ const tierCells = computed(() => {
           data-open-gap-min="10000000"
           @click="ktv.openRankingGaps(10_000_000)"
         >
-          去主榜看 10M+ 缺口
+          查看 10M+ 缺口
         </button>
       </div>
       <div class="ktv-tier-grid">
@@ -108,7 +101,7 @@ const tierCells = computed(() => {
           type="button"
           class="ktv-tier-cell"
           :data-open-gap-min="cell.minViews"
-          :title="`查看 ${cell.label} 档位未做同版 KTV 的曲目（待补 ${cell.stats.missing} 首）`"
+          :title="`查看${cell.label}缺少字幕的 ${cell.stats.missing} 首歌`"
           @click="ktv.openRankingGaps(cell.minViews)"
         >
           <div class="ktv-tier-head">

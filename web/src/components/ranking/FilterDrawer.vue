@@ -1,8 +1,19 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { parseKtvPerformer } from "@/domain/ktv/helpers";
+import { useCatalogStore } from "@/stores/catalog";
 import { useRankingStore } from "@/stores/ranking";
-import type { CollabScopeFilter, KtvStatusFilter, SongTypeFilter } from "@/domain/ranking/filter";
+import type { CollabScopeFilter, RankingKtvFilter, SongTypeFilter } from "@/domain/ranking/filter";
 
 const ranking = useRankingStore();
+const catalog = useCatalogStore();
+
+const gapLabel = computed(() => {
+  const { scope, key } = parseKtvPerformer(ranking.gapPerformer);
+  if (scope === "all") return "仅主版本";
+  const member = scope === "member" ? catalog.membersById.get(key) : null;
+  return `${member?.zhName || member?.name || key} 的主版本`;
+});
 
 function onBranch(e: Event): void {
   ranking.branch = (e.target as HTMLSelectElement).value;
@@ -17,7 +28,7 @@ function onCollabType(e: Event): void {
   ranking.resetPagination();
 }
 function onKtvStatus(e: Event): void {
-  ranking.ktvStatus = (e.target as HTMLSelectElement).value as KtvStatusFilter;
+  ranking.ktvStatus = (e.target as HTMLSelectElement).value as RankingKtvFilter;
   ranking.resetPagination();
 }
 function onMinViews(e: Event): void {
@@ -75,11 +86,13 @@ function onVersionMode(e: Event): void {
           <select
             id="ktvStatusFilter"
             aria-label="KTV 字幕覆盖状态"
+            :disabled="!catalog.coverage"
             :value="ranking.ktvStatus"
             @change="onKtvStatus"
           >
-            <option value="ALL">KTV 全部</option>
+            <option value="ALL">{{ catalog.coverage ? "KTV 全部" : "KTV 状态未知" }}</option>
             <option value="missing">未做 KTV</option>
+            <option value="noExact">未做或仅有他版</option>
             <option value="other">仅有他版</option>
             <option value="exact">已有同版</option>
           </select>
@@ -97,7 +110,17 @@ function onVersionMode(e: Event): void {
             <option value="30000000">30M+</option>
           </select>
 
+          <button
+            v-if="ranking.gapPerformer"
+            class="status-action-btn"
+            type="button"
+            title="取消点歌台范围，查看全部演唱者及其其他版本"
+            @click="ranking.gapPerformer = null; ranking.resetPagination()"
+          >
+            {{ gapLabel }} ×
+          </button>
           <select
+            v-else
             id="versionModeFilter"
             aria-label="同曲版本显示"
             :value="ranking.collapseVersions ? 'collapse' : 'flat'"

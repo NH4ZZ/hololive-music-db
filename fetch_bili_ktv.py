@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from ktv_singers import classify as classify_ktv_singer
+from scripts import ktv_audit
 
 ROOT_DIR = Path(__file__).resolve().parent
 
@@ -258,13 +259,20 @@ class BiliClient:
         url = f"https://api.bilibili.com/x/web-interface/wbi/search/type?{qs}"
         try:
             data = self.get_json(url, min_gap=0.75)
+            code = int(data.get("code", -1))
         except Exception:
             return -1, []
-        code = int(data.get("code", -1))
         if code != 0:
             return code, []
-        res = (data.get("data") or {}).get("result") or []
-        return 0, res if isinstance(res, list) else []
+        payload = data.get("data")
+        res = payload.get("result") if isinstance(payload, dict) else None
+        if not isinstance(res, list):
+            return -1, []
+        videos = [v for v in res if isinstance(v, dict) and v.get("bvid") and v.get("title")]
+        # 正常空页算成功，非空却没有视频字段的响应不能证明搜索成功。
+        if res and not videos:
+            return -1, []
+        return 0, videos
 
     def fetch_space_videos(self, uid: str, limit: int = 200) -> tuple[bool, str, list[dict[str, Any]]]:
         """使用 Wbi 空间投稿接口拉取 UP 主公开视频，自带完整标题、封面、日期与 UP 主名。"""
@@ -279,17 +287,21 @@ class BiliClient:
             url = f"https://api.bilibili.com/x/space/wbi/arc/search?{qs}"
             try:
                 data = self.get_json(url, min_gap=0.8)
+                code = int(data.get("code", -1))
             except Exception:
                 return False, up_name, []
-            code = int(data.get("code", -1))
             if code != 0:
                 if pn == 1:
                     return False, up_name, []
                 break
-            vlist = (((data.get("data") or {}).get("list") or {}).get("vlist")) or []
-            if not vlist:
+            payload = data.get("data")
+            listing = payload.get("list") if isinstance(payload, dict) else None
+            vlist = listing.get("vlist") if isinstance(listing, dict) else None
+            if not isinstance(vlist, list) or not vlist:
                 break
             for v in vlist:
+                if not isinstance(v, dict):
+                    continue
                 bvid = str(v.get("bvid") or "").strip()
                 title = strip_html_tags(v.get("title") or "")
                 author = str(v.get("author") or "").strip()
@@ -348,14 +360,7 @@ class BiliClient:
 def load_existing_ktv_data(out_path: Path) -> tuple[str, dict[str, str], list[dict[str, Any]]]:
     if not out_path.exists():
         return "", {}, []
-    raw = out_path.read_text(encoding="utf-8", errors="ignore")
-    m = re.search(r"window\.__HOLO_KTV_DATA__\s*=\s*(\{.*\})\s*;?\s*$", raw, re.S)
-    if not m:
-        return "", {}, []
-    try:
-        obj = json.loads(m.group(1))
-    except Exception:
-        return "", {}, []
+    obj = ktv_audit.read_video_data(out_path)
 
     old_updated = str(obj.get("updatedAt") or "")
     old_names = {
@@ -366,11 +371,11 @@ def load_existing_ktv_data(out_path: Path) -> tuple[str, dict[str, str], list[di
     old_videos: list[dict[str, Any]] = []
     for v in (obj.get("videos") or []):
         if not isinstance(v, dict):
-            continue
+            raise ValueError(f"历史 KTV 视频格式错误：{out_path}")
         title = strip_html_tags(v.get("title") or "")
         bvid = str(v.get("bvid") or "").strip()
         if not title or not bvid:
-            continue
+            raise ValueError(f"历史 KTV 视频缺少标题或 BV 号：{out_path}")
         uid = str(v.get("uid") or "").strip()
         uploader = str(v.get("uploader") or "").strip()
         if not is_valid_uploader_name(uploader) and uid in old_names:
@@ -633,12 +638,13 @@ def discover_broad_ktv_videos(
     gap_min_views: int = 5_000_000,
     gap_limit: int = 120,
     tag_pages: int = 2,
-) -> list[dict[str, Any]]:
-    """
+) -> tuple[bool, list[dict[str, Any]]]:
+    """返回是否取得有效搜索页和新增视频。正常的空结果也算一次成功。
     扩大范围在 B 站全站搜索 Hololive KTV / ニコカラ / 字幕视频：
     1. 按 KTV / ニコカラ / 练歌 标签宽泛搜 Hololive；
     2. 针对排行榜高播放缺口曲（views >= gap_min_views 且尚无同版 KTV）逐首精准检索。
     """
+    search_ok = False
     discovered: dict[str, dict[str, Any]] = {}
 
     # 通道 A：KTV / ニコカラ / 字幕 标签宽泛检索
@@ -664,6 +670,7 @@ def discover_broad_ktv_videos(
                     break
                 time.sleep(2.5)
                 continue
+            search_ok = True
             for raw in res:
                 cand = candidate_from_search_item(raw)
                 if not cand:
@@ -682,7 +689,7 @@ def discover_broad_ktv_videos(
     # 通道 B：针对排行榜高播放缺口曲定向检索（独立风控计数器，不受通道 A 影响）
     songs_path = ROOT_DIR / "data" / "songs.json"
     if not songs_path.exists():
-        return list(discovered.values())
+        return search_ok, list(discovered.values())
 
     scripts_dir = str(ROOT_DIR / "scripts")
     if scripts_dir not in sys.path:
@@ -739,9 +746,10 @@ def discover_broad_ktv_videos(
                 gap_rate_limited += 1
                 if gap_rate_limited >= 5:
                     print("  [警告] 通道 B（缺口曲检索）触发频控，提前结束定向检索，保留已抓成果。", flush=True)
-                    return list(discovered.values())
+                    return search_ok, list(discovered.values())
                 time.sleep(2.5)
                 continue
+            search_ok = True
             for raw in res:
                 cand = candidate_from_search_item(raw)
                 if not cand or cand["bvid"] in seen_q_bvids:
@@ -793,7 +801,7 @@ def discover_broad_ktv_videos(
                 flush=True,
             )
 
-    return list(discovered.values())
+    return search_ok, list(discovered.values())
 
 
 def validate_payload_or_raise(videos_out: list[dict[str, Any]], old_count: int, allow_shrink: bool = False) -> None:
@@ -830,25 +838,26 @@ def main() -> None:
     old_updated, old_names, old_videos = load_existing_ktv_data(out_path)
     print(f"已加载历史 KTV 基线：{len(old_videos)} 条有效视频（原时间戳 {old_updated or '无'}）", flush=True)
 
-    cookies_file = args.cookies
-    if not cookies_file and not args.cookies_from_browser:
-        for cand in COOKIE_CANDIDATES:
-            p = ROOT_DIR / cand
-            if p.exists():
-                cookies_file = str(p)
-                print(f"已检测到本地 Cookie 文件：{p.name}", flush=True)
-                break
-
-    cookie_header = load_bili_cookie_header(cookies_file)
-    client = BiliClient(cookie_header=cookie_header)
+    offline = args.skip_spaces and not args.discover_top
+    if offline:
+        if not old_videos:
+            raise ValueError("离线重算需要已有 assets/ktv_videos.js")
+    else:
+        cookies_file = args.cookies
+        if not cookies_file and not args.cookies_from_browser:
+            for cand in COOKIE_CANDIDATES:
+                p = ROOT_DIR / cand
+                if p.exists():
+                    cookies_file = str(p)
+                    print(f"已检测到本地 Cookie 文件：{p.name}", flush=True)
+                    break
+        client = BiliClient(cookie_header=load_bili_cookie_header(cookies_file))
 
     merged_by_bvid: dict[str, dict[str, Any]] = {}
     for v in old_videos:
         merged_by_bvid[v["bvid"]] = v
 
-    any_new_or_updated = False
-    space_success_cnt = 0
-
+    space_ok = False
     if not args.skip_spaces:
         for idx, entry in enumerate(TARGET_UPLOADERS):
             if idx > 0:
@@ -864,7 +873,7 @@ def main() -> None:
                 print(f"  [保护生效] UID {uid} 未获取到有效列表，已完整保留历史数据。", flush=True)
                 continue
 
-            space_success_cnt += 1
+            space_ok = True
             if not is_valid_uploader_name(up_name) and uid in old_names:
                 up_name = old_names[uid]
             added_cnt = 0
@@ -900,16 +909,15 @@ def main() -> None:
                 merged_by_bvid[bvid] = item
                 added_cnt += 1
 
-            if added_cnt or enriched_cnt:
-                any_new_or_updated = True
             print(
                 f"  -> {up_name}: 扫得 {len(items)} 条 | 新增 {added_cnt} | 更新 {enriched_cnt} | "
                 f"过滤非Holo {skipped_non_holo} | 丢弃半残 {skipped_incomplete}",
                 flush=True,
             )
 
+    search_ok = False
     if args.discover_top:
-        extra_items = discover_broad_ktv_videos(
+        search_ok, extra_items = discover_broad_ktv_videos(
             client=client,
             existing_by_bvid=merged_by_bvid,
             gap_min_views=args.gap_min_views,
@@ -929,9 +937,10 @@ def main() -> None:
                 continue
             merged_by_bvid[bvid] = item
             added_extra += 1
-        if added_extra:
-            any_new_or_updated = True
         print(f"[全站扩展完成] 本次通过全站 KTV / 热门缺口新增：{added_extra} 条（均已附上真实 UP 主来源）", flush=True)
+
+    if not offline and not (space_ok or search_ok):
+        raise SystemExit("B 站同步失败，未取得有效投稿或搜索列表。历史文件未改动，请稍后重试。")
 
     # 汇总所有视频并按规范排序（全部转为 str 比较，彻底杜绝 TypeError）
     videos_out = sorted(
@@ -974,76 +983,26 @@ def main() -> None:
         })
 
     # 写盘前四重熔断校验（原始记录严禁缩水）
+    if not videos_out:
+        raise ValueError("本次未获取到有效 KTV 视频")
     validate_payload_or_raise(videos_out, len(old_videos), allow_shrink=args.allow_shrink)
 
-    # 执行三路分流审核（只读 data/ktv_overrides.json，无损打标 reviewStatus/reviewTier/reviewReason，绝不删条）
-    scripts_dir = str(ROOT_DIR / "scripts")
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
-    import ktv_audit
-    import build_ktv_coverage
-
-    overrides = ktv_audit.load_overrides(ROOT_DIR)
-    videos_out, audit_buckets = ktv_audit.apply_audit_to_videos(videos_out, overrides)
-    audit_summary = {
-        "totalRaw": len(videos_out),
-        "published": len(audit_buckets["published"]),
-        "pending": len(audit_buckets["pending"]),
-        "rejected": len(audit_buckets["rejected"]),
-        "tier3NonKtv": len(audit_buckets["tier3_non_ktv"]),
-    }
-
-    # 检查实质内容是否变化（仅 updatedAt 变化时不覆写文件，杜绝 CI 垃圾提交）
-    old_core_sig = json.dumps(
-        sorted(old_videos, key=lambda x: (str(x.get("publishDate") or ""), int(x.get("views") or 0), str(x.get("bvid") or "")), reverse=True),
-        ensure_ascii=False,
-        separators=(",", ":"),
+    result = ktv_audit.run_full_audit(
+        ROOT_DIR, fetched={"uploaders": uploaders_out, "videos": videos_out}, include_candidates=False
     )
-    new_core_sig = json.dumps(videos_out, ensure_ascii=False, separators=(",", ":"))
-    queue_out = ROOT_DIR / "scripts" / "ktv_review_queue.json"
-    if old_videos and old_core_sig == new_core_sig and not any_new_or_updated and queue_out.exists():
-        print(f"内容无实质变更（维持 {len(videos_out)} 条，正式展示 {audit_summary['published']} 条），已跳过写盘。", flush=True)
+    if not result["changed_files"]:
+        print(f"内容无实质变更（维持 {len(videos_out)} 条，正式展示 {result['published']} 条），已跳过写盘。", flush=True)
         return
 
-    payload = {
-        "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "auditSummary": audit_summary,
-        "uploaders": uploaders_out,
-        "videos": videos_out,
-    }
-    raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    js_content = f"/* 自动生成：由 fetch_bili_ktv.py 抓取自 Bilibili */\nwindow.__HOLO_KTV_DATA__={raw_json};\n"
-    tmp_path = out_path.with_suffix(".js.tmp")
-    tmp_path.write_text(js_content, encoding="utf-8")
-    tmp_path.replace(out_path)
+    stats = result["coverage_summary"]["tiers"]["all"]
+    qs = result["queue_summary"]
     print(
-        f"安全写入完成！原始保留 {len(videos_out)} 条 | 正式展示 {audit_summary['published']} 条 | "
-        f"待审队列 {audit_summary['pending']} 条 | 已剔除 {audit_summary['rejected']} 条（覆盖 {len(uploaders_out)} 位 UP 主）。",
+        f"已更新 {', '.join(result['changed_files'])}。原始保留 {len(videos_out)} 条 | "
+        f"正式展示 {result['published']} 条 | 待审 {result['pending']} 条 | 已剔除 {result['rejected']} 条。"
+        f"同版命中 {stats['exact']}/{stats['total']}，填补空白 {qs['missing_gap_pending']} 条，"
+        f"{qs['uploader_groups']} 个 UP 分组。",
         flush=True,
     )
-
-    # 自动同步重算 Hololive <-> KTV 覆盖率映射（仅计 published）与待审队列（绝不覆盖 data/ktv_overrides.json）
-    try:
-        cov_payload, _ = build_ktv_coverage.build_coverage(ROOT_DIR, override_videos=videos_out, published_only=True)
-        cov_out = ROOT_DIR / "assets" / "ktv_coverage.js"
-        build_ktv_coverage.write_js(cov_payload, cov_out)
-        ov = ((cov_payload.get("summary") or {}).get("tiers") or {}).get("all") or {}
-        tot = int(ov.get("total") or 0)
-        ex = int(ov.get("exact") or 0)
-        rate = (ex * 100.0 / tot) if tot else 0.0
-        print(
-            f"已同步更新 {cov_out.name}（仅计已审核发布）：同版命中 {ex}/{tot} ({rate:.1f}%)",
-            flush=True,
-        )
-        queue_payload = ktv_audit.build_review_queue(ROOT_DIR, videos_out, cov_payload, overrides)
-        ktv_audit.write_review_queue(queue_payload, queue_out)
-        qs = queue_payload["summary"]
-        print(
-            f"已同步更新 {queue_out.name}：待审 {qs['total_pending']} 条（填补空白 {qs['missing_gap_pending']} 条，{qs['uploader_groups']} 个 UP 分组）",
-            flush=True,
-        )
-    except Exception as exc:
-        print(f"  [警告] 更新覆盖率或待审队列失败：{exc}", flush=True)
 
 
 if __name__ == "__main__":

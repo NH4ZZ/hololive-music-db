@@ -1,4 +1,4 @@
-import type { KtvStatusFilter } from "@/domain/ranking/filter";
+import type { RankingKtvFilter } from "@/domain/ranking/filter";
 
 export type AppTab = "all" | "original" | "cover" | "collab" | "members" | "ktv" | "akatsuki";
 export type MemberViewMode = "solo" | "collab";
@@ -19,14 +19,16 @@ export interface HashRouteState {
   tab: AppTab;
   selectedMemberId: string | null;
   memberViewMode: MemberViewMode;
-  ktvStatus: KtvStatusFilter;
+  ktvStatus: RankingKtvFilter;
+  gapPerformer?: string | null;
+  gapSearch?: string;
   minViews: number;
   ktvPerformer: string;
   akatsukiMember: string;
 }
 
 /**
- * 解析 URL hash 为应用路由状态（逐字对齐 assets/app.js `restoreFromHash` L3534–3567 与基线 §3.1）。
+ * 兼容旧版 hash，点歌台的缺口范围和关键词仅在主榜恢复。
  */
 export function parseHashRoute(
   rawHash: string,
@@ -61,8 +63,9 @@ export function parseHashRoute(
 
   const ktvPerformer = params.get("ktvPerformer") || "ALL";
   const ktvSt = params.get("ktv");
-  const ktvStatus: KtvStatusFilter =
-    ktvSt === "exact" || ktvSt === "other" || ktvSt === "missing" ? ktvSt : "ALL";
+  const ktvStatus: RankingKtvFilter =
+    ktvSt === "exact" || ktvSt === "other" || ktvSt === "missing" || ktvSt === "noExact" ? ktvSt : "ALL";
+  const gapPerformer = isRankingTab(tab) ? params.get("gap") || null : null;
   const mv = Number(params.get("minViews") || 0);
   const minViews = Number.isFinite(mv) && mv > 0 ? mv : 0;
   const akatsukiMember = params.get("akatsukiMember") || "ALL";
@@ -72,6 +75,8 @@ export function parseHashRoute(
     selectedMemberId,
     memberViewMode,
     ktvStatus,
+    gapPerformer,
+    gapSearch: gapPerformer ? params.get("q") || "" : "",
     minViews,
     ktvPerformer,
     akatsukiMember,
@@ -79,7 +84,7 @@ export function parseHashRoute(
 }
 
 /**
- * 序列化当前路由状态为 URL hash（逐字对齐 assets/app.js `syncUrlHash` L3505–3532）。
+ * 序列化当前路由状态为 URL hash。
  */
 export function serializeHashRoute(state: HashRouteState): string {
   const params = new URLSearchParams();
@@ -94,6 +99,10 @@ export function serializeHashRoute(state: HashRouteState): string {
   if (RANKING_TABS.has(state.tab)) {
     if (state.ktvStatus !== "ALL") params.set("ktv", state.ktvStatus);
     if (state.minViews > 0) params.set("minViews", String(state.minViews));
+    if (state.gapPerformer) {
+      params.set("gap", state.gapPerformer);
+      if (state.gapSearch) params.set("q", state.gapSearch);
+    }
   }
   if (state.tab === "ktv" && state.ktvPerformer !== "ALL") {
     params.set("ktvPerformer", state.ktvPerformer);

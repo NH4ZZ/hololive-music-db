@@ -392,6 +392,8 @@
       font-size: 0.75rem;
       color: var(--ink-3);
     }
+    .card-meta > span { overflow-wrap: anywhere; }
+    .card-meta > span:last-child { text-align: right; white-space: nowrap; }
     .card-matched {
       font-size: 0.74rem;
       color: #f9a8d4;
@@ -479,8 +481,8 @@
         <p>零后端离线闭环 · 支持 pending / approved / rejected 状态筛选与 notes 备注 · 去重保序合并导出 data/ktv_overrides.json</p>
       </div>
       <div class="top-actions">
-        <button id="copyJsonBtn" class="btn" type="button">复制 overrides JSON</button>
-        <button id="exportJsonBtn" class="btn btn-primary" type="button">导出 data/ktv_overrides.json</button>
+        <button id="copyJsonBtn" class="btn" type="button">复制审核结果</button>
+        <button id="exportJsonBtn" class="btn btn-primary" type="button">导出 ktv_overrides.json</button>
       </div>
     </header>
 
@@ -492,7 +494,7 @@
       </div>
       <div class="drop-inputs">
         <label class="file-label">
-          <span>加载 ktv_review_queue.json</span>
+          <span>选择待审队列</span>
           <input id="queueFileInput" type="file" accept=".json,application/json" />
         </label>
         <label class="file-label">
@@ -517,7 +519,7 @@
       </div>
       <div class="controls-right">
         <button type="button" class="pill active" data-layout="grouped">按 UP 主分组</button>
-        <button type="button" class="pill" data-layout="flat">空白新歌优先平铺</button>
+        <button type="button" class="pill" data-layout="flat">补缺优先</button>
       </div>
     </div>
 
@@ -702,7 +704,17 @@
           if (v) mergedNotes[k] = v;
         }
 
-        state.extraOverrideFields = Object.assign({}, incomingExtra, state.extraOverrideFields);
+        const mergedExtra = Object.assign({}, incomingExtra, state.extraOverrideFields);
+        for (const field of ["bvid_to_song_id", "bvid_to_video_id"]) {
+          const incMap = incomingExtra[field];
+          const curMap = state.extraOverrideFields[field];
+          const incValid = incMap && typeof incMap === "object" && !Array.isArray(incMap);
+          const curValid = curMap && typeof curMap === "object" && !Array.isArray(curMap);
+          if (incValid || curValid) {
+            mergedExtra[field] = Object.assign({}, incValid ? incMap : {}, curValid ? curMap : {});
+          }
+        }
+        state.extraOverrideFields = mergedExtra;
         state.overrides = {
           approved_bvids: finalApproved,
           rejected_bvids: mergedRejected,
@@ -741,14 +753,14 @@
         const sUid = String(uid);
         if (isTrustedUid(sUid)) {
           state.overrides.trusted_uploaders = state.overrides.trusted_uploaders.filter((u) => u.uid !== sUid);
-          showToast(`已取消信任加权：${name || sUid}`);
+          showToast(`已取消信任：${name || sUid}`);
         } else {
           state.overrides.trusted_uploaders.push({
             uid: sUid,
             name: String(name || "").trim(),
             note: "审批台标记：常规单曲免审加权（仍受时长与录播硬排除词约束）",
           });
-          showToast(`已标为信任 UP 主（加权）：${name || sUid}`);
+          showToast(`已信任：${name || sUid}`);
         }
         render();
       }
@@ -876,7 +888,7 @@
 
         const reasonChildren = [];
         if (item.reason) reasonChildren.push(el("span", { textContent: item.reason }));
-        if (item.has_strong_ktv) {
+        if (item.has_strong_ktv && !String(item.reason || "").includes("强KTV词")) {
           reasonChildren.push(el("span", { className: "strong-flag", textContent: "含强KTV词" }));
         }
         if (reasonChildren.length > 0) {
@@ -1191,7 +1203,14 @@
         if (
           parsed &&
           typeof parsed === "object" &&
-          ("approved_bvids" in parsed || "rejected_bvids" in parsed || "trusted_uploaders" in parsed || "notes" in parsed)
+          [
+            "approved_bvids",
+            "rejected_bvids",
+            "trusted_uploaders",
+            "notes",
+            "bvid_to_song_id",
+            "bvid_to_video_id",
+          ].some((key) => key in parsed)
         ) {
           mergeImportedOverrides(parsed);
           state.overridesSourceName = fileName;

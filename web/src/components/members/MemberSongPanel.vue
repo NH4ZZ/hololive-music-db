@@ -5,7 +5,10 @@ import { useDebouncedInput } from "@/composables/useDebouncedInput";
 import type { VersionGroupEntry } from "@/domain/ranking/collapse";
 import type { KtvStatusFilter, MemberSubtypeFilter } from "@/domain/ranking/filter";
 import type { SongSortKey } from "@/domain/ranking/sort";
+import { useCatalogStore } from "@/stores/catalog";
 import type { Song } from "@/types";
+
+const catalog = useCatalogStore();
 
 const props = withDefaults(
   defineProps<{
@@ -115,10 +118,11 @@ function handleCompositionEnd(e: Event): void {
           :id="ktvSelectId"
           class="compact-select"
           aria-label="KTV 覆盖筛选"
+          :disabled="!catalog.coverage"
           :value="ktvFilter"
           @change="emit('update:ktvFilter', ($event.target as HTMLSelectElement).value as KtvStatusFilter)"
         >
-          <option value="ALL">KTV 全部</option>
+          <option value="ALL">{{ catalog.coverage ? "KTV 全部" : "KTV 状态未知" }}</option>
           <option value="missing">未做 KTV</option>
           <option value="other">仅有他版</option>
           <option value="exact">已有同版</option>

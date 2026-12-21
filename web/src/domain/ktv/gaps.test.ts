@@ -122,6 +122,18 @@ describe("domain/ktv/gaps", () => {
     ]);
   });
 
+  it("uses the ranking index for translated titles and member aliases", () => {
+    const songs = SONGS.map((song) =>
+      song.id === "s-missing-high" ? { ...song, _searchKey: "stellar stellar 星姐 群星璀璨" } : song
+    );
+    const results = filterKtvGapSongs(
+      songs,
+      { minViews: 10_000_000, includeOther: false, performer: "ALL", search: "星姐 群星" },
+      { coverage: COVERAGE, hiddenKtvSet: new Set(), membersById: MEMBERS_BY_ID }
+    );
+    expect(results.map(({ song }) => song.id)).toEqual(["s-missing-high"]);
+  });
+
   it("releases a song into gaps when its exact bvid is hidden", () => {
     const hiddenSet = new Set(["BV1EXACT"]);
     const res = filterKtvGapSongs(

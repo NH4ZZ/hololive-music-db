@@ -16,7 +16,10 @@ import argparse
 import datetime
 import json
 import re
+import shutil
 import sys
+import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -102,11 +105,7 @@ def load_overrides(root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     }
     if not path.exists():
         return default
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        print(f"  [警告] 读取 data/ktv_overrides.json 失败（将回退默认空覆写）：{exc}", flush=True)
-        return default
+    raw = json.loads(path.read_text(encoding="utf-8"))
 
     approved = {str(b).strip() for b in (raw.get("approved_bvids") or []) if str(b).strip()}
     rejected = {str(b).strip() for b in (raw.get("rejected_bvids") or []) if str(b).strip()}
@@ -457,28 +456,77 @@ def build_review_queue(
     }
 
 
-def write_review_queue(queue_payload: dict[str, Any], out_path: Path) -> None:
-    tmp = out_path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(queue_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(out_path)
+def _read_payload(path: Path, variable: str = "") -> dict[str, Any]:
+    text = path.read_text(encoding="utf-8")
+    if variable:
+        match = re.search(rf"window\.{re.escape(variable)}\s*=\s*(\{{.*\}})\s*;?\s*$", text, re.S)
+        if not match:
+            raise ValueError(f"无法解析 {path}")
+        text = match.group(1)
+    obj = json.loads(text)
+    if not isinstance(obj, dict):
+        raise ValueError(f"需要对象格式：{path}")
+    return obj
 
 
-def run_full_audit(root_dir: Path = ROOT_DIR, write_files: bool = True) -> dict[str, Any]:
-    """对现有 assets/ktv_videos.js 执行无损三路审核、重算覆盖率并生成待审队列。"""
+def read_video_data(path: Path) -> dict[str, Any]:
+    data = _read_payload(path, "__HOLO_KTV_DATA__")
+    videos = data.get("videos")
+    if not isinstance(videos, list) or not videos:
+        raise ValueError(f"缺少历史 KTV 视频：{path}")
+    return data
+
+
+def _changed(path: Path, payload: dict[str, Any], timestamp: str, variable: str = "") -> bool:
+    try:
+        old = _read_payload(path, variable)
+    except (FileNotFoundError, ValueError):
+        return True
+    if not old.get(timestamp):
+        return True
+    old[timestamp] = payload[timestamp]
+    return old != payload
+
+
+def _replace_batch(root_dir: Path, changes: dict[Path, str]) -> None:
+    """先完成全部临时文件和备份。替换中途失败时按逆序恢复。"""
+    with tempfile.TemporaryDirectory(dir=root_dir) as backup_dir, ExitStack() as cleanup:
+        staged = {}
+        for target, text in changes.items():
+            tmp = target.with_suffix(target.suffix + ".tmp")
+            with tmp.open("x", encoding="utf-8") as f:
+                cleanup.callback(tmp.unlink, missing_ok=True)
+                f.write(text)
+            backup = Path(backup_dir) / target.name
+            if target.exists():
+                shutil.copy2(target, backup)
+            staged[target] = (tmp, backup)
+
+        with ExitStack() as rollback:
+            for target, (tmp, backup) in staged.items():
+                tmp.replace(target)
+                if backup.exists():
+                    rollback.callback(backup.replace, target)
+                else:
+                    rollback.callback(target.unlink)
+            rollback.pop_all()
+
+
+def run_full_audit(
+    root_dir: Path = ROOT_DIR,
+    write_files: bool = True,
+    *,
+    fetched: dict[str, Any] | None = None,
+    include_candidates: bool = True,
+) -> dict[str, Any]:
+    """抓取和离线审核共用视频、覆盖表和待审队列。独立审核还生成未关联候选报告。"""
     import build_ktv_coverage
 
     ktv_js_path = root_dir / "assets" / "ktv_videos.js"
-    text = ktv_js_path.read_text(encoding="utf-8")
-    m = re.search(r"window\.__HOLO_KTV_DATA__\s*=\s*(\{.*\})\s*;?\s*$", text, re.S)
-    if not m:
-        raise RuntimeError(f"无法解析 {ktv_js_path}")
-    data = json.loads(m.group(1))
-    videos = data.get("videos") or []
-
+    previous = read_video_data(ktv_js_path) if ktv_js_path.exists() or fetched is None else {}
+    data = {**previous, **(fetched or {})}
     overrides = load_overrides(root_dir)
-    tagged_videos, buckets = apply_audit_to_videos(videos, overrides)
-
-    # 保持原始全部条数不变，仅无损写入审核标记
+    tagged_videos, buckets = apply_audit_to_videos(data["videos"], overrides)
     data["videos"] = tagged_videos
     data["auditSummary"] = {
         "totalRaw": len(tagged_videos),
@@ -487,29 +535,35 @@ def run_full_audit(root_dir: Path = ROOT_DIR, write_files: bool = True) -> dict[
         "rejected": len(buckets["rejected"]),
         "tier3NonKtv": len(buckets["tier3_non_ktv"]),
     }
+    videos_changed = data != previous or not data.get("updatedAt")
+    if videos_changed:
+        data["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    if write_files:
-        raw_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-        js_content = f"/* 自动生成：由 fetch_bili_ktv.py / ktv_audit.py 审核同步自 Bilibili */\nwindow.__HOLO_KTV_DATA__={raw_json};\n"
-        tmp = ktv_js_path.with_suffix(".js.tmp")
-        tmp.write_text(js_content, encoding="utf-8")
-        tmp.replace(ktv_js_path)
-
-    # 重算覆盖率（仅计入 reviewStatus == "published"）
-    cov_payload, cov_audit = build_ktv_coverage.build_coverage(root_dir, override_videos=tagged_videos)
-    if write_files:
-        build_ktv_coverage.write_js(cov_payload, root_dir / "assets" / "ktv_coverage.js")
-        if cov_audit.get("unlinkedCandidates"):
-            build_ktv_coverage.write_unlinked_candidates(
-                cov_audit["unlinkedCandidates"], root_dir / "scripts" / "unlinked_ktv_candidates.json"
-            )
-
-    # 生成按 UP 主分组的待审队列 scripts/ktv_review_queue.json
+    # 仅曲库、别名或绑定表变化时，视频可能没有变化，仍须重算两份派生数据。
+    cov_payload, cov_audit = build_ktv_coverage.build_coverage(
+        root_dir, override_videos=tagged_videos, ktv_updated_at=data["updatedAt"]
+    )
     queue_payload = build_review_queue(root_dir, tagged_videos, cov_payload, overrides)
-    if write_files:
-        write_review_queue(queue_payload, root_dir / "scripts" / "ktv_review_queue.json")
+    changes: dict[Path, str] = {}
+    cov_path = root_dir / "assets" / "ktv_coverage.js"
+    queue_path = root_dir / "scripts" / "ktv_review_queue.json"
+    if videos_changed:
+        raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        changes[ktv_js_path] = f"/* 自动生成：由 fetch_bili_ktv.py 抓取自 Bilibili */\nwindow.__HOLO_KTV_DATA__={raw};\n"
+    if _changed(cov_path, cov_payload, "updatedAt", "__HOLO_KTV_COVERAGE__"):
+        changes[cov_path] = build_ktv_coverage.format_js(cov_payload)
+    if _changed(queue_path, queue_payload, "generatedAt"):
+        changes[queue_path] = json.dumps(queue_payload, ensure_ascii=False, indent=2) + "\n"
+    if include_candidates:
+        candidates = cov_audit["unlinkedCandidates"]
+        candidates_path = root_dir / "scripts" / "unlinked_ktv_candidates.json"
+        if _changed(candidates_path, candidates, "generatedAt"):
+            changes[candidates_path] = json.dumps(candidates, ensure_ascii=False, indent=2) + "\n"
+    if write_files and changes:
+        _replace_batch(root_dir, changes)
 
     return {
+        "changed_files": [path.name for path in changes],
         "total_raw": len(tagged_videos),
         "published": len(buckets["published"]),
         "pending": len(buckets["pending"]),

@@ -16,15 +16,15 @@ import argparse
 import datetime
 import json
 import re
-import sys
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR / "scripts") not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR / "scripts"))
+if __package__:
+    from .music_fetch.members import extract_strict_holo_members
+else:
+    from music_fetch.members import extract_strict_holo_members
 
-import fetch_hololive_music as fhm
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 # 已知 hololive 官方企划 / 组合 / 分部频道名白名单（精确小写或标准化匹配）
 KNOWN_HOLO_OFFICIAL_CHANNELS = {
@@ -92,7 +92,6 @@ HOLO_IDENTITY_KEYWORDS = (
     "micomet",
     "startend",
     "hoshimatic",
-    "fuwamoco",
 )
 
 # 已人工核验的高播放 (>=10M) hololive 曲目 ID 白名单（不含误入的外部曲目）
@@ -129,211 +128,106 @@ VERIFIED_HIGH_VIEW_HOLO_IDS = {
 }
 
 
-def build_strict_holo_patterns(members: list[dict[str, Any]]) -> tuple[set[str], list[re.Pattern[str]], list[str]]:
-    """
-    构建：
-      1. 已知成员与官方频道名白名单（精确小写集合 + Topic 衍生名）
-      2. 严格成员全名正则（仅包含英文全名、明确独有艺名如 AZKi/IRyS/FUWAMOCO/Haachama/Akirose，以及 3 字以上日文全名/中文全名）
-      3. 严格 CJK 全名子串列表（不含 2 字短词或常见单名）
-    """
-    known_channels = set(KNOWN_HOLO_OFFICIAL_CHANNELS)
-    strict_ascii_res: list[re.Pattern[str]] = []
-    strict_cjk_names: list[str] = []
-
-    # 从 MEMBER_ALIASES 中仅提取 3+ 字 CJK 全名（过滤 2 字短词）与明确全名/独有艺名
-    unique_single_stage_names = {"azki", "irys", "fuwamoco", "haachama", "akirose", "roboco", "robocosan", "roboco-san"}
-    for alias, _target in fhm.MEMBER_ALIASES.items():
-        al = alias.strip()
-        if not al:
-            continue
-        is_cjk = any("\u3040" <= ch <= "\u9fff" for ch in al)
-        if is_cjk:
-            if len(al) >= 3:
-                strict_cjk_names.append(al.lower())
-        else:
-            low = al.lower()
-            if " " in low or low in unique_single_stage_names:
-                strict_ascii_res.append(re.compile(r"(?<![a-z0-9])" + re.escape(low) + r"(?![a-z0-9])", re.I))
-
-    for m in members:
-        mid = str(m.get("id") or "").strip()
-        name = str(m.get("name") or mid).strip()
-        zh = str(m.get("zhName") or "").strip()
-        low = name.lower()
-        # 成员全名与 Topic 频道名
-        known_channels.add(low)
-        known_channels.add(f"{low} - topic")
-        known_channels.add(f"{low} ch.")
-        if " " in low or low in unique_single_stage_names:
-            strict_ascii_res.append(re.compile(r"(?<![a-z0-9])" + re.escape(low) + r"(?![a-z0-9])", re.I))
-            # 也支持 "Suisei Hoshimachi" 倒序英文全名
-            parts = low.split()
-            if len(parts) == 2:
-                rev = f"{parts[1]} {parts[0]}"
-                strict_ascii_res.append(re.compile(r"(?<![a-z0-9])" + re.escape(rev) + r"(?![a-z0-9])", re.I))
-                known_channels.add(rev)
-                known_channels.add(f"{rev} - topic")
-        if zh and len(zh) >= 3:
-            strict_cjk_names.append(zh.lower())
-
-    # 补充全部成员日文全名 Topic 频道名
-    for alias in fhm.MEMBER_ALIASES:
-        if any("\u3040" <= ch <= "\u9fff" for ch in alias) and len(alias) >= 3:
-            al = alias.lower()
-            known_channels.add(al)
-            known_channels.add(f"{al} - topic")
-
-    # 去重 CJK
-    strict_cjk_names = sorted(set(strict_cjk_names), key=len, reverse=True)
-    return known_channels, strict_ascii_res, strict_cjk_names
-
-
-def is_known_holo_channel(
-    channel: str,
-    known_channels: set[str],
-    strict_ascii_res: list[re.Pattern[str]],
-    strict_cjk_names: list[str],
-    member_channel_names_from_db: set[str],
-) -> bool:
-    ch = (channel or "").strip()
-    if not ch:
-        return False
-    ch_low = ch.lower()
-    if ch_low in known_channels or ch_low in member_channel_names_from_db:
-        return True
-    if any(k in ch_low for k in ("hololive", "ホロライブ", "dev_is", "regloss", "flow glow", "blue journey", "midnight grand orchestra", "umisea", "soraz", "fuwamoco", "irys", "azki")):
-        return True
-    # 如 "Suisei Channel" / "Marine Ch. 宝鐘マリン" / "SoraCh. ときのそらチャンネル" 等频道名含严格日文全名或英文全名
-    if any(cjk in ch_low for cjk in strict_cjk_names):
-        return True
-    if any(pat.search(ch) for pat in strict_ascii_res):
-        return True
-    # 兼容少数纯英文简称官方频道名（必须精确匹配，不泛化）
-    exact_member_ch_aliases = {
-        "suisei channel",
-        "miko ch.",
-        "pekora ch.",
-        "marine ch.",
-        "aqua ch.",
-        "fubuki ch.",
-        "okayu ch.",
-        "korone ch.",
-        "mio ch.",
-        "subaru ch.",
-        "shion ch.",
-        "ayame ch.",
-        "choco ch.",
-        "matsuri ch.",
-        "haachama ch",
-        "haachama ch.",
-        "roboco ch.",
-        "mel ch.",
-        "aki rosenthal ch.",
-        "rushia ch.",
-        "flare ch.",
-        "noel ch.",
-        "kanata ch.",
-        "coco ch.",
-        "watame ch.",
-        "towa ch.",
-        "luna ch.",
-        "lamy ch.",
-        "nene ch.",
-        "botan ch.",
-        "polka ch.",
-        "aloe ch.",
-        "laplus ch.",
-        "lui ch.",
-        "koyori ch.",
-        "chloe ch.",
-        "iroha ch.",
-        "calliope ch.",
-        "kiara ch.",
-        "ina'nis ch.",
-        "gura ch.",
-        "amelia ch.",
-        "sana ch.",
-        "fauna ch.",
-        "kronii ch.",
-        "mumei ch.",
-        "baelz ch.",
-        "shiori ch.",
-        "bijou ch.",
-        "nerissa ch.",
-        "fuwamoco ch.",
-        "elizabeth ch.",
-        "gigi ch.",
-        "cecilia ch.",
-        "raora ch.",
-        "moona ch.",
-        "risu ch.",
-        "iofi ch.",
-        "ollie ch.",
-        "anya ch.",
-        "reine ch.",
-        "zeta ch.",
-        "kaela ch.",
-        "kobo ch.",
-        "ao ch.",
-        "kanade ch.",
-        "ririka ch.",
-        "raden ch.",
-        "hajime ch.",
-        "riona ch.",
-        "niko ch.",
-        "su ch.",
-        "chihaya ch.",
-        "vivi ch.",
-    }
-    if ch_low in exact_member_ch_aliases:
-        return True
-    return False
+KNOWN_MEMBER_CHANNELS = {
+    "suisei channel",
+    "miko ch.",
+    "pekora ch.",
+    "marine ch.",
+    "aqua ch.",
+    "fubuki ch.",
+    "okayu ch.",
+    "korone ch.",
+    "mio ch.",
+    "subaru ch.",
+    "shion ch.",
+    "ayame ch.",
+    "choco ch.",
+    "matsuri ch.",
+    "haachama ch",
+    "haachama ch.",
+    "roboco ch.",
+    "mel ch.",
+    "aki rosenthal ch.",
+    "rushia ch.",
+    "flare ch.",
+    "noel ch.",
+    "kanata ch.",
+    "coco ch.",
+    "watame ch.",
+    "towa ch.",
+    "luna ch.",
+    "lamy ch.",
+    "nene ch.",
+    "botan ch.",
+    "polka ch.",
+    "aloe ch.",
+    "laplus ch.",
+    "lui ch.",
+    "koyori ch.",
+    "chloe ch.",
+    "iroha ch.",
+    "calliope ch.",
+    "kiara ch.",
+    "ina'nis ch.",
+    "gura ch.",
+    "amelia ch.",
+    "sana ch.",
+    "fauna ch.",
+    "kronii ch.",
+    "mumei ch.",
+    "baelz ch.",
+    "shiori ch.",
+    "bijou ch.",
+    "nerissa ch.",
+    "fuwamoco ch.",
+    "elizabeth ch.",
+    "gigi ch.",
+    "cecilia ch.",
+    "raora ch.",
+    "moona ch.",
+    "risu ch.",
+    "iofi ch.",
+    "ollie ch.",
+    "anya ch.",
+    "reine ch.",
+    "zeta ch.",
+    "kaela ch.",
+    "kobo ch.",
+    "ao ch.",
+    "kanade ch.",
+    "ririka ch.",
+    "raden ch.",
+    "hajime ch.",
+    "riona ch.",
+    "niko ch.",
+    "su ch.",
+    "chihaya ch.",
+    "vivi ch.",
+}
 
 
-def has_strict_holo_identity_in_text(
-    text: str,
-    strict_ascii_res: list[re.Pattern[str]],
-    strict_cjk_names: list[str],
-) -> bool:
-    t = (text or "").strip()
-    if not t:
-        return False
-    tl = t.lower()
-    if any(k in tl for k in HOLO_IDENTITY_KEYWORDS):
+def is_known_holo_channel(channel: str, known_channels: set[str], members: dict[str, dict[str, Any]]) -> bool:
+    name = channel.strip().lower()
+    if name in known_channels:
         return True
-    if any(cjk in tl for cjk in strict_cjk_names):
+    if any(key in name for key in (
+        "hololive", "ホロライブ", "dev_is", "regloss", "flow glow", "blue journey",
+        "midnight grand orchestra", "umisea", "soraz",
+    )):
         return True
-    if any(pat.search(t) for pat in strict_ascii_res):
-        return True
-    return False
+    return bool(extract_strict_holo_members(name, members))
 
 
 def scan_songs_for_suspects(root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     songs_path = root_dir / "data" / "songs.json"
     data = json.loads(songs_path.read_text(encoding="utf-8"))
-    members = data.get("members") or []
+    members = {m["id"]: m for m in data.get("members") or []}
     songs = data.get("songs") or []
 
-    known_channels, strict_ascii_res, strict_cjk_names = build_strict_holo_patterns(members)
-
-    # 统计由已知成员拥有最多单人曲的高频主频道名（作为补充白名单，仅当出现 >= 5 首同成员且频道名本身像该成员频道）
-    member_channel_names: set[str] = set()
-    ch_member_counts: dict[str, dict[str, int]] = {}
-    for s in songs:
-        ch = (s.get("channel") or "").strip().lower()
-        mems = s.get("members") or []
-        if ch and len(mems) == 1:
-            d = ch_member_counts.setdefault(ch, {})
-            d[mems[0]] = d.get(mems[0], 0) + 1
-    for ch, d in ch_member_counts.items():
-        if len(d) == 1:
-            mid, cnt = next(iter(d.items()))
-            # 确认频道名确实不是典型外部大厂/歌手
-            if cnt >= 5 and not any(pat.search(ch) for _, pat in EXTERNAL_SOURCE_PATTERNS):
-                # 且频道名包含成员任一英文名片段或 "ch"
-                m_parts = [p.lower() for p in mid.split() if len(p) >= 3]
-                if any(p in ch for p in m_parts) or "ch." in ch or "channel" in ch:
-                    member_channel_names.add(ch)
+    known_channels = KNOWN_HOLO_OFFICIAL_CHANNELS | KNOWN_MEMBER_CHANNELS
+    for mid, member in members.items():
+        name = (member.get("name") or mid).strip().lower()
+        known_channels.update((name, f"{name} - topic", f"{name} ch."))
 
     suspects: list[dict[str, Any]] = []
 
@@ -347,8 +241,11 @@ def scan_songs_for_suspects(root_dir: Path = ROOT_DIR) -> dict[str, Any]:
         url = str(s.get("url") or f"https://www.youtube.com/watch?v={sid}")
         combined_title = f"{title} {yt_title}".strip()
 
-        in_whitelist = is_known_holo_channel(channel, known_channels, strict_ascii_res, strict_cjk_names, member_channel_names)
-        strict_id_in_title = has_strict_holo_identity_in_text(combined_title, strict_ascii_res, strict_cjk_names)
+        in_whitelist = is_known_holo_channel(channel, known_channels, members)
+        title_lower = combined_title.lower()
+        strict_id_in_title = any(k in title_lower for k in HOLO_IDENTITY_KEYWORDS) or bool(
+            extract_strict_holo_members(title_lower, members)
+        )
         ext_hits = [label for label, pat in EXTERNAL_SOURCE_PATTERNS if pat.search(channel) or pat.search(combined_title)]
 
         reasons: list[str] = []

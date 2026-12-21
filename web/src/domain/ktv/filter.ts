@@ -1,6 +1,7 @@
 import type { KtvVideo, Member } from "@/types";
 import { normalizeKtvDate } from "@/domain/format";
 import { matchesMultiKeywords } from "@/domain/search";
+import { getKtvReviewFlags, type KtvReviewContext } from "./visibility";
 
 export type KtvSortKey = "date_desc" | "views_desc" | "date_asc";
 
@@ -21,24 +22,12 @@ export interface KtvUploaderGroup {
   videos: KtvVideo[];
 }
 
-export interface KtvSortWeightContext {
-  ownerUids?: ReadonlySet<string>;
-  trustedUids?: ReadonlySet<string>;
-  approvedBvids?: ReadonlySet<string>;
-}
+export type KtvSortWeightContext = KtvReviewContext;
 
 function getKtvTieBreakerWeight(video: KtvVideo, ctx?: KtvSortWeightContext): number {
   if (!ctx) return 0;
-  const uid = String(video.uid ?? "").trim();
-  const bvid = String(video.bvid ?? "").trim();
-  const isOwner = Boolean(ctx.ownerUids?.has(uid));
-  const isTrusted =
-    isOwner ||
-    video.reviewTier === "core_whitelist" ||
-    video.reviewTier === "trusted_uploader" ||
-    Boolean(ctx.trustedUids?.has(uid));
-  const isPending =
-    video.reviewStatus === "pending" && !(bvid && ctx.approvedBvids?.has(bvid));
+  const { isOwner, isTrustedUploader: isTrusted, isPendingReview: isPending } =
+    getKtvReviewFlags(video, ctx);
   // 仅在主排序键平手时生效：已核验优先于待核验，站长/信任 UP 优先于普通外部 UP
   return (isPending ? 0 : 4) + (isOwner ? 2 : isTrusted ? 1 : 0);
 }
@@ -107,23 +96,14 @@ export function sortKtvVideos(
 export function groupKtvVideosByUploader(
   videos: readonly KtvVideo[],
   ownerUids: ReadonlySet<string>,
-  options?: {
-    trustedUids?: ReadonlySet<string>;
-    approvedBvids?: ReadonlySet<string>;
-  }
+  options?: Pick<KtvReviewContext, "trustedUids" | "approvedBvids">
 ): KtvUploaderGroup[] {
   const groupMap = new Map<string, KtvUploaderGroup>();
+  const review = { ...options, ownerUids };
   for (const v of videos) {
     const uid = String(v.uid || "unknown");
-    const bvid = String(v.bvid || "").trim();
-    const isOwner = ownerUids.has(uid);
-    const isTrusted =
-      isOwner ||
-      v.reviewTier === "core_whitelist" ||
-      v.reviewTier === "trusted_uploader" ||
-      Boolean(options?.trustedUids?.has(uid));
-    const isPending =
-      v.reviewStatus === "pending" && !(bvid && options?.approvedBvids?.has(bvid));
+    const { isOwner, isTrustedUploader: isTrusted, isPendingReview: isPending } =
+      getKtvReviewFlags(v, review);
 
     let g = groupMap.get(uid);
     if (!g) {

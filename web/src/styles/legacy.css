@@ -1,2 +1,17 @@
-/* 阶段一：直接复用既有全局样式，确保视觉 1:1；后续逐步按组件拆分到 <style scoped> */
+/* 主站和旧版共用的基础样式。 */
 @import "../../../assets/style.css";
+
+.ktv-trusted-tag {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+[data-theme="dark"] .ktv-trusted-tag {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}

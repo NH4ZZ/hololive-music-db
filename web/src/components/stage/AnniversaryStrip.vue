@@ -83,3 +83,23 @@ const songChips = computed(() =>
     </button>
   </div>
 </template>
+
+<style scoped>
+.vb-anniv-items, .vb-anniv-title { min-width: 0; }
+.vb-anniv-close { flex: none; }
+@media (max-width: 740px) {
+  .vb-anniv-left { flex-wrap: nowrap; }
+  .vb-anniv-date { flex: none; }
+  .vb-anniv-items {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .vb-anniv-chip {
+    flex: none;
+    max-width: 95%;
+    scroll-snap-align: start;
+  }
+}
+</style>

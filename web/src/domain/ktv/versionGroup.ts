@@ -25,7 +25,6 @@ export interface KtvVersionGroupBundle {
   clicked: KtvVideo;
   items: KtvVideo[];
   matchedSongs: Song[];
-  isOutOfCatalog: boolean;
   headingTitle: string;
   uploaders: KtvUploader[];
 }
@@ -314,13 +313,11 @@ export function collectKtvVersionGroup(
     const song = ctx.songsById.get(id);
     if (song) matchedSongs.push(song);
   }
-  const isOutOfCatalog = matchedSongs.length === 0;
 
   return {
     clicked,
     items,
     matchedSongs,
-    isOutOfCatalog,
     headingTitle: matchedSongs[0] ? matchedSongs[0].title : clickedCore.display || clicked.title,
     uploaders: [...ctx.uploaders],
   };

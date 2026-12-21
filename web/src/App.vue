@@ -57,6 +57,12 @@ function restoreFromCurrentHash(opts: { normalizeReplace?: boolean } = {}): void
   ui.closePopover();
   members.selectedMemberId = parsed.selectedMemberId;
   members.memberViewMode = parsed.memberViewMode;
+  if (ranking.gapPerformer || parsed.gapPerformer) {
+    if (parsed.gapPerformer) ranking.resetFilters();
+    ranking.search = parsed.gapSearch ?? "";
+    ranking.gapPerformer = parsed.gapPerformer ?? null;
+    ranking.resetPagination();
+  }
   ranking.ktvStatus = parsed.ktvStatus;
   ranking.minViews = parsed.minViews;
   ui.ktvPerformer = parsed.ktvPerformer;
@@ -64,22 +70,11 @@ function restoreFromCurrentHash(opts: { normalizeReplace?: boolean } = {}): void
   if (parsed.tab !== "members" || !parsed.selectedMemberId) {
     ui.setPageStageAccent("");
   }
-  if (parsed.tab !== "ktv") {
-    ktv.closePicker();
-    ktv.closeVersionModal();
-  }
+  ktv.closePicker();
+  ktv.closeVersionModal();
   hashRestored.value = true;
   if (opts.normalizeReplace) {
-    const normalizedHash = serializeHashRoute({
-      tab: ui.activeTab,
-      selectedMemberId: members.selectedMemberId,
-      memberViewMode: members.memberViewMode,
-      ktvStatus: ranking.ktvStatus,
-      minViews: ranking.minViews,
-      ktvPerformer: ui.ktvPerformer,
-      akatsukiMember: akatsuki.memberId,
-    });
-    applyHashToHistory(normalizedHash, false);
+    applyHashToHistory(currentHash(), false);
   }
   // 等本轮同步赋值触发的异步 watch 队列全部 flush 完毕后再解除抑制，避免 hashchange 误触发 pushState 破坏浏览器前进/后退栈
   void nextTick(() => {
@@ -89,18 +84,23 @@ function restoreFromCurrentHash(opts: { normalizeReplace?: boolean } = {}): void
   });
 }
 
-function syncCurrentHash(usePush = false): void {
-  if (!hashRestored.value || suppressHashSync) return;
-  const nextHash = serializeHashRoute({
+function currentHash(): string {
+  return serializeHashRoute({
     tab: ui.activeTab,
     selectedMemberId: members.selectedMemberId,
     memberViewMode: members.memberViewMode,
     ktvStatus: ranking.ktvStatus,
+    gapPerformer: ranking.gapPerformer,
+    gapSearch: ranking.search,
     minViews: ranking.minViews,
     ktvPerformer: ui.ktvPerformer,
     akatsukiMember: akatsuki.memberId,
   });
-  applyHashToHistory(nextHash, usePush);
+}
+
+function syncCurrentHash(usePush = false): void {
+  if (!hashRestored.value || suppressHashSync) return;
+  applyHashToHistory(currentHash(), usePush);
 }
 
 function handleSelectTab(tab: AppTab): void {
@@ -152,7 +152,10 @@ watch(
 
 // 筛选参数变动 → replaceState
 watch(
-  () => [ranking.ktvStatus, ranking.minViews, akatsuki.memberId],
+  () => [
+    ranking.ktvStatus, ranking.minViews, akatsuki.memberId, ranking.gapPerformer,
+    ranking.gapPerformer && ranking.search,
+  ],
   () => {
     syncCurrentHash(false);
   }
@@ -166,7 +169,7 @@ function onGlobalKeydown(e: KeyboardEvent): void {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || "").toLowerCase() === "m") {
     e.preventDefault();
     const next = moderation.toggleAdminMode();
-    ui.showToast(next ? "已开启站长管理模式（可全站剔除并导出覆写表）" : "已退出站长管理模式");
+    ui.showToast(next ? "已开启站长模式" : "已退出站长模式");
     return;
   }
   if (e.key === "Escape") {
@@ -202,18 +205,18 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div>
+  <div :inert="ktv.pickerOpen">
     <SiteHeader @select-tab="handleSelectTab" @open-random="stage.rollRandomSong()" />
 
     <main class="container stage-main">
       <DataWarningsBanner />
 
       <div v-if="catalog.loading && !catalog.loaded" class="empty-state" data-status="loading">
-        正在加载音乐库数据…
+        正在加载曲库…
       </div>
 
       <div v-else-if="catalog.error" class="empty-state" data-status="error">
-        数据加载失败：{{ catalog.error }}
+        {{ catalog.error }}
       </div>
 
       <template v-else-if="catalog.loaded">

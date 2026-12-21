@@ -1,12 +1,14 @@
-import type { AkatsukiSong, KtvCoverageData, Member, Song } from "@/types";
+import type { AkatsukiSong, Member, Song } from "@/types";
 import { getSongKtvInfo, type SongKtvStatus } from "@/domain/ktv/coverage";
+import { createGapScope, isKtvGap, type KtvGapFilterContext } from "@/domain/ktv/gaps";
 import { matchesMultiKeywords } from "@/domain/search";
 import { sortMemberDirectory, sortSongList, type MemberSortKey, type SongSortKey } from "./sort";
 
 export type RankingTab = "all" | "original" | "cover" | "collab";
 export type CollabScopeFilter = "ALL" | "SOLO" | "COLLAB";
 export type SongTypeFilter = "ALL" | "original" | "cover";
-export type KtvStatusFilter = "ALL" | SongKtvStatus;
+export type KtvStatusFilter = "ALL" | Exclude<SongKtvStatus, "unknown">;
+export type RankingKtvFilter = KtvStatusFilter | "noExact";
 export type MemberSubtypeFilter = "all" | "original" | "cover";
 
 export interface RankingFilterParams {
@@ -14,17 +16,14 @@ export interface RankingFilterParams {
   branch: string; // "ALL" | "JP" | "DEV_IS" | "ID" | "EN"
   collab: CollabScopeFilter;
   collabType: SongTypeFilter;
-  ktvStatus: KtvStatusFilter;
+  ktvStatus: RankingKtvFilter;
+  gapPerformer?: string | null;
   minViews: number;
   search: string;
   sort: SongSortKey;
 }
 
-export interface RankingFilterContext {
-  membersById: ReadonlyMap<string, Member>;
-  coverage: KtvCoverageData | null | undefined;
-  hiddenKtvSet: ReadonlySet<string>;
-}
+export type RankingFilterContext = KtvGapFilterContext;
 
 export interface MemberDirectoryFilterParams {
   branch: string;
@@ -63,13 +62,16 @@ export function getSongBranches(
 }
 
 /**
- * 总榜 / 原创 / 翻唱 / 合作 列表筛选与排序（逐字对齐 app.js `getFilteredRankingSongs` L1617–1651）。
+ * 总榜 / 原创 / 翻唱 / 合作 列表筛选与排序。
  */
 export function filterRankingSongs(
   songs: readonly Song[],
   params: RankingFilterParams,
   ctx: RankingFilterContext
 ): Song[] {
+  const inGapScope = params.gapPerformer
+    ? createGapScope(params.gapPerformer, params.search, ctx)
+    : null;
   const filtered = songs.filter((s) => {
     if (params.tab === "original" && s.type !== "original") return false;
     if (params.tab === "cover" && s.type !== "cover") return false;
@@ -85,13 +87,13 @@ export function filterRankingSongs(
       if (!branches.has(params.branch)) return false;
     }
     if (params.ktvStatus !== "ALL") {
-      if (getSongKtvInfo(s.id, ctx.coverage, ctx.hiddenKtvSet).status !== params.ktvStatus) {
+      const { status } = getSongKtvInfo(s.id, ctx.coverage, ctx.hiddenKtvSet);
+      if (params.ktvStatus === "noExact" ? !isKtvGap(status, true) : status !== params.ktvStatus) {
         return false;
       }
     }
     if (params.minViews > 0 && (Number(s.views) || 0) < params.minViews) return false;
-    if (!matchesMultiKeywords(s._searchKey || "", params.search)) return false;
-    return true;
+    return inGapScope ? inGapScope(s) : matchesMultiKeywords(s._searchKey || "", params.search);
   });
 
   return sortSongList(filtered, params.sort);

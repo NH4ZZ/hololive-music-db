@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VideoCover from "@/components/common/VideoCover.vue";
 import { computed } from "vue";
 import { formatCompactViews, formatDuration, normalizeKtvDate } from "@/domain/format";
 import {
@@ -30,14 +31,10 @@ const pubDate = computed(() => normalizeKtvDate(props.video.publishDate));
 const spaceUrl = computed(() => getBiliSpaceUrl(props.video.uid));
 const uploaderName = computed(() => props.video.uploader || `UID ${props.video.uid}`);
 const langTag = computed(() => getKtvLangVersionTag(props.video));
-const metaStat = computed(() => {
-  const viewsPrefix = props.video.views ? `${formatCompactViews(props.video.views)} / ` : "";
-  return `${viewsPrefix}${pubDate.value}`;
-});
 const rejectButtonTitle = computed(() =>
   moderation.capabilities.realtime
     ? `立即全站剔除 ${props.video.bvid}`
-    : `暂存全站剔除 ${props.video.bvid} 到 rejected_bvids`
+    : `暂存剔除 ${props.video.bvid}`
 );
 
 function handleCardOpen(e: MouseEvent): void {
@@ -63,19 +60,13 @@ function handleCardOpen(e: MouseEvent): void {
       :aria-label="`选择 B 站字幕版本：${video.title}`"
       @click="handleCardOpen"
     >
-      <img
-        v-if="coverUrl"
-        :src="coverUrl"
-        :alt="video.title"
-        loading="lazy"
-        referrerpolicy="no-referrer"
-      />
+      <VideoCover :src="coverUrl" :alt="video.title" />
       <span v-if="langTag" class="ktv-card-lang-badge" :class="langTag.cls">{{ langTag.label }}</span>
       <span
         v-if="visibility.isPendingReview"
         class="ktv-card-pending-badge"
         data-ktv-pending-badge="1"
-        title="外部 UP 主自动抓取条目，尚未人工核验；如非 KTV 字幕可隐藏或报错"
+        title="尚未核验，可以隐藏或报错"
       >
         待核验
       </span>
@@ -113,7 +104,10 @@ function handleCardOpen(e: MouseEvent): void {
             信任
           </span>
         </a>
-        <span class="ktv-meta-stat">{{ metaStat }}</span>
+        <span class="ktv-meta-stat">
+          <span v-if="video.views">{{ formatCompactViews(video.views) }} 次播放</span>
+          <time v-if="pubDate">{{ pubDate }}</time>
+        </span>
       </div>
 
       <div class="ktv-card-actions">
@@ -124,7 +118,7 @@ function handleCardOpen(e: MouseEvent): void {
           title="仅在当前浏览器隐藏此条"
           @click.stop="ktv.hideForUser(video.bvid)"
         >
-          对我隐藏
+          隐藏
         </button>
         <button
           v-if="moderation.adminMode"
@@ -160,19 +154,8 @@ function handleCardOpen(e: MouseEvent): void {
   pointer-events: none;
 }
 
-.ktv-trusted-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-:global([data-theme="dark"]) .ktv-trusted-tag {
-  background: rgba(52, 211, 153, 0.18);
-  color: #6ee7b7;
+.ktv-meta-stat {
+  display: inline-flex;
+  gap: 10px;
 }
 </style>

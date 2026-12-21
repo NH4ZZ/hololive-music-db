@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VideoCover from "@/components/common/VideoCover.vue";
 import { computed } from "vue";
 import { formatCompactViews, formatDuration, padRank } from "@/domain/format";
 import type { VersionGroupEntry } from "@/domain/ranking/collapse";
@@ -130,7 +131,7 @@ function openVersionPop(e: MouseEvent): void {
       rel="noopener noreferrer"
       :aria-label="`在 YouTube 打开 ${song.title}`"
     >
-      <img :src="thumbUrl" :alt="song.title" loading="lazy" />
+      <VideoCover :src="thumbUrl" :alt="song.title" />
       <span class="thumb-play" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <polygon points="7,4 21,12 7,20" />
