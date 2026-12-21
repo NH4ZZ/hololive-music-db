@@ -107,7 +107,8 @@ export function getHiddenKtvBvidSet(ctx: Pick<KtvVisibilityContext, "overrides" 
 
 /**
  * 单条 KTV 视频可见性判定（三层边界统一收口，返回可追溯 reason）。
- * 优先级：空标题 > 原始 rejected > overrides.rejected_bvids > 站长暂存剔除 > 用户本地隐藏 > overrides.approved_bvids > pendingPolicy。
+ * 优先级（与 scripts/ktv_audit.py 规则 1 对齐）：
+ * 空标题 > overrides.rejected_bvids > 站长暂存剔除 > 用户本地隐藏 > overrides.approved_bvids（人工放行） > 原始 rejected > pendingPolicy。
  */
 export function resolveKtvVisibility(
   video: KtvVideo | null | undefined,
@@ -131,17 +132,6 @@ export function resolveKtvVisibility(
     return {
       visible: false,
       reason: "empty-title",
-      isPendingReview: false,
-      isOverrideApproved,
-      isTrustedUploader,
-      isOwner,
-    };
-  }
-
-  if (video.reviewStatus === "rejected") {
-    return {
-      visible: false,
-      reason: "raw-rejected",
       isPendingReview: false,
       isOverrideApproved,
       isTrustedUploader,
@@ -185,13 +175,36 @@ export function resolveKtvVisibility(
     };
   }
 
+  // 人工覆写 approved_bvids 优先于管线自动分类（消除待核验且不被自动 raw-rejected 误杀）
+  if (isOverrideApproved) {
+    return {
+      visible: true,
+      reason: null,
+      isPendingReview: false,
+      isOverrideApproved: true,
+      isTrustedUploader,
+      isOwner,
+    };
+  }
+
+  if (video.reviewStatus === "rejected") {
+    return {
+      visible: false,
+      reason: "raw-rejected",
+      isPendingReview: false,
+      isOverrideApproved: false,
+      isTrustedUploader,
+      isOwner,
+    };
+  }
+
   const pendingPolicy = ctx.pendingPolicy ?? DEFAULT_PENDING_POLICY;
   if (isPending && pendingPolicy === "hide") {
     return {
       visible: false,
       reason: "pending-hidden",
       isPendingReview: true,
-      isOverrideApproved,
+      isOverrideApproved: false,
       isTrustedUploader,
       isOwner,
     };
@@ -201,7 +214,7 @@ export function resolveKtvVisibility(
     visible: true,
     reason: null,
     isPendingReview: isPending,
-    isOverrideApproved,
+    isOverrideApproved: false,
     isTrustedUploader,
     isOwner,
   };
@@ -222,21 +235,23 @@ export function filterVisibleKtvVideos(
 
   return videos.filter((v) => {
     if (!v || !String(v.title ?? "").trim()) return false;
-    if (v.reviewStatus === "rejected") return false;
     const bvid = String(v.bvid ?? "").trim();
     if (bvid && (overrideRejected.has(bvid) || stagedRejected.has(bvid) || userHidden.has(bvid))) {
       return false;
     }
-    const isPending = v.reviewStatus === "pending" && !(bvid && overrideApproved.has(bvid));
-    if (isPending && pendingPolicy === "hide") return false;
+    const isApproved = Boolean(bvid && overrideApproved.has(bvid));
+    if (isApproved) return true;
+    if (v.reviewStatus === "rejected") return false;
+    if (v.reviewStatus === "pending" && pendingPolicy === "hide") return false;
     return true;
   });
 }
 
 /**
- * 构建站长导出 `ktv_overrides.json` 载荷（严格遵循基线 §3.3）：
+ * 构建站长导出 `ktv_overrides.json` 载荷（严格遵循基线 §3.3 并与 `tools/ktv_review.html` 互斥去重一致）：
  * - 先遍历已有 `baseOverrides.rejected_bvids`，再追加 `adminStagedRejected`；
  * - 每条做 `String(id).trim()`、过滤空串并用 `Set` 去重，保留首次出现顺序；
+ * - `approved_bvids` 同样去重保序，并自动互斥移出已进入 `rejected_bvids` 的 BV 号，防止导出冲突；
  * - 其余字段保底为数组/对象，**不再硬编码 `trusted_uploaders` 兜底**（若远端覆写层未加载，由 UI 告警提示）。
  */
 export function buildMergedKtvOverridesPayload(
@@ -257,10 +272,14 @@ export function buildMergedKtvOverridesPayload(
     ...(Array.isArray(base.rejected_bvids) ? base.rejected_bvids : []),
     ...(adminStagedRejected ?? []),
   ]);
+  const rejectedSet = new Set(mergedRejected);
+  const cleanedApproved = normalizeBvidList(
+    Array.isArray(base.approved_bvids) ? base.approved_bvids : []
+  ).filter((id) => !rejectedSet.has(id));
 
   return {
     ...base,
-    approved_bvids: Array.isArray(base.approved_bvids) ? base.approved_bvids : [],
+    approved_bvids: cleanedApproved,
     rejected_bvids: mergedRejected,
     trusted_uploaders: Array.isArray(base.trusted_uploaders) ? base.trusted_uploaders : [],
     notes: base.notes && typeof base.notes === "object" && !Array.isArray(base.notes) ? base.notes : {},
