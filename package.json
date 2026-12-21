@@ -1,0 +1,27 @@
+{
+  "name": "hololive-music-db-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "preview": "vite preview --config web/vite.config.ts",
+    "typecheck": "vue-tsc -p web/tsconfig.json --noEmit",
+    "test": "vitest run --config web/vite.config.ts",
+    "test:watch": "vitest --config web/vite.config.ts",
+    "baseline:capture": "node docs/baseline/capture-baseline.mjs"
+  },
+  "dependencies": {
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
+  }
+}

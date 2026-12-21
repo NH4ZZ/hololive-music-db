@@ -1,0 +1,2 @@
+/* 阶段一：直接复用既有全局样式，确保视觉 1:1；后续逐步按组件拆分到 <style scoped> */
+@import "../../../assets/style.css";

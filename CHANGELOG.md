@@ -2,6 +2,15 @@
 
 All notable changes to **hololive-music-db** are documented in this file.
 
+## [Unreleased] - Vue 3 架构重构（P0–P7）
+
+### ✨ 架构升级与可维护性重构
+- **Vue 3 + Vite + TypeScript + Pinia 组件化迁移**：在 `web/` 建立类型安全前端工程，按 `domain/`（纯函数与正则快照测试）、`stores/`（Pinia 状态管理）、`composables/`（`useHashRoute` / `useTheme` / `useLocalStorageRef`）与 `components/`（布局、总榜、成员、KTV、晓组织、舞台特性）分层解耦；全量零 `v-html`，所有外链统一携带 `rel="noopener noreferrer"`。
+- **舞台特性去寄生重构**：完全移除旧版 `assets/stage_features.js` 的 `MutationObserver` DOM 监听，由 Pinia `stage` store 原生驱动「历史上的今天」、Top-3 聚光灯 Bento、播放量里程碑、成员合作常驻搭档、迷你舞台连播 Dock 与随机抽歌弹窗。
+- **KTV 方案 A 待核验展示与三层隐藏边界**：默认启用 `pendingPolicy = "show"`，外部 UP 主 `pending` 条目（63 条）全部默认显示并明确标注「待核验」，同时完整保留 `data/ktv_overrides.json`（`rejected_bvids` / `approved_bvids`）、站长暂存与用户本地隐藏优先级，信任 UID 仅作标识与平手加权；「热门缺口」收归全屏点歌台（`KtvArtistPicker`）入口内，主列表切换栏保持精简。
+- **仓储抽象预留**：新增 `ModerationRepository` 与 `SubtitleRequestRepository` 接口及静态适配器（`StaticFileModerationRepository`、`GithubIssueSubtitleRequestRepository`），为后续平滑切换 Cloudflare Workers + D1 或 Supabase 预留零侵入扩展点。
+- **GitHub Pages 切换与部署加固**：根路径切换为 Vue 3 新版构建产物，保留 `/legacy/` 旧版应急回退入口并在新版页脚提供直达入口；补齐 `data/ktv_overrides.json` 构建产物发布并新增 `workflow_run` 自动部署触发（监听 `Sync Bilibili KTV Videos` 成功完成）。Python 抓取/审核管线与所有静态数据路径/格式完全解耦不变；旧版文件清理（P8）按计划暂缓。
+
 ## [v1.0.0] - 2026-12-21
 
 ### ✨ 核心新功能与架构升级

@@ -7,6 +7,10 @@ on:
   schedule:
     # 每周日 UTC 02:00（北京时间周日 10:00）自动刷新最新播放量并重新发布
     - cron: "0 2 * * 0"
+  workflow_run:
+    # 修复隐患 2：KTV 同步工作流通过 GITHUB_TOKEN 推送不会触发 push，这里在其成功后自动重新部署 Pages
+    workflows: ["Sync Bilibili KTV Videos"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -19,8 +23,11 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    # 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    # 1. 若未来通过 PAT 等方式产生 bot push，避免与定时任务当次部署重复触发二次部署
+    # 2. workflow_run 仅在 Sync Bilibili KTV Videos 成功完成时执行部署（且下方不会触发播放量刷新）
+    if: >-
+      (github.event_name != 'push' || github.actor != 'github-actions[bot]') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -28,16 +35,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
 
       - name: Setup Python & Node
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Setup Node.js (for Wiki fallback)
+      - name: Setup Node.js (for Wiki fallback & Vue 3 build)
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+          cache: "npm"
 
       - name: Refresh YouTube Views (scheduled or manual trigger)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -74,17 +84,49 @@ jobs:
             git push
           fi
 
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Typecheck & Test web app
+        run: |
+          npm run typecheck
+          npm run test
+
+      - name: Build Vue 3 web app
+        run: npm run build
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare static artifact
+      - name: Prepare static artifact (P7 switch: root=Vue 3, /legacy/=legacy fallback)
         run: |
+          rm -rf _site
           mkdir -p _site
-          cp index.html _site/
-          cp -r assets _site/
-          mkdir -p _site/data
-          cp data/songs.json _site/data/
-          cp data/songs.js _site/data/
+          # 根路径部署 Vue 3 新版构建产物（内含显式白名单 data/*、assets/* 与 static/*）
+          cp -r web/dist/. _site/
+          # 保留 /legacy/ 作为旧版原生前端应急回退入口（P8 清理前长期保留）
+          mkdir -p _site/legacy/data
+          cp index.html _site/legacy/
+          cp -r assets _site/legacy/
+          # 仅清理已知本地临时后缀，避免通配符误伤后续合法命名的 ktv_videos.*.js
+          rm -f _site/legacy/assets/ktv_videos.fresh.js _site/legacy/assets/ktv_videos.patched.js
+          cp data/songs.json _site/legacy/data/
+          cp data/songs.js _site/legacy/data/
+          # 同步发布人工覆写层，避免旧版应急入口 fetch("data/ktv_overrides.json") 404
+          cp data/ktv_overrides.json _site/legacy/data/
+          # 产物完整性快速门禁（双轨关键文件均须存在）
+          for f in \
+            _site/index.html \
+            _site/data/songs.json \
+            _site/data/ktv_overrides.json \
+            _site/assets/ktv_videos.js \
+            _site/assets/member_profiles.js \
+            _site/legacy/index.html \
+            _site/legacy/data/songs.json \
+            _site/legacy/data/ktv_overrides.json \
+            _site/legacy/assets/member_profiles.js; do
+            test -f "$f" || { echo "Missing required Pages artifact file: $f" >&2; exit 1; }
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
