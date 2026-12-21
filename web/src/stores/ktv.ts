@@ -87,11 +87,18 @@ export const useKtvStore = defineStore("ktv", () => {
       { performer: ui.ktvPerformer, search: search.value },
       catalog.membersById
     );
-    return sortKtvVideos(filtered, sort.value);
+    return sortKtvVideos(filtered, sort.value, {
+      ownerUids: moderation.ownerUids,
+      trustedUids: moderation.trustedUploaderUids,
+      approvedBvids: moderation.approvedOverrideBvids,
+    });
   });
 
   const uploaderGroups = computed<KtvUploaderGroup[]>(() =>
-    groupKtvVideosByUploader(filteredSortedVideos.value, moderation.ownerUids)
+    groupKtvVideosByUploader(filteredSortedVideos.value, moderation.ownerUids, {
+      trustedUids: moderation.trustedUploaderUids,
+      approvedBvids: moderation.approvedOverrideBvids,
+    })
   );
 
   const activeUploaderGroup = computed<KtvUploaderGroup | null>(() => {
@@ -300,7 +307,8 @@ export const useKtvStore = defineStore("ktv", () => {
     const id = String(bvid || "").trim();
     if (!id) return;
     moderation.stageAdminReject(id);
-    ui.showToast(`已暂存全站剔除 ${id}（共 ${moderation.adminStagedRejected.length} 条）`);
+    const verb = moderation.capabilities.realtime ? "已全站剔除" : "已暂存全站剔除";
+    ui.showToast(`${verb} ${id}（共 ${moderation.adminStagedRejected.length} 条）`);
   }
 
   function undoLastAdminReject(): void {

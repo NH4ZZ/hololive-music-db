@@ -13,8 +13,34 @@ export interface KtvUploaderGroup {
   uid: string;
   name: string;
   isOwner: boolean;
+  /** 信任 UID / 核心白名单标识（仅作 UI 标识与平手加权，不作为排他门槛） */
+  isTrusted: boolean;
+  /** 当前分组内待核验（pending）条数 */
+  pendingCount: number;
   totalViews: number;
   videos: KtvVideo[];
+}
+
+export interface KtvSortWeightContext {
+  ownerUids?: ReadonlySet<string>;
+  trustedUids?: ReadonlySet<string>;
+  approvedBvids?: ReadonlySet<string>;
+}
+
+function getKtvTieBreakerWeight(video: KtvVideo, ctx?: KtvSortWeightContext): number {
+  if (!ctx) return 0;
+  const uid = String(video.uid ?? "").trim();
+  const bvid = String(video.bvid ?? "").trim();
+  const isOwner = Boolean(ctx.ownerUids?.has(uid));
+  const isTrusted =
+    isOwner ||
+    video.reviewTier === "core_whitelist" ||
+    video.reviewTier === "trusted_uploader" ||
+    Boolean(ctx.trustedUids?.has(uid));
+  const isPending =
+    video.reviewStatus === "pending" && !(bvid && ctx.approvedBvids?.has(bvid));
+  // 仅在主排序键平手时生效：已核验优先于待核验，站长/信任 UP 优先于普通外部 UP
+  return (isPending ? 0 : 4) + (isOwner ? 2 : isTrusted ? 1 : 0);
 }
 
 export function filterKtvVideos(
@@ -46,22 +72,33 @@ export function filterKtvVideos(
 
 export function sortKtvVideos(
   videos: readonly KtvVideo[],
-  sortKey: KtvSortKey
+  sortKey: KtvSortKey,
+  weightCtx?: KtvSortWeightContext
 ): KtvVideo[] {
   const list = [...videos];
+  const tieBreak = (a: KtvVideo, b: KtvVideo): number =>
+    weightCtx ? getKtvTieBreakerWeight(b, weightCtx) - getKtvTieBreakerWeight(a, weightCtx) : 0;
+
   if (sortKey === "views_desc") {
-    list.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+    list.sort(
+      (a, b) =>
+        (Number(b.views) || 0) - (Number(a.views) || 0) ||
+        tieBreak(a, b)
+    );
   } else if (sortKey === "date_asc") {
-    list.sort((a, b) =>
-      (normalizeKtvDate(a.publishDate) || "9999").localeCompare(
-        normalizeKtvDate(b.publishDate) || "9999"
-      )
+    list.sort(
+      (a, b) =>
+        (normalizeKtvDate(a.publishDate) || "9999").localeCompare(
+          normalizeKtvDate(b.publishDate) || "9999"
+        ) ||
+        tieBreak(a, b)
     );
   } else {
     list.sort(
       (a, b) =>
         normalizeKtvDate(b.publishDate).localeCompare(normalizeKtvDate(a.publishDate)) ||
-        (Number(b.views) || 0) - (Number(a.views) || 0)
+        (Number(b.views) || 0) - (Number(a.views) || 0) ||
+        tieBreak(a, b)
     );
   }
   return list;
@@ -69,27 +106,49 @@ export function sortKtvVideos(
 
 export function groupKtvVideosByUploader(
   videos: readonly KtvVideo[],
-  ownerUids: ReadonlySet<string>
+  ownerUids: ReadonlySet<string>,
+  options?: {
+    trustedUids?: ReadonlySet<string>;
+    approvedBvids?: ReadonlySet<string>;
+  }
 ): KtvUploaderGroup[] {
   const groupMap = new Map<string, KtvUploaderGroup>();
   for (const v of videos) {
     const uid = String(v.uid || "unknown");
+    const bvid = String(v.bvid || "").trim();
+    const isOwner = ownerUids.has(uid);
+    const isTrusted =
+      isOwner ||
+      v.reviewTier === "core_whitelist" ||
+      v.reviewTier === "trusted_uploader" ||
+      Boolean(options?.trustedUids?.has(uid));
+    const isPending =
+      v.reviewStatus === "pending" && !(bvid && options?.approvedBvids?.has(bvid));
+
     let g = groupMap.get(uid);
     if (!g) {
       g = {
         uid,
         name: v.uploader || `UID ${uid}`,
-        isOwner: ownerUids.has(uid),
+        isOwner,
+        isTrusted,
+        pendingCount: 0,
         totalViews: 0,
         videos: [],
       };
       groupMap.set(uid, g);
+    } else if (isTrusted && !g.isTrusted) {
+      g.isTrusted = true;
     }
     g.videos.push(v);
+    if (isPending) g.pendingCount++;
     g.totalViews += Number(v.views) || 0;
   }
   return Array.from(groupMap.values()).sort(
-    (a, b) => b.videos.length - a.videos.length || b.totalViews - a.totalViews
+    (a, b) =>
+      b.videos.length - a.videos.length ||
+      b.totalViews - a.totalViews ||
+      (b.isOwner ? 2 : b.isTrusted ? 1 : 0) - (a.isOwner ? 2 : a.isTrusted ? 1 : 0)
   );
 }
 

@@ -193,6 +193,8 @@ describe("domain/ktv/filter selectVisibleUploaderPills", () => {
       uid: String(1000 + i),
       name: `UP_${i + 1}`,
       isOwner: i === 0,
+      isTrusted: i === 0,
+      pendingCount: 0,
       totalViews: (n - i) * 100,
       videos: [],
     }));

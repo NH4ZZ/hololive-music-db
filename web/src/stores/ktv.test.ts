@@ -7,6 +7,8 @@ import { useKtvStore } from "./ktv";
 import { useModerationStore } from "./moderation";
 import { useRankingStore } from "./ranking";
 import { useUiStore } from "./ui";
+import type { ModerationRepository, SubtitleRequestRepository } from "@/data/repositories";
+import { sortKtvVideos } from "@/domain/ktv/filter";
 
 function createMemoryStorage() {
   const map = new Map<string, string>();
@@ -128,13 +130,56 @@ describe("useKtvStore", () => {
     seedCatalog();
   });
 
-  it("keeps P4 pending policy hidden and exposes uploader grouping", () => {
+  it("enables P6 plan-A pending policy by default and tags trusted/pending uploaders", () => {
+    const catalog = useCatalogStore();
+    catalog.overrides = {
+      approved_bvids: [],
+      rejected_bvids: [],
+      trusted_uploaders: [{ uid: "510429025", name: "HanayumeCh" }],
+      notes: {},
+    };
     const moderation = useModerationStore();
     const ktv = useKtvStore();
 
-    expect(moderation.pendingPolicy).toBe("hide");
+    expect(moderation.pendingPolicy).toBe("show");
+    expect(moderation.visibleKtvVideos.map((v) => v.bvid)).toEqual(["BV1AAA", "BV1BBB", "BV1PEND"]);
+    expect(moderation.pendingKtvCount).toBe(1);
+    expect(ktv.uploaderGroups).toHaveLength(3);
+
+    const pendingVis = moderation.getVideoVisibility(catalog.ktv.videos[2]);
+    expect(pendingVis).toMatchObject({
+      visible: true,
+      isPendingReview: true,
+      isTrustedUploader: false,
+      isOwner: false,
+    });
+    const trustedVis = moderation.getVideoVisibility(catalog.ktv.videos[1]);
+    expect(trustedVis).toMatchObject({
+      visible: true,
+      isPendingReview: false,
+      isTrustedUploader: true,
+      isOwner: false,
+    });
+
+    const extGroup = ktv.uploaderGroups.find((g) => g.uid === "999999");
+    expect(extGroup).toMatchObject({ isOwner: false, isTrusted: false, pendingCount: 1 });
+    const trustedGroup = ktv.uploaderGroups.find((g) => g.uid === "510429025");
+    expect(trustedGroup).toMatchObject({ isOwner: false, isTrusted: true, pendingCount: 0 });
+
+    // pending 条目支持同等用户隐藏与站长剔除
+    ktv.hideForUser("BV1PEND");
     expect(moderation.visibleKtvVideos.map((v) => v.bvid)).toEqual(["BV1AAA", "BV1BBB"]);
-    expect(ktv.uploaderGroups).toHaveLength(2);
+    expect(moderation.pendingKtvCount).toBe(0);
+    ktv.restoreAllUserHidden();
+    expect(moderation.pendingKtvCount).toBe(1);
+
+    // overrides.approved_bvids 优先消除 pending 标记
+    catalog.overrides = {
+      ...catalog.overrides,
+      approved_bvids: ["BV1PEND"],
+    };
+    expect(moderation.pendingKtvCount).toBe(0);
+    expect(moderation.getVideoVisibility(catalog.ktv.videos[2]).isPendingReview).toBe(false);
 
     ktv.selectUploader("510429025");
     expect(ktv.mode).toBe("uploader");
@@ -177,7 +222,7 @@ describe("useKtvStore", () => {
     ktv.undoLastAdminReject();
     ktv.restoreAllUserHidden();
     expect(ktv.userHiddenActiveCount).toBe(0);
-    expect(ktv.filteredSortedVideos).toHaveLength(2);
+    expect(ktv.filteredSortedVideos).toHaveLength(3);
   });
 
   it("jumps from gaps to main ranking tab with missing KTV filter and drawer open", () => {
@@ -262,5 +307,96 @@ describe("useKtvStore", () => {
         configurable: true,
       });
     }
+  });
+
+  it("delegates reject/undo/report to injected repositories and preserves tie-breaker weighting", async () => {
+    const moderation = useModerationStore();
+    const ktv = useKtvStore();
+    const ui = useUiStore();
+
+    const remoteRejected: string[] = [];
+    const mockModerationRepo: ModerationRepository = {
+      backend: "cloudflare",
+      capabilities: {
+        realtime: true,
+        requiresAuth: true,
+        canExportFile: false,
+        modeLabel: "Cloudflare Workers + D1",
+      },
+      loadOverrides: async () => ({ overrides: null, loaded: true, error: null }),
+      listPendingRejects: async () => [...remoteRejected],
+      readPendingRejectsSync: () => [...remoteRejected],
+      reject: async (bvid) => {
+        if (!remoteRejected.includes(bvid)) remoteRejected.push(bvid);
+        return [...remoteRejected];
+      },
+      undoReject: async () => {
+        const removed = remoteRejected.pop() ?? null;
+        return { removed, remaining: [...remoteRejected] };
+      },
+      buildExportPayload: async () => ({
+        approved_bvids: [],
+        rejected_bvids: [...remoteRejected],
+        trusted_uploaders: [],
+        notes: {},
+      }),
+      buildExportPayloadSync: () => ({
+        approved_bvids: [],
+        rejected_bvids: [...remoteRejected],
+        trusted_uploaders: [],
+        notes: {},
+      }),
+      getEditOverridesUrl: () => null,
+    };
+
+    const mockSubtitleRepo: SubtitleRequestRepository = {
+      backend: "cloudflare",
+      capabilities: {
+        realtime: true,
+        requiresAuth: false,
+        supportsListing: true,
+        supportsVoting: true,
+        channelLabel: "Workers Queue",
+      },
+      list: async () => [],
+      buildExternalUrl: (draft) => `https://example.test/report/${draft.video?.bvid || "none"}`,
+      submit: async (draft) => ({
+        mode: "external-url",
+        url: `https://example.test/report/${draft.video?.bvid || "none"}`,
+      }),
+    };
+
+    moderation.setRepositories({
+      moderation: mockModerationRepo,
+      subtitleRequest: mockSubtitleRepo,
+    });
+
+    expect(moderation.capabilities.realtime).toBe(true);
+    expect(moderation.editOverridesUrl).toBeNull();
+    expect(moderation.buildReportUrl({ bvid: "BV1PEND" })).toBe("https://example.test/report/BV1PEND");
+
+    ktv.stageAdminReject("BV1PEND");
+    await Promise.resolve();
+    expect(remoteRejected).toEqual(["BV1PEND"]);
+    expect(ui.toastMessage).toContain("已全站剔除 BV1PEND");
+
+    ktv.undoLastAdminReject();
+    await Promise.resolve();
+    expect(remoteRejected).toEqual([]);
+
+    // 平手加权：同日期同播放量时，已核验站长 > 已核验信任 UP > 外部待核验 UP
+    const tied = sortKtvVideos(
+      [
+        { bvid: "BV_EXT", uid: "999", title: "X", views: 1000, publishDate: "2025-03-01", reviewStatus: "pending" },
+        { bvid: "BV_TRUST", uid: "510429025", title: "Y", views: 1000, publishDate: "2025-03-01", reviewStatus: "published" },
+        { bvid: "BV_OWN", uid: "399214913", title: "Z", views: 1000, publishDate: "2025-03-01", reviewStatus: "published" },
+      ],
+      "date_desc",
+      {
+        ownerUids: new Set(["399214913"]),
+        trustedUids: new Set(["510429025"]),
+      }
+    );
+    expect(tied.map((v) => v.bvid)).toEqual(["BV_OWN", "BV_TRUST", "BV_EXT"]);
   });
 });

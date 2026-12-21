@@ -8,8 +8,16 @@ import type {
   MusicCatalogData,
   SongTranslations,
 } from "@/types";
+import {
+  resolveModerationRepository,
+  type ModerationRepository,
+} from "@/data/repositories";
 import { loadJson } from "./loadJson";
 import { loadLegacyGlobal } from "./loadLegacyGlobal";
+
+export interface LoadCatalogOptions {
+  moderationRepo?: ModerationRepository;
+}
 
 export interface LoadedCatalogBundle {
   music: MusicCatalogData;
@@ -41,10 +49,20 @@ async function loadMusicCatalog(): Promise<MusicCatalogData> {
 }
 
 /**
- * 并发加载全站静态只读数据 + 人工覆写层，并收集可选文件降级告警。
+ * 并发加载全站静态只读数据 + 第 2 层人工覆写仓储，并收集可选文件降级告警。
  */
-export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
+export async function loadAllCatalogData(
+  options: LoadCatalogOptions = {}
+): Promise<LoadedCatalogBundle> {
   const warnings: string[] = [];
+  let moderationRepo = options.moderationRepo;
+  if (!moderationRepo) {
+    const resolved = resolveModerationRepository();
+    moderationRepo = resolved.repository;
+    if (resolved.warning) {
+      warnings.push(resolved.warning);
+    }
+  }
 
   const [
     music,
@@ -59,7 +77,7 @@ export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
     loadMusicCatalog(),
     loadLegacyGlobal("assets/ktv_videos.js", "__HOLO_KTV_DATA__", { optional: true }),
     loadLegacyGlobal("assets/ktv_coverage.js", "__HOLO_KTV_COVERAGE__", { optional: true }),
-    loadJson<KtvOverrides>("data/ktv_overrides.json", { cache: "no-store", optional: true }),
+    moderationRepo.loadOverrides(),
     loadLegacyGlobal("assets/member_profiles.js", "__HOLO_MEMBER_PROFILES__", { optional: true }),
     loadLegacyGlobal("assets/song_translations.js", "__HOLO_SONG_ZH__", { optional: true }),
     loadLegacyGlobal("assets/archived_songs.js", "__HOLO_ARCHIVED_SONGS__", { optional: true }),
@@ -68,7 +86,7 @@ export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
 
   let overridesError: string | null = null;
   if (!overridesRes.loaded) {
-    overridesError = overridesRes.error?.message ?? "无法加载 data/ktv_overrides.json";
+    overridesError = overridesRes.error ?? "无法加载 data/ktv_overrides.json";
     warnings.push(`人工覆写层未加载（${overridesError}），将仅使用本地暂存与内嵌状态。`);
   }
 
@@ -95,7 +113,7 @@ export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
     music,
     ktv: ktv ?? { uploaders: [], videos: [] },
     coverage: coverage ?? null,
-    overrides: overridesRes.data,
+    overrides: overridesRes.overrides,
     overridesLoaded: overridesRes.loaded,
     overridesError,
     memberProfiles: memberProfiles ?? {},

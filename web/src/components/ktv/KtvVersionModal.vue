@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, watch } from "vue";
 import { formatCompactViews, formatDuration, normalizeKtvDate } from "@/domain/format";
 import {
-  buildKtvReportUrl,
   getBiliSpaceUrl,
   getKtvVideoUrl,
   normalizeKtvCoverUrl,
@@ -42,6 +41,8 @@ interface EnrichedItem {
   pubDate: string;
   upName: string;
   isOwner: boolean;
+  isTrustedUploader: boolean;
+  isPendingReview: boolean;
   langTag: KtvLangVersionTag | null;
   versionLabel: string;
   vocalTags: KtvVocalTag[];
@@ -68,21 +69,25 @@ const performerLine = computed(() => {
 const enrichedItems = computed<EnrichedItem[]>(() => {
   const b = bundle.value;
   if (!b) return [];
-  const ownerUids = moderation.ownerUids;
-  return b.items.map((v) => ({
-    video: v,
-    url: getKtvVideoUrl(v),
-    spaceUrl: getBiliSpaceUrl(v.uid),
-    cover: normalizeKtvCoverUrl(v.cover),
-    dur: typeof v.duration === "number" ? formatDuration(v.duration) : v.duration || "",
-    pubDate: normalizeKtvDate(v.publishDate),
-    upName: v.uploader || `UID ${v.uid}`,
-    isOwner: ownerUids.has(String(v.uid)),
-    langTag: getKtvLangVersionTag(v),
-    versionLabel: parseKtvVersionLabel(v, b.matchedSongs),
-    vocalTags: parseKtvVocalTags(v),
-    reportUrl: buildKtvReportUrl(v),
-  }));
+  return b.items.map((v) => {
+    const vis = moderation.getVideoVisibility(v);
+    return {
+      video: v,
+      url: getKtvVideoUrl(v),
+      spaceUrl: getBiliSpaceUrl(v.uid),
+      cover: normalizeKtvCoverUrl(v.cover),
+      dur: typeof v.duration === "number" ? formatDuration(v.duration) : v.duration || "",
+      pubDate: normalizeKtvDate(v.publishDate),
+      upName: v.uploader || `UID ${v.uid}`,
+      isOwner: vis.isOwner,
+      isTrustedUploader: vis.isTrustedUploader,
+      isPendingReview: vis.isPendingReview,
+      langTag: getKtvLangVersionTag(v),
+      versionLabel: parseKtvVersionLabel(v, b.matchedSongs),
+      vocalTags: parseKtvVocalTags(v),
+      reportUrl: moderation.buildReportUrl(v),
+    };
+  });
 });
 
 const singleItem = computed(() => (enrichedItems.value.length === 1 ? enrichedItems.value[0] : null));
@@ -230,6 +235,9 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
           <div v-if="bundle.isOutOfCatalog" class="ktv-modal-notice" role="status">
             库外 / 主曲库暂未收录该正式翻唱或原曲，仍可直接前往 B 站观看
           </div>
+          <div v-if="singleItem.isPendingReview" class="ktv-modal-notice is-pending" role="status">
+            外部 UP 主自动收录条目，尚未人工核验；如非 KTV 字幕可点击下方隐藏或报错
+          </div>
 
           <div class="ktv-single-content">
             <div class="ktv-single-head">
@@ -274,6 +282,14 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                     {{ singleItem.upName }}
                   </a>
                   <span v-if="singleItem.isOwner" class="ktv-owner-tag">站长</span>
+                  <span v-else-if="singleItem.isTrustedUploader" class="ktv-trusted-tag">信任</span>
+                  <span
+                    v-if="singleItem.isPendingReview"
+                    class="ktv-pending-tag"
+                    data-ktv-pending-badge="1"
+                  >
+                    待核验
+                  </span>
                 </div>
                 <div class="ktv-modal-stats">
                   <span>
@@ -444,6 +460,14 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                 <span>
                   来源：{{ previewEntry.upName }}
                   <span v-if="previewEntry.isOwner" class="ktv-owner-tag">站长</span>
+                  <span v-else-if="previewEntry.isTrustedUploader" class="ktv-trusted-tag">信任</span>
+                  <span
+                    v-if="previewEntry.isPendingReview"
+                    class="ktv-pending-tag"
+                    data-ktv-pending-badge="1"
+                  >
+                    待核验
+                  </span>
                 </span>
                 <span>
                   <svg class="ui-ico" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
@@ -560,6 +584,14 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
                       {{ item.upName }}
                     </a>
                     <span v-if="item.isOwner" class="ktv-owner-tag">站长</span>
+                    <span v-else-if="item.isTrustedUploader" class="ktv-trusted-tag">信任</span>
+                    <span
+                      v-if="item.isPendingReview"
+                      class="ktv-pending-tag"
+                      data-ktv-pending-badge="1"
+                    >
+                      待核验
+                    </span>
                   </div>
                   <div class="ktv-modal-raw-title" :title="item.video.title">
                     {{ item.video.title }}
@@ -662,3 +694,51 @@ function isThumbActive(c: DistinctCoverEntry): boolean {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+.ktv-pending-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ktv-trusted-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ktv-modal-notice.is-pending {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+
+:global([data-theme="dark"]) .ktv-pending-tag {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+:global([data-theme="dark"]) .ktv-trusted-tag {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+:global([data-theme="dark"]) .ktv-modal-notice.is-pending {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+</style>

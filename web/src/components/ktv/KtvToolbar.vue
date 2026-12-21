@@ -69,6 +69,7 @@ function handleSortChange(e: Event): void {
         <span>收录 UP 主 <strong>{{ catalog.ktv.uploaders.length }}</strong></span>
         <span>KTV 字幕作品 <strong>{{ moderation.visibleKtvVideos.length.toLocaleString() }}</strong></span>
         <span>累计播放 <strong>{{ formatCompactViews(ktv.totalVisibleViews) }}</strong></span>
+        <span v-if="moderation.pendingKtvCount > 0">待核验 <strong>{{ moderation.pendingKtvCount.toLocaleString() }}</strong></span>
       </span>
       <select
         id="ktvSortFilter"

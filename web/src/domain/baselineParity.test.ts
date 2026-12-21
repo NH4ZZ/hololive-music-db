@@ -14,11 +14,14 @@ import type {
 import { formatCompactViews, padRank } from "./format";
 import { buildSearchIndexes, matchesMultiKeywords, shouldDisplayZh } from "./search";
 import {
+  DEFAULT_PENDING_POLICY,
   filterVisibleKtvVideos,
   getHiddenKtvBvidSet,
   getOwnerUidSet,
+  getTrustedUploaderUidSet,
+  resolveKtvVisibility,
 } from "./ktv/visibility";
-import { filterKtvVideos, sortKtvVideos } from "./ktv/filter";
+import { filterKtvVideos, groupKtvVideosByUploader, sortKtvVideos } from "./ktv/filter";
 import { getSongKtvInfo } from "./ktv/coverage";
 import { collapseVersionRows } from "./ranking/collapse";
 import {
@@ -247,18 +250,65 @@ describe("P2 Domain vs P0 legacy-snapshot.json 真实数据全量对账", () => 
     expect(mikoKtv.length).toBe(snapshot.scenarios.ktv_performer_sakura_miko.ktv.cards);
     expect(mikoKtv.map((v) => v.bvid)).toEqual(snapshot.scenarios.ktv_performer_sakura_miko.ktv.top);
 
-    // 预演 P6 冻结策略（pendingPolicy: "show"）：验证 351 + 63 = 414 无重叠撞车
+    // P6 冻结策略（默认 pendingPolicy = "show"）：验证 351 + 63 = 414 无重叠撞车、覆盖全部 51 位 UP 主
+    expect(DEFAULT_PENDING_POLICY).toBe("show");
     const withPendingVideos = filterVisibleKtvVideos(ktvData.videos, {
       overrides,
       adminStagedRejected: [],
       userHiddenBvids: [],
       ownerUids,
-      pendingPolicy: "show",
     });
     expect(withPendingVideos.length).toBe(
       snapshot.data.ktv.auditSummary.published + snapshot.data.ktv.auditSummary.pending
     );
     expect(withPendingVideos.length).toBe(414);
+
+    // 校验 63 条 pending 均标为 isPendingReview，且 12 条 rejected 仍完全不可见
+    const trustedUids = getTrustedUploaderUidSet(overrides);
+    const pendingItems = withPendingVideos.filter(
+      (v) =>
+        resolveKtvVisibility(v, {
+          overrides,
+          adminStagedRejected: [],
+          userHiddenBvids: [],
+          ownerUids,
+        }).isPendingReview
+    );
+    expect(pendingItems.length).toBe(snapshot.data.ktv.auditSummary.pending);
+    expect(pendingItems.length).toBe(63);
+    expect(withPendingVideos.some((v) => v.reviewStatus === "rejected")).toBe(false);
+
+    // 校验按来源 UP 主分组：可见 UP 数严格等于可见视频的唯一 UID 数（其余 UP 名下仅含 rejected 视频），
+    // 且 pending 条目仍受 overrides.rejected / approved 覆写优先级控制
+    const hideGroups = groupKtvVideosByUploader(publishedVideos, ownerUids, { trustedUids });
+    const allGroups = groupKtvVideosByUploader(withPendingVideos, ownerUids, { trustedUids });
+    const uniqueVisibleUids = new Set(withPendingVideos.map((v) => String(v.uid || "unknown")));
+    expect(allGroups.length).toBe(uniqueVisibleUids.size);
+    expect(allGroups.length).toBe(43);
+    expect(allGroups.length).toBeGreaterThan(hideGroups.length);
+    for (const u of ktvData.uploaders) {
+      if (!uniqueVisibleUids.has(String(u.uid))) {
+        const upVideos = ktvData.videos.filter((v) => String(v.uid) === String(u.uid));
+        expect(upVideos.every((v) => v.reviewStatus === "rejected")).toBe(true);
+      }
+    }
+    const samplePending = pendingItems[0]!;
+    expect(
+      resolveKtvVisibility(samplePending, {
+        overrides: { ...overrides, rejected_bvids: [samplePending.bvid] },
+        adminStagedRejected: [],
+        userHiddenBvids: [],
+        ownerUids,
+      })
+    ).toMatchObject({ visible: false, reason: "override-rejected" });
+    expect(
+      resolveKtvVisibility(samplePending, {
+        overrides: { ...overrides, approved_bvids: [samplePending.bvid] },
+        adminStagedRejected: [],
+        userHiddenBvids: [],
+        ownerUids,
+      })
+    ).toMatchObject({ visible: true, isPendingReview: false, isOverrideApproved: true });
   });
 
   it("晓组织列表数量与前 30 首顺序 100% 匹配基线", () => {

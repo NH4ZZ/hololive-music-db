@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { KTV_OVERRIDES_EDIT_URL } from "@/domain/ktv/helpers";
 import { serializeKtvOverridesJson } from "@/domain/ktv/visibility";
 import { useCatalogStore } from "@/stores/catalog";
 import { useKtvStore } from "@/stores/ktv";
@@ -18,6 +17,9 @@ const lastStaged = computed(() =>
 );
 const mergedPayload = computed(() => moderation.buildExportPayload());
 const mergedCount = computed(() => mergedPayload.value.rejected_bvids.length);
+const caps = computed(() => moderation.capabilities);
+const editOverridesUrl = computed(() => moderation.editOverridesUrl);
+const statPrefix = computed(() => (caps.value.realtime ? "已同步剔除" : "暂存剔除"));
 
 function exportOverridesJson(): void {
   const payload = moderation.buildExportPayload();
@@ -71,9 +73,9 @@ function exitAdminMode(): void {
       aria-label="KTV 站长管理悬浮条"
     >
       <div class="ktv-admin-dock-head">
-        <span class="ktv-admin-badge">站长模式</span>
+        <span class="ktv-admin-badge" :title="caps.modeLabel">站长模式</span>
         <span class="ktv-admin-stat">
-          暂存剔除 <strong>{{ stagedCount }}</strong> 条<template v-if="mergedCount > stagedCount"> · 合计 {{ mergedCount }}</template>
+          {{ statPrefix }} <strong>{{ stagedCount }}</strong> 条<template v-if="mergedCount > stagedCount"> · 合计 {{ mergedCount }}</template>
         </span>
         <button
           type="button"
@@ -103,6 +105,7 @@ function exitAdminMode(): void {
           撤销上一条
         </button>
         <button
+          v-if="caps.canExportFile"
           type="button"
           class="ktv-admin-btn is-primary"
           data-ktv-admin-export="1"
@@ -111,6 +114,7 @@ function exitAdminMode(): void {
           导出 ktv_overrides.json
         </button>
         <button
+          v-if="caps.canExportFile"
           type="button"
           class="ktv-admin-btn"
           data-ktv-admin-copy="1"
@@ -119,8 +123,9 @@ function exitAdminMode(): void {
           复制 rejected_bvids
         </button>
         <a
+          v-if="editOverridesUrl"
           class="ktv-admin-btn is-link"
-          :href="KTV_OVERRIDES_EDIT_URL"
+          :href="editOverridesUrl"
           target="_blank"
           rel="noopener noreferrer"
         >

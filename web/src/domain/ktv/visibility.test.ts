@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildMergedKtvOverridesPayload,
+  DEFAULT_PENDING_POLICY,
   filterVisibleKtvVideos,
   getHiddenKtvBvidSet,
   normalizeBvidList,
@@ -82,34 +83,70 @@ describe("domain/ktv/visibility", () => {
       reason: "user-hidden",
     });
 
-    // 6. pending 在 hide 策略下隐藏，在 show 策略下显示并标待核验
+    // 6. pending 默认采用方案 A（show）：默认显示并标待核验；显式 hide 时隐藏
+    expect(DEFAULT_PENDING_POLICY).toBe("show");
     const extPending = mk({ bvid: "BV_EXT_PENDING", uid: "123456", reviewStatus: "pending" });
     expect(resolveKtvVisibility(extPending, baseCtx)).toMatchObject({
       visible: false,
       reason: "pending-hidden",
       isPendingReview: true,
+      isOverrideApproved: false,
       isTrustedUploader: false,
       isOwner: false,
     });
     expect(
-      resolveKtvVisibility(extPending, { ...baseCtx, pendingPolicy: "show" })
+      resolveKtvVisibility(extPending, {
+        overrides: BASE_OVERRIDES,
+        adminStagedRejected: ["BV_STAGED"],
+        userHiddenBvids: ["BV_USER"],
+        ownerUids,
+      })
     ).toMatchObject({
       visible: true,
       reason: null,
       isPendingReview: true,
+      isOverrideApproved: false,
       isTrustedUploader: false,
       isOwner: false,
     });
 
-    // 7. pending 视频在 show 策略下依然可被用户隐藏或站长剔除
+    // 7. pending 视频在 show 策略下依然可被 overrides.rejected / 站长暂存 / 用户本地隐藏
     expect(
       resolveKtvVisibility(mk({ bvid: "BV_USER", reviewStatus: "pending" }), {
         ...baseCtx,
         pendingPolicy: "show",
       })
     ).toMatchObject({ visible: false, reason: "user-hidden" });
+    expect(
+      resolveKtvVisibility(mk({ bvid: "BV_STAGED", reviewStatus: "pending" }), {
+        ...baseCtx,
+        pendingPolicy: "show",
+      })
+    ).toMatchObject({ visible: false, reason: "admin-staged" });
+    expect(
+      resolveKtvVisibility(mk({ bvid: "BV_OV_REJ_1", reviewStatus: "pending" }), {
+        ...baseCtx,
+        pendingPolicy: "show",
+      })
+    ).toMatchObject({ visible: false, reason: "override-rejected" });
 
-    // 8. 站长与信任 UID 仅作标识
+    // 8. overrides.approved_bvids 优先于 pending 状态（即使在 hide 策略下也可见且不再标待核验）
+    const approvedPending = mk({ bvid: "BV_APP_1", uid: "123456", reviewStatus: "pending" });
+    expect(resolveKtvVisibility(approvedPending, baseCtx)).toMatchObject({
+      visible: true,
+      reason: null,
+      isPendingReview: false,
+      isOverrideApproved: true,
+    });
+    // 若同一 BV 同时被站长暂存或覆写剔除，剔除优先级高于 approved_bvids
+    expect(
+      resolveKtvVisibility(approvedPending, {
+        ...baseCtx,
+        adminStagedRejected: ["BV_APP_1"],
+      })
+    ).toMatchObject({ visible: false, reason: "admin-staged" });
+
+    // 9. 站长与信任 UID 仅作标识
     expect(
       resolveKtvVisibility(mk({ uid: "399214913", reviewTier: "core_whitelist" }), baseCtx)
     ).toMatchObject({ visible: true, isOwner: true, isTrustedUploader: true });
@@ -124,6 +161,7 @@ describe("domain/ktv/visibility", () => {
     const videos: KtvVideo[] = [
       { bvid: "BV_PUB", uid: "399214913", title: "A", reviewStatus: "published" },
       { bvid: "BV_PEND", uid: "888", title: "B", reviewStatus: "pending" },
+      { bvid: "BV_APP_1", uid: "888", title: "B2", reviewStatus: "pending" },
       { bvid: "BV_REJ", uid: "888", title: "C", reviewStatus: "rejected" },
       { bvid: "BV_USER", uid: "399214913", title: "D", reviewStatus: "published" },
     ];
@@ -133,12 +171,20 @@ describe("domain/ktv/visibility", () => {
       userHiddenBvids: ["BV_USER"],
       pendingPolicy: "hide" as const,
     };
-    expect(filterVisibleKtvVideos(videos, ctxHide).map((v) => v.bvid)).toEqual(["BV_PUB"]);
+    expect(filterVisibleKtvVideos(videos, ctxHide).map((v) => v.bvid)).toEqual([
+      "BV_PUB",
+      "BV_APP_1",
+    ]);
 
-    const ctxShow = { ...ctxHide, pendingPolicy: "show" as const };
-    expect(filterVisibleKtvVideos(videos, ctxShow).map((v) => v.bvid)).toEqual([
+    const ctxDefault = {
+      overrides: BASE_OVERRIDES,
+      adminStagedRejected: [],
+      userHiddenBvids: ["BV_USER"],
+    };
+    expect(filterVisibleKtvVideos(videos, ctxDefault).map((v) => v.bvid)).toEqual([
       "BV_PUB",
       "BV_PEND",
+      "BV_APP_1",
     ]);
   });
 

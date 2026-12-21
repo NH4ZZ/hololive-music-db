@@ -7,6 +7,9 @@ import type { KtvOverrides, KtvUploader, KtvVideo } from "@/types";
  */
 export type PendingPolicy = "hide" | "show";
 
+/** P6 冻结方案 A 默认策略：外部 UP 主 pending 默认显示并标「待核验」 */
+export const DEFAULT_PENDING_POLICY: PendingPolicy = "show";
+
 export type KtvHiddenReason =
   | "empty-title"
   | "raw-rejected"
@@ -19,7 +22,7 @@ export interface KtvVisibilityContext {
   overrides: KtvOverrides | null;
   adminStagedRejected: readonly string[];
   userHiddenBvids: readonly string[];
-  /** 默认 `"hide"` 对齐旧版基线；P6 切换为 `"show"` 放开外部 UP 主 pending 条目并标「待核验」 */
+  /** 默认 `DEFAULT_PENDING_POLICY`（`"show"`，方案 A）；传 `"hide"` 可用于旧版基线对账 */
   pendingPolicy?: PendingPolicy;
   ownerUids?: ReadonlySet<string>;
 }
@@ -27,8 +30,10 @@ export interface KtvVisibilityContext {
 export interface KtvVisibilityResult {
   visible: boolean;
   reason: KtvHiddenReason | null;
-  /** 外部 UP 主待核验标记（仅当 pendingPolicy === "show" 且 reviewStatus === "pending" 时为 true） */
+  /** 外部 UP 主待核验标记（reviewStatus === "pending" 且未被 overrides.approved_bvids 人工放行） */
   isPendingReview: boolean;
+  /** 是否命中 data/ktv_overrides.json 的 approved_bvids 人工放行 */
+  isOverrideApproved: boolean;
   /** 信任 UID / 核心白名单标识（仅作 UI 标识与排序加权，绝不作为排他可见性门槛） */
   isTrustedUploader: boolean;
   /** 站长账号标识 */
@@ -55,6 +60,11 @@ export function normalizeBvidList(list: readonly unknown[] | null | undefined): 
 export function getOverridesRejectedBvids(overrides: KtvOverrides | null | undefined): string[] {
   if (!overrides || !Array.isArray(overrides.rejected_bvids)) return [];
   return normalizeBvidList(overrides.rejected_bvids);
+}
+
+export function getOverridesApprovedBvids(overrides: KtvOverrides | null | undefined): string[] {
+  if (!overrides || !Array.isArray(overrides.approved_bvids)) return [];
+  return normalizeBvidList(overrides.approved_bvids);
 }
 
 export function getTrustedUploaderUidSet(overrides: KtvOverrides | null | undefined): Set<string> {
@@ -97,6 +107,7 @@ export function getHiddenKtvBvidSet(ctx: Pick<KtvVisibilityContext, "overrides" 
 
 /**
  * 单条 KTV 视频可见性判定（三层边界统一收口，返回可追溯 reason）。
+ * 优先级：空标题 > 原始 rejected > overrides.rejected_bvids > 站长暂存剔除 > 用户本地隐藏 > overrides.approved_bvids > pendingPolicy。
  */
 export function resolveKtvVisibility(
   video: KtvVideo | null | undefined,
@@ -112,56 +123,102 @@ export function resolveKtvVisibility(
     video?.reviewTier === "trusted_uploader" ||
     trustedSet.has(uid);
 
-  const isPending = video?.reviewStatus === "pending";
+  const overrideApproved = new Set(getOverridesApprovedBvids(ctx.overrides));
+  const isOverrideApproved = Boolean(bvid && overrideApproved.has(bvid));
+  const isPending = video?.reviewStatus === "pending" && !isOverrideApproved;
 
   if (!video || !String(video.title ?? "").trim()) {
-    return { visible: false, reason: "empty-title", isPendingReview: false, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "empty-title",
+      isPendingReview: false,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
   if (video.reviewStatus === "rejected") {
-    return { visible: false, reason: "raw-rejected", isPendingReview: false, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "raw-rejected",
+      isPendingReview: false,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
   const overrideRejected = new Set(getOverridesRejectedBvids(ctx.overrides));
   if (bvid && overrideRejected.has(bvid)) {
-    return { visible: false, reason: "override-rejected", isPendingReview: false, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "override-rejected",
+      isPendingReview: false,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
   const stagedRejected = new Set(normalizeBvidList(ctx.adminStagedRejected));
   if (bvid && stagedRejected.has(bvid)) {
-    return { visible: false, reason: "admin-staged", isPendingReview: false, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "admin-staged",
+      isPendingReview: false,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
   const userHidden = new Set(normalizeBvidList(ctx.userHiddenBvids));
   if (bvid && userHidden.has(bvid)) {
-    return { visible: false, reason: "user-hidden", isPendingReview: false, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "user-hidden",
+      isPendingReview: false,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
-  const pendingPolicy = ctx.pendingPolicy ?? "hide";
+  const pendingPolicy = ctx.pendingPolicy ?? DEFAULT_PENDING_POLICY;
   if (isPending && pendingPolicy === "hide") {
-    return { visible: false, reason: "pending-hidden", isPendingReview: true, isTrustedUploader, isOwner };
+    return {
+      visible: false,
+      reason: "pending-hidden",
+      isPendingReview: true,
+      isOverrideApproved,
+      isTrustedUploader,
+      isOwner,
+    };
   }
 
   return {
     visible: true,
     reason: null,
     isPendingReview: isPending,
+    isOverrideApproved,
     isTrustedUploader,
     isOwner,
   };
 }
 
 /**
- * 批量过滤当前可见的 KTV 视频列表。
+ * 批量过滤当前可见的 KTV 视频列表（与 `resolveKtvVisibility` 严格同构）。
  */
 export function filterVisibleKtvVideos(
   videos: readonly KtvVideo[],
   ctx: KtvVisibilityContext
 ): KtvVideo[] {
   const overrideRejected = new Set(getOverridesRejectedBvids(ctx.overrides));
+  const overrideApproved = new Set(getOverridesApprovedBvids(ctx.overrides));
   const stagedRejected = new Set(normalizeBvidList(ctx.adminStagedRejected));
   const userHidden = new Set(normalizeBvidList(ctx.userHiddenBvids));
-  const pendingPolicy = ctx.pendingPolicy ?? "hide";
+  const pendingPolicy = ctx.pendingPolicy ?? DEFAULT_PENDING_POLICY;
 
   return videos.filter((v) => {
     if (!v || !String(v.title ?? "").trim()) return false;
@@ -170,7 +227,8 @@ export function filterVisibleKtvVideos(
     if (bvid && (overrideRejected.has(bvid) || stagedRejected.has(bvid) || userHidden.has(bvid))) {
       return false;
     }
-    if (v.reviewStatus === "pending" && pendingPolicy === "hide") return false;
+    const isPending = v.reviewStatus === "pending" && !(bvid && overrideApproved.has(bvid));
+    if (isPending && pendingPolicy === "hide") return false;
     return true;
   });
 }

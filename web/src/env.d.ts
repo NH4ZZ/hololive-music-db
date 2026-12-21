@@ -11,6 +11,15 @@ import type {
   SongTranslations,
 } from "@/types";
 
+interface ImportMetaEnv {
+  readonly VITE_MODERATION_BACKEND?: string;
+  readonly VITE_SUBTITLE_REQUEST_BACKEND?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
 declare global {
   interface Window {
     __HOLO_MUSIC_DATA__?: MusicCatalogData;
