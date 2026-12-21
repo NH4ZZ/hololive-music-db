@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { loadJson, resolveLegacyHomeUrl, resolveRuntimeAssetUrl } from "./loadJson";
+import {
+  loadJson,
+  resolveLegacyFallbackUrl,
+  resolveLegacyHomeUrl,
+  resolveRuntimeAssetUrl,
+} from "./loadJson";
 
 describe("loadJson & URL helpers", () => {
   it("将静态资源路径规范为相对路径，适配根路径与 /next/ 子路径", () => {
@@ -21,6 +26,21 @@ describe("loadJson & URL helpers", () => {
     expect(resolveLegacyHomeUrl("/next/next/")).toBe("./");
     expect(resolveLegacyHomeUrl("/a/b/next/")).toBe("./");
     expect(resolveLegacyHomeUrl("/next-gen/")).toBe("./");
+  });
+
+  it("resolveLegacyFallbackUrl 在根路径、无尾斜杠仓库子路径、/next/ 与 /legacy/ 下均准确", () => {
+    expect(resolveLegacyFallbackUrl("/")).toBe("/legacy/");
+    expect(resolveLegacyFallbackUrl("/index.html")).toBe("/legacy/");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db")).toBe("/hololive-music-db/legacy/");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db/")).toBe("/hololive-music-db/legacy/");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db/index.html")).toBe(
+      "/hololive-music-db/legacy/"
+    );
+    expect(resolveLegacyFallbackUrl("/next/")).toBe("/legacy/");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db/next")).toBe("/hololive-music-db/legacy/");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db/next/")).toBe("/hololive-music-db/legacy/");
+    expect(resolveLegacyFallbackUrl("/legacy/")).toBe("");
+    expect(resolveLegacyFallbackUrl("/hololive-music-db/legacy/")).toBe("");
   });
 
   it("正常返回解析后的 JSON 并标记 loaded=true", async () => {

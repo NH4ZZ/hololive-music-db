@@ -12,7 +12,7 @@ export interface LoadJsonResult<T> {
 }
 
 /**
- * 解析相对静态资源路径（兼容根路径 `/`、子路径 `/hololive-music-db/`、以及双轨预览 `/next/`）。
+ * 解析相对静态资源路径（兼容根路径 `/`、子路径 `/hololive-music-db/`、以及双轨 `/next/` 与 `/legacy/`）。
  */
 export function resolveRuntimeAssetUrl(relPath: string): string {
   const clean = relPath.replace(/^\/+/, "");
@@ -20,7 +20,7 @@ export function resolveRuntimeAssetUrl(relPath: string): string {
 }
 
 /**
- * 计算从 `/next` 或 `/next/`（含 GitHub Pages 仓库前缀子路径）返回旧版稳定站根路径的显式 URL。
+ * 计算从 `/next` 或 `/next/`（含 GitHub Pages 仓库前缀子路径）返回根路径的显式 URL。
  * 严格约束：仅匹配根级 `/next` 或单级仓库前缀 `/<repo>/next`（且父目录自身不能同名 `next`），
  * 避免无尾斜杠 `/repo/next` 时 `../` 跳偏，也避免未来深层或同名父目录误匹配。
  */
@@ -34,6 +34,32 @@ export function resolveLegacyHomeUrl(pathname: string): string {
     return `${prefix}/`;
   }
   return "./";
+}
+
+/**
+ * 计算旧版应急回退入口 `/legacy/` 的显式 URL（P7 根路径切换为 Vue 3 后使用）：
+ * - `/`、`/index.html` → `/legacy/`
+ * - `/hololive-music-db`、`/hololive-music-db/`、`/hololive-music-db/index.html` → `/hololive-music-db/legacy/`
+ * - `/next/` 或 `/hololive-music-db/next/` → `/legacy/` 或 `/hololive-music-db/legacy/`
+ * - 已位于 `/legacy` 下 → `""`（不显示重复入口）
+ */
+export function resolveLegacyFallbackUrl(pathname: string): string {
+  const normalized = pathname || "/";
+  if (/^(\/[^/]+)?\/legacy(?:\/|$)/.test(normalized)) {
+    return "";
+  }
+  const nextMatch = normalized.match(/^(\/[^/]+)?\/next(?:\/(?:index\.html)?)?$/);
+  if (nextMatch) {
+    const prefix = nextMatch[1] || "";
+    if (prefix !== "/next") {
+      return `${prefix}/legacy/`;
+    }
+  }
+  const stripped = normalized.replace(/\/index\.html$/i, "").replace(/\/+$/, "");
+  if (!stripped || stripped === "/") {
+    return "/legacy/";
+  }
+  return `${stripped}/legacy/`;
 }
 
 export async function loadJson<T>(

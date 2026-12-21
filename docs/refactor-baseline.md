@@ -115,10 +115,10 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 |---|---|---|
 | 部署产物未包含 `data/ktv_overrides.json`，线上 fetch 404 被静默吞掉 | P1 | 已在 `update-and-deploy.yml`（旧版 `_site/data/`）与 `web/staticDataWhitelist.ts`（`/next/data/`）双轨补齐，本地产物实测存在 |
 | `GITHUB_TOKEN` 推送的 KTV 同步提交不触发部署 | P1 | 已在 `update-and-deploy.yml` 新增 `workflow_run`（监听 `Sync Bilibili KTV Videos` `completed` 且 `conclusion == 'success'`），跳过 YouTube 刷新步仅构建部署；`concurrency: { group: "pages", cancel-in-progress: false }` 保障串行排队不中断；待合并 `main` 后线上实测 |
-| 外部 UP 的 pending 视频（63 条）被前端完全隐藏 | P6 | 改为默认显示并标「待核验」 |
-| `buildMergedKtvOverridesPayload()` 硬编码 `trusted_uploaders` 兜底 | P6 | 移除硬编码，加载失败时显示告警并仅导出已加载基线 + 暂存 |
-| `stage_features.js` 依赖 `MutationObserver` + DOM 结构 | P5 | 改为 Pinia store 驱动组件，删除 `MutationObserver` |
-| 「热门缺口」位于 KTV 主切换栏 | P4 | 从主列表右侧切换栏移出，保留到点歌台（`KtvArtistPicker`）相关入口或视图内 |
+| 外部 UP 的 pending 视频（63 条）被前端完全隐藏 | P6 | ✅ 已改为方案 A 默认显示并标「待核验」（351 + 63 = 414，43 位可见 UP 主），信任 UID 仅作标识与平手加权 |
+| `buildMergedKtvOverridesPayload()` 硬编码 `trusted_uploaders` 兜底 | P6 | ✅ 已移除硬编码，覆写层未加载时顶部与站长条均告警提示并仅导出已加载基线 + 暂存 |
+| `stage_features.js` 依赖 `MutationObserver` + DOM 结构 | P5 | ✅ 已改为 Pinia `stage` store 驱动组件（零 `MutationObserver`、零 `v-html`） |
+| 「热门缺口」位于 KTV 主切换栏 | P4 | ✅ 已从主列表右侧切换栏移出，保留在点歌台（`KtvArtistPicker`）分区栏与 `KtvGapsPanel` 视图内 |
 
 ## 5. 阶段验收约定
 
@@ -134,3 +134,19 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 - **「热门缺口」位置**：不删功能，从 KTV 主列表右侧切换栏移出，保留在点歌台相关入口或视图内（P4 实现时勿反向恢复到主列表）。
 - **防漂移验收**：P2–P7 对比均基于同一份数据快照，P7 切换前在同一数据快照下重跑基线对照。
 - **分支与发布门禁**：每次 `push` / 合并 `main` 前须先向站长汇报确认；P8 暂不执行。
+
+## 7. P6 / P7 上线前全量复核与切换口径
+
+> 复核基于与第 1 节完全相同的仓库数据快照（`songs.json` `2026-12-20T17:54:15Z`，`ktv_videos.js` `2026-12-20T16:10:51Z`，零数据漂移）。
+
+- **双轨切换（P7）**：
+  - GitHub Pages 根路径（`./`，即 `/` 或 `/hololive-music-db/`）切换为 **Vue 3 新版**构建产物（`web/dist/`，内置白名单 `data/*`、`assets/*` 与 `static/*`）。
+  - 保留 **`/legacy/`** 作为旧版原生静态页应急回退入口（完整打包旧 `index.html`、`assets/`、`data/songs.json`、`data/songs.js` 与 `data/ktv_overrides.json`），并在新版页脚提供直达「旧版应急入口」链接。
+  - 若线上需要回滚，可直接引导访客使用 `/legacy/`，或 `git revert` 切换提交后通过 `workflow_dispatch` 重新部署。
+- **P6 方案 A 与覆盖率口径说明**：
+  - KTV 专区默认启用 `pendingPolicy = "show"`（方案 A）：外部 UP 主 `pending` 条目（63 条）全部默认显示并明确标注「待核验」，总可见数从 351 变为 **414**（覆盖 43 位可见 UP 主；另有 8 位 UP 名下仅含 `rejected`；12 条 `rejected` 仍不可见）。
+  - 覆写优先级保持：空标题 > 原始 `rejected` > `overrides.rejected_bvids` > 站长暂存剔除 > 用户本地隐藏 > `overrides.approved_bvids` > `pendingPolicy`。
+  - **覆盖率差异（既定边界）**：`assets/ktv_coverage.js` 由 Python 管线生成且仅统计 `published`，因此 63 条 `pending` 在 KTV 专区可见并标「待核验」，但不会点亮总榜/成员页的「已有同版」徽章（不改动管线脚本）。
+- **静态数据契约**：`data/songs.json`、`data/songs.js`、`data/ktv_overrides.json`、`assets/member_profiles.js`、`assets/song_translations.js`、`assets/ktv_videos.js`、`assets/ktv_coverage.js`、`assets/archived_songs.js`、`assets/member_avatars.js` 与 `assets/avatars/*` 路径及格式全程不变；全量零 `v-html`，外链统一带 `rel="noopener noreferrer"`。
+- **「热门缺口」位置**：继续保留在点歌台（`KtvArtistPicker`）内，主列表右侧 `#ktvModeSwitch` 仅保留「全部曲目 / 按来源 UP 主」。
+- **P8 暂缓状态**：旧版根入口文件（`index.html`、`assets/app.js`、`assets/stage_features.js`）与 `assets/style.css` 拆分**本次暂不执行**，待新版在根路径稳定运行一个周期后再经站长单独确认启动。

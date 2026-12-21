@@ -98,23 +98,35 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare static artifact (dual-track: root=legacy, /next/=Vue 3)
+      - name: Prepare static artifact (P7 switch: root=Vue 3, /legacy/=legacy fallback)
         run: |
           rm -rf _site
           mkdir -p _site
-          # 根路径保留旧版稳定站（迁移期零影响）
-          cp index.html _site/
-          cp -r assets _site/
+          # 根路径部署 Vue 3 新版构建产物（内含显式白名单 data/*、assets/* 与 static/*）
+          cp -r web/dist/. _site/
+          # 保留 /legacy/ 作为旧版原生前端应急回退入口（P8 清理前长期保留）
+          mkdir -p _site/legacy/data
+          cp index.html _site/legacy/
+          cp -r assets _site/legacy/
           # 仅清理已知本地临时后缀，避免通配符误伤后续合法命名的 ktv_videos.*.js
-          rm -f _site/assets/ktv_videos.fresh.js _site/assets/ktv_videos.patched.js
-          mkdir -p _site/data
-          cp data/songs.json _site/data/
-          cp data/songs.js _site/data/
-          # 修复隐患 1：同步发布人工覆写层，避免线上 fetch("data/ktv_overrides.json") 404
-          cp data/ktv_overrides.json _site/data/
-          # 双轨预览：/next/ 部署新版 Vue 3 产物（内含白名单静态数据与头像）
-          mkdir -p _site/next
-          cp -r web/dist/. _site/next/
+          rm -f _site/legacy/assets/ktv_videos.fresh.js _site/legacy/assets/ktv_videos.patched.js
+          cp data/songs.json _site/legacy/data/
+          cp data/songs.js _site/legacy/data/
+          # 同步发布人工覆写层，避免旧版应急入口 fetch("data/ktv_overrides.json") 404
+          cp data/ktv_overrides.json _site/legacy/data/
+          # 产物完整性快速门禁（双轨关键文件均须存在）
+          for f in \
+            _site/index.html \
+            _site/data/songs.json \
+            _site/data/ktv_overrides.json \
+            _site/assets/ktv_videos.js \
+            _site/assets/member_profiles.js \
+            _site/legacy/index.html \
+            _site/legacy/data/songs.json \
+            _site/legacy/data/ktv_overrides.json \
+            _site/legacy/assets/member_profiles.js; do
+            test -f "$f" || { echo "Missing required Pages artifact file: $f" >&2; exit 1; }
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
