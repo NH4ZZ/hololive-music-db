@@ -17,11 +17,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
+import { gzipSync } from "node:zlib";
 import { spawn, execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT_FILE = path.join(ROOT, "docs", "baseline", "legacy-snapshot.json");
+const INPUT_FILE = path.join(ROOT, "docs", "baseline", "legacy-inputs.json.gz");
 const LIST_SAMPLE = 30; // 每个列表记录前 N 项顺序
 
 // ---------- 工具 ----------
@@ -215,12 +217,19 @@ function extractPage(html) {
 }
 
 // ---------- 数据层统计（直接读取管线产物，不经旧版逻辑） ----------
-function dataStats() {
-  const songsJson = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "songs.json"), "utf8"));
+function readInputs() {
+  return {
+    songsJson: JSON.parse(fs.readFileSync(path.join(ROOT, "data/songs.json"), "utf8")),
+    ktvData: loadWindowGlobal("assets/ktv_videos.js", "__HOLO_KTV_DATA__"),
+    coverage: loadWindowGlobal("assets/ktv_coverage.js", "__HOLO_KTV_COVERAGE__"),
+    profiles: loadWindowGlobal("assets/member_profiles.js", "__HOLO_MEMBER_PROFILES__"),
+    translations: loadWindowGlobal("assets/song_translations.js", "__HOLO_SONG_ZH__"),
+    overrides: JSON.parse(fs.readFileSync(path.join(ROOT, "data/ktv_overrides.json"), "utf8")),
+  };
+}
+
+function dataStats({ songsJson, ktvData: ktv, coverage: cov, overrides }) {
   const songsJs = loadWindowGlobal("data/songs.js", "__HOLO_MUSIC_DATA__");
-  const ktv = loadWindowGlobal("assets/ktv_videos.js", "__HOLO_KTV_DATA__");
-  const cov = loadWindowGlobal("assets/ktv_coverage.js", "__HOLO_KTV_COVERAGE__");
-  const overrides = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ktv_overrides.json"), "utf8"));
 
   const byStatusTier = {};
   const pendingByUploader = {};
@@ -303,6 +312,7 @@ const SCENARIOS = [
 ];
 
 async function main() {
+  const inputs = readInputs();
   const chrome = findChrome();
   const server = await startStaticServer();
   const port = server.address().port;
@@ -327,14 +337,19 @@ async function main() {
     commit = execSync("git rev-parse HEAD", { cwd: ROOT, encoding: "utf8" }).trim();
   } catch {}
 
+  if (JSON.stringify(readInputs()) !== JSON.stringify(inputs)) {
+    throw new Error("抓取期间数据发生变化，请在更新结束后重新采集");
+  }
   const snapshot = {
     capturedAt: new Date().toISOString(),
     sourceCommit: commit,
     browser: path.basename(chrome),
     note: "旧版前端在默认 localStorage（全新浏览器配置）下的渲染结果；数据随管线更新而变化，对比时须使用同一数据快照。",
-    data: dataStats(),
+    data: dataStats(inputs),
     scenarios: results,
   };
+  if (!snapshot.data.songs.songsJsEqualsJson) throw new Error("songs.js 与 songs.json 不一致");
+  fs.writeFileSync(INPUT_FILE, gzipSync(JSON.stringify(inputs), { level: 9 }));
   fs.writeFileSync(OUT_FILE, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
   process.stdout.write(`\n已写入 ${path.relative(ROOT, OUT_FILE)}\n`);
 }

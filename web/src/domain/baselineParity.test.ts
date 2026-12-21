@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type {
@@ -45,25 +46,17 @@ function loadWindowGlobal<T>(relPath: string, globalKey: string): T {
 const snapshot = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "docs/baseline/legacy-snapshot.json"), "utf8")
 );
-const songsJson = JSON.parse(
-  fs.readFileSync(path.join(REPO_ROOT, "data/songs.json"), "utf8")
-) as MusicCatalogData;
-const ktvData = loadWindowGlobal<KtvData>("assets/ktv_videos.js", "__HOLO_KTV_DATA__");
-const coverage = loadWindowGlobal<KtvCoverageData>(
-  "assets/ktv_coverage.js",
-  "__HOLO_KTV_COVERAGE__"
-);
-const profiles = loadWindowGlobal<MemberProfileMap>(
-  "assets/member_profiles.js",
-  "__HOLO_MEMBER_PROFILES__"
-);
-const translations = loadWindowGlobal<SongTranslations>(
-  "assets/song_translations.js",
-  "__HOLO_SONG_ZH__"
-);
-const overrides = JSON.parse(
-  fs.readFileSync(path.join(REPO_ROOT, "data/ktv_overrides.json"), "utf8")
-) as KtvOverrides;
+// 旧版渲染结果只与当时的输入对账。日常抓取不能改写这对文件。
+const { songsJson, ktvData, coverage, profiles, translations, overrides } = JSON.parse(
+  gunzipSync(fs.readFileSync(path.join(REPO_ROOT, "docs/baseline/legacy-inputs.json.gz"))).toString("utf8")
+) as {
+  songsJson: MusicCatalogData;
+  ktvData: KtvData;
+  coverage: KtvCoverageData;
+  profiles: MemberProfileMap;
+  translations: SongTranslations;
+  overrides: KtvOverrides;
+};
 
 const indexed = buildSearchIndexes(songsJson, profiles, translations);
 const emptyHiddenSet = getHiddenKtvBvidSet({
@@ -95,8 +88,29 @@ function parseSummary(summary: string): { total: number; collapsed: number } {
   };
 }
 
+it("当前曲库经搜索索引、默认筛选和同曲折叠后，每首歌都能且只能找到一次", () => {
+  const live = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "data/songs.json"), "utf8")
+  ) as MusicCatalogData;
+  const current = buildSearchIndexes(
+    live,
+    loadWindowGlobal<MemberProfileMap>("assets/member_profiles.js", "__HOLO_MEMBER_PROFILES__"),
+    loadWindowGlobal<SongTranslations>("assets/song_translations.js", "__HOLO_SONG_ZH__")
+  );
+  const raw = filterRankingSongs(current.songs, defaultRankingParams(), {
+    membersById: current.membersById,
+    coverage: loadWindowGlobal<KtvCoverageData>("assets/ktv_coverage.js", "__HOLO_KTV_COVERAGE__"),
+    hiddenKtvSet: new Set(),
+  });
+  const { items, groupMap } = collapseVersionRows(raw, true);
+  const ids = items.flatMap((song) => (groupMap.get(song.id)?.all ?? [song]).map((s) => s.id));
+  expect(live.songs.length).toBeGreaterThan(0);
+  expect(new Set(ids).size).toBe(live.songs.length);
+  expect(ids.sort()).toEqual(live.songs.map((s) => s.id).sort());
+});
+
 describe("P2 Domain vs P0 legacy-snapshot.json 真实数据全量对账", () => {
-  it("前置防漂移校验：当前仓库数据文件与基线快照时间戳一致", () => {
+  it("归档输入与旧版渲染快照时间戳一致", () => {
     expect(songsJson.updatedAt).toBe(snapshot.data.songs.updatedAt);
     expect(ktvData.updatedAt).toBe(snapshot.data.ktv.updatedAt);
     expect(coverage.updatedAt).toBe(snapshot.data.coverage.updatedAt);
