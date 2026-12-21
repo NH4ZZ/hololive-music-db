@@ -324,6 +324,8 @@
       font-size: 0.75rem;
       color: var(--ink-3);
     }
+    .card-meta > span { overflow-wrap: anywhere; }
+    .card-meta > span:last-child { text-align: right; white-space: nowrap; }
     .card-matched {
       font-size: 0.74rem;
       color: #f9a8d4;
@@ -391,26 +393,26 @@
     <header class="topbar">
       <div>
         <h1>Hololive KTV 字幕本地审核台</h1>
-        <p>零后端离线审核 · 逐条 bvid 保留/剔除 · UP 主仅做“信任加权”不封杀整个人 · 一键导出 data/ktv_overrides.json</p>
+        <p>逐条选择保留或剔除。信任某位 UP 主后，其常规单曲可免审。</p>
       </div>
       <div class="top-actions">
-        <button id="copyJsonBtn" class="btn" type="button">复制 overrides JSON</button>
-        <button id="exportJsonBtn" class="btn btn-primary" type="button">导出 data/ktv_overrides.json</button>
+        <button id="copyJsonBtn" class="btn" type="button">复制审核结果</button>
+        <button id="exportJsonBtn" class="btn btn-primary" type="button">导出 ktv_overrides.json</button>
       </div>
     </header>
 
     <div id="dropzone" class="dropzone">
       <div class="drop-info">
-        <strong id="loadStatus">请拖入或选择 <code>scripts/ktv_review_queue.json</code>（可同时拖入现有 <code>data/ktv_overrides.json</code> 做增量合并）</strong>
-        <span>离线双击本页即可使用；导出新文件覆盖 <code>data/ktv_overrides.json</code> 后，运行 <code>python scripts/ktv_audit.py</code> 生效。</span>
+        <strong id="loadStatus">拖入 <code>scripts/ktv_review_queue.json</code> 开始审核。可同时拖入 <code>data/ktv_overrides.json</code> 保留已有结果。</strong>
+        <span>用导出的文件替换 <code>data/ktv_overrides.json</code>，再运行 <code>python scripts/ktv_audit.py</code>。</span>
       </div>
       <div class="drop-inputs">
         <label class="file-label">
-          <span>加载 ktv_review_queue.json</span>
+          <span>选择待审队列</span>
           <input id="queueFileInput" type="file" accept=".json,application/json" />
         </label>
         <label class="file-label">
-          <span>合并现有 ktv_overrides.json</span>
+          <span>合并已有结果</span>
           <input id="overridesFileInput" type="file" accept=".json,application/json" />
         </label>
       </div>
@@ -422,18 +424,18 @@
       <div class="controls-left">
         <input id="searchInput" class="search-input" type="search" placeholder="搜标题、UP 主、BV 号或匹配歌名" />
         <button type="button" class="pill active" data-filter="all">全部</button>
-        <button type="button" class="pill" data-filter="gap">仅填补空白</button>
-        <button type="button" class="pill" data-filter="undecided">仅未决定</button>
-        <button type="button" class="pill" data-filter="decided">仅已标记</button>
+        <button type="button" class="pill" data-filter="gap">仅看补缺</button>
+        <button type="button" class="pill" data-filter="undecided">待审核</button>
+        <button type="button" class="pill" data-filter="decided">已审核</button>
       </div>
       <div class="controls-right">
         <button type="button" class="pill active" data-layout="grouped">按 UP 主分组</button>
-        <button type="button" class="pill" data-layout="flat">空白新歌优先平铺</button>
+        <button type="button" class="pill" data-layout="flat">补缺优先</button>
       </div>
     </div>
 
     <main id="contentRoot">
-      <div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>
+      <div class="empty-box">请先选择待审队列。</div>
     </main>
   </div>
 
@@ -484,7 +486,7 @@
         toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
       }
 
-      function normalizeOverrides(raw) {
+      function normalizeOverrides(raw, current = {}) {
         const out = {
           approved_bvids: [],
           rejected_bvids: [],
@@ -492,6 +494,13 @@
           notes: {},
         };
         if (!raw || typeof raw !== "object") return out;
+        for (const field of ["bvid_to_song_id", "bvid_to_video_id"]) {
+          const links = raw[field];
+          const valid = links && typeof links === "object" && !Array.isArray(links);
+          if (valid || current[field]) {
+            out[field] = { ...(valid ? links : {}), ...current[field] };
+          }
+        }
         const appSet = new Set((raw.approved_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
         const rejSet = new Set((raw.rejected_bvids || []).map((x) => String(x || "").trim()).filter(Boolean));
         for (const b of rejSet) appSet.delete(b);
@@ -547,14 +556,14 @@
         const sUid = String(uid);
         if (isTrustedUid(sUid)) {
           state.overrides.trusted_uploaders = state.overrides.trusted_uploaders.filter((u) => u.uid !== sUid);
-          showToast(`已取消信任加权：${name || sUid}`);
+          showToast(`已取消信任：${name || sUid}`);
         } else {
           state.overrides.trusted_uploaders.push({
             uid: sUid,
             name: name || "",
             note: "审核台标记：常规单曲免审加权（仍受时长与录播硬排除词约束）",
           });
-          showToast(`已标为信任 UP 主（加权）：${name || sUid}`);
+          showToast(`已信任：${name || sUid}`);
         }
         render();
       }
@@ -585,25 +594,25 @@
         const url = item.url || `https://www.bilibili.com/video/${encodeURIComponent(item.bvid)}/`;
         const matchedHtml =
           item.matched_song_titles && item.matched_song_titles.length
-            ? `<div class="card-matched">${item.is_missing_gap ? "填补空白主曲：" : "关联主曲："}${escapeHtml(item.matched_song_titles.join(" / "))}</div>`
+            ? `<div class="card-matched">${item.is_missing_gap ? "可补缺的歌曲：" : "关联歌曲："}${escapeHtml(item.matched_song_titles.join(" / "))}</div>`
             : "";
 
         return `
           <article class="card${dec === "approved" ? " is-approved" : ""}${dec === "rejected" ? " is-rejected" : ""}" data-bvid="${escapeHtml(item.bvid)}">
             <a class="cover-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
               ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
-              ${item.is_missing_gap ? '<span class="cover-gap-badge">填补空白新歌</span>' : ""}
+              ${item.is_missing_gap ? '<span class="cover-gap-badge">可补缺</span>' : ""}
               ${item.durationText ? `<span class="cover-dur">${escapeHtml(item.durationText)}</span>` : ""}
             </a>
             <div class="card-body">
               <a class="card-title" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</a>
               <div class="card-meta">
-                <span>${escapeHtml(item.uploader || "UID " + item.uid)} · ${escapeHtml(item.bvid)}</span>
-                <span>${formatViews(item.views)} · ${escapeHtml(item.publishDate || "")}</span>
+                <span>${escapeHtml(item.uploader || "UID " + item.uid)}<br>${escapeHtml(item.bvid)}</span>
+                <span>${formatViews(item.views)} 次播放${item.publishDate ? `<br>${escapeHtml(item.publishDate)}` : ""}</span>
               </div>
               ${matchedHtml}
-              <div class="card-reason">${escapeHtml(item.reason || "")}${item.has_strong_ktv ? ' · <span style="color:#67e8f9">含强KTV词</span>' : ""}</div>
-              <input class="card-note" type="text" data-note-bvid="${escapeHtml(item.bvid)}" value="${escapeHtml(note)}" placeholder="可选备注（写入 notes）" />
+              <div class="card-reason">${escapeHtml(item.reason || "")}${item.has_strong_ktv && !String(item.reason || "").includes("强KTV词") ? ' <span style="color:#67e8f9">含 KTV 关键词</span>' : ""}</div>
+              <input class="card-note" type="text" data-note-bvid="${escapeHtml(item.bvid)}" value="${escapeHtml(note)}" placeholder="备注（选填）" />
               <div class="card-actions">
                 <button type="button" class="btn btn-ok${dec === "approved" ? " active" : ""}" data-decide="approved" data-bvid="${escapeHtml(item.bvid)}">✓ 保留</button>
                 <button type="button" class="btn btn-bad${dec === "rejected" ? " active" : ""}" data-decide="rejected" data-bvid="${escapeHtml(item.bvid)}">× 剔除</button>
@@ -621,23 +630,23 @@
         const undecidedCnt = allItems.length - appCnt - rejCnt;
 
         els.statsBar.innerHTML = `
-          <div class="stat-card"><div class="k">待审队列总数</div><div class="v">${allItems.length}</div></div>
-          <div class="stat-card"><div class="k">填补空白新歌</div><div class="v is-gap">${gapCnt}</div></div>
-          <div class="stat-card"><div class="k">已标记保留</div><div class="v is-ok">${appCnt}</div></div>
-          <div class="stat-card"><div class="k">已标记剔除</div><div class="v is-bad">${rejCnt}</div></div>
-          <div class="stat-card"><div class="k">待决定</div><div class="v">${undecidedCnt}</div></div>
-          <div class="stat-card"><div class="k">信任 UP 主（加权）</div><div class="v is-trust">${state.overrides.trusted_uploaders.length}</div></div>
+          <div class="stat-card"><div class="k">队列总数</div><div class="v">${allItems.length}</div></div>
+          <div class="stat-card"><div class="k">可补缺</div><div class="v is-gap">${gapCnt}</div></div>
+          <div class="stat-card"><div class="k">已保留</div><div class="v is-ok">${appCnt}</div></div>
+          <div class="stat-card"><div class="k">已剔除</div><div class="v is-bad">${rejCnt}</div></div>
+          <div class="stat-card"><div class="k">待审核</div><div class="v">${undecidedCnt}</div></div>
+          <div class="stat-card"><div class="k">已信任的 UP 主</div><div class="v is-trust">${state.overrides.trusted_uploaders.length}</div></div>
         `;
 
         if (!state.queue) {
-          els.contentRoot.innerHTML = `<div class="empty-box">尚未加载待审队列，请拖入 <code>scripts/ktv_review_queue.json</code> 或点击上方按钮选择文件。</div>`;
+          els.contentRoot.innerHTML = `<div class="empty-box">请先选择待审队列。</div>`;
           return;
         }
 
         if (state.layout === "flat") {
           const shown = allItems.filter(matchesItem);
           if (!shown.length) {
-            els.contentRoot.innerHTML = `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+            els.contentRoot.innerHTML = `<div class="empty-box">没有符合条件的视频。</div>`;
             return;
           }
           els.contentRoot.innerHTML = `<section class="group-section"><div class="card-grid">${shown.map(renderCard).join("")}</div></section>`;
@@ -656,14 +665,14 @@
                 <div class="group-head">
                   <div class="group-title-wrap">
                     <a class="group-up-link" href="${escapeHtml(spaceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.uploader)}</a>
-                    <span class="tag tag-muted">UID ${escapeHtml(g.uid)} · ${visibleItems.length} 条</span>
-                    ${g.missing_gap_count > 0 ? `<span class="tag tag-gap">填补空白 ${g.missing_gap_count} 首</span>` : ""}
-                    ${trusted ? `<span class="tag tag-trust">★ 信任 UP 主（常规单曲加权）</span>` : ""}
+                    <span class="tag tag-muted">UID ${escapeHtml(g.uid)}　${visibleItems.length} 条</span>
+                    ${g.missing_gap_count > 0 ? `<span class="tag tag-gap">可补缺 ${g.missing_gap_count} 条</span>` : ""}
+                    ${trusted ? `<span class="tag tag-trust">已信任</span>` : ""}
                   </div>
                   <div class="group-actions">
-                    <button type="button" class="btn btn-trust${trusted ? " active" : ""}" data-trust-uid="${escapeHtml(g.uid)}" data-trust-name="${escapeHtml(g.uploader)}">${trusted ? "★ 已标为信任 UP 主" : "☆ 整组标为信任 UP 主（加权）"}</button>
+                    <button type="button" class="btn btn-trust${trusted ? " active" : ""}" data-trust-uid="${escapeHtml(g.uid)}" data-trust-name="${escapeHtml(g.uploader)}">${trusted ? "取消信任" : "信任这位 UP 主"}</button>
                     <button type="button" class="btn btn-ok" data-group-approve="${escapeHtml(g.uid)}">本组全保留</button>
-                    <button type="button" class="btn" data-group-reset="${escapeHtml(g.uid)}">清空本组</button>
+                    <button type="button" class="btn" data-group-reset="${escapeHtml(g.uid)}">清除本组标记</button>
                   </div>
                 </div>
                 <div class="card-grid">${visibleItems.map(renderCard).join("")}</div>
@@ -673,7 +682,7 @@
           .filter(Boolean)
           .join("");
 
-        els.contentRoot.innerHTML = renderedGroups || `<div class="empty-box">当前筛选条件下暂无待审条目。</div>`;
+        els.contentRoot.innerHTML = renderedGroups || `<div class="empty-box">没有符合条件的视频。</div>`;
       }
 
       function buildExportJson() {
@@ -691,13 +700,15 @@
         }
         if (parsed && Array.isArray(parsed.groups) && Array.isArray(parsed.items)) {
           state.queue = parsed;
-          els.loadStatus.textContent = `已加载待审队列：${fileName}（共 ${parsed.items.length} 条，${parsed.groups.length} 个 UP 主分组）`;
+          els.loadStatus.textContent = `${fileName}　${parsed.groups.length} 位 UP 主，${parsed.items.length} 条`;
           showToast(`已载入 ${parsed.items.length} 条待审视频`);
           render();
           return;
         }
-        if (parsed && ("approved_bvids" in parsed || "rejected_bvids" in parsed || "trusted_uploaders" in parsed)) {
-          const merged = normalizeOverrides(parsed);
+        if (parsed && typeof parsed === "object" && [
+          "approved_bvids", "rejected_bvids", "trusted_uploaders", "bvid_to_song_id", "bvid_to_video_id",
+        ].some((key) => key in parsed)) {
+          const merged = normalizeOverrides(parsed, state.overrides);
           // 保留本地尚未导出的决定并合并
           const app = new Set([...merged.approved_bvids, ...state.overrides.approved_bvids]);
           const rej = new Set([...merged.rejected_bvids, ...state.overrides.rejected_bvids]);
@@ -708,6 +719,7 @@
             trustMap.set(u.uid, u);
           }
           state.overrides = {
+            ...merged,
             approved_bvids: Array.from(app),
             rejected_bvids: Array.from(rej),
             trusted_uploaders: Array.from(trustMap.values()),
@@ -821,13 +833,13 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast("已导出 ktv_overrides.json，请覆盖 data/ktv_overrides.json 后运行 scripts/ktv_audit.py");
+        showToast("已导出 ktv_overrides.json");
       });
 
       els.copyJsonBtn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(buildExportJson());
-          showToast("已复制 overrides JSON 到剪贴板");
+          showToast("已复制审核结果");
         } catch (_err) {
           showToast("复制失败，请使用导出按钮下载文件");
         }
