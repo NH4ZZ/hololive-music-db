@@ -16,11 +16,22 @@ export interface LoadJsonResult<T> {
  */
 export function resolveRuntimeAssetUrl(relPath: string): string {
   const clean = relPath.replace(/^\/+/, "");
-  if (typeof window !== "undefined" && window.location) {
-    // 使用相对路径（由浏览器相对当前页面目录解析，不硬编码仓库名或 /next/）
-    return `./${clean}`;
-  }
   return `./${clean}`;
+}
+
+/**
+ * 计算从 `/next` 或 `/next/`（含 GitHub Pages 仓库前缀子路径）返回旧版稳定站根路径的显式 URL。
+ * 避免无尾斜杠 `/repo/next` 时 `../` 误跳到站点根目录 `/` 丢失仓库前缀。
+ */
+export function resolveLegacyHomeUrl(pathname: string): string {
+  const normalized = pathname || "/";
+  // 匹配 `/next`、`/next/`、`/hololive-music-db/next`、`/hololive-music-db/next/`、`/next/index.html`
+  const match = normalized.match(/^(.*)\/next(?:\/(?:index\.html)?)?$/);
+  if (match) {
+    const prefix = match[1] || "";
+    return `${prefix}/`;
+  }
+  return "./";
 }
 
 export async function loadJson<T>(

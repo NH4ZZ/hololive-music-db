@@ -105,7 +105,8 @@ jobs:
           # 根路径保留旧版稳定站（迁移期零影响）
           cp index.html _site/
           cp -r assets _site/
-          rm -f _site/assets/ktv_videos.*.js
+          # 仅清理已知本地临时后缀，避免通配符误伤后续合法命名的 ktv_videos.*.js
+          rm -f _site/assets/ktv_videos.fresh.js _site/assets/ktv_videos.patched.js
           mkdir -p _site/data
           cp data/songs.json _site/data/
           cp data/songs.js _site/data/

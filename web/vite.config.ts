@@ -11,7 +11,9 @@ import {
 
 const WEB_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(WEB_ROOT, "..");
+const REPO_ROOT_PREFIX = REPO_ROOT.endsWith(path.sep) ? REPO_ROOT : `${REPO_ROOT}${path.sep}`;
 const DIST_DIR = path.resolve(WEB_ROOT, "dist");
+const DIST_DIR_PREFIX = DIST_DIR.endsWith(path.sep) ? DIST_DIR : `${DIST_DIR}${path.sep}`;
 
 const MIME_BY_EXT: Record<string, string> = {
   ".json": "application/json; charset=utf-8",
@@ -44,7 +46,7 @@ function holoStaticDataPlugin(): Plugin {
           return;
         }
         const absPath = path.resolve(REPO_ROOT, relPath);
-        if (!absPath.startsWith(REPO_ROOT) || !fs.existsSync(absPath)) {
+        if (!absPath.startsWith(REPO_ROOT_PREFIX) || !fs.existsSync(absPath)) {
           res.statusCode = 404;
           res.end("Not Found");
           return;
@@ -65,10 +67,13 @@ function holoStaticDataPlugin(): Plugin {
 
       for (const relPath of STATIC_DATA_FILES) {
         const src = path.resolve(REPO_ROOT, relPath);
-        if (!fs.existsSync(src)) {
+        if (!src.startsWith(REPO_ROOT_PREFIX) || !fs.existsSync(src)) {
           throw new Error(`[holo-static-data] 缺少关键静态数据文件：${relPath}`);
         }
         const dest = path.resolve(DIST_DIR, relPath);
+        if (!dest.startsWith(DIST_DIR_PREFIX)) {
+          throw new Error(`[holo-static-data] 非法目标路径：${relPath}`);
+        }
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.copyFileSync(src, dest);
       }

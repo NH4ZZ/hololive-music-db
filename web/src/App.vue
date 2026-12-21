@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
+import { resolveLegacyHomeUrl } from "@/data/loaders/loadJson";
 import { useCatalogStore } from "@/stores/catalog";
 
 const catalog = useCatalogStore();
@@ -7,6 +8,10 @@ const catalog = useCatalogStore();
 onMounted(() => {
   void catalog.init();
 });
+
+const legacyHomeUrl = computed(() =>
+  typeof window !== "undefined" ? resolveLegacyHomeUrl(window.location.pathname) : "./"
+);
 
 const stats = computed(() => catalog.music?.stats ?? null);
 const akatsukiStats = computed(() => catalog.music?.akatsuki?.stats ?? null);
@@ -27,7 +32,7 @@ const trustedCount = computed(() => catalog.overrides?.trusted_uploaders?.length
           </span>
         </span>
         <div class="header-actions">
-          <a class="control-btn" href="../">返回当前稳定版</a>
+          <a class="control-btn" :href="legacyHomeUrl">返回当前稳定版</a>
         </div>
       </div>
     </header>
@@ -39,6 +44,13 @@ const trustedCount = computed(() => catalog.overrides?.trusted_uploaders?.length
           当前处于 Vue 3 + TypeScript + Vite 重构迁移期（<code>/next/</code> 双轨预览），
           所有静态数据均在运行时直接读取既有管线产物，未打入前端 bundle。
         </p>
+
+        <div v-if="catalog.warnings.length > 0" class="p1-warnings" role="status">
+          <strong>数据加载提示（{{ catalog.warnings.length }}）</strong>
+          <ul>
+            <li v-for="(msg, idx) in catalog.warnings" :key="idx">{{ msg }}</li>
+          </ul>
+        </div>
 
         <div v-if="catalog.loading" class="p1-status" data-status="loading">
           正在加载静态数据…
@@ -142,6 +154,20 @@ const trustedCount = computed(() => catalog.overrides?.trusted_uploaders?.length
 
 .p1-error {
   color: #dc2626;
+}
+
+.p1-warnings {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  font-size: 0.86rem;
+}
+
+.p1-warnings ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
 }
 
 .p1-grid {

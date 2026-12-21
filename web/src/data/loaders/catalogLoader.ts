@@ -17,10 +17,13 @@ export interface LoadedCatalogBundle {
   coverage: KtvCoverageData | null;
   overrides: KtvOverrides | null;
   overridesLoaded: boolean;
+  overridesError: string | null;
   memberProfiles: MemberProfileMap;
   songTranslations: SongTranslations;
   archivedSongs: ArchivedSongMap;
   avatars: AvatarStore;
+  /** 可选数据源或覆写层加载失败时的轻量告警列表（不阻断页面主流程） */
+  warnings: string[];
 }
 
 async function loadMusicCatalog(): Promise<MusicCatalogData> {
@@ -38,9 +41,11 @@ async function loadMusicCatalog(): Promise<MusicCatalogData> {
 }
 
 /**
- * 并发加载全站静态只读数据 + 人工覆写层。
+ * 并发加载全站静态只读数据 + 人工覆写层，并收集可选文件降级告警。
  */
 export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
+  const warnings: string[] = [];
+
   const [
     music,
     ktv,
@@ -61,15 +66,42 @@ export async function loadAllCatalogData(): Promise<LoadedCatalogBundle> {
     loadLegacyGlobal("assets/member_avatars.js", "__HOLO_AVATARS__", { optional: true }),
   ]);
 
+  let overridesError: string | null = null;
+  if (!overridesRes.loaded) {
+    overridesError = overridesRes.error?.message ?? "无法加载 data/ktv_overrides.json";
+    warnings.push(`人工覆写层未加载（${overridesError}），将仅使用本地暂存与内嵌状态。`);
+  }
+
+  if (!ktv) {
+    warnings.push("未能加载 KTV 视频数据（assets/ktv_videos.js），KTV 专区将显示为空。");
+  }
+  if (!coverage) {
+    warnings.push("未能加载 KTV 覆盖率映射（assets/ktv_coverage.js），总榜将不显示 KTV 覆盖徽章。");
+  }
+  if (!memberProfiles) {
+    warnings.push("未能加载成员档案字典（assets/member_profiles.js），将使用默认配色与基础信息。");
+  }
+  if (!songTranslations) {
+    warnings.push("未能加载中文译名字典（assets/song_translations.js），将仅展示原始曲名。");
+  }
+  if (!archivedSongs) {
+    warnings.push("未能加载站外补档字典（assets/archived_songs.js）。");
+  }
+  if (!avatars) {
+    warnings.push("未能加载本地头像映射（assets/member_avatars.js），将回退至文字首字母徽标。");
+  }
+
   return {
     music,
     ktv: ktv ?? { uploaders: [], videos: [] },
     coverage: coverage ?? null,
     overrides: overridesRes.data,
     overridesLoaded: overridesRes.loaded,
+    overridesError,
     memberProfiles: memberProfiles ?? {},
     songTranslations: songTranslations ?? { byId: {}, byBaseTitle: {} },
     archivedSongs: archivedSongs ?? {},
     avatars: avatars ?? {},
+    warnings,
   };
 }

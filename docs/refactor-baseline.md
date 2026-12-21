@@ -111,14 +111,14 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 
 ## 4. 已知问题（基线中保留，按计划在指定阶段处理）
 
-| 问题 | 处理阶段 |
-|---|---|
-| 部署产物未包含 `data/ktv_overrides.json`，线上 fetch 404 被静默吞掉 | P1 |
-| `GITHUB_TOKEN` 推送的 KTV 同步提交不触发部署（推断，待 Actions 记录核实） | P1 |
-| 外部 UP 的 pending 视频（63 条）被前端完全隐藏 | P6（改为显示 +「待核验」） |
-| `buildMergedKtvOverridesPayload()` 硬编码 `trusted_uploaders` 兜底 | P6 |
-| `stage_features.js` 依赖 `MutationObserver` + DOM 结构 | P5 |
-| 「热门缺口」位于 KTV 主切换栏 | P4（移入点歌台相关入口/视图，功能保留） |
+| 问题 | 处理阶段 | 状态 / 核查说明 |
+|---|---|---|
+| 部署产物未包含 `data/ktv_overrides.json`，线上 fetch 404 被静默吞掉 | P1 | 已在 `update-and-deploy.yml`（旧版 `_site/data/`）与 `web/staticDataWhitelist.ts`（`/next/data/`）双轨补齐，本地产物实测存在 |
+| `GITHUB_TOKEN` 推送的 KTV 同步提交不触发部署 | P1 | 已在 `update-and-deploy.yml` 新增 `workflow_run`（监听 `Sync Bilibili KTV Videos` `completed` 且 `conclusion == 'success'`），跳过 YouTube 刷新步仅构建部署；`concurrency: { group: "pages", cancel-in-progress: false }` 保障串行排队不中断；待合并 `main` 后线上实测 |
+| 外部 UP 的 pending 视频（63 条）被前端完全隐藏 | P6 | 改为默认显示并标「待核验」 |
+| `buildMergedKtvOverridesPayload()` 硬编码 `trusted_uploaders` 兜底 | P6 | 移除硬编码，加载失败时显示告警并仅导出已加载基线 + 暂存 |
+| `stage_features.js` 依赖 `MutationObserver` + DOM 结构 | P5 | 改为 Pinia store 驱动组件，删除 `MutationObserver` |
+| 「热门缺口」位于 KTV 主切换栏 | P4 | 从主列表右侧切换栏移出，保留到点歌台（`KtvArtistPicker`）相关入口或视图内 |
 
 ## 5. 阶段验收约定
 
@@ -126,3 +126,11 @@ node docs/baseline/capture-baseline.mjs   # 零依赖；需本机 Chrome/Edge（
 - **P3–P5**：`/next/` 在相同 hash 下的计数、前 30 项顺序、排名号、版本数、KTV 徽章文本与快照一致；视觉以旧版为准。
 - **P6**：除第 2 节 NOTE 所述的有意变更外，其余计数不变。
 - **P7**：上线前在同一数据快照下复跑一次全量对比并附结果。
+
+## 6. 冻结约束（贯穿 P2–P7）
+
+- **技术栈与解耦**：Vue 3 + Vite + TypeScript + Pinia，Python 抓取/审核管线与既有静态数据路径、格式保持完全解耦。
+- **外部 UP `pending` 策略**：默认显示并标「待核验」，信任 UID 仅作标识与排序加权，不做排他拦截。
+- **「热门缺口」位置**：不删功能，从 KTV 主列表右侧切换栏移出，保留在点歌台相关入口或视图内（P4 实现时勿反向恢复到主列表）。
+- **防漂移验收**：P2–P7 对比均基于同一份数据快照，P7 切换前在同一数据快照下重跑基线对照。
+- **分支与发布门禁**：每次 `push` / 合并 `main` 前须先向站长汇报确认；P8 暂不执行。
