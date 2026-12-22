@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T17:57:45Z",
+  "generatedAt": "2026-12-22T05:05:38Z",
   "summary": {
-    "total_pending": 63,
-    "missing_gap_pending": 33,
-    "uploader_groups": 38,
+    "total_pending": 70,
+    "missing_gap_pending": 38,
+    "uploader_groups": 43,
     "published_count": 351,
-    "rejected_count": 12
+    "rejected_count": 14
   },
   "groups": [
     {
@@ -351,6 +351,94 @@
       ]
     },
     {
+      "uid": "602998",
+      "uploader": "不安定兔兔",
+      "spaceUrl": "https://space.bilibili.com/602998",
+      "is_trusted": false,
+      "total_count": 3,
+      "missing_gap_count": 3,
+      "items": [
+        {
+          "bvid": "BV14J4DejE9F",
+          "title": "【KTV字幕】-  I'm Your Treasure Box - 宝鐘マリン",
+          "uploader": "不安定兔兔",
+          "uid": "602998",
+          "duration": 253,
+          "durationText": "4:13",
+          "views": 1274,
+          "publishDate": "2024-09-16",
+          "cover": "https://i0.hdslb.com/bfs/archive/c3a5f69da948a661894277706bd507812ca51656.jpg",
+          "url": "https://www.bilibili.com/video/BV14J4DejE9F/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "vV-5W7SFHDc"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】I’m Your Treasure Box ＊あなたは マリンせんちょうを たからばこからみつけた。【hololive/宝鐘マリン】 (61,984,191)"
+          ],
+          "max_song_views": 61984191,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1gJ4JzxEkD",
+          "title": "【ニコカラ】幽霊船戦⧸宝鐘マリン onvocal【ホロライブ】",
+          "uploader": "不安定兔兔",
+          "uid": "602998",
+          "duration": 276,
+          "durationText": "4:36",
+          "views": 865,
+          "publishDate": "2025-10-10",
+          "cover": "https://i2.hdslb.com/bfs/archive/a8f7c0fe73f9bad8396ee4066a9cc24caac80873.jpg",
+          "url": "https://www.bilibili.com/video/BV1gJ4JzxEkD/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "QfGuQELt1Tk"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+          ],
+          "max_song_views": 20386046,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1PN4Qe1EtJ",
+          "title": "【KTV字幕】-  幽霊船戦 - 宝鐘マリン",
+          "uploader": "不安定兔兔",
+          "uid": "602998",
+          "duration": 262,
+          "durationText": "4:22",
+          "views": 204,
+          "publishDate": "2024-09-15",
+          "cover": "https://i2.hdslb.com/bfs/archive/9f28a4584c2a393103feb54e19304ea3892d607d.jpg",
+          "url": "https://www.bilibili.com/video/BV1PN4Qe1EtJ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "QfGuQELt1Tk"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+          ],
+          "max_song_views": 20386046,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "6075418",
       "uploader": "デーモン法尔可阁下",
       "spaceUrl": "https://space.bilibili.com/6075418",
@@ -435,60 +523,62 @@
       ]
     },
     {
-      "uid": "602998",
-      "uploader": "不安定兔兔",
-      "spaceUrl": "https://space.bilibili.com/602998",
+      "uid": "639321",
+      "uploader": "WeakMasa面",
+      "spaceUrl": "https://space.bilibili.com/639321",
       "is_trusted": false,
       "total_count": 2,
       "missing_gap_count": 2,
       "items": [
         {
-          "bvid": "BV14J4DejE9F",
-          "title": "【KTV字幕】-  I'm Your Treasure Box - 宝鐘マリン",
-          "uploader": "不安定兔兔",
-          "uid": "602998",
-          "duration": 253,
-          "durationText": "4:13",
-          "views": 1274,
-          "publishDate": "2024-09-16",
-          "cover": "https://i0.hdslb.com/bfs/archive/c3a5f69da948a661894277706bd507812ca51656.jpg",
-          "url": "https://www.bilibili.com/video/BV14J4DejE9F/",
+          "bvid": "BV1N1421z7gv",
+          "title": "星街すいせい/Kanaria - レクイエム (镇魂曲)【Karaoke型 和声伴奏】",
+          "uploader": "WeakMasa面",
+          "uid": "639321",
+          "duration": 158,
+          "durationText": "2:38",
+          "views": 4319,
+          "publishDate": "2024-05-09",
+          "cover": "https://i2.hdslb.com/bfs/archive/0f74b65d90de1142d796f83b197e354fa004654d.png",
+          "url": "https://www.bilibili.com/video/BV1N1421z7gv/",
           "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
           "has_strong_ktv": true,
           "is_missing_gap": true,
           "matched_song_ids": [
-            "vV-5W7SFHDc"
+            "5Jja39-69G8",
+            "-7zY0TkIFG4"
           ],
           "matched_song_titles": [
-            "【original anime MV】I’m Your Treasure Box ＊あなたは マリンせんちょうを たからばこからみつけた。【hololive/宝鐘マリン】 (61,984,191)"
+            "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+            "レクイエム (星街すいせい ver.) (4,134,732)"
           ],
-          "max_song_views": 61984191,
+          "max_song_views": 41825975,
           "singerIds": [
-            "Houshou Marine"
+            "Hoshimachi Suisei"
           ],
           "groupIds": []
         },
         {
-          "bvid": "BV1gJ4JzxEkD",
-          "title": "【ニコカラ】幽霊船戦⧸宝鐘マリン onvocal【ホロライブ】",
-          "uploader": "不安定兔兔",
-          "uid": "602998",
-          "duration": 276,
-          "durationText": "4:36",
-          "views": 865,
-          "publishDate": "2025-10-10",
-          "cover": "https://i2.hdslb.com/bfs/archive/a8f7c0fe73f9bad8396ee4066a9cc24caac80873.jpg",
-          "url": "https://www.bilibili.com/video/BV1gJ4JzxEkD/",
+          "bvid": "BV1Tn6NYKE4u",
+          "title": "宝鐘マリン - パイパイ仮面でどうかしらん？(戴上PaiPai假面怎么样？)【Karaoke型 和声伴奏】",
+          "uploader": "WeakMasa面",
+          "uid": "639321",
+          "duration": 293,
+          "durationText": "4:53",
+          "views": 1956,
+          "publishDate": "2024-12-02",
+          "cover": "https://i1.hdslb.com/bfs/archive/2de3afcf63d82806a7db6c1b4b51e104e636c6a0.jpg",
+          "url": "https://www.bilibili.com/video/BV1Tn6NYKE4u/",
           "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
           "has_strong_ktv": true,
           "is_missing_gap": true,
           "matched_song_ids": [
-            "QfGuQELt1Tk"
+            "hv2vo94FOF4"
           ],
           "matched_song_titles": [
-            "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+            "【original anime MV】パイパイ仮面でどうかしらん？【hololive/宝鐘マリン】 (20,337,685)"
           ],
-          "max_song_views": 20386046,
+          "max_song_views": 20337685,
           "singerIds": [
             "Houshou Marine"
           ],
@@ -931,6 +1021,44 @@
           "max_song_views": 44961613,
           "singerIds": [
             "Kobo Kanaeru"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "74089392",
+      "uploader": "红茶wilson",
+      "spaceUrl": "https://space.bilibili.com/74089392",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1EG411m78u",
+          "title": "【ニコカラ】 「レクイエム」Kanaria/星街すいせい",
+          "uploader": "红茶wilson",
+          "uid": "74089392",
+          "duration": 316,
+          "durationText": "5:16",
+          "views": 1544,
+          "publishDate": "2023-10-08",
+          "cover": "https://i2.hdslb.com/bfs/archive/a5755e91ab12b806e30653f64074d637e70b5c96.png",
+          "url": "https://www.bilibili.com/video/BV1EG411m78u/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "5Jja39-69G8",
+            "-7zY0TkIFG4"
+          ],
+          "matched_song_titles": [
+            "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+            "レクイエム (星街すいせい ver.) (4,134,732)"
+          ],
+          "max_song_views": 41825975,
+          "singerIds": [
+            "Hoshimachi Suisei"
           ],
           "groupIds": []
         }
@@ -1410,6 +1538,43 @@
       ]
     },
     {
+      "uid": "3546930147756539",
+      "uploader": "kudamaki鈴仙",
+      "spaceUrl": "https://space.bilibili.com/3546930147756539",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1Mrb66BENJ",
+          "title": "[KTV自用] HI-15 —— Moona×Risu×Iofi",
+          "uploader": "kudamaki鈴仙",
+          "uid": "3546930147756539",
+          "duration": 220,
+          "durationText": "3:40",
+          "views": 238,
+          "publishDate": "2026-08-18",
+          "cover": "https://i2.hdslb.com/bfs/archive/9816a3b7acaec0d8a0d482416fe5d360d153de20.jpg",
+          "url": "https://www.bilibili.com/video/BV1Mrb66BENJ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "XSZNNbbVuho"
+          ],
+          "matched_song_titles": [
+            "【3DMV】 HI-15 - hololive Indonesia 1st Generation (Audio in 2 languages ID/JP) (1,364,101)"
+          ],
+          "max_song_views": 1364101,
+          "singerIds": [
+            "Moona Hoshinova",
+            "Ayunda Risu"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "344465802",
       "uploader": "lihaonan1998",
       "spaceUrl": "https://space.bilibili.com/344465802",
@@ -1581,6 +1746,44 @@
           "max_song_views": 0,
           "singerIds": [
             "Minato Aqua"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "698080972",
+      "uploader": "空耳小妹",
+      "spaceUrl": "https://space.bilibili.com/698080972",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1kZ42147LE",
+          "title": "全站最快2分钟学唱《ビビデバ》bibideba 星街すいせい 罗马音+中文谐音+假名",
+          "uploader": "空耳小妹",
+          "uid": "698080972",
+          "duration": 165,
+          "durationText": "2:45",
+          "views": 156360,
+          "publishDate": "2024-05-18",
+          "cover": "https://i0.hdslb.com/bfs/archive/ef6501182c3dfc77844c674567c41240f38af58f.jpg",
+          "url": "https://www.bilibili.com/video/BV1kZ42147LE/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "8ZP5eqm4JqM",
+            "pZr7E4n6CsQ"
+          ],
+          "matched_song_titles": [
+            "ビビデバ / 星街すいせい(official) (187,946,836)",
+            "ビビデバ / Hoshimachi Suisei 日本武道館 Live \"SuperNova\" ver (1,535,543)"
+          ],
+          "max_song_views": 187946836,
+          "singerIds": [
+            "Hoshimachi Suisei"
           ],
           "groupIds": []
         }
@@ -1765,6 +1968,42 @@
           "max_song_views": 9146651,
           "singerIds": [
             "Todoroki Hajime"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "498457239",
+      "uploader": "RubitCat",
+      "spaceUrl": "https://space.bilibili.com/498457239",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV16xUfzgESZ",
+          "title": "[ニコカラ]きゃぴ/宝鐘マリン",
+          "uploader": "RubitCat",
+          "uid": "498457239",
+          "duration": 202,
+          "durationText": "3:22",
+          "views": 65,
+          "publishDate": "2026-12-21",
+          "cover": "https://i0.hdslb.com/bfs/archive/8a25a3230c4ebe483e21c443dccf4d9fb8b47feb.jpg",
+          "url": "https://www.bilibili.com/video/BV16xUfzgESZ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "-H4bB6hxeEs"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
+          ],
+          "max_song_views": 8228899,
+          "singerIds": [
+            "Houshou Marine"
           ],
           "groupIds": []
         }
@@ -2083,6 +2322,62 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1N1421z7gv",
+      "title": "星街すいせい/Kanaria - レクイエム (镇魂曲)【Karaoke型 和声伴奏】",
+      "uploader": "WeakMasa面",
+      "uid": "639321",
+      "duration": 158,
+      "durationText": "2:38",
+      "views": 4319,
+      "publishDate": "2024-05-09",
+      "cover": "https://i2.hdslb.com/bfs/archive/0f74b65d90de1142d796f83b197e354fa004654d.png",
+      "url": "https://www.bilibili.com/video/BV1N1421z7gv/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "5Jja39-69G8",
+        "-7zY0TkIFG4"
+      ],
+      "matched_song_titles": [
+        "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+        "レクイエム (星街すいせい ver.) (4,134,732)"
+      ],
+      "max_song_views": 41825975,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1EG411m78u",
+      "title": "【ニコカラ】 「レクイエム」Kanaria/星街すいせい",
+      "uploader": "红茶wilson",
+      "uid": "74089392",
+      "duration": 316,
+      "durationText": "5:16",
+      "views": 1544,
+      "publishDate": "2023-10-08",
+      "cover": "https://i2.hdslb.com/bfs/archive/a5755e91ab12b806e30653f64074d637e70b5c96.png",
+      "url": "https://www.bilibili.com/video/BV1EG411m78u/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "5Jja39-69G8",
+        "-7zY0TkIFG4"
+      ],
+      "matched_song_titles": [
+        "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+        "レクイエム (星街すいせい ver.) (4,134,732)"
+      ],
+      "max_song_views": 41825975,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1Ks4y157RQ",
       "title": "【卡拉ok字幕/投屏用】NEXT COLOR PLANET / 星街すいせい",
       "uploader": "rokakoi",
@@ -2185,6 +2480,58 @@
         "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
       ],
       "max_song_views": 20386046,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1PN4Qe1EtJ",
+      "title": "【KTV字幕】-  幽霊船戦 - 宝鐘マリン",
+      "uploader": "不安定兔兔",
+      "uid": "602998",
+      "duration": 262,
+      "durationText": "4:22",
+      "views": 204,
+      "publishDate": "2024-09-15",
+      "cover": "https://i2.hdslb.com/bfs/archive/9f28a4584c2a393103feb54e19304ea3892d607d.jpg",
+      "url": "https://www.bilibili.com/video/BV1PN4Qe1EtJ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "QfGuQELt1Tk"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】幽霊船戦【hololive/宝鐘マリン】 (20,386,046)"
+      ],
+      "max_song_views": 20386046,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Tn6NYKE4u",
+      "title": "宝鐘マリン - パイパイ仮面でどうかしらん？(戴上PaiPai假面怎么样？)【Karaoke型 和声伴奏】",
+      "uploader": "WeakMasa面",
+      "uid": "639321",
+      "duration": 293,
+      "durationText": "4:53",
+      "views": 1956,
+      "publishDate": "2024-12-02",
+      "cover": "https://i1.hdslb.com/bfs/archive/2de3afcf63d82806a7db6c1b4b51e104e636c6a0.jpg",
+      "url": "https://www.bilibili.com/video/BV1Tn6NYKE4u/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "hv2vo94FOF4"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】パイパイ仮面でどうかしらん？【hololive/宝鐘マリン】 (20,337,685)"
+      ],
+      "max_song_views": 20337685,
       "singerIds": [
         "Houshou Marine"
       ],
@@ -2828,6 +3175,33 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1Mrb66BENJ",
+      "title": "[KTV自用] HI-15 —— Moona×Risu×Iofi",
+      "uploader": "kudamaki鈴仙",
+      "uid": "3546930147756539",
+      "duration": 220,
+      "durationText": "3:40",
+      "views": 238,
+      "publishDate": "2026-08-18",
+      "cover": "https://i2.hdslb.com/bfs/archive/9816a3b7acaec0d8a0d482416fe5d360d153de20.jpg",
+      "url": "https://www.bilibili.com/video/BV1Mrb66BENJ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "XSZNNbbVuho"
+      ],
+      "matched_song_titles": [
+        "【3DMV】 HI-15 - hololive Indonesia 1st Generation (Audio in 2 languages ID/JP) (1,364,101)"
+      ],
+      "max_song_views": 1364101,
+      "singerIds": [
+        "Moona Hoshinova",
+        "Ayunda Risu"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1bryDzpEmh",
       "title": "【KTV字幕】Reverberate - 響咲リオナ",
       "uploader": "苜蓿紫_",
@@ -2876,6 +3250,34 @@
       "max_song_views": 442061,
       "singerIds": [
         "Amane Kanata"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1kZ42147LE",
+      "title": "全站最快2分钟学唱《ビビデバ》bibideba 星街すいせい 罗马音+中文谐音+假名",
+      "uploader": "空耳小妹",
+      "uid": "698080972",
+      "duration": 165,
+      "durationText": "2:45",
+      "views": 156360,
+      "publishDate": "2024-05-18",
+      "cover": "https://i0.hdslb.com/bfs/archive/ef6501182c3dfc77844c674567c41240f38af58f.jpg",
+      "url": "https://www.bilibili.com/video/BV1kZ42147LE/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "8ZP5eqm4JqM",
+        "pZr7E4n6CsQ"
+      ],
+      "matched_song_titles": [
+        "ビビデバ / 星街すいせい(official) (187,946,836)",
+        "ビビデバ / Hoshimachi Suisei 日本武道館 Live \"SuperNova\" ver (1,535,543)"
+      ],
+      "max_song_views": 187946836,
+      "singerIds": [
+        "Hoshimachi Suisei"
       ],
       "groupIds": []
     },
@@ -3078,6 +3480,32 @@
       "publishDate": "2026-08-13",
       "cover": "https://i2.hdslb.com/bfs/archive/a216897934cf08c3aa113f1d4bd13b54a25101bd.jpg",
       "url": "https://www.bilibili.com/video/BV11xgH6cEsY/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "-H4bB6hxeEs"
+      ],
+      "matched_song_titles": [
+        "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
+      ],
+      "max_song_views": 8228899,
+      "singerIds": [
+        "Houshou Marine"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV16xUfzgESZ",
+      "title": "[ニコカラ]きゃぴ/宝鐘マリン",
+      "uploader": "RubitCat",
+      "uid": "498457239",
+      "duration": 202,
+      "durationText": "3:22",
+      "views": 65,
+      "publishDate": "2026-12-21",
+      "cover": "https://i0.hdslb.com/bfs/archive/8a25a3230c4ebe483e21c443dccf4d9fb8b47feb.jpg",
+      "url": "https://www.bilibili.com/video/BV16xUfzgESZ/",
       "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
       "has_strong_ktv": true,
       "is_missing_gap": false,
