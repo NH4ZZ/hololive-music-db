@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T18:38:48Z",
+  "generatedAt": "2026-12-23T04:21:51Z",
   "summary": {
-    "total_pending": 70,
-    "missing_gap_pending": 38,
-    "uploader_groups": 43,
+    "total_pending": 71,
+    "missing_gap_pending": 39,
+    "uploader_groups": 44,
     "published_count": 352,
     "rejected_count": 14
   },
@@ -1059,6 +1059,42 @@
           "max_song_views": 41825975,
           "singerIds": [
             "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3706928333064880",
+      "uploader": "田野音乐伴奏",
+      "spaceUrl": "https://space.bilibili.com/3706928333064880",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1s5ns6aEyF",
+          "title": "綺羅キラー Kira Killer - ずっと真夜中でいいのにMori Calliope 森カリオペ_原版 高质量 和声伴奏",
+          "uploader": "田野音乐伴奏",
+          "uid": "3706928333064880",
+          "duration": 254,
+          "durationText": "4:14",
+          "views": 3,
+          "publishDate": "2026-10-23",
+          "cover": "https://i0.hdslb.com/bfs/archive/f9d064abbe1f8f620b1c4b1106b1a1ae836f44a9.jpg",
+          "url": "https://www.bilibili.com/video/BV1s5ns6aEyF/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "e5LaKxJVeVI"
+          ],
+          "matched_song_titles": [
+            "ずっと真夜中でいいのに。『綺羅キラー (feat. Mori Calliope)』MV (ZUTOMAYO – Kira Killer) (26,190,906)"
+          ],
+          "max_song_views": 26190906,
+          "singerIds": [
+            "Mori Calliope"
           ],
           "groupIds": []
         }
@@ -2374,6 +2410,32 @@
       "max_song_views": 41825975,
       "singerIds": [
         "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1s5ns6aEyF",
+      "title": "綺羅キラー Kira Killer - ずっと真夜中でいいのにMori Calliope 森カリオペ_原版 高质量 和声伴奏",
+      "uploader": "田野音乐伴奏",
+      "uid": "3706928333064880",
+      "duration": 254,
+      "durationText": "4:14",
+      "views": 3,
+      "publishDate": "2026-10-23",
+      "cover": "https://i0.hdslb.com/bfs/archive/f9d064abbe1f8f620b1c4b1106b1a1ae836f44a9.jpg",
+      "url": "https://www.bilibili.com/video/BV1s5ns6aEyF/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "e5LaKxJVeVI"
+      ],
+      "matched_song_titles": [
+        "ずっと真夜中でいいのに。『綺羅キラー (feat. Mori Calliope)』MV (ZUTOMAYO – Kira Killer) (26,190,906)"
+      ],
+      "max_song_views": 26190906,
+      "singerIds": [
+        "Mori Calliope"
       ],
       "groupIds": []
     },
