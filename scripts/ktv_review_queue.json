@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T04:21:51Z",
+  "generatedAt": "2026-12-23T18:33:00Z",
   "summary": {
-    "total_pending": 71,
-    "missing_gap_pending": 39,
-    "uploader_groups": 44,
-    "published_count": 352,
-    "rejected_count": 14
+    "total_pending": 72,
+    "missing_gap_pending": 40,
+    "uploader_groups": 45,
+    "published_count": 353,
+    "rejected_count": 15
   },
   "groups": [
     {
@@ -1241,6 +1241,42 @@
           "max_song_views": 11230913,
           "singerIds": [
             "Hakos Baelz"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "3546787738552458",
+      "uploader": "一只锅子吖",
+      "spaceUrl": "https://space.bilibili.com/3546787738552458",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1d55n6WEen",
+          "title": "快速学唱《ネバーフィクション》(ねばーふぃくしょん)kanaria feat. 星街すいせい(ほしまちすいせい)平假名+罗马音+中文谐音学唱",
+          "uploader": "一只锅子吖",
+          "uid": "3546787738552458",
+          "duration": 125,
+          "durationText": "2:05",
+          "views": 3124,
+          "publishDate": "2026-05-10",
+          "cover": "https://i1.hdslb.com/bfs/archive/c64b38312b97cdc9bc0921ccb7423fea1ab9a91d.jpg",
+          "url": "https://www.bilibili.com/video/BV1d55n6WEen/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "BuDK3aiMmIs"
+          ],
+          "matched_song_titles": [
+            "【Kanaria】ネバーフィクション【星街すいせい】 (11,191,117)"
+          ],
+          "max_song_views": 11191117,
+          "singerIds": [
+            "Hoshimachi Suisei"
           ],
           "groupIds": []
         }
@@ -2806,6 +2842,32 @@
       "max_song_views": 11230913,
       "singerIds": [
         "Hakos Baelz"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1d55n6WEen",
+      "title": "快速学唱《ネバーフィクション》(ねばーふぃくしょん)kanaria feat. 星街すいせい(ほしまちすいせい)平假名+罗马音+中文谐音学唱",
+      "uploader": "一只锅子吖",
+      "uid": "3546787738552458",
+      "duration": 125,
+      "durationText": "2:05",
+      "views": 3124,
+      "publishDate": "2026-05-10",
+      "cover": "https://i1.hdslb.com/bfs/archive/c64b38312b97cdc9bc0921ccb7423fea1ab9a91d.jpg",
+      "url": "https://www.bilibili.com/video/BV1d55n6WEen/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "BuDK3aiMmIs"
+      ],
+      "matched_song_titles": [
+        "【Kanaria】ネバーフィクション【星街すいせい】 (11,191,117)"
+      ],
+      "max_song_views": 11191117,
+      "singerIds": [
+        "Hoshimachi Suisei"
       ],
       "groupIds": []
     },
