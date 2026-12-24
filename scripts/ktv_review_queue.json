@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-24T04:29:26Z",
+  "generatedAt": "2026-12-24T18:11:56Z",
   "summary": {
     "total_pending": 75,
     "missing_gap_pending": 41,
     "uploader_groups": 47,
     "published_count": 353,
-    "rejected_count": 15
+    "rejected_count": 16
   },
   "groups": [
     {
