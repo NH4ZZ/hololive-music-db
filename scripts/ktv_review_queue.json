@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T18:33:00Z",
+  "generatedAt": "2026-12-24T04:29:26Z",
   "summary": {
-    "total_pending": 72,
-    "missing_gap_pending": 40,
-    "uploader_groups": 45,
+    "total_pending": 75,
+    "missing_gap_pending": 41,
+    "uploader_groups": 47,
     "published_count": 353,
     "rejected_count": 15
   },
@@ -894,6 +894,70 @@
       ]
     },
     {
+      "uid": "31624333",
+      "uploader": "键盘Office",
+      "spaceUrl": "https://space.bilibili.com/31624333",
+      "is_trusted": false,
+      "total_count": 2,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1wU12YdEMC",
+          "title": "【ニコカラ/和声伴奏】星街すいせい-ムーンライト",
+          "uploader": "键盘Office",
+          "uid": "31624333",
+          "duration": 412,
+          "durationText": "6:52",
+          "views": 2304,
+          "publishDate": "2024-10-07",
+          "cover": "https://i0.hdslb.com/bfs/archive/03e74964a41b62f2de4ee9cc62d01ecbacd0bf8b.jpg",
+          "url": "https://www.bilibili.com/video/BV1wU12YdEMC/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "UmN7Fr_Kf-8"
+          ],
+          "matched_song_titles": [
+            "ムーンライト / 星街すいせい(official) (11,512,726)"
+          ],
+          "max_song_views": 11512726,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1BFHke8E7b",
+          "title": "【ニコカラ】星街すいせい-ビビデバ",
+          "uploader": "键盘Office",
+          "uid": "31624333",
+          "duration": 344,
+          "durationText": "5:44",
+          "views": 6573,
+          "publishDate": "2024-09-02",
+          "cover": "https://i2.hdslb.com/bfs/archive/6332e5e8f2767f2154de5c92beea16d66019900d.jpg",
+          "url": "https://www.bilibili.com/video/BV1BFHke8E7b/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "8ZP5eqm4JqM",
+            "b2tM4bt4v24"
+          ],
+          "matched_song_titles": [
+            "ビビデバ / 星街すいせい(official) (187,946,836)",
+            "星街すいせい - ビビデバ / THE FIRST TAKE (5,352,414)"
+          ],
+          "max_song_views": 187946836,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "18720756",
       "uploader": "rokakoi",
       "spaceUrl": "https://space.bilibili.com/18720756",
@@ -1065,6 +1129,44 @@
       ]
     },
     {
+      "uid": "436744814",
+      "uploader": "我就是ac",
+      "spaceUrl": "https://space.bilibili.com/436744814",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1Fs4y1B76Z",
+          "title": "Kanaria、星街すいせい - レクイエム （带和声伴奏）",
+          "uploader": "我就是ac",
+          "uid": "436744814",
+          "duration": 158,
+          "durationText": "2:38",
+          "views": 969,
+          "publishDate": "2023-05-27",
+          "cover": "https://i1.hdslb.com/bfs/archive/fba3023beac7d78f69dd18276877314ca10130fe.jpg",
+          "url": "https://www.bilibili.com/video/BV1Fs4y1B76Z/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "5Jja39-69G8",
+            "-7zY0TkIFG4"
+          ],
+          "matched_song_titles": [
+            "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+            "レクイエム (星街すいせい ver.) (4,134,732)"
+          ],
+          "max_song_views": 41825975,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "3706928333064880",
       "uploader": "田野音乐伴奏",
       "spaceUrl": "https://space.bilibili.com/3706928333064880",
@@ -1169,42 +1271,6 @@
           "max_song_views": 12080384,
           "singerIds": [
             "Tokoyami Towa"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "31624333",
-      "uploader": "键盘Office",
-      "spaceUrl": "https://space.bilibili.com/31624333",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 1,
-      "items": [
-        {
-          "bvid": "BV1wU12YdEMC",
-          "title": "【ニコカラ/和声伴奏】星街すいせい-ムーンライト",
-          "uploader": "键盘Office",
-          "uid": "31624333",
-          "duration": 412,
-          "durationText": "6:52",
-          "views": 2304,
-          "publishDate": "2024-10-07",
-          "cover": "https://i0.hdslb.com/bfs/archive/03e74964a41b62f2de4ee9cc62d01ecbacd0bf8b.jpg",
-          "url": "https://www.bilibili.com/video/BV1wU12YdEMC/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "UmN7Fr_Kf-8"
-          ],
-          "matched_song_titles": [
-            "ムーンライト / 星街すいせい(official) (11,512,726)"
-          ],
-          "max_song_views": 11512726,
-          "singerIds": [
-            "Hoshimachi Suisei"
           ],
           "groupIds": []
         }
@@ -2118,6 +2184,42 @@
       ]
     },
     {
+      "uid": "16507175",
+      "uploader": "Distance-黎九",
+      "spaceUrl": "https://space.bilibili.com/16507175",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1LdUAzGEfE",
+          "title": "【ニコカラ/KTV字幕】未だ、青い - じん & 湊あくあ",
+          "uploader": "Distance-黎九",
+          "uid": "16507175",
+          "duration": 222,
+          "durationText": "3:42",
+          "views": 399,
+          "publishDate": "2026-12-15",
+          "cover": "https://i0.hdslb.com/bfs/archive/daa5baed15fedb30c2d43b2be2912f35a266cf16.jpg",
+          "url": "https://www.bilibili.com/video/BV1LdUAzGEfE/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "16WxRVoTAx0"
+          ],
+          "matched_song_titles": [
+            "【あくありうむ。主題歌】未だ、青い／湊あくあ【マンガMV】 (5,323,026)"
+          ],
+          "max_song_views": 5323026,
+          "singerIds": [
+            "Minato Aqua"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "4453855",
       "uploader": "崩坏的骑士王",
       "spaceUrl": "https://space.bilibili.com/4453855",
@@ -2432,6 +2534,34 @@
       "publishDate": "2023-10-08",
       "cover": "https://i2.hdslb.com/bfs/archive/a5755e91ab12b806e30653f64074d637e70b5c96.png",
       "url": "https://www.bilibili.com/video/BV1EG411m78u/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "5Jja39-69G8",
+        "-7zY0TkIFG4"
+      ],
+      "matched_song_titles": [
+        "【Kanaria】レクイエム【星街すいせい】 (41,825,975)",
+        "レクイエム (星街すいせい ver.) (4,134,732)"
+      ],
+      "max_song_views": 41825975,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Fs4y1B76Z",
+      "title": "Kanaria、星街すいせい - レクイエム （带和声伴奏）",
+      "uploader": "我就是ac",
+      "uid": "436744814",
+      "duration": 158,
+      "durationText": "2:38",
+      "views": 969,
+      "publishDate": "2023-05-27",
+      "cover": "https://i1.hdslb.com/bfs/archive/fba3023beac7d78f69dd18276877314ca10130fe.jpg",
+      "url": "https://www.bilibili.com/video/BV1Fs4y1B76Z/",
       "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
       "has_strong_ktv": true,
       "is_missing_gap": true,
@@ -3406,6 +3536,34 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1BFHke8E7b",
+      "title": "【ニコカラ】星街すいせい-ビビデバ",
+      "uploader": "键盘Office",
+      "uid": "31624333",
+      "duration": 344,
+      "durationText": "5:44",
+      "views": 6573,
+      "publishDate": "2024-09-02",
+      "cover": "https://i2.hdslb.com/bfs/archive/6332e5e8f2767f2154de5c92beea16d66019900d.jpg",
+      "url": "https://www.bilibili.com/video/BV1BFHke8E7b/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "8ZP5eqm4JqM",
+        "b2tM4bt4v24"
+      ],
+      "matched_song_titles": [
+        "ビビデバ / 星街すいせい(official) (187,946,836)",
+        "星街すいせい - ビビデバ / THE FIRST TAKE (5,352,414)"
+      ],
+      "max_song_views": 187946836,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1JP8K6fEvh",
       "title": "【卡拉OK练习・附罗马字】　《ビビデバ｜Bibbidiba》　星街すいせい｜星街彗星",
       "uploader": "lihaonan1998",
@@ -3692,6 +3850,32 @@
         "【アニメMV】あいわな／湊あくあ (6,754,020)"
       ],
       "max_song_views": 6754020,
+      "singerIds": [
+        "Minato Aqua"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1LdUAzGEfE",
+      "title": "【ニコカラ/KTV字幕】未だ、青い - じん & 湊あくあ",
+      "uploader": "Distance-黎九",
+      "uid": "16507175",
+      "duration": 222,
+      "durationText": "3:42",
+      "views": 399,
+      "publishDate": "2026-12-15",
+      "cover": "https://i0.hdslb.com/bfs/archive/daa5baed15fedb30c2d43b2be2912f35a266cf16.jpg",
+      "url": "https://www.bilibili.com/video/BV1LdUAzGEfE/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "16WxRVoTAx0"
+      ],
+      "matched_song_titles": [
+        "【あくありうむ。主題歌】未だ、青い／湊あくあ【マンガMV】 (5,323,026)"
+      ],
+      "max_song_views": 5323026,
       "singerIds": [
         "Minato Aqua"
       ],
