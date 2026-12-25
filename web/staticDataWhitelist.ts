@@ -17,6 +17,7 @@ export const STATIC_DATA_FILES = [
   "assets/song_translations.js",
   "assets/archived_songs.js",
   "assets/member_avatars.js",
+  "assets/favicon.svg",
 ] as const;
 
 export const STATIC_DATA_DIRS = [

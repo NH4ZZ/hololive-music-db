@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="holoBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45e3ff"/>
+      <stop offset="48%" stop-color="#00a6eb"/>
+      <stop offset="100%" stop-color="#006ec7"/>
+    </linearGradient>
+    <radialGradient id="holoGlow" cx="22%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noteGrad" x1="20" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f8ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hololive 天蓝圆角徽章底板 -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#holoBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#holoGlow)"/>
+
+  <!-- 隐约背景播放三角（呼应 hololive 经典三角徽标） -->
+  <path d="M18 11 L54 32 L18 53 Z" fill="#ffffff" fill-opacity="0.11"/>
+
+  <!-- 高对比纯白双音符（针对 16x16 标签页加粗优化） -->
+  <g fill="url(#noteGrad)">
+    <!-- 斜梁与两根符干 -->
+    <path d="M25.5 21.2 C25.5 19.3 26.8 17.7 28.6 17.3 L45.6 13.7 C47.7 13.2 49.7 14.8 49.7 17.0 L49.7 40.2 C49.7 41.7 48.5 42.9 47.0 42.9 C45.5 42.9 44.3 41.7 44.3 40.2 L44.3 22.8 L30.9 25.6 L30.9 44.2 C30.9 45.7 29.7 46.9 28.2 46.9 C26.7 46.9 25.5 45.7 25.5 44.2 Z"/>
+    <!-- 左符头 -->
+    <ellipse cx="23.2" cy="44.8" rx="7.6" ry="5.8" transform="rotate(-18 23.2 44.8)"/>
+    <!-- 右符头 -->
+    <ellipse cx="42.0" cy="40.8" rx="7.6" ry="5.8" transform="rotate(-18 42.0 40.8)"/>
+  </g>
+
+  <!-- 偶像星光四角星 -->
+  <path d="M15.5 9.5 C16.0 13.0 17.0 14.0 20.5 14.5 C17.0 15.0 16.0 16.0 15.5 19.5 C15.0 16.0 14.0 15.0 10.5 14.5 C14.0 14.0 15.0 13.0 15.5 9.5 Z" fill="#ffffff" fill-opacity="0.95"/>
+
+  <!-- 微妙内描边提升深浅色标签栏边缘清晰度 -->
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+</svg>

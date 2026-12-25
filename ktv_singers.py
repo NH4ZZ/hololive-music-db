@@ -116,7 +116,27 @@ GROUPS = [
     ("Blue Journey", ["bluejourney"], ["Sakura Miko", "Aki Rosenthal", "Shirakami Fubuki", "Minato Aqua", "Yuzuki Choco", "Oozora Subaru", "Ookami Mio", "Nekomata Okayu", "Inugami Korone", "Usada Pekora", "Shiranui Flare", "Shirogane Noel", "Houshou Marine", "Amane Kanata", "Tsunomaki Watame", "Tokoyami Towa", "Himemori Luna", "Yukihana Lamy", "Shishiro Botan", "Omaru Polka", "Takane Lui", "Hakui Koyori", "Sakamata Chloe"]),
     # 仅署名企划、没有逐个成员署名的作品：保留组合标签，不强行归属个人。
     ("hololive IDOL PROJECT", ["hololiveidolproject"], []),
+    # 晓组织（毕业成员独立活动账号）：仅打组合标签，不混入 Hololive 77 人名单与主榜覆盖率。
+    (
+        "晓组织",
+        [
+            "結城さくな", "结城昨奈", "yukisakuna", "yuukisakuna",
+            "雨海ルカ", "雨海露卡", "amagairuka", "rukaamagai",
+            "海月雲ろあ", "海月云露娅", "kurageuroa", "roakurageu",
+            "花宮莉歌", "花宫莉歌", "hanamiyarica", "ricahanamiya",
+            "みけねこ", "mikeneko", "mikenekoko",
+            "ksononair", "kson総長", "kson总长",
+            "samekosaba",
+            "niminightmare",
+            "dooby3d",
+            "delutaya",
+        ],
+        [],
+    ),
 ]
+
+# 需按独立英文词边界匹配的晓组织简称，避免误伤无关词（如 jackson）。
+_AKATSUKI_WORD_RE = re.compile(r"(?<![a-z0-9])(?:kson|dooby)(?![a-z0-9])", flags=re.I)
 
 # 标题没有写演出者的两首：BV1Bjnr6NEEi 的封面/简介指向 Sakamata Chloe；
 # BV1fzvUBXEpo 的 YouTube 原标题为「III ... / LYRA (Kanata × Niko × Calliope × Risu × Elizabeth)」。
@@ -142,13 +162,18 @@ _TITLE_DECORATION = re.compile(r"^\s*(?:【[^】]*】|\[[^\]]*\])+\s*")
 _TITLE_NOISE = re.compile(r"[\s_\-–—·•・!！?？,，。.。:：;；'\"“”‘’()（）\[\]【】/\\|~～♡♥]+")
 
 
-def classify(title: str, bvid: str = "") -> tuple[list[str], list[str]]:
-    """返回 (singerIds, groupIds)，均按固定顺序去重。"""
-    normalized = _norm(title)
+def _match_text(text: str) -> tuple[list[str], list[str]]:
+    normalized = _norm(text)
+    if not normalized:
+        return [], []
+    raw_nfkc = unicodedata.normalize("NFKC", text or "")
     singers: list[str] = []
     groups: list[str] = []
     for name, keys, members in _GROUPS:
-        if any(key and key in normalized for key in keys):
+        hit = any(key and key in normalized for key in keys)
+        if not hit and name == "晓组织" and _AKATSUKI_WORD_RE.search(raw_nfkc):
+            hit = True
+        if hit:
             groups.append(name)
             for member_id in members:
                 if member_id not in singers:
@@ -157,6 +182,14 @@ def classify(title: str, bvid: str = "") -> tuple[list[str], list[str]]:
         if any(alias and alias in normalized for alias in aliases):
             if member_id not in singers:
                 singers.append(member_id)
+    return singers, groups
+
+
+def classify(title: str, bvid: str = "", context_text: str = "") -> tuple[list[str], list[str]]:
+    """返回 (singerIds, groupIds)，均按固定顺序去重。标题未命中时可选用合集名等 context_text 兜底。"""
+    singers, groups = _match_text(title)
+    if not singers and not groups and context_text:
+        singers, groups = _match_text(context_text)
     if bvid in MANUAL:
         singers = list(MANUAL[bvid])
         groups = list(MANUAL_GROUPS.get(bvid, []))

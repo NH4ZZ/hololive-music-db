@@ -22,6 +22,7 @@ import hashlib
 import html
 import http.cookiejar
 import json
+import random
 import re
 import subprocess
 import sys
@@ -97,6 +98,11 @@ NON_HOLO_RE = re.compile(
 
 HOLO_BROAD_RE = re.compile(
     r"hololive|ホロライブ|holo[x\s]|holoen|holoid|regloss|flow\s*glow|blue\s*journey|umisea|micomet|startend|soraz|hoshimatic",
+    flags=re.I,
+)
+
+HOLO_COLLECTION_RE = re.compile(
+    r"hololive|ホロライブ|\bholo\b|木口|regloss|flow\s*glow|blue\s*journey|holox",
     flags=re.I,
 )
 
@@ -194,9 +200,10 @@ class BiliClient:
     def __init__(self, cookie_header: str = ""):
         self.cookie_header = cookie_header
         self.mixin_key: str = ""
+        self._buvid_checked: bool = False
         self._last_req_ts: float = 0.0
 
-    def _headers(self) -> dict[str, str]:
+    def _headers(self, extra_headers: dict[str, str] | None = None) -> dict[str, str]:
         h = {
             "User-Agent": USER_AGENT,
             "Referer": "https://www.bilibili.com/",
@@ -205,6 +212,8 @@ class BiliClient:
         }
         if self.cookie_header:
             h["Cookie"] = self.cookie_header
+        if extra_headers:
+            h.update(extra_headers)
         return h
 
     def _throttle(self, min_gap: float = 0.55) -> None:
@@ -214,15 +223,40 @@ class BiliClient:
             time.sleep(wait)
         self._last_req_ts = time.time()
 
-    def get_json(self, url: str, timeout: int = 12, min_gap: float = 0.55) -> dict[str, Any]:
+    def get_json(
+        self,
+        url: str,
+        timeout: int = 12,
+        min_gap: float = 0.55,
+        extra_headers: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
         self._throttle(min_gap)
-        req = urllib.request.Request(url, headers=self._headers())
+        req = urllib.request.Request(url, headers=self._headers(extra_headers))
         with DIRECT_OPENER.open(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
-    def ensure_wbi_key(self) -> bool:
-        if self.mixin_key:
+    def ensure_buvid(self) -> None:
+        """匿名模式缺少 buvid3 时预热 finger/spi，降低 Wbi 空间接口风控概率。"""
+        if self._buvid_checked:
+            return
+        self._buvid_checked = True
+        if "buvid3=" in self.cookie_header:
+            return
+        try:
+            spi = self.get_json("https://api.bilibili.com/x/frontend/finger/spi", min_gap=0.25)
+            d = spi.get("data") or {}
+            b3 = str(d.get("b_3") or "").strip()
+            b4 = str(d.get("b_4") or "").strip()
+            parts = [p for p in (self.cookie_header.strip(), f"buvid3={b3}" if b3 else "", f"buvid4={b4}" if b4 else "") if p]
+            if parts:
+                self.cookie_header = "; ".join(parts)
+        except Exception:
+            pass
+
+    def ensure_wbi_key(self, force_refresh: bool = False) -> bool:
+        if self.mixin_key and not force_refresh:
             return True
+        self.ensure_buvid()
         try:
             nav = self.get_json("https://api.bilibili.com/x/web-interface/nav", min_gap=0.2)
             wbi_img = (nav.get("data") or {}).get("wbi_img") or {}
@@ -274,30 +308,75 @@ class BiliClient:
             return -1, []
         return 0, videos
 
-    def fetch_space_videos(self, uid: str, limit: int = 200) -> tuple[bool, str, list[dict[str, Any]]]:
-        """使用 Wbi 空间投稿接口拉取 UP 主公开视频，自带完整标题、封面、日期与 UP 主名。"""
+    def fetch_space_video_count(self, uid: str) -> int | None:
+        """获取 UP 主空间公开投稿总数（轻量免 Wbi，用于完整度对账）。"""
+        try:
+            data = self.get_json(f"https://api.bilibili.com/x/space/navnum?mid={urllib.parse.quote(str(uid))}", min_gap=0.35)
+            if int(data.get("code", -1)) == 0:
+                val = (data.get("data") or {}).get("video")
+                if isinstance(val, int) and val >= 0:
+                    return val
+        except Exception:
+            pass
+        return None
+
+    def fetch_space_videos(self, uid: str, limit: int = 0) -> tuple[bool, bool, str, list[dict[str, Any]], int | None]:
+        """使用 Wbi 空间投稿接口拉取 UP 主公开视频。
+        返回 (ok, is_complete, up_name, items, expected_total)。
+        分页中途风控或异常时保留已抓到的页面并标记 is_complete=False，绝不谎报全量成功。
+        """
         if not self.ensure_wbi_key():
-            return False, f"UID {uid}", []
+            return False, False, f"UID {uid}", [], None
         items: list[dict[str, Any]] = []
+        seen_bvids: set[str] = set()
         up_name = f"UID {uid}"
-        ps = 50
-        max_pages = max(1, (limit + ps - 1) // ps)
+        ps = 30
+        max_pages = min(200, max(1, (limit + ps - 1) // ps)) if limit > 0 else 200
+        expected_total: int | None = None
+        is_complete = False
+        space_headers = {
+            "Referer": f"https://space.bilibili.com/{uid}/video",
+            "Origin": "https://space.bilibili.com",
+        }
         for pn in range(1, max_pages + 1):
-            qs = self.sign_wbi({"mid": uid, "ps": ps, "pn": pn, "order": "pubdate"})
-            url = f"https://api.bilibili.com/x/space/wbi/arc/search?{qs}"
-            try:
-                data = self.get_json(url, min_gap=0.8)
-                code = int(data.get("code", -1))
-            except Exception:
-                return False, up_name, []
-            if code != 0:
-                if pn == 1:
-                    return False, up_name, []
+            page_data: dict[str, Any] | None = None
+            last_code = -1
+            for attempt in range(3):
+                qs = self.sign_wbi({
+                    "mid": uid,
+                    "ps": ps,
+                    "pn": pn,
+                    "order": "pubdate",
+                    "platform": "web",
+                    "web_location": "1550101",
+                })
+                url = f"https://api.bilibili.com/x/space/wbi/arc/search?{qs}"
+                try:
+                    gap = random.uniform(1.1, 1.8) if pn > 1 else 0.75
+                    data = self.get_json(url, min_gap=gap, extra_headers=space_headers)
+                    last_code = int(data.get("code", -1))
+                    if last_code == 0:
+                        page_data = data
+                        break
+                    if last_code == -352 and attempt == 0:
+                        self.ensure_wbi_key(force_refresh=True)
+                except Exception:
+                    last_code = -1
+                if attempt < 2:
+                    time.sleep(2.2 * (attempt + 1))
+
+            if page_data is None:
+                # 中途风控/异常：保留前面已取得的页面，显式标记不完整以便后续通道补漏
                 break
-            payload = data.get("data")
+
+            payload = page_data.get("data")
+            page_meta = payload.get("page") if isinstance(payload, dict) else None
+            if isinstance(page_meta, dict) and isinstance(page_meta.get("count"), int):
+                expected_total = int(page_meta["count"])
             listing = payload.get("list") if isinstance(payload, dict) else None
             vlist = listing.get("vlist") if isinstance(listing, dict) else None
             if not isinstance(vlist, list) or not vlist:
+                is_complete = True
                 break
             for v in vlist:
                 if not isinstance(v, dict):
@@ -312,8 +391,9 @@ class BiliClient:
                 pub_date = normalize_publish_date(None, v.get("created"))
                 dur = parse_duration_any(v.get("length"))
                 views = int(v.get("play") or 0) if str(v.get("play") or "").isdigit() else 0
-                if not bvid or not title:
+                if not bvid or not title or bvid in seen_bvids:
                     continue
+                seen_bvids.add(bvid)
                 singer_ids, group_ids = classify_ktv_singer(title, bvid)
                 item_author = author if is_valid_uploader_name(author) else up_name
                 items.append({
@@ -329,11 +409,150 @@ class BiliClient:
                     "singerIds": singer_ids,
                     "groupIds": group_ids,
                 })
-            if len(vlist) < ps or len(items) >= limit:
+            target_total = min(expected_total, limit) if (expected_total is not None and limit > 0) else (limit if limit > 0 else expected_total)
+            if len(vlist) < ps or (target_total is not None and len(items) >= target_total):
+                is_complete = True
                 break
         if not items:
-            return False, up_name, []
-        return True, up_name, items[:limit]
+            return False, False, up_name, [], expected_total
+        out = items[:limit] if limit > 0 else items
+        if limit > 0 and len(out) >= limit:
+            is_complete = True
+        return True, is_complete, up_name, out, expected_total
+
+    def fetch_space_collections(
+        self, uid: str, fallback_uploader: str = ""
+    ) -> tuple[bool, int, str, list[dict[str, Any]]]:
+        """低风控补充通道：拉取 UP 主空间全部合集（seasons）与视频系列（series）投稿。
+        返回 (ok, collection_count, resolved_uploader, items)。
+        """
+        seasons: list[tuple[int, str]] = []
+        series: list[tuple[int, str]] = []
+        got_list = False
+        for pn in range(1, 11):
+            url = (
+                f"https://api.bilibili.com/x/polymer/web-space/seasons_series_list"
+                f"?mid={urllib.parse.quote(str(uid))}&page_num={pn}&page_size=20"
+            )
+            try:
+                data = self.get_json(url, min_gap=0.35)
+                if int(data.get("code", -1)) != 0:
+                    break
+                got_list = True
+            except Exception:
+                break
+            il = ((data.get("data") or {}).get("items_lists") or {})
+            ss = il.get("seasons_list") or []
+            sr = il.get("series_list") or []
+            for s in ss:
+                meta = s.get("meta") or {}
+                sid = meta.get("season_id")
+                if sid:
+                    seasons.append((int(sid), strip_html_tags(meta.get("name") or "")))
+            for s in sr:
+                meta = s.get("meta") or {}
+                sid = meta.get("series_id")
+                if sid:
+                    series.append((int(sid), strip_html_tags(meta.get("name") or "")))
+            if len(ss) < 20 and len(sr) < 20:
+                break
+
+        col_count = len(seasons) + len(series)
+        if not got_list or col_count == 0:
+            return got_list, col_count, fallback_uploader, []
+
+        resolved_name = fallback_uploader if is_valid_uploader_name(fallback_uploader) else ""
+        by_bvid: dict[str, dict[str, Any]] = {}
+
+        def _ingest_archives(archives: list[dict[str, Any]], col_name: str) -> None:
+            nonlocal resolved_name
+            for a in archives:
+                if not isinstance(a, dict):
+                    continue
+                bvid = str(a.get("bvid") or "").strip()
+                title = strip_html_tags(a.get("title") or "")
+                if not bvid or not title:
+                    continue
+                if not resolved_name:
+                    detail = self.fetch_video_detail(bvid)
+                    if detail and is_valid_uploader_name(detail.get("uploader")):
+                        resolved_name = str(detail["uploader"]).strip()
+                cover = normalize_cover_url(a.get("pic") or "")
+                pub_date = normalize_publish_date(None, a.get("pubdate"))
+                dur = parse_duration_any(a.get("duration"))
+                stat = a.get("stat") if isinstance(a.get("stat"), dict) else {}
+                views = int(stat.get("view") or 0) if str(stat.get("view") or "").isdigit() else 0
+                singer_ids, group_ids = classify_ktv_singer(title, bvid, context_text=col_name)
+                rec = {
+                    "bvid": bvid,
+                    "uid": str(uid),
+                    "uploader": resolved_name or f"UID {uid}",
+                    "title": title,
+                    "cover": cover,
+                    "url": f"https://www.bilibili.com/video/{bvid}/",
+                    "views": views,
+                    "duration": dur,
+                    "publishDate": pub_date,
+                    "singerIds": singer_ids,
+                    "groupIds": group_ids,
+                    "_collection": col_name,
+                }
+                prev = by_bvid.get(bvid)
+                if prev:
+                    # 同一视频可能同时出现在多个合集中：保留字段更全与已有归属
+                    merged = merge_record(prev, rec)
+                    if not merged.get("singerIds") and not merged.get("groupIds") and (singer_ids or group_ids):
+                        merged["singerIds"] = singer_ids
+                        merged["groupIds"] = group_ids
+                    cols = [c for c in (prev.get("_collection"), col_name) if c]
+                    merged["_collection"] = " / ".join(dict.fromkeys(cols))
+                    by_bvid[bvid] = merged
+                else:
+                    by_bvid[bvid] = rec
+
+        for sid, sname in seasons:
+            for pn in range(1, 21):
+                url = (
+                    f"https://api.bilibili.com/x/polymer/web-space/seasons_archives_list"
+                    f"?mid={urllib.parse.quote(str(uid))}&season_id={sid}&sort_reverse=false&page_num={pn}&page_size=100"
+                )
+                try:
+                    r = self.get_json(url, min_gap=0.25)
+                    if int(r.get("code", -1)) != 0:
+                        break
+                    archs = (r.get("data") or {}).get("archives") or []
+                except Exception:
+                    break
+                if not archs:
+                    break
+                _ingest_archives(archs, sname)
+                if len(archs) < 100:
+                    break
+
+        for sid, sname in series:
+            for pn in range(1, 41):
+                url = (
+                    f"https://api.bilibili.com/x/series/archives"
+                    f"?mid={urllib.parse.quote(str(uid))}&series_id={sid}&only_normal=true&sort=desc&pn={pn}&ps=50"
+                )
+                try:
+                    r = self.get_json(url, min_gap=0.25)
+                    if int(r.get("code", -1)) != 0:
+                        break
+                    archs = (r.get("data") or {}).get("archives") or []
+                except Exception:
+                    break
+                if not archs:
+                    break
+                _ingest_archives(archs, sname)
+                if len(archs) < 50:
+                    break
+
+        if resolved_name:
+            for rec in by_bvid.values():
+                if not is_valid_uploader_name(rec.get("uploader")):
+                    rec["uploader"] = resolved_name
+        return True, col_count, resolved_name or fallback_uploader, list(by_bvid.values())
 
     def fetch_video_detail(self, bvid: str) -> dict[str, Any] | None:
         try:
@@ -383,6 +602,9 @@ def load_existing_ktv_data(out_path: Path) -> tuple[str, dict[str, str], list[di
         pub_date = normalize_publish_date(v.get("publishDate"))
         cover = normalize_cover_url(v.get("cover") or "")
         singer_ids, group_ids = classify_ktv_singer(title, bvid)
+        if not singer_ids and not group_ids:
+            singer_ids = list(v.get("singerIds") or [])
+            group_ids = list(v.get("groupIds") or [])
         old_videos.append({
             "bvid": bvid,
             "uid": uid,
@@ -415,16 +637,39 @@ def is_holo_relevant_for_space(item: dict[str, Any]) -> bool:
         return False
     if item.get("singerIds") or item.get("groupIds"):
         return True
-    return bool(HOLO_BROAD_RE.search(title))
+    if HOLO_BROAD_RE.search(title):
+        return True
+    col_name = str(item.get("_collection") or "")
+    return bool(col_name and HOLO_COLLECTION_RE.search(col_name))
 
 
-def fetch_uid_via_ytdlp(uid: str, cookies_file: str | None = None, browser: str | None = None, limit: int = 200, timeout: int = 60) -> tuple[bool, str, list[dict[str, Any]]]:
+def build_space_targets(root_dir: Path = ROOT_DIR) -> list[dict[str, Any]]:
+    """合并固定 UP 主与 data/ktv_overrides.json 中的 trusted_uploaders（保持原序去重）。"""
+    targets: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for entry in TARGET_UPLOADERS:
+        uid = str(entry.get("uid") or "").strip()
+        if uid and uid not in seen:
+            seen.add(uid)
+            targets.append({"uid": uid, "isOwner": bool(entry.get("isOwner"))})
+    ov = ktv_audit.load_overrides(root_dir)
+    raw_trusted = (ov.get("raw") or {}).get("trusted_uploaders") or []
+    for entry in raw_trusted:
+        uid = str(entry.get("uid") if isinstance(entry, dict) else entry).strip()
+        if uid and uid not in seen:
+            seen.add(uid)
+            targets.append({"uid": uid, "isOwner": False})
+    return targets
+
+
+def fetch_uid_via_ytdlp(uid: str, cookies_file: str | None = None, browser: str | None = None, limit: int = 0, timeout: int = 180) -> tuple[bool, str, list[dict[str, Any]]]:
     url = f"https://space.bilibili.com/{uid}/video"
     cmd = [
         sys.executable, "-m", "yt_dlp",
         "--flat-playlist", "--dump-json", "--no-warnings",
-        "--playlist-end", str(limit),
     ]
+    if limit > 0:
+        cmd.extend(["--playlist-end", str(limit)])
     if cookies_file:
         cmd.extend(["--cookies", cookies_file])
     elif browser:
@@ -494,14 +739,15 @@ def fetch_uid_via_ytdlp(uid: str, cookies_file: str | None = None, browser: str 
 def merge_record(prev: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, Any]:
     """字段只富不贫合并：严禁跨 bvid 覆盖字段，绝不用残缺/风控字段覆盖已有正常值。"""
     if not prev:
-        return dict(new)
+        return {k: v for k, v in new.items() if not str(k).startswith("_")}
     prev_bvid = str(prev.get("bvid") or "").strip()
     new_bvid = str(new.get("bvid") or "").strip()
     if prev_bvid and new_bvid and prev_bvid != new_bvid:
-        return dict(prev)
-    merged = dict(prev)
+        return {k: v for k, v in prev.items() if not str(k).startswith("_")}
+    col_ctx = str(new.get("_collection") or prev.get("_collection") or "")
+    merged = {k: v for k, v in prev.items() if not str(k).startswith("_")}
     for field, val in new.items():
-        if val in ("", None, 0, []):
+        if str(field).startswith("_") or val in ("", None, 0, []):
             continue
         if field == "uploader" and not is_valid_uploader_name(val) and is_valid_uploader_name(prev.get("uploader")):
             continue
@@ -510,8 +756,11 @@ def merge_record(prev: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, 
         if field == "publishDate" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(val)):
             continue
         merged[field] = val
-    # 始终用最新规则重算歌手标注
-    singer_ids, group_ids = classify_ktv_singer(merged.get("title", ""), merged.get("bvid", ""))
+    # 始终用最新规则重算歌手标注（必要时用合集名兜底）
+    singer_ids, group_ids = classify_ktv_singer(merged.get("title", ""), merged.get("bvid", ""), context_text=col_ctx)
+    if not singer_ids and not group_ids:
+        singer_ids = list(prev.get("singerIds") or new.get("singerIds") or [])
+        group_ids = list(prev.get("groupIds") or new.get("groupIds") or [])
     merged["singerIds"] = singer_ids
     merged["groupIds"] = group_ids
     return merged
@@ -657,6 +906,8 @@ def discover_broad_ktv_videos(
         "hololive 纯K",
         "hololive 练歌 字幕",
         "hololive 罗马音 字幕",
+        "結城さくな カラオケ",
+        "雨海ルカ KTV",
     ]
     print(f"\n[全站扩展 1/2] 正在检索 B 站 KTV / ニコカラ 标签（{len(tag_queries)} 组关键词）...", flush=True)
     tag_rate_limited = 0
@@ -824,9 +1075,9 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="向后兼容旧版参数（已默认启用安全过滤，不再收录非 Hololive 杂项）")
     parser.add_argument("--cookies", default=None, help="指定 Netscape 格式 cookies.txt 路径")
     parser.add_argument("--cookies-from-browser", default=None, help="yt-dlp 回退时读取浏览器 Cookie")
-    parser.add_argument("--limit", type=int, default=200, help="单个固定 UP 主空间最多抓取条数")
-    parser.add_argument("--timeout", type=int, default=60, help="yt-dlp 单 UP 超时秒数")
-    parser.add_argument("--skip-spaces", action="store_true", help="跳过固定 5 位 UP 主空间抓取（仅跑全站扩展或校验重算）")
+    parser.add_argument("--limit", type=int, default=0, help="单个空间最多抓取条数（0 表示不限，全量抓取）")
+    parser.add_argument("--timeout", type=int, default=180, help="yt-dlp 单 UP 回退超时秒数（默认 180）")
+    parser.add_argument("--skip-spaces", action="store_true", help="跳过固定/信任 UP 主空间抓取（仅跑全站扩展或校验重算）")
     parser.add_argument("--discover-top", action="store_true", help="启用 B 站全站 KTV 标签 + 高播放排行榜缺口曲扩展搜索")
     parser.add_argument("--gap-min-views", type=int, default=5_000_000, help="定向检索缺口曲的最低 YouTube 播放量阈值（默认 5,000,000）")
     parser.add_argument("--gap-limit", type=int, default=120, help="最多定向检索前 N 首高播放缺口曲（默认 120）")
@@ -838,6 +1089,7 @@ def main() -> None:
     old_updated, old_names, old_videos = load_existing_ktv_data(out_path)
     print(f"已加载历史 KTV 基线：{len(old_videos)} 条有效视频（原时间戳 {old_updated or '无'}）", flush=True)
 
+    space_targets = build_space_targets(ROOT_DIR)
     offline = args.skip_spaces and not args.discover_top
     if offline:
         if not old_videos:
@@ -858,19 +1110,81 @@ def main() -> None:
         merged_by_bvid[v["bvid"]] = v
 
     space_ok = False
+    space_audit_rows: list[dict[str, Any]] = []
     if not args.skip_spaces:
-        for idx, entry in enumerate(TARGET_UPLOADERS):
+        for idx, entry in enumerate(space_targets):
             if idx > 0:
                 time.sleep(1.2)
             uid = entry["uid"]
-            print(f"正在安全扫描固定 UP 主空间 UID {uid}...", flush=True)
-            ok, up_name, items = client.fetch_space_videos(uid, limit=args.limit)
-            if not ok:
-                print(f"  Wbi 空间接口受限，尝试 yt-dlp 回退（UID {uid}）...", flush=True)
-                ok, up_name, items = fetch_uid_via_ytdlp(uid, cookies_file, args.cookies_from_browser, args.limit, args.timeout)
+            known_name = old_names.get(uid, "")
+            nav_total = client.fetch_space_video_count(uid)
+            print(
+                f"正在安全扫描空间 UID {uid}（{known_name or '未知'}，B站总投稿 {nav_total if nav_total is not None else '?'}）...",
+                flush=True,
+            )
 
-            if not ok or not items:
-                print(f"  [保护生效] UID {uid} 未获取到有效列表，已完整保留历史数据。", flush=True)
+            # 通道 1：Wbi 空间分页接口（支持退避重试与完整度判定）
+            wbi_ok, wbi_complete, wbi_name, wbi_items, page_total = client.fetch_space_videos(uid, limit=args.limit)
+            up_name = wbi_name if is_valid_uploader_name(wbi_name) else (known_name or f"UID {uid}")
+            expected_total = nav_total if nav_total is not None else page_total
+
+            # 通道 2：低风控空间合集 / 视频系列通道（零 Wbi / 零 412，与通道 1 按 bvid 交叉补漏）
+            col_ok, col_cnt, col_name, col_items = client.fetch_space_collections(uid, fallback_uploader=up_name)
+            if is_valid_uploader_name(col_name) and not is_valid_uploader_name(up_name):
+                up_name = col_name
+
+            combined_map: dict[str, dict[str, Any]] = {}
+            for rec in (*wbi_items, *col_items):
+                bv = rec["bvid"]
+                if bv in combined_map:
+                    prev_col = combined_map[bv].get("_collection") or rec.get("_collection") or ""
+                    merged_rec = merge_record(combined_map[bv], rec)
+                    if prev_col:
+                        merged_rec["_collection"] = prev_col
+                    combined_map[bv] = merged_rec
+                else:
+                    combined_map[bv] = dict(rec)
+
+            # 通道 3：当 Wbi 未完整拉完且合并条数仍低于总投稿数时，使用 yt-dlp 回退补漏
+            yt_ok = False
+            yt_items: list[dict[str, Any]] = []
+            need_ytdlp = (not wbi_ok or not wbi_complete) and (
+                not col_ok or expected_total is None or len(combined_map) < expected_total
+            )
+            if need_ytdlp:
+                print(
+                    f"  Wbi 空间接口受限或未翻完（wbi={len(wbi_items)}, col={len(col_items)}, total={expected_total or '?'}），尝试 yt-dlp 回退...",
+                    flush=True,
+                )
+                yt_ok, yt_name, yt_items = fetch_uid_via_ytdlp(
+                    uid, cookies_file, args.cookies_from_browser, args.limit, args.timeout
+                )
+                if is_valid_uploader_name(yt_name) and not is_valid_uploader_name(up_name):
+                    up_name = yt_name
+                for rec in yt_items:
+                    bv = rec["bvid"]
+                    if bv in combined_map:
+                        prev_col = combined_map[bv].get("_collection") or ""
+                        merged_rec = merge_record(combined_map[bv], rec)
+                        if prev_col:
+                            merged_rec["_collection"] = prev_col
+                        combined_map[bv] = merged_rec
+                    else:
+                        combined_map[bv] = dict(rec)
+
+            items = list(combined_map.values())
+            if not items:
+                print(f"  [保护生效] UID {uid} 三通道均未获取到有效列表，已完整保留历史数据。", flush=True)
+                space_audit_rows.append({
+                    "uid": uid,
+                    "name": up_name,
+                    "nav_total": expected_total,
+                    "wbi": len(wbi_items),
+                    "col": len(col_items),
+                    "merged": 0,
+                    "in_db": sum(1 for v in merged_by_bvid.values() if str(v.get("uid")) == uid),
+                    "status": "FAILED_KEEP_OLD",
+                })
                 continue
 
             space_ok = True
@@ -898,22 +1212,51 @@ def main() -> None:
                     skipped_non_holo += 1
                     continue
 
-                if not is_complete_item(item):
+                clean_item = {k: v for k, v in item.items() if not str(k).startswith("_")}
+                if not is_complete_item(clean_item):
                     detail = client.fetch_video_detail(bvid)
                     if detail:
-                        item = merge_record(item, detail)
-                if not is_complete_item(item):
+                        clean_item = merge_record(item, detail)
+                if not is_complete_item(clean_item):
                     skipped_incomplete += 1
                     continue
 
-                merged_by_bvid[bvid] = item
+                merged_by_bvid[bvid] = clean_item
                 added_cnt += 1
 
+            status = (
+                "FULL"
+                if (wbi_complete or (expected_total is not None and len(items) >= expected_total))
+                else ("COLLECTIONS_ONLY" if (col_items and not wbi_items and not yt_items) else "PARTIAL")
+            )
+            in_db_cnt = sum(1 for v in merged_by_bvid.values() if str(v.get("uid")) == uid)
+            space_audit_rows.append({
+                "uid": uid,
+                "name": up_name,
+                "nav_total": expected_total,
+                "wbi": len(wbi_items),
+                "col": len(col_items),
+                "merged": len(items),
+                "in_db": in_db_cnt,
+                "status": status,
+            })
             print(
-                f"  -> {up_name}: 扫得 {len(items)} 条 | 新增 {added_cnt} | 更新 {enriched_cnt} | "
+                f"  -> {up_name} [{status}]: Wbi={len(wbi_items)} / 合集({col_cnt})={len(col_items)} / "
+                f"yt-dlp={len(yt_items)} / 去重={len(items)} | 新增 {added_cnt} | 更新 {enriched_cnt} | "
                 f"过滤非Holo {skipped_non_holo} | 丢弃半残 {skipped_incomplete}",
                 flush=True,
             )
+
+        if space_audit_rows:
+            print("\n[空间抓取完整度对账]", flush=True)
+            for row in space_audit_rows:
+                tot_s = str(row["nav_total"]) if row["nav_total"] is not None else "?"
+                print(
+                    f"  UID {row['uid']:<10} {row['name']:<14} | 总投稿={tot_s:<4} | "
+                    f"Wbi={row['wbi']:<3} 合集={row['col']:<3} 合并={row['merged']:<3} | "
+                    f"入库={row['in_db']:<3} | 状态={row['status']}",
+                    flush=True,
+                )
 
     search_ok = False
     if args.discover_top:
@@ -960,9 +1303,9 @@ def main() -> None:
         if is_valid_uploader_name(v.get("uploader")):
             up_name_map[uid] = str(v["uploader"]).strip()
 
-    pinned_uids = {e["uid"] for e in TARGET_UPLOADERS}
+    pinned_uids = {e["uid"] for e in space_targets}
     uploaders_out: list[dict[str, Any]] = []
-    for e in TARGET_UPLOADERS:
+    for e in space_targets:
         uid = e["uid"]
         uploaders_out.append({
             "uid": uid,

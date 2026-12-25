@@ -327,6 +327,9 @@ def match_video(
             return SongLinks(exact_ids, other_ids, 999, manual=True)
 
     members, _, groups = extract_ktv_members(video)
+    # 纯晓组织（无任何 Hololive 本部成员或其他组合）不参与 Hololive 主曲库覆盖率绑定。
+    if not members and groups == ["晓组织"]:
+        return None
     title = str(video.get("title") or "")
     tokens = title_core_tokens(title)
     core = extract_primary_song_part(title)
