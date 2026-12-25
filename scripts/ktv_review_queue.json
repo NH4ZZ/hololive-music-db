@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-25T09:59:50Z",
+  "generatedAt": "2026-12-25T10:03:14Z",
   "summary": {
-    "total_pending": 77,
-    "missing_gap_pending": 42,
-    "uploader_groups": 49,
-    "published_count": 374,
+    "total_pending": 80,
+    "missing_gap_pending": 44,
+    "uploader_groups": 50,
+    "published_count": 376,
     "rejected_count": 16
   },
   "groups": [
@@ -237,8 +237,8 @@
       "uploader": "苜蓿紫_",
       "spaceUrl": "https://space.bilibili.com/1326466",
       "is_trusted": false,
-      "total_count": 4,
-      "missing_gap_count": 3,
+      "total_count": 6,
+      "missing_gap_count": 4,
       "items": [
         {
           "bvid": "BV1bxjk6VEq6",
@@ -323,6 +323,32 @@
           "groupIds": []
         },
         {
+          "bvid": "BV1KS1wz2EAU",
+          "title": "【KTV字幕】ヒカリノ海へ - 白銀ノエル【MANYO】",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 574,
+          "durationText": "9:34",
+          "views": 403,
+          "publishDate": "2026-11-25",
+          "cover": "https://i2.hdslb.com/bfs/archive/e44ee65612398d1023aada70c225a0240c428b55.jpg",
+          "url": "https://www.bilibili.com/video/BV1KS1wz2EAU/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "mXZ0xmZ1f74"
+          ],
+          "matched_song_titles": [
+            "【original】ヒカリノ海へ【白銀ノエル/ホロライブ】 (189,507)"
+          ],
+          "max_song_views": 189507,
+          "singerIds": [
+            "Shirogane Noel"
+          ],
+          "groupIds": []
+        },
+        {
           "bvid": "BV167pd6UEBo",
           "title": "【KTV字幕】アイシカケ - 音乃瀬奏【Akki】",
           "uploader": "苜蓿紫_",
@@ -347,6 +373,28 @@
             "Otonose Kanade"
           ],
           "groupIds": []
+        },
+        {
+          "bvid": "BV1UjuV63EHL",
+          "title": "【ニコカラ/KTV字幕】Re,bloom* - 結城さくな【じん】",
+          "uploader": "苜蓿紫_",
+          "uid": "1326466",
+          "duration": 454,
+          "durationText": "7:34",
+          "views": 626,
+          "publishDate": "2026-08-09",
+          "cover": "https://i0.hdslb.com/bfs/archive/899dfbc766267cb6ad986f70fcfca66c606930c5.jpg",
+          "url": "https://www.bilibili.com/video/BV1UjuV63EHL/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": [
+            "晓组织"
+          ]
         }
       ]
     },
@@ -1233,6 +1281,42 @@
           "max_song_views": 26190906,
           "singerIds": [
             "Mori Calliope"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "20183217",
+      "uploader": "可愛な肥肥が食べたい",
+      "spaceUrl": "https://space.bilibili.com/20183217",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1xT4y1C7B5",
+          "title": "【Kusano Yui Ch. 】 星街すいせい「NEXT COLOR PLANET」",
+          "uploader": "可愛な肥肥が食べたい",
+          "uid": "20183217",
+          "duration": 157,
+          "durationText": "2:37",
+          "views": 6135,
+          "publishDate": "2022-02-05",
+          "cover": "https://i1.hdslb.com/bfs/archive/d5ca1587b8f356cafab706f37199b0e88bf6300f.jpg",
+          "url": "https://www.bilibili.com/video/BV1xT4y1C7B5/",
+          "reason": "外部新增且无强KTV词，待人工核验",
+          "has_strong_ktv": false,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "vQHVGXdcqEQ"
+          ],
+          "matched_song_titles": [
+            "NEXT COLOR PLANET / 星街すいせい(official) (22,987,855)"
+          ],
+          "max_song_views": 22987855,
+          "singerIds": [
+            "Hoshimachi Suisei"
           ],
           "groupIds": []
         }
@@ -3602,6 +3686,58 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1KS1wz2EAU",
+      "title": "【KTV字幕】ヒカリノ海へ - 白銀ノエル【MANYO】",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 574,
+      "durationText": "9:34",
+      "views": 403,
+      "publishDate": "2026-11-25",
+      "cover": "https://i2.hdslb.com/bfs/archive/e44ee65612398d1023aada70c225a0240c428b55.jpg",
+      "url": "https://www.bilibili.com/video/BV1KS1wz2EAU/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "mXZ0xmZ1f74"
+      ],
+      "matched_song_titles": [
+        "【original】ヒカリノ海へ【白銀ノエル/ホロライブ】 (189,507)"
+      ],
+      "max_song_views": 189507,
+      "singerIds": [
+        "Shirogane Noel"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1xT4y1C7B5",
+      "title": "【Kusano Yui Ch. 】 星街すいせい「NEXT COLOR PLANET」",
+      "uploader": "可愛な肥肥が食べたい",
+      "uid": "20183217",
+      "duration": 157,
+      "durationText": "2:37",
+      "views": 6135,
+      "publishDate": "2022-02-05",
+      "cover": "https://i1.hdslb.com/bfs/archive/d5ca1587b8f356cafab706f37199b0e88bf6300f.jpg",
+      "url": "https://www.bilibili.com/video/BV1xT4y1C7B5/",
+      "reason": "外部新增且无强KTV词，待人工核验",
+      "has_strong_ktv": false,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "vQHVGXdcqEQ"
+      ],
+      "matched_song_titles": [
+        "NEXT COLOR PLANET / 星街すいせい(official) (22,987,855)"
+      ],
+      "max_song_views": 22987855,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1kZ42147LE",
       "title": "全站最快2分钟学唱《ビビデバ》bibideba 星街すいせい 罗马音+中文谐音+假名",
       "uploader": "空耳小妹",
@@ -4249,6 +4385,28 @@
       "max_song_views": 0,
       "singerIds": [],
       "groupIds": []
+    },
+    {
+      "bvid": "BV1UjuV63EHL",
+      "title": "【ニコカラ/KTV字幕】Re,bloom* - 結城さくな【じん】",
+      "uploader": "苜蓿紫_",
+      "uid": "1326466",
+      "duration": 454,
+      "durationText": "7:34",
+      "views": 626,
+      "publishDate": "2026-08-09",
+      "cover": "https://i0.hdslb.com/bfs/archive/899dfbc766267cb6ad986f70fcfca66c606930c5.jpg",
+      "url": "https://www.bilibili.com/video/BV1UjuV63EHL/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [],
+      "groupIds": [
+        "晓组织"
+      ]
     },
     {
       "bvid": "BV1BhJezZEAC",
