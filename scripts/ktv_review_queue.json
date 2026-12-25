@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T10:03:14Z",
+  "generatedAt": "2026-12-25T13:15:43Z",
   "summary": {
-    "total_pending": 80,
-    "missing_gap_pending": 44,
+    "total_pending": 75,
+    "missing_gap_pending": 41,
     "uploader_groups": 50,
-    "published_count": 376,
-    "rejected_count": 16
+    "published_count": 390,
+    "rejected_count": 17
   },
   "groups": [
     {
@@ -229,172 +229,6 @@
             "Houshou Marine"
           ],
           "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "1326466",
-      "uploader": "苜蓿紫_",
-      "spaceUrl": "https://space.bilibili.com/1326466",
-      "is_trusted": false,
-      "total_count": 6,
-      "missing_gap_count": 4,
-      "items": [
-        {
-          "bvid": "BV1bxjk6VEq6",
-          "title": "【ニコカラ/KTV字幕】Deep Dive - 轟はじめ(番长)",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 336,
-          "durationText": "5:36",
-          "views": 3194,
-          "publishDate": "2026-06-20",
-          "cover": "https://i0.hdslb.com/bfs/archive/dbb0ea467fdadbc939067b7392edef07f1527625.jpg",
-          "url": "https://www.bilibili.com/video/BV1bxjk6VEq6/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "oJj9VybmzaE"
-          ],
-          "matched_song_titles": [
-            "【Original】Deep Dive/轟はじめ【Official MV】 (7,064,349)"
-          ],
-          "max_song_views": 7064349,
-          "singerIds": [
-            "Todoroki Hajime"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1wfxH6YEAK",
-          "title": "【KTV字幕】推したら引けない恋でした - KoZMy（AZKi・雪花ラミィ・博衣こより）",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 352,
-          "durationText": "5:52",
-          "views": 488,
-          "publishDate": "2026-11-01",
-          "cover": "https://i0.hdslb.com/bfs/archive/be1f9cc6b6f58194c8e51165082d9eff244b23f5.jpg",
-          "url": "https://www.bilibili.com/video/BV1wfxH6YEAK/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "Mz2csaOL8Ho",
-            "Cl3LkvJkQzQ"
-          ],
-          "matched_song_titles": [
-            "愛♡スクリ～ム！ / KoZMy [ 博衣こより・AZKi・雪花ラミィ ] (Cover) 【歌ってみた】 (2,270,019)",
-            "推したら引けない恋でした / KoZMy（AZKi・雪花ラミィ・博衣こより (Official) (292,576)"
-          ],
-          "max_song_views": 2270019,
-          "singerIds": [
-            "AZKi",
-            "Yukihana Lamy",
-            "Hakui Koyori"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1bryDzpEmh",
-          "title": "【KTV字幕】Reverberate - 響咲リオナ",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 420,
-          "durationText": "7:00",
-          "views": 718,
-          "publishDate": "2026-11-23",
-          "cover": "https://i1.hdslb.com/bfs/archive/46f66564181062136da0265a20fe89508552534d.jpg",
-          "url": "https://www.bilibili.com/video/BV1bryDzpEmh/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "YnvABKEizsE"
-          ],
-          "matched_song_titles": [
-            "【Original】Reverberate / 響咲リオナ【Official MV】 (1,155,352)"
-          ],
-          "max_song_views": 1155352,
-          "singerIds": [
-            "Isaki Riona"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1KS1wz2EAU",
-          "title": "【KTV字幕】ヒカリノ海へ - 白銀ノエル【MANYO】",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 574,
-          "durationText": "9:34",
-          "views": 403,
-          "publishDate": "2026-11-25",
-          "cover": "https://i2.hdslb.com/bfs/archive/e44ee65612398d1023aada70c225a0240c428b55.jpg",
-          "url": "https://www.bilibili.com/video/BV1KS1wz2EAU/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "mXZ0xmZ1f74"
-          ],
-          "matched_song_titles": [
-            "【original】ヒカリノ海へ【白銀ノエル/ホロライブ】 (189,507)"
-          ],
-          "max_song_views": 189507,
-          "singerIds": [
-            "Shirogane Noel"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV167pd6UEBo",
-          "title": "【KTV字幕】アイシカケ - 音乃瀬奏【Akki】",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 396,
-          "durationText": "6:36",
-          "views": 881,
-          "publishDate": "2026-10-12",
-          "cover": "https://i1.hdslb.com/bfs/archive/cebbecdc20e4d2e618c97d454cdbd709c33ca6ae.jpg",
-          "url": "https://www.bilibili.com/video/BV167pd6UEBo/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [
-            "LjuKylF4udw"
-          ],
-          "matched_song_titles": [
-            "音乃瀬奏 - アイシカケ (Official MV) (1,226,339)"
-          ],
-          "max_song_views": 1226339,
-          "singerIds": [
-            "Otonose Kanade"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1UjuV63EHL",
-          "title": "【ニコカラ/KTV字幕】Re,bloom* - 結城さくな【じん】",
-          "uploader": "苜蓿紫_",
-          "uid": "1326466",
-          "duration": 454,
-          "durationText": "7:34",
-          "views": 626,
-          "publishDate": "2026-08-09",
-          "cover": "https://i0.hdslb.com/bfs/archive/899dfbc766267cb6ad986f70fcfca66c606930c5.jpg",
-          "url": "https://www.bilibili.com/video/BV1UjuV63EHL/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [],
-          "matched_song_titles": [],
-          "max_song_views": 0,
-          "singerIds": [],
-          "groupIds": [
-            "晓组织"
-          ]
         }
       ]
     },
@@ -1753,6 +1587,42 @@
           "max_song_views": 2847968,
           "singerIds": [
             "Shirakami Fubuki"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "41924655",
+      "uploader": "还是叫AA吧",
+      "spaceUrl": "https://space.bilibili.com/41924655",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1jvpN6PEwb",
+          "title": "【纯k投屏 | 卡拉OK字幕】乱世千金倪亚‧利斯顿  OP  リスポーン!! - 角巻わため",
+          "uploader": "还是叫AA吧",
+          "uid": "41924655",
+          "duration": 416,
+          "durationText": "6:56",
+          "views": 2922,
+          "publishDate": "2026-10-07",
+          "cover": "https://i2.hdslb.com/bfs/archive/51b0658d39bb3ecef8709d3cce3726410c255744.jpg",
+          "url": "https://www.bilibili.com/video/BV1jvpN6PEwb/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "yhJ1yAqATmQ"
+          ],
+          "matched_song_titles": [
+            "【Animation MV】リスポーン!!／角巻わため【original】(アニメ「#凶乱令嬢」オープニングテーマ) (2,682,042)"
+          ],
+          "max_song_views": 2682042,
+          "singerIds": [
+            "Tsunomaki Watame"
           ],
           "groupIds": []
         }
@@ -3234,32 +3104,6 @@
       ]
     },
     {
-      "bvid": "BV1bxjk6VEq6",
-      "title": "【ニコカラ/KTV字幕】Deep Dive - 轟はじめ(番长)",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 336,
-      "durationText": "5:36",
-      "views": 3194,
-      "publishDate": "2026-06-20",
-      "cover": "https://i0.hdslb.com/bfs/archive/dbb0ea467fdadbc939067b7392edef07f1527625.jpg",
-      "url": "https://www.bilibili.com/video/BV1bxjk6VEq6/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "oJj9VybmzaE"
-      ],
-      "matched_song_titles": [
-        "【Original】Deep Dive/轟はじめ【Official MV】 (7,064,349)"
-      ],
-      "max_song_views": 7064349,
-      "singerIds": [
-        "Todoroki Hajime"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1zMDkByE8J",
       "title": "【ニコカラ】カタオモイ-夏色まつり【on/off vocal】",
       "uploader": "ようら秋也",
@@ -3524,6 +3368,32 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1jvpN6PEwb",
+      "title": "【纯k投屏 | 卡拉OK字幕】乱世千金倪亚‧利斯顿  OP  リスポーン!! - 角巻わため",
+      "uploader": "还是叫AA吧",
+      "uid": "41924655",
+      "duration": 416,
+      "durationText": "6:56",
+      "views": 2922,
+      "publishDate": "2026-10-07",
+      "cover": "https://i2.hdslb.com/bfs/archive/51b0658d39bb3ecef8709d3cce3726410c255744.jpg",
+      "url": "https://www.bilibili.com/video/BV1jvpN6PEwb/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "yhJ1yAqATmQ"
+      ],
+      "matched_song_titles": [
+        "【Animation MV】リスポーン!!／角巻わため【original】(アニメ「#凶乱令嬢」オープニングテーマ) (2,682,042)"
+      ],
+      "max_song_views": 2682042,
+      "singerIds": [
+        "Tsunomaki Watame"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1cwhH6gEuB",
       "title": "【KTV字幕/ニコカラ】マドロミ - 天音かなた/常闇トワ【ディープインサニティ アサイラム ゲーム主題歌】",
       "uploader": "muarhy",
@@ -3547,36 +3417,6 @@
       "singerIds": [
         "Amane Kanata",
         "Tokoyami Towa"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1wfxH6YEAK",
-      "title": "【KTV字幕】推したら引けない恋でした - KoZMy（AZKi・雪花ラミィ・博衣こより）",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 352,
-      "durationText": "5:52",
-      "views": 488,
-      "publishDate": "2026-11-01",
-      "cover": "https://i0.hdslb.com/bfs/archive/be1f9cc6b6f58194c8e51165082d9eff244b23f5.jpg",
-      "url": "https://www.bilibili.com/video/BV1wfxH6YEAK/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "Mz2csaOL8Ho",
-        "Cl3LkvJkQzQ"
-      ],
-      "matched_song_titles": [
-        "愛♡スクリ～ム！ / KoZMy [ 博衣こより・AZKi・雪花ラミィ ] (Cover) 【歌ってみた】 (2,270,019)",
-        "推したら引けない恋でした / KoZMy（AZKi・雪花ラミィ・博衣こより (Official) (292,576)"
-      ],
-      "max_song_views": 2270019,
-      "singerIds": [
-        "AZKi",
-        "Yukihana Lamy",
-        "Hakui Koyori"
       ],
       "groupIds": []
     },
@@ -3634,32 +3474,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV1bryDzpEmh",
-      "title": "【KTV字幕】Reverberate - 響咲リオナ",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 420,
-      "durationText": "7:00",
-      "views": 718,
-      "publishDate": "2026-11-23",
-      "cover": "https://i1.hdslb.com/bfs/archive/46f66564181062136da0265a20fe89508552534d.jpg",
-      "url": "https://www.bilibili.com/video/BV1bryDzpEmh/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "YnvABKEizsE"
-      ],
-      "matched_song_titles": [
-        "【Original】Reverberate / 響咲リオナ【Official MV】 (1,155,352)"
-      ],
-      "max_song_views": 1155352,
-      "singerIds": [
-        "Isaki Riona"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1xNxM6AE1y",
       "title": "[ニコカラ/纯k自用]インキャララバイ-天音かなた",
       "uploader": "空羽残响",
@@ -3682,32 +3496,6 @@
       "max_song_views": 442061,
       "singerIds": [
         "Amane Kanata"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1KS1wz2EAU",
-      "title": "【KTV字幕】ヒカリノ海へ - 白銀ノエル【MANYO】",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 574,
-      "durationText": "9:34",
-      "views": 403,
-      "publishDate": "2026-11-25",
-      "cover": "https://i2.hdslb.com/bfs/archive/e44ee65612398d1023aada70c225a0240c428b55.jpg",
-      "url": "https://www.bilibili.com/video/BV1KS1wz2EAU/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "mXZ0xmZ1f74"
-      ],
-      "matched_song_titles": [
-        "【original】ヒカリノ海へ【白銀ノエル/ホロライブ】 (189,507)"
-      ],
-      "max_song_views": 189507,
-      "singerIds": [
-        "Shirogane Noel"
       ],
       "groupIds": []
     },
@@ -4245,32 +4033,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV167pd6UEBo",
-      "title": "【KTV字幕】アイシカケ - 音乃瀬奏【Akki】",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 396,
-      "durationText": "6:36",
-      "views": 881,
-      "publishDate": "2026-10-12",
-      "cover": "https://i1.hdslb.com/bfs/archive/cebbecdc20e4d2e618c97d454cdbd709c33ca6ae.jpg",
-      "url": "https://www.bilibili.com/video/BV167pd6UEBo/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [
-        "LjuKylF4udw"
-      ],
-      "matched_song_titles": [
-        "音乃瀬奏 - アイシカケ (Official MV) (1,226,339)"
-      ],
-      "max_song_views": 1226339,
-      "singerIds": [
-        "Otonose Kanade"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1761gzRExS",
       "title": "【ニコカラーAnimation MV】Sakuraful March _ さくらみこ",
       "uploader": "崩坏的骑士王",
@@ -4385,28 +4147,6 @@
       "max_song_views": 0,
       "singerIds": [],
       "groupIds": []
-    },
-    {
-      "bvid": "BV1UjuV63EHL",
-      "title": "【ニコカラ/KTV字幕】Re,bloom* - 結城さくな【じん】",
-      "uploader": "苜蓿紫_",
-      "uid": "1326466",
-      "duration": 454,
-      "durationText": "7:34",
-      "views": 626,
-      "publishDate": "2026-08-09",
-      "cover": "https://i0.hdslb.com/bfs/archive/899dfbc766267cb6ad986f70fcfca66c606930c5.jpg",
-      "url": "https://www.bilibili.com/video/BV1UjuV63EHL/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [],
-      "matched_song_titles": [],
-      "max_song_views": 0,
-      "singerIds": [],
-      "groupIds": [
-        "晓组织"
-      ]
     },
     {
       "bvid": "BV1BhJezZEAC",
