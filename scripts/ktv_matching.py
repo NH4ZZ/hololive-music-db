@@ -52,6 +52,30 @@ MANUAL_LINKS: dict[str, dict[str, Any]] = {
     "BV1EuwdzrEu7": {"exact": ["oA0CpI0vCK4"]},  # Nanashi Mumei - mumei (self-titled)
     "BV1n7gs6PE2o": {"exact": ["rZURT15BljE"]},  # Aqua x Mea - おおかみは赤ずきんに恋をした (KTV typo 赤ずさん)
     "BV1mwHK6QEqS": {"other": ["Mb2Pdf7P-a4"]},  # 晴る: Kanaken KTV vs ReGLOSS cover in songs.json
+    "BV16hsH6ZETe": {"exact": ["CYsxFfqtFjk"]},  # 不知火フレア & IRyS - 青く在れ (songs.json 仅列单人)
+    "BV18TWm6jEek": {"exact": ["wxnTKRkpePs"], "other": ["tgcwdmMIdL0", "Ocit7t3q0yg", "vFDysagoQw0"]},  # Bling-Bang-Bang-Born / 沙花叉クロヱ ホロメン
+    "BV1Rbna6NEbH": {"exact": ["mBuHQeL-OO8"]},  # 星街すいせい - TEMPLATE
+    "BV17Qnq6REDg": {"exact": ["xP9AQmjqVGc"]},  # 白上フブキ&さくらみこ&百鬼あやめ&大神ミオ - 恋文前線
+    "BV14ebp6JEpe": {"exact": ["SjACQutMV3A"]},  # ホロライブ1期生 - Secret Garden
+    "BV17ag46aEKZ": {"exact": ["y0yJ6HjBrOA"]},  # hololive Dreams - 夢色ワンダー
+    "BV1TvEB6BEUf": {"exact": ["xtYdo3HteYU"]},  # Minato Aqua - キズナトキセキ with hololive JP
+    "BV1j9W2zTEGP": {"exact": ["xtYdo3HteYU"]},  # Minato Aqua - キズナトキセキ with hololive JP
+    "BV1dYEv6GEDc": {"exact": ["I097di5uoBo"]},  # Blue Journey - 僕は独りだ
+    "BV19aE96dEjv": {"exact": ["v7XbruOYI8g"]},  # Blue Journey - 水たまり
+    "BV1w196BpE8h": {"exact": ["UA5JjEePTwU"], "other": ["NGeumGspO2g", "xYAKosXUprA"]},  # 兎田ぺこら & 宝鐘マリン - ブライダルドリーム
+    "BV1zndoBhE8V": {"exact": ["kPqmld3_lSs"]},  # Hoshimatic Project - BEEP BEEP
+    "BV19PQ6BYE72": {"exact": ["-wNSFmqhQsU"]},  # 星街すいせい with ホロライブファンタジー - 佐賀事変
+    "BV1fzvUBXEpo": {"exact": ["R8eEQ_eOiXI"], "other": ["lUDPjyfmJrs", "OKr0rgXI3Tg"]},  # LYRA - III Justen x Sena Remix.ver
+    "BV1ziWbzREhq": {"exact": ["nrwvhoFDwzY"]},  # 魔法少女ホロウィッチ！ - 微かな夕陽
+    "BV1F142117Gy": {"exact": ["lUDPjyfmJrs"], "other": ["R8eEQ_eOiXI"]},  # 宝鐘マリン & こぼ・かなえる - III
+    "BV1HF8K6aEyj": {"exact": ["lUDPjyfmJrs"], "other": ["R8eEQ_eOiXI"]},  # 宝鐘マリン & Kobo Kanaeru - III
+    "BV1Ps4y157JY": {"exact": ["rAO-w9stKAU"]},  # 星街すいせい・AZKi・Moona・IRyS - story time
+    "BV1h64y1b7VU": {"exact": ["EjlMPu5sEgw"], "other": ["YzgPJtBuOAE", "IAyJwHN1MZE", "8ysOxw8glG8"]},  # calliope x suisei - GETCHA!
+    "BV122t36mEte": {"exact": ["7b9DWZ1OxwI"], "other": ["oU7VpykoIBk"]},  # 宝鐘マリン - 真夜中のドア〜stay with me
+    "BV1Uk3J6vEoP": {"exact": ["tiTnyZ5QLao"]},  # SorAZ - 刹那ティックコード
+    "BV1SQ5c64EFh": {"exact": ["QcBj02A8ln4"]},  # 紫咲シオン - シオン (self-titled)
+    "BV1W6jAz6Eod": {"exact": ["QcBj02A8ln4"]},  # 紫咲シオン - シオン (self-titled)
+    "BV1ZebW6MEq3": {"other": ["THdwYbaWAeM"]},  # 怪獣 (サカナクション): 星街すいせい cover vs AZKi×天音かなた cover
 }
 
 
