@@ -1,8 +1,70 @@
 {
   "approved_bvids": [
-    "BV1AJ4u6vEfa"
+    "BV1AJ4u6vEfa",
+    "BV1aFShz7Ezh",
+    "BV16xUfzgESZ",
+    "BV1AcUxzEEJZ",
+    "BV1LdUAzGEfE",
+    "BV1zGyczFExk",
+    "BV1761gzRExS",
+    "BV1NXsL6JELr",
+    "BV1Rbna6NEbH",
+    "BV1s5ns6aEyF",
+    "BV19Wp76FEKo",
+    "BV1jvpN6PEwb",
+    "BV1V1ac6VEYF",
+    "BV1cwhH6gEuB",
+    "BV122t36mEte",
+    "BV1JP8K6fEvh",
+    "BV1HF8K6aEyj",
+    "BV1Mrb66BENJ",
+    "BV1EBG36FEcQ",
+    "BV1n2TX6TEDz",
+    "BV1Wjje67Eoq",
+    "BV1Hpje6VEUW",
+    "BV1s5je6UEQn",
+    "BV1htj56MEah",
+    "BV1d55n6WEen",
+    "BV1np9UBgES3",
+    "BV1DM9rBiE1G",
+    "BV1w196BpE8h",
+    "BV1QeokBEEU5",
+    "BV1bAAPzmETe",
+    "BV1czZ4B9EHR",
+    "BV1oE6GBFEuL",
+    "BV1uykMBCEaK",
+    "BV1eVBNBYEkP",
+    "BV1EcCwBkEry",
+    "BV1gJ4JzxEkD",
+    "BV1Kppiz9EeY",
+    "BV1zphizwEog",
+    "BV1sUMZz5EYS",
+    "BV1BhJezZEAC",
+    "BV1W6jAz6Eod",
+    "BV1Ctd3YUEi1",
+    "BV1Tn6NYKE4u",
+    "BV1wU12YdEMC",
+    "BV14J4DejE9F",
+    "BV1PN4Qe1EtJ",
+    "BV1BFHke8E7b",
+    "BV19FgpeiEFM",
+    "BV1F142117Gy",
+    "BV1N1421z7gv",
+    "BV1EG411m78u",
+    "BV14s4y1C7Mm",
+    "BV1FN411D7wp",
+    "BV1Fs4y1B76Z",
+    "BV1Ks4y157RQ",
+    "BV1Ps4y157JY",
+    "BV16Z4y1R744",
+    "BV14m4y1d7xR",
+    "BV1h64y1b7VU"
   ],
-  "rejected_bvids": [],
+  "rejected_bvids": [
+    "BV1kZ42147LE",
+    "BV1xT4y1C7B5",
+    "BV1EHvPz7EQm"
+  ],
   "trusted_uploaders": [
     {
       "uid": "510429025",
@@ -36,6 +98,9 @@
     }
   ],
   "notes": {
-    "BV1AJ4u6vEfa": "人工放行：Kobo Kanaeru《HELP!!》Lin-K/KTV投屏字幕"
+    "BV1AJ4u6vEfa": "人工放行：Kobo Kanaeru《HELP!!》Lin-K/KTV投屏字幕",
+    "BV1kZ42147LE": "人工剔除：非KTV字幕（空耳谐音学唱）",
+    "BV1xT4y1C7B5": "人工剔除：非KTV字幕",
+    "BV1EHvPz7EQm": "人工剔除：非KTV字幕（纯去人声伴奏）"
   }
 }
