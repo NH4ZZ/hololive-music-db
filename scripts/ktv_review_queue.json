@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-25T14:05:49Z",
+  "generatedAt": "2026-12-25T14:19:30Z",
   "summary": {
-    "total_pending": 66,
-    "missing_gap_pending": 32,
-    "uploader_groups": 48,
-    "published_count": 433,
+    "total_pending": 61,
+    "missing_gap_pending": 28,
+    "uploader_groups": 45,
+    "published_count": 458,
     "rejected_count": 17
   },
   "groups": [
@@ -155,68 +155,6 @@
           "max_song_views": 20337685,
           "singerIds": [
             "Houshou Marine"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "620479352",
-      "uploader": "空羽残响",
-      "spaceUrl": "https://space.bilibili.com/620479352",
-      "is_trusted": false,
-      "total_count": 2,
-      "missing_gap_count": 2,
-      "items": [
-        {
-          "bvid": "BV1SjMX6DEt4",
-          "title": "[ニコカラ/纯k自用]ω猫——AZKi(On vocal)",
-          "uploader": "空羽残响",
-          "uid": "620479352",
-          "duration": 170,
-          "durationText": "2:50",
-          "views": 261,
-          "publishDate": "2026-08-03",
-          "cover": "https://i2.hdslb.com/bfs/archive/1894bcbe1be2b1c3653277e19dae014b3faeda01.jpg",
-          "url": "https://www.bilibili.com/video/BV1SjMX6DEt4/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "V4nwy5IUMdg"
-          ],
-          "matched_song_titles": [
-            "AZKi「ω猫」【Official Music Video】 (2,078,172)"
-          ],
-          "max_song_views": 2078172,
-          "singerIds": [
-            "AZKi"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1xNxM6AE1y",
-          "title": "[ニコカラ/纯k自用]インキャララバイ-天音かなた",
-          "uploader": "空羽残响",
-          "uid": "620479352",
-          "duration": 215,
-          "durationText": "3:35",
-          "views": 851,
-          "publishDate": "2026-10-27",
-          "cover": "https://i0.hdslb.com/bfs/archive/67e58e04781c120b3089d8436ff616b8da2d62fd.jpg",
-          "url": "https://www.bilibili.com/video/BV1xNxM6AE1y/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "DwGqHnBZh3E"
-          ],
-          "matched_song_titles": [
-            "インキャララバイ (442,061)"
-          ],
-          "max_song_views": 442061,
-          "singerIds": [
-            "Amane Kanata"
           ],
           "groupIds": []
         }
@@ -1043,80 +981,6 @@
       ]
     },
     {
-      "uid": "1689727251",
-      "uploader": "云影-Yunying",
-      "spaceUrl": "https://space.bilibili.com/1689727251",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 1,
-      "items": [
-        {
-          "bvid": "BV1eVBNBYEkP",
-          "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
-          "uploader": "云影-Yunying",
-          "uid": "1689727251",
-          "duration": 261,
-          "durationText": "4:21",
-          "views": 449,
-          "publishDate": "2025-12-23",
-          "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
-          "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "68KV7JnrvDo",
-            "vQOPE6kHeoU"
-          ],
-          "matched_song_titles": [
-            "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
-            "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
-          ],
-          "max_song_views": 10038407,
-          "singerIds": [],
-          "groupIds": [
-            "hololive IDOL PROJECT"
-          ]
-        }
-      ]
-    },
-    {
-      "uid": "17067541",
-      "uploader": "ようら秋也",
-      "spaceUrl": "https://space.bilibili.com/17067541",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 1,
-      "items": [
-        {
-          "bvid": "BV1zMDkByE8J",
-          "title": "【ニコカラ】カタオモイ-夏色まつり【on/off vocal】",
-          "uploader": "ようら秋也",
-          "uid": "17067541",
-          "duration": 410,
-          "durationText": "6:50",
-          "views": 1490,
-          "publishDate": "2026-04-08",
-          "cover": "https://i0.hdslb.com/bfs/archive/9d4a635e00d1afc01c2888073017b4155f4582b3.jpg",
-          "url": "https://www.bilibili.com/video/BV1zMDkByE8J/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "TT6gTs2B1Uw"
-          ],
-          "matched_song_titles": [
-            "カタオモイ(Aimer)  /  夏色まつり cover (6,640,441)"
-          ],
-          "max_song_views": 6640441,
-          "singerIds": [
-            "Natsuiro Matsuri"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
       "uid": "18713764",
       "uploader": "zaohu",
       "spaceUrl": "https://space.bilibili.com/18713764",
@@ -1530,60 +1394,6 @@
       ]
     },
     {
-      "uid": "188544",
-      "uploader": "帕秋莉大大大",
-      "spaceUrl": "https://space.bilibili.com/188544",
-      "is_trusted": false,
-      "total_count": 2,
-      "missing_gap_count": 0,
-      "items": [
-        {
-          "bvid": "BV1B5Kj6bE5e",
-          "title": "【カラオケ】大切フォトグラフ【hololive IDOL PROJECT／ホロライブ】",
-          "uploader": "帕秋莉大大大",
-          "uid": "188544",
-          "duration": 256,
-          "durationText": "4:16",
-          "views": 202,
-          "publishDate": "2026-07-17",
-          "cover": "https://i0.hdslb.com/bfs/archive/d65d89ba088957fda788cd5d41a1c9fea69eafb6.jpg",
-          "url": "https://www.bilibili.com/video/BV1B5Kj6bE5e/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [],
-          "matched_song_titles": [],
-          "max_song_views": 0,
-          "singerIds": [],
-          "groupIds": [
-            "hololive IDOL PROJECT"
-          ]
-        },
-        {
-          "bvid": "BV1TvEB6BEUf",
-          "title": "【カラオケ】キズナトキセキ with hololive JP【湊あくあ／ホロライブ】",
-          "uploader": "帕秋莉大大大",
-          "uid": "188544",
-          "duration": 299,
-          "durationText": "4:59",
-          "views": 166,
-          "publishDate": "2026-06-12",
-          "cover": "https://i2.hdslb.com/bfs/archive/40a9e1c9074e69f0216eb5c7532db252654a4b59.jpg",
-          "url": "https://www.bilibili.com/video/BV1TvEB6BEUf/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [],
-          "matched_song_titles": [],
-          "max_song_views": 0,
-          "singerIds": [
-            "Minato Aqua"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
       "uid": "698080972",
       "uploader": "空耳小妹",
       "spaceUrl": "https://space.bilibili.com/698080972",
@@ -1802,6 +1612,44 @@
             "Hoshimachi Suisei"
           ],
           "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "1689727251",
+      "uploader": "云影-Yunying",
+      "spaceUrl": "https://space.bilibili.com/1689727251",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1eVBNBYEkP",
+          "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
+          "uploader": "云影-Yunying",
+          "uid": "1689727251",
+          "duration": 261,
+          "durationText": "4:21",
+          "views": 449,
+          "publishDate": "2025-12-23",
+          "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
+          "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "68KV7JnrvDo",
+            "vQOPE6kHeoU"
+          ],
+          "matched_song_titles": [
+            "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
+            "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
+          ],
+          "max_song_views": 10038407,
+          "singerIds": [],
+          "groupIds": [
+            "hololive IDOL PROJECT"
+          ]
         }
       ]
     },
@@ -2658,60 +2506,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV1eVBNBYEkP",
-      "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
-      "uploader": "云影-Yunying",
-      "uid": "1689727251",
-      "duration": 261,
-      "durationText": "4:21",
-      "views": 449,
-      "publishDate": "2025-12-23",
-      "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
-      "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "68KV7JnrvDo",
-        "vQOPE6kHeoU"
-      ],
-      "matched_song_titles": [
-        "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
-        "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
-      ],
-      "max_song_views": 10038407,
-      "singerIds": [],
-      "groupIds": [
-        "hololive IDOL PROJECT"
-      ]
-    },
-    {
-      "bvid": "BV1zMDkByE8J",
-      "title": "【ニコカラ】カタオモイ-夏色まつり【on/off vocal】",
-      "uploader": "ようら秋也",
-      "uid": "17067541",
-      "duration": 410,
-      "durationText": "6:50",
-      "views": 1490,
-      "publishDate": "2026-04-08",
-      "cover": "https://i0.hdslb.com/bfs/archive/9d4a635e00d1afc01c2888073017b4155f4582b3.jpg",
-      "url": "https://www.bilibili.com/video/BV1zMDkByE8J/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "TT6gTs2B1Uw"
-      ],
-      "matched_song_titles": [
-        "カタオモイ(Aimer)  /  夏色まつり cover (6,640,441)"
-      ],
-      "max_song_views": 6640441,
-      "singerIds": [
-        "Natsuiro Matsuri"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1zGyczFExk",
       "title": "[ニコカラ]デビュタントボール/星街すいせい [on/off vocal]",
       "uploader": "zaohu",
@@ -2921,32 +2715,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV1SjMX6DEt4",
-      "title": "[ニコカラ/纯k自用]ω猫——AZKi(On vocal)",
-      "uploader": "空羽残响",
-      "uid": "620479352",
-      "duration": 170,
-      "durationText": "2:50",
-      "views": 261,
-      "publishDate": "2026-08-03",
-      "cover": "https://i2.hdslb.com/bfs/archive/1894bcbe1be2b1c3653277e19dae014b3faeda01.jpg",
-      "url": "https://www.bilibili.com/video/BV1SjMX6DEt4/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "V4nwy5IUMdg"
-      ],
-      "matched_song_titles": [
-        "AZKi「ω猫」【Official Music Video】 (2,078,172)"
-      ],
-      "max_song_views": 2078172,
-      "singerIds": [
-        "AZKi"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1Mrb66BENJ",
       "title": "[KTV自用] HI-15 —— Moona×Risu×Iofi",
       "uploader": "kudamaki鈴仙",
@@ -2970,32 +2738,6 @@
       "singerIds": [
         "Moona Hoshinova",
         "Ayunda Risu"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1xNxM6AE1y",
-      "title": "[ニコカラ/纯k自用]インキャララバイ-天音かなた",
-      "uploader": "空羽残响",
-      "uid": "620479352",
-      "duration": 215,
-      "durationText": "3:35",
-      "views": 851,
-      "publishDate": "2026-10-27",
-      "cover": "https://i0.hdslb.com/bfs/archive/67e58e04781c120b3089d8436ff616b8da2d62fd.jpg",
-      "url": "https://www.bilibili.com/video/BV1xNxM6AE1y/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "DwGqHnBZh3E"
-      ],
-      "matched_song_titles": [
-        "インキャララバイ (442,061)"
-      ],
-      "max_song_views": 442061,
-      "singerIds": [
-        "Amane Kanata"
       ],
       "groupIds": []
     },
@@ -3268,6 +3010,34 @@
         "Hoshimachi Suisei"
       ],
       "groupIds": []
+    },
+    {
+      "bvid": "BV1eVBNBYEkP",
+      "title": "【 カラオケ 】Shiny Smily Story hololive IDOL PROJECT (On Vocal)",
+      "uploader": "云影-Yunying",
+      "uid": "1689727251",
+      "duration": 261,
+      "durationText": "4:21",
+      "views": 449,
+      "publishDate": "2025-12-23",
+      "cover": "https://i2.hdslb.com/bfs/archive/e15837aeb97a5ef7f317d03f97f618c6022b2a40.jpg",
+      "url": "https://www.bilibili.com/video/BV1eVBNBYEkP/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "68KV7JnrvDo",
+        "vQOPE6kHeoU"
+      ],
+      "matched_song_titles": [
+        "【 1/24 #とまらないホロライブ 版MV】『Shiny Smily Story』試聴動画 (10,038,407)",
+        "【ホロライブ・サマー2022 MV第4弾】ホロライブJP35名で踊る『Shiny Smily Story (2022 ver.)』ショートMV (4,000,000)"
+      ],
+      "max_song_views": 10038407,
+      "singerIds": [],
+      "groupIds": [
+        "hololive IDOL PROJECT"
+      ]
     },
     {
       "bvid": "BV1bAAPzmETe",
@@ -3689,50 +3459,6 @@
       "max_song_views": 0,
       "singerIds": [
         "Houshou Marine"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1B5Kj6bE5e",
-      "title": "【カラオケ】大切フォトグラフ【hololive IDOL PROJECT／ホロライブ】",
-      "uploader": "帕秋莉大大大",
-      "uid": "188544",
-      "duration": 256,
-      "durationText": "4:16",
-      "views": 202,
-      "publishDate": "2026-07-17",
-      "cover": "https://i0.hdslb.com/bfs/archive/d65d89ba088957fda788cd5d41a1c9fea69eafb6.jpg",
-      "url": "https://www.bilibili.com/video/BV1B5Kj6bE5e/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [],
-      "matched_song_titles": [],
-      "max_song_views": 0,
-      "singerIds": [],
-      "groupIds": [
-        "hololive IDOL PROJECT"
-      ]
-    },
-    {
-      "bvid": "BV1TvEB6BEUf",
-      "title": "【カラオケ】キズナトキセキ with hololive JP【湊あくあ／ホロライブ】",
-      "uploader": "帕秋莉大大大",
-      "uid": "188544",
-      "duration": 299,
-      "durationText": "4:59",
-      "views": 166,
-      "publishDate": "2026-06-12",
-      "cover": "https://i2.hdslb.com/bfs/archive/40a9e1c9074e69f0216eb5c7532db252654a4b59.jpg",
-      "url": "https://www.bilibili.com/video/BV1TvEB6BEUf/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [],
-      "matched_song_titles": [],
-      "max_song_views": 0,
-      "singerIds": [
-        "Minato Aqua"
       ],
       "groupIds": []
     },
