@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T18:11:56Z",
+  "generatedAt": "2026-12-25T04:07:58Z",
   "summary": {
-    "total_pending": 75,
-    "missing_gap_pending": 41,
-    "uploader_groups": 47,
+    "total_pending": 77,
+    "missing_gap_pending": 42,
+    "uploader_groups": 49,
     "published_count": 353,
     "rejected_count": 16
   },
@@ -1161,6 +1161,42 @@
           "max_song_views": 41825975,
           "singerIds": [
             "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "51142113",
+      "uploader": "你想卖大馍嘛",
+      "spaceUrl": "https://space.bilibili.com/51142113",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1FN411D7wp",
+          "title": "綺羅キラー (Kira Killer)----ずっと真夜中でいいのに。/Mori Calliope    纯伴奏",
+          "uploader": "你想卖大馍嘛",
+          "uid": "51142113",
+          "duration": 254,
+          "durationText": "4:14",
+          "views": 446,
+          "publishDate": "2023-06-22",
+          "cover": "https://i2.hdslb.com/bfs/archive/624fc9cf3f2cbf24a1ea1813cde005e534a7fa00.jpg",
+          "url": "https://www.bilibili.com/video/BV1FN411D7wp/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "e5LaKxJVeVI"
+          ],
+          "matched_song_titles": [
+            "ずっと真夜中でいいのに。『綺羅キラー (feat. Mori Calliope)』MV (ZUTOMAYO – Kira Killer) (26,190,906)"
+          ],
+          "max_song_views": 26190906,
+          "singerIds": [
+            "Mori Calliope"
           ],
           "groupIds": []
         }
@@ -2414,6 +2450,38 @@
           "groupIds": []
         }
       ]
+    },
+    {
+      "uid": "256139281",
+      "uploader": "痛快帝王",
+      "spaceUrl": "https://space.bilibili.com/256139281",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1aFShz7Ezh",
+          "title": "【ニコカラ/卡拉OK字幕】HIMEHINA×ラプラス・ダークネス『マトリョシカ』Cover",
+          "uploader": "痛快帝王",
+          "uid": "256139281",
+          "duration": 205,
+          "durationText": "3:25",
+          "views": 22,
+          "publishDate": "2026-12-24",
+          "cover": "https://i2.hdslb.com/bfs/archive/d79fae2d66b74c5ca47ee3de19beb7819bd21ccf.jpg",
+          "url": "https://www.bilibili.com/video/BV1aFShz7Ezh/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "La+ Darknesss"
+          ],
+          "groupIds": []
+        }
+      ]
     }
   ],
   "items": [
@@ -2576,6 +2644,32 @@
       "max_song_views": 41825975,
       "singerIds": [
         "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1FN411D7wp",
+      "title": "綺羅キラー (Kira Killer)----ずっと真夜中でいいのに。/Mori Calliope    纯伴奏",
+      "uploader": "你想卖大馍嘛",
+      "uid": "51142113",
+      "duration": 254,
+      "durationText": "4:14",
+      "views": 446,
+      "publishDate": "2023-06-22",
+      "cover": "https://i2.hdslb.com/bfs/archive/624fc9cf3f2cbf24a1ea1813cde005e534a7fa00.jpg",
+      "url": "https://www.bilibili.com/video/BV1FN411D7wp/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "e5LaKxJVeVI"
+      ],
+      "matched_song_titles": [
+        "ずっと真夜中でいいのに。『綺羅キラー (feat. Mori Calliope)』MV (ZUTOMAYO – Kira Killer) (26,190,906)"
+      ],
+      "max_song_views": 26190906,
+      "singerIds": [
+        "Mori Calliope"
       ],
       "groupIds": []
     },
@@ -4329,6 +4423,28 @@
       "max_song_views": 0,
       "singerIds": [
         "Uruha Rushia"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1aFShz7Ezh",
+      "title": "【ニコカラ/卡拉OK字幕】HIMEHINA×ラプラス・ダークネス『マトリョシカ』Cover",
+      "uploader": "痛快帝王",
+      "uid": "256139281",
+      "duration": 205,
+      "durationText": "3:25",
+      "views": 22,
+      "publishDate": "2026-12-24",
+      "cover": "https://i2.hdslb.com/bfs/archive/d79fae2d66b74c5ca47ee3de19beb7819bd21ccf.jpg",
+      "url": "https://www.bilibili.com/video/BV1aFShz7Ezh/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "La+ Darknesss"
       ],
       "groupIds": []
     },
