@@ -308,10 +308,28 @@ export const useKtvStore = defineStore("ktv", () => {
     ui.showToast(`${verb} ${id}（共 ${moderation.adminStagedRejected.length} 条）`);
   }
 
+  function stageAdminApprove(bvid: string): void {
+    const id = String(bvid || "").trim();
+    if (!id) return;
+    moderation.stageAdminApprove(id);
+    const verb = moderation.capabilities.realtime ? "已核验通过" : "已暂存核验通过";
+    ui.showToast(`${verb} ${id}（共 ${moderation.adminStagedApproved.length} 条）`);
+  }
+
   function undoLastAdminReject(): void {
     const removed = moderation.undoLastAdminReject();
     if (removed) {
       ui.showToast(`已撤销剔除 ${removed}`);
+    }
+  }
+
+  function undoLastAdminAction(): void {
+    const res = moderation.undoLastAdminAction();
+    if (!res) return;
+    if (res.kind === "approve") {
+      ui.showToast(`已撤销通过 ${res.bvid}`);
+    } else {
+      ui.showToast(`已撤销剔除 ${res.bvid}`);
     }
   }
 
@@ -378,7 +396,9 @@ export const useKtvStore = defineStore("ktv", () => {
     hideForUser,
     restoreAllUserHidden,
     stageAdminReject,
+    stageAdminApprove,
     undoLastAdminReject,
+    undoLastAdminAction,
     openRankingGaps,
   };
 });

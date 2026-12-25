@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { formatCompactViews } from "@/domain/format";
+import { useModerationStore } from "@/stores/moderation";
 import type { KtvVersionItem } from "./useKtvVersions";
 
 const props = defineProps<{ item: KtvVersionItem; placement: "single" | "row" | "preview" }>();
+const moderation = useModerationStore();
 const preview = computed(() => props.placement === "preview");
 </script>
 
@@ -23,7 +25,7 @@ const preview = computed(() => props.placement === "preview");
     </a>
     <span v-if="item.isOwner" class="ktv-owner-tag">站长</span>
     <span v-else-if="item.isTrustedUploader" class="ktv-trusted-tag">信任</span>
-    <span v-if="item.isPendingReview" class="ktv-pending-tag" data-ktv-pending-badge="1">待核验</span>
+    <span v-if="moderation.adminMode && item.isPendingReview" class="ktv-pending-tag" data-ktv-pending-badge="1">待核验</span>
   </component>
 
   <div v-if="placement === 'row'" class="ktv-modal-raw-title" :title="item.video.title">

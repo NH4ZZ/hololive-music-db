@@ -47,6 +47,10 @@ export const useModerationStore = defineStore("moderation", () => {
 
   const userHiddenBvids = ref<string[]>(readBvidArrayStorage(STORAGE_KEYS.KTV_USER_HIDDEN));
   const adminStagedRejected = ref<string[]>(moderationRepo.value.readPendingRejectsSync());
+  const adminStagedApproved = ref<string[]>(
+    moderationRepo.value.readPendingApprovesSync?.() ?? []
+  );
+  const adminActionHistory = ref<Array<{ kind: "approve" | "reject"; bvid: string }>>([]);
   // 站长模式纯内存态：仅初始读取 ?admin=1，刷新不保留（对齐基线 §3.1）
   const adminMode = ref<boolean>(detectInitialAdminMode());
   const pendingPolicy = ref<PendingPolicy>(DEFAULT_PENDING_POLICY);
@@ -62,6 +66,7 @@ export const useModerationStore = defineStore("moderation", () => {
     createKtvVisibility({
       overrides: catalog.overrides,
       adminStagedRejected: adminStagedRejected.value,
+      adminStagedApproved: adminStagedApproved.value,
       userHiddenBvids: userHiddenBvids.value,
       ownerUids: ownerUids.value,
       pendingPolicy: pendingPolicy.value,
@@ -125,11 +130,32 @@ export const useModerationStore = defineStore("moderation", () => {
 
   function stageAdminReject(bvid: string, note?: string): void {
     const id = String(bvid || "").trim();
-    if (!id || adminStagedRejected.value.includes(id)) return;
+    if (!id) return;
+    if (adminStagedApproved.value.includes(id)) {
+      adminStagedApproved.value = adminStagedApproved.value.filter((item) => item !== id);
+    }
+    if (adminStagedRejected.value.includes(id)) return;
     adminStagedRejected.value = [...adminStagedRejected.value, id];
+    adminActionHistory.value = [...adminActionHistory.value, { kind: "reject", bvid: id }];
     void moderationRepo.value.reject(id, note).then((next) => {
       adminStagedRejected.value = next;
     });
+  }
+
+  function stageAdminApprove(bvid: string, note?: string): void {
+    const id = String(bvid || "").trim();
+    if (!id) return;
+    if (adminStagedRejected.value.includes(id)) {
+      adminStagedRejected.value = adminStagedRejected.value.filter((item) => item !== id);
+    }
+    if (adminStagedApproved.value.includes(id)) return;
+    adminStagedApproved.value = [...adminStagedApproved.value, id];
+    adminActionHistory.value = [...adminActionHistory.value, { kind: "approve", bvid: id }];
+    if (moderationRepo.value.approve) {
+      void moderationRepo.value.approve(id, note).then((next) => {
+        adminStagedApproved.value = next;
+      });
+    }
   }
 
   function undoLastAdminReject(bvid?: string): string | null {
@@ -148,10 +174,72 @@ export const useModerationStore = defineStore("moderation", () => {
       removed = adminStagedRejected.value[adminStagedRejected.value.length - 1] ?? null;
       adminStagedRejected.value = adminStagedRejected.value.slice(0, -1);
     }
+    if (removed) {
+      const histIdx = adminActionHistory.value
+        .map((e) => (e.kind === "reject" && e.bvid === removed ? 1 : 0))
+        .lastIndexOf(1);
+      if (histIdx >= 0) {
+        adminActionHistory.value = [
+          ...adminActionHistory.value.slice(0, histIdx),
+          ...adminActionHistory.value.slice(histIdx + 1),
+        ];
+      }
+    }
     void moderationRepo.value.undoReject(target || undefined).then((res) => {
       adminStagedRejected.value = res.remaining;
     });
     return removed;
+  }
+
+  function undoLastAdminApprove(bvid?: string): string | null {
+    if (adminStagedApproved.value.length === 0) return null;
+    const target = typeof bvid === "string" ? bvid.trim() : "";
+    let removed: string | null = null;
+    if (target) {
+      const idx = adminStagedApproved.value.lastIndexOf(target);
+      if (idx < 0) return null;
+      removed = adminStagedApproved.value[idx] ?? null;
+      adminStagedApproved.value = [
+        ...adminStagedApproved.value.slice(0, idx),
+        ...adminStagedApproved.value.slice(idx + 1),
+      ];
+    } else {
+      removed = adminStagedApproved.value[adminStagedApproved.value.length - 1] ?? null;
+      adminStagedApproved.value = adminStagedApproved.value.slice(0, -1);
+    }
+    if (removed) {
+      const histIdx = adminActionHistory.value
+        .map((e) => (e.kind === "approve" && e.bvid === removed ? 1 : 0))
+        .lastIndexOf(1);
+      if (histIdx >= 0) {
+        adminActionHistory.value = [
+          ...adminActionHistory.value.slice(0, histIdx),
+          ...adminActionHistory.value.slice(histIdx + 1),
+        ];
+      }
+    }
+    if (moderationRepo.value.undoApprove) {
+      void moderationRepo.value.undoApprove(target || undefined).then((res) => {
+        adminStagedApproved.value = res.remaining;
+      });
+    }
+    return removed;
+  }
+
+  function undoLastAdminAction(): { kind: "approve" | "reject"; bvid: string } | null {
+    const last = adminActionHistory.value[adminActionHistory.value.length - 1];
+    if (last) {
+      const removed =
+        last.kind === "approve"
+          ? undoLastAdminApprove(last.bvid)
+          : undoLastAdminReject(last.bvid);
+      if (removed) return { kind: last.kind, bvid: removed };
+    }
+    const removedApproved = undoLastAdminApprove();
+    if (removedApproved) return { kind: "approve", bvid: removedApproved };
+    const removedRejected = undoLastAdminReject();
+    if (removedRejected) return { kind: "reject", bvid: removedRejected };
+    return null;
   }
 
   function toggleAdminMode(forceVal?: boolean): boolean {
@@ -164,10 +252,11 @@ export const useModerationStore = defineStore("moderation", () => {
   }
 
   function buildExportPayload(): KtvOverrides {
-    // 显式读取响应式 adminStagedRejected.value，保证 KtvAdminDock 的 mergedCount 计算属性实时响应
+    // 显式读取响应式 adminStagedRejected/Approved，保证 KtvAdminDock 的计算属性实时响应
     return moderationRepo.value.buildExportPayloadSync(
       catalog.overrides,
-      adminStagedRejected.value
+      adminStagedRejected.value,
+      adminStagedApproved.value
     );
   }
 
@@ -178,6 +267,8 @@ export const useModerationStore = defineStore("moderation", () => {
     if (next.moderation) {
       moderationRepo.value = next.moderation;
       adminStagedRejected.value = next.moderation.readPendingRejectsSync();
+      adminStagedApproved.value = next.moderation.readPendingApprovesSync?.() ?? [];
+      adminActionHistory.value = [];
     }
     if (next.subtitleRequest) {
       subtitleRequestRepo.value = next.subtitleRequest;
@@ -193,6 +284,8 @@ export const useModerationStore = defineStore("moderation", () => {
     editOverridesUrl,
     userHiddenBvids,
     adminStagedRejected,
+    adminStagedApproved,
+    adminActionHistory,
     adminMode,
     pendingPolicy,
     ownerUids,
@@ -209,7 +302,10 @@ export const useModerationStore = defineStore("moderation", () => {
     hideForUser,
     restoreAllUserHidden,
     stageAdminReject,
+    stageAdminApprove,
     undoLastAdminReject,
+    undoLastAdminApprove,
+    undoLastAdminAction,
     toggleAdminMode,
     buildExportPayload,
     setRepositories,

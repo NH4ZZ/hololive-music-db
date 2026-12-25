@@ -36,6 +36,11 @@ const rejectButtonTitle = computed(() =>
     ? `立即全站剔除 ${props.video.bvid}`
     : `暂存剔除 ${props.video.bvid}`
 );
+const approveButtonTitle = computed(() =>
+  moderation.capabilities.realtime
+    ? `立即核验通过 ${props.video.bvid}`
+    : `暂存核验通过 ${props.video.bvid}`
+);
 
 function handleCardOpen(e: MouseEvent): void {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -63,10 +68,10 @@ function handleCardOpen(e: MouseEvent): void {
       <VideoCover :src="coverUrl" :alt="video.title" />
       <span v-if="langTag" class="ktv-card-lang-badge" :class="langTag.cls">{{ langTag.label }}</span>
       <span
-        v-if="visibility.isPendingReview"
+        v-if="moderation.adminMode && visibility.isPendingReview"
         class="ktv-card-pending-badge"
         data-ktv-pending-badge="1"
-        title="尚未核验，可以隐藏或报错"
+        title="尚未核验，可在站长模式下通过或剔除"
       >
         待核验
       </span>
@@ -121,6 +126,16 @@ function handleCardOpen(e: MouseEvent): void {
           隐藏
         </button>
         <button
+          v-if="moderation.adminMode && visibility.isPendingReview"
+          type="button"
+          class="ktv-card-act-btn is-approve"
+          :data-ktv-admin-approve="video.bvid"
+          :title="approveButtonTitle"
+          @click.stop="ktv.stageAdminApprove(video.bvid)"
+        >
+          核验通过
+        </button>
+        <button
           v-if="moderation.adminMode"
           type="button"
           class="ktv-card-act-btn is-danger"
@@ -157,5 +172,26 @@ function handleCardOpen(e: MouseEvent): void {
 .ktv-meta-stat {
   display: inline-flex;
   gap: 10px;
+}
+
+.ktv-card-act-btn.is-approve {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.ktv-card-act-btn.is-approve:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+[data-theme="dark"] .ktv-card-act-btn.is-approve {
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+[data-theme="dark"] .ktv-card-act-btn.is-approve:hover {
+  background: rgba(16, 185, 129, 0.28);
 }
 </style>

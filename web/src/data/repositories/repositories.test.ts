@@ -101,6 +101,16 @@ describe("data/repositories", () => {
       removed: "BV_NEW_2",
       remaining: ["BV_NEW_1"],
     });
+
+    // 暂存通过、与剔除互斥、导出合并与撤销
+    await repo.approve("BV_APP_NEW");
+    await repo.approve("BV_NEW_1");
+    expect(await repo.listPendingApproves()).toEqual(["BV_APP_NEW", "BV_NEW_1"]);
+    expect(await repo.listPendingRejects()).toEqual([]);
+    const mergedWithApprove = await repo.buildExportPayload();
+    expect(mergedWithApprove.approved_bvids).toEqual(["BV_APP", "BV_APP_NEW", "BV_NEW_1"]);
+    const undoApp = await repo.undoApprove();
+    expect(undoApp).toEqual({ removed: "BV_NEW_1", remaining: ["BV_APP_NEW"] });
   });
 
   it("StaticFileModerationRepository 在覆写加载失败时返回告警且导出不硬编码 trusted_uploaders", async () => {

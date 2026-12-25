@@ -21,6 +21,7 @@ export type KtvHiddenReason =
 export interface KtvVisibilityContext {
   overrides: KtvOverrides | null;
   adminStagedRejected: readonly string[];
+  adminStagedApproved?: readonly string[];
   userHiddenBvids: readonly string[];
   /** 默认 `DEFAULT_PENDING_POLICY`（`"show"`，方案 A）；传 `"hide"` 可用于旧版基线对账 */
   pendingPolicy?: PendingPolicy;
@@ -121,7 +122,10 @@ export function getKtvReviewFlags(video: KtvVideo | null | undefined, ctx: KtvRe
 export function createKtvVisibility(ctx: KtvVisibilityContext) {
   const { ownerUids, pendingPolicy = DEFAULT_PENDING_POLICY } = ctx;
   const trustedUids = getTrustedUploaderUidSet(ctx.overrides);
-  const approvedBvids = new Set(getOverridesApprovedBvids(ctx.overrides));
+  const approvedBvids = new Set([
+    ...getOverridesApprovedBvids(ctx.overrides),
+    ...normalizeBvidList(ctx.adminStagedApproved),
+  ]);
   const review = { ownerUids, trustedUids, approvedBvids };
   const rejected = new Set(getOverridesRejectedBvids(ctx.overrides));
   const staged = new Set(normalizeBvidList(ctx.adminStagedRejected));
@@ -187,7 +191,8 @@ export function filterVisibleKtvVideos(
  */
 export function buildMergedKtvOverridesPayload(
   baseOverrides: KtvOverrides | null | undefined,
-  adminStagedRejected: readonly string[]
+  adminStagedRejected: readonly string[],
+  adminStagedApproved: readonly string[] = []
 ): KtvOverrides {
   const base: KtvOverrides =
     baseOverrides && typeof baseOverrides === "object"
@@ -204,9 +209,10 @@ export function buildMergedKtvOverridesPayload(
     ...(adminStagedRejected ?? []),
   ]);
   const rejectedSet = new Set(mergedRejected);
-  const cleanedApproved = normalizeBvidList(
-    Array.isArray(base.approved_bvids) ? base.approved_bvids : []
-  ).filter((id) => !rejectedSet.has(id));
+  const cleanedApproved = normalizeBvidList([
+    ...(Array.isArray(base.approved_bvids) ? base.approved_bvids : []),
+    ...(adminStagedApproved ?? []),
+  ]).filter((id) => !rejectedSet.has(id));
 
   return {
     ...base,

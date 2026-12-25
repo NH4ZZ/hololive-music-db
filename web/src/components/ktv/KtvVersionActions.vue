@@ -10,6 +10,7 @@ const moderation = useModerationStore();
 const bvid = computed(() => props.item.video.bvid);
 const compact = computed(() => props.placement === "row");
 const rejectLabel = computed(() => moderation.capabilities.realtime ? "全站剔除" : "暂存剔除");
+const approveLabel = computed(() => moderation.capabilities.realtime ? "核验通过" : "暂存通过");
 </script>
 
 <template>
@@ -24,6 +25,18 @@ const rejectLabel = computed(() => moderation.capabilities.realtime ? "全站剔
       @click.stop="ktv.hideForUser(bvid)"
     >
       本地隐藏
+    </button>
+    <button
+      v-if="moderation.adminMode && item.isPendingReview"
+      :id="placement === 'footer' ? 'ktvModalApproveBtn' : undefined"
+      type="button"
+      class="ktv-foot-act-btn is-approve"
+      :class="{ 'is-xs': compact }"
+      :data-ktv-admin-approve="bvid"
+      :title="`${approveLabel} ${bvid}`"
+      @click.stop="ktv.stageAdminApprove(bvid)"
+    >
+      {{ approveLabel }}
     </button>
     <button
       v-if="moderation.adminMode"
@@ -50,3 +63,26 @@ const rejectLabel = computed(() => moderation.capabilities.realtime ? "全站剔
     报错
   </a>
 </template>
+
+<style scoped>
+.ktv-foot-act-btn.is-approve {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.ktv-foot-act-btn.is-approve:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+[data-theme="dark"] .ktv-foot-act-btn.is-approve {
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+[data-theme="dark"] .ktv-foot-act-btn.is-approve:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+</style>

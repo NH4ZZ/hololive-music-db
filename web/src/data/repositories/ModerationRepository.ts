@@ -46,13 +46,19 @@ export interface ModerationRepository {
   readPendingRejectsSync(): string[];
   reject(bvid: string, note?: string): Promise<string[]>;
   undoReject(bvid?: string): Promise<UndoRejectResult>;
+  listPendingApproves?(): Promise<string[]>;
+  readPendingApprovesSync?(): string[];
+  approve?(bvid: string, note?: string): Promise<string[]>;
+  undoApprove?(bvid?: string): Promise<UndoRejectResult>;
   buildExportPayload(
     baseOverrides?: KtvOverrides | null,
-    stagedOverride?: readonly string[]
+    stagedOverride?: readonly string[],
+    stagedApprovedOverride?: readonly string[]
   ): Promise<KtvOverrides>;
   buildExportPayloadSync(
     baseOverrides?: KtvOverrides | null,
-    stagedOverride?: readonly string[]
+    stagedOverride?: readonly string[],
+    stagedApprovedOverride?: readonly string[]
   ): KtvOverrides;
   getEditOverridesUrl(): string | null;
 }
@@ -60,6 +66,7 @@ export interface ModerationRepository {
 export interface StaticModerationRepositoryOptions {
   overridesPath?: string;
   storageKey?: string;
+  approvedStorageKey?: string;
   editUrl?: string;
 }
 
@@ -74,12 +81,14 @@ export class StaticFileModerationRepository implements ModerationRepository {
 
   private readonly overridesPath: string;
   private readonly storageKey: string;
+  private readonly approvedStorageKey: string;
   private readonly editUrl: string;
   private cachedOverrides: KtvOverrides | null = null;
 
   constructor(options: StaticModerationRepositoryOptions = {}) {
     this.overridesPath = options.overridesPath ?? "data/ktv_overrides.json";
     this.storageKey = options.storageKey ?? STORAGE_KEYS.KTV_ADMIN_STAGED;
+    this.approvedStorageKey = options.approvedStorageKey ?? STORAGE_KEYS.KTV_ADMIN_STAGED_APPROVED;
     this.editUrl = options.editUrl ?? KTV_OVERRIDES_EDIT_URL;
   }
 
@@ -107,10 +116,68 @@ export class StaticFileModerationRepository implements ModerationRepository {
   async reject(bvid: string, _note?: string): Promise<string[]> {
     const clean = String(bvid || "").trim();
     const current = this.readPendingRejectsSync();
-    if (!clean || current.includes(clean)) return current;
+    if (!clean) return current;
+    const currentApproved = this.readPendingApprovesSync();
+    if (currentApproved.includes(clean)) {
+      writeBvidArrayStorage(
+        this.approvedStorageKey,
+        currentApproved.filter((id) => id !== clean)
+      );
+    }
+    if (current.includes(clean)) return current;
     const next = [...current, clean];
     writeBvidArrayStorage(this.storageKey, next);
     return next;
+  }
+
+  readPendingApprovesSync(): string[] {
+    return normalizeBvidList(readBvidArrayStorage(this.approvedStorageKey));
+  }
+
+  async listPendingApproves(): Promise<string[]> {
+    return this.readPendingApprovesSync();
+  }
+
+  async approve(bvid: string, _note?: string): Promise<string[]> {
+    const clean = String(bvid || "").trim();
+    const current = this.readPendingApprovesSync();
+    if (!clean) return current;
+    const currentRejected = this.readPendingRejectsSync();
+    if (currentRejected.includes(clean)) {
+      writeBvidArrayStorage(
+        this.storageKey,
+        currentRejected.filter((id) => id !== clean)
+      );
+    }
+    if (current.includes(clean)) return current;
+    const next = [...current, clean];
+    writeBvidArrayStorage(this.approvedStorageKey, next);
+    return next;
+  }
+
+  async undoApprove(bvid?: string): Promise<UndoRejectResult> {
+    const current = this.readPendingApprovesSync();
+    if (current.length === 0) {
+      return { removed: null, remaining: [] };
+    }
+    const target = typeof bvid === "string" ? bvid.trim() : "";
+    let removed: string | null = null;
+    let remaining: string[];
+
+    if (target) {
+      const idx = current.lastIndexOf(target);
+      if (idx < 0) {
+        return { removed: null, remaining: current };
+      }
+      removed = current[idx] ?? null;
+      remaining = [...current.slice(0, idx), ...current.slice(idx + 1)];
+    } else {
+      removed = current[current.length - 1] ?? null;
+      remaining = current.slice(0, -1);
+    }
+
+    writeBvidArrayStorage(this.approvedStorageKey, remaining);
+    return { removed, remaining };
   }
 
   async undoReject(bvid?: string): Promise<UndoRejectResult> {
@@ -140,18 +207,22 @@ export class StaticFileModerationRepository implements ModerationRepository {
 
   buildExportPayloadSync(
     baseOverrides?: KtvOverrides | null,
-    stagedOverride?: readonly string[]
+    stagedOverride?: readonly string[],
+    stagedApprovedOverride?: readonly string[]
   ): KtvOverrides {
     const base = baseOverrides !== undefined ? baseOverrides : this.cachedOverrides;
     const staged = stagedOverride !== undefined ? stagedOverride : this.readPendingRejectsSync();
-    return buildMergedKtvOverridesPayload(base, staged);
+    const stagedApproved =
+      stagedApprovedOverride !== undefined ? stagedApprovedOverride : this.readPendingApprovesSync();
+    return buildMergedKtvOverridesPayload(base, staged, stagedApproved);
   }
 
   async buildExportPayload(
     baseOverrides?: KtvOverrides | null,
-    stagedOverride?: readonly string[]
+    stagedOverride?: readonly string[],
+    stagedApprovedOverride?: readonly string[]
   ): Promise<KtvOverrides> {
-    return this.buildExportPayloadSync(baseOverrides, stagedOverride);
+    return this.buildExportPayloadSync(baseOverrides, stagedOverride, stagedApprovedOverride);
   }
 
   getEditOverridesUrl(): string | null {

@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   KTV_PICKER_ONLY_KTV: "holo_ktv_picker_only_ktv",
   KTV_USER_HIDDEN: "ktv_user_hidden_bvids",
   KTV_ADMIN_STAGED: "ktv_admin_staged_rejected_bvids",
+  KTV_ADMIN_STAGED_APPROVED: "ktv_admin_staged_approved_bvids",
 } as const;
 
 export function readStorage(key: string, fallback = ""): string {

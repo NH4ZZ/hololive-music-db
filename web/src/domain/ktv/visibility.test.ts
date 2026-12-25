@@ -266,6 +266,36 @@ describe("domain/ktv/visibility", () => {
       notes: {},
     });
 
+    // 站长暂存通过与暂存剔除合并导出：保持去重保序且互斥（剔除优先）
+    const bothMerged = buildMergedKtvOverridesPayload(
+      BASE_OVERRIDES,
+      ["BV_STAGED_REJ", "BV_CONFLICT"],
+      ["BV_STAGED_APP", "BV_CONFLICT", "BV_APP_1"]
+    );
+    expect(bothMerged.approved_bvids).toEqual(["BV_APP_1", "BV_STAGED_APP"]);
+    expect(bothMerged.rejected_bvids).toEqual([
+      "BV_OV_REJ_1",
+      "BV_OV_REJ_2",
+      "BV_STAGED_REJ",
+      "BV_CONFLICT",
+    ]);
+
+    // adminStagedApproved 在前端即时消除待核验标记
+    const stagedApprovedVis = resolveKtvVisibility(
+      { bvid: "BV_NEW_PEND", uid: "123", title: "【KTV】测试", reviewStatus: "pending" },
+      {
+        overrides: BASE_OVERRIDES,
+        adminStagedRejected: [],
+        adminStagedApproved: ["BV_NEW_PEND"],
+        userHiddenBvids: [],
+      }
+    );
+    expect(stagedApprovedVis).toMatchObject({
+      visible: true,
+      isPendingReview: false,
+      isOverrideApproved: true,
+    });
+
     const jsonText = serializeKtvOverridesJson(fallbackMerged);
     expect(jsonText.endsWith("\n")).toBe(true);
     expect(JSON.parse(jsonText)).toEqual(fallbackMerged);

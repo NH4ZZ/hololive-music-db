@@ -11,15 +11,28 @@ const moderation = useModerationStore();
 const ktv = useKtvStore();
 const ui = useUiStore();
 
-const stagedCount = computed(() => moderation.adminStagedRejected.length);
-const lastStaged = computed(() =>
-  stagedCount.value > 0 ? moderation.adminStagedRejected[stagedCount.value - 1] ?? "" : ""
-);
+const stagedRejectCount = computed(() => moderation.adminStagedRejected.length);
+const stagedApproveCount = computed(() => moderation.adminStagedApproved.length);
+const totalStagedCount = computed(() => stagedRejectCount.value + stagedApproveCount.value);
+const lastActionTitle = computed(() => {
+  const last = moderation.adminActionHistory[moderation.adminActionHistory.length - 1];
+  if (last) {
+    return last.kind === "approve" ? `撤销通过 ${last.bvid}` : `撤销剔除 ${last.bvid}`;
+  }
+  if (stagedApproveCount.value > 0) {
+    return `撤销通过 ${moderation.adminStagedApproved[stagedApproveCount.value - 1]}`;
+  }
+  if (stagedRejectCount.value > 0) {
+    return `撤销剔除 ${moderation.adminStagedRejected[stagedRejectCount.value - 1]}`;
+  }
+  return "暂无可撤销项";
+});
 const mergedPayload = computed(() => moderation.buildExportPayload());
-const mergedCount = computed(() => mergedPayload.value.rejected_bvids.length);
+const mergedRejectedCount = computed(() => mergedPayload.value.rejected_bvids.length);
+const mergedApprovedCount = computed(() => mergedPayload.value.approved_bvids.length);
 const caps = computed(() => moderation.capabilities);
 const editOverridesUrl = computed(() => moderation.editOverridesUrl);
-const statPrefix = computed(() => (caps.value.realtime ? "已同步剔除" : "暂存剔除"));
+const statPrefix = computed(() => (caps.value.realtime ? "已同步" : "暂存"));
 
 const overridesMissing = computed(() => catalog.loaded && !catalog.overridesLoaded);
 
@@ -36,7 +49,9 @@ function exportOverridesJson(): void {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   const suffix = overridesMissing.value ? "，仅包含本地暂存" : "";
-  ui.showToast(`已导出 ${payload.rejected_bvids.length} 条剔除记录${suffix}`);
+  ui.showToast(
+    `已导出 ktv_overrides.json（通过 ${payload.approved_bvids.length} / 剔除 ${payload.rejected_bvids.length}）${suffix}`
+  );
 }
 
 async function copyRejectedBvids(): Promise<void> {
@@ -67,7 +82,7 @@ function exitAdminMode(): void {
       <div class="ktv-admin-dock-head">
         <span class="ktv-admin-badge" :title="caps.modeLabel">站长模式</span>
         <span class="ktv-admin-stat">
-          {{ statPrefix }} <strong>{{ stagedCount }}</strong> 条<template v-if="mergedCount > stagedCount">，共 {{ mergedCount }} 条</template>
+          {{ statPrefix }}：通过 <strong>{{ stagedApproveCount }}</strong> / 剔除 <strong>{{ stagedRejectCount }}</strong><template v-if="mergedApprovedCount > stagedApproveCount || mergedRejectedCount > stagedRejectCount">（全库 {{ mergedApprovedCount }}/{{ mergedRejectedCount }}）</template>
         </span>
         <button
           type="button"
@@ -95,9 +110,9 @@ function exitAdminMode(): void {
           type="button"
           class="ktv-admin-btn"
           data-ktv-admin-undo="1"
-          :disabled="stagedCount === 0"
-          :title="lastStaged ? `撤销 ${lastStaged}` : '暂无可撤销项'"
-          @click="ktv.undoLastAdminReject()"
+          :disabled="totalStagedCount === 0"
+          :title="lastActionTitle"
+          @click="ktv.undoLastAdminAction()"
         >
           撤销上一条
         </button>
