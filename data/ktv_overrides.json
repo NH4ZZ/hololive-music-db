@@ -1,5 +1,7 @@
 {
-  "approved_bvids": [],
+  "approved_bvids": [
+    "BV1AJ4u6vEfa"
+  ],
   "rejected_bvids": [],
   "trusted_uploaders": [
     {
@@ -10,8 +12,15 @@
     {
       "uid": "1326466",
       "name": "苜蓿紫_",
-      "note": "已核验高质量 KTV 字幕 UP 主；空间扫描仅收录 Hololive 相关曲目（自动过滤非 Holo 投稿，仍受时长与非 KTV 硬排除词约束）"
+      "note": "已核验高质量 KTV 字幕 UP 主；空间扫描仅收录 Hololive 相关 KTV 字幕曲目（自动过滤非 Holo 投稿与非 KTV 视频）"
+    },
+    {
+      "uid": "53133362",
+      "name": "明日原ユウキ",
+      "note": "已核验高质量ニコカラ/KTV 字幕 UP 主；空间扫描仅收录 Hololive 相关 KTV 字幕曲目（自动过滤非 Holo 投稿、外部翻唱与非 KTV 视频）"
     }
   ],
-  "notes": {}
+  "notes": {
+    "BV1AJ4u6vEfa": "人工放行：Kobo Kanaeru《HELP!!》Lin-K/KTV投屏字幕"
+  }
 }

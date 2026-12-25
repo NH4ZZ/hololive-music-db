@@ -1,237 +1,13 @@
 {
-  "generatedAt": "2026-12-25T13:15:43Z",
+  "generatedAt": "2026-12-25T13:41:19Z",
   "summary": {
-    "total_pending": 75,
-    "missing_gap_pending": 41,
-    "uploader_groups": 50,
-    "published_count": 390,
+    "total_pending": 66,
+    "missing_gap_pending": 32,
+    "uploader_groups": 48,
+    "published_count": 432,
     "rejected_count": 17
   },
   "groups": [
-    {
-      "uid": "53133362",
-      "uploader": "明日原ユウキ",
-      "spaceUrl": "https://space.bilibili.com/53133362",
-      "is_trusted": false,
-      "total_count": 8,
-      "missing_gap_count": 6,
-      "items": [
-        {
-          "bvid": "BV15SVGzyEdM",
-          "title": "【ニコカラ】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 391,
-          "durationText": "6:31",
-          "views": 6914,
-          "publishDate": "2025-05-02",
-          "cover": "https://i1.hdslb.com/bfs/archive/562cf66ec55d64035c63053b1a1225b37871b13d.jpg",
-          "url": "https://www.bilibili.com/video/BV15SVGzyEdM/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "2_opjVlYhi4"
-          ],
-          "matched_song_titles": [
-            "【original anime MV】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】 (19,088,421)"
-          ],
-          "max_song_views": 19088421,
-          "singerIds": [
-            "Houshou Marine"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1vZ8kzBEE9",
-          "title": "【ニコカラ】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 550,
-          "durationText": "9:10",
-          "views": 167996,
-          "publishDate": "2025-07-31",
-          "cover": "https://i2.hdslb.com/bfs/archive/aeff4f5c99286a24841fd66b597715b1483011d7.jpg",
-          "url": "https://www.bilibili.com/video/BV1vZ8kzBEE9/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "aI769CgHfLc"
-          ],
-          "matched_song_titles": [
-            "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
-          ],
-          "max_song_views": 16210096,
-          "singerIds": [
-            "Houshou Marine"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1neNwziEGu",
-          "title": "【KTV字幕】SNAKE EYES - Hakos Baelz【hololiveEN】",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 370,
-          "durationText": "6:10",
-          "views": 2325,
-          "publishDate": "2026-03-07",
-          "cover": "https://i1.hdslb.com/bfs/archive/3326a1a0b7fdc882d843d552e95f06dc2f4d15d8.jpg",
-          "url": "https://www.bilibili.com/video/BV1neNwziEGu/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "X0-JkBCAc5E",
-            "EEYbf4PiuKY"
-          ],
-          "matched_song_titles": [
-            "【ORIGINAL 3D MV】 SNAKE EYES || HAKOS BAELZ (12,588,164)",
-            "【3D Performance Video】 SNAKE EYES || HAKOS BAELZ (1,558,444)"
-          ],
-          "max_song_views": 12588164,
-          "singerIds": [
-            "Hakos Baelz"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV15UT56HEDa",
-          "title": "【ニコカラ】DEADPOOL - 星街すいせい feat. 花譜 、kahoca & DAZBEE",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 410,
-          "durationText": "6:50",
-          "views": 1533,
-          "publishDate": "2026-06-29",
-          "cover": "https://i1.hdslb.com/bfs/archive/a5cefe122ffe604dd0978fbed94d523079e53a73.jpg",
-          "url": "https://www.bilibili.com/video/BV15UT56HEDa/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "Fg5-55vZwp0"
-          ],
-          "matched_song_titles": [
-            "DEADPOOL (5,572,069)"
-          ],
-          "max_song_views": 5572069,
-          "singerIds": [
-            "Hoshimachi Suisei"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1M4PFzzEHD",
-          "title": "【ニコカラ】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 178,
-          "durationText": "2:58",
-          "views": 3234,
-          "publishDate": "2026-03-03",
-          "cover": "https://i2.hdslb.com/bfs/archive/7a9517efbf1bf95096b3e49f7a950f82c26fdf15.jpg",
-          "url": "https://www.bilibili.com/video/BV1M4PFzzEHD/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "di9NZ6ja_mE"
-          ],
-          "matched_song_titles": [
-            "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】 (4,973,975)"
-          ],
-          "max_song_views": 4973975,
-          "singerIds": [
-            "Hoshimachi Suisei",
-            "Houshou Marine"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1mGxjzzENP",
-          "title": "【ニコカラ】Lollipop / さくらみこ 星街すいせい miComet ホロライブ",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 208,
-          "durationText": "3:28",
-          "views": 456,
-          "publishDate": "2025-10-06",
-          "cover": "https://i1.hdslb.com/bfs/archive/40db9bfb2670da886e006e8453c5758417510c23.jpg",
-          "url": "https://www.bilibili.com/video/BV1mGxjzzENP/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "Jz2SeJDfml8"
-          ],
-          "matched_song_titles": [
-            "【MV】Lollipop / miComet (3,922,523)"
-          ],
-          "max_song_views": 3922523,
-          "singerIds": [
-            "Hoshimachi Suisei",
-            "Sakura Miko"
-          ],
-          "groupIds": [
-            "miComet"
-          ]
-        },
-        {
-          "bvid": "BV1MBXxYtE93",
-          "title": "【ニコカラ】Caramel Pain - 星街すいせい",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 181,
-          "durationText": "3:01",
-          "views": 558,
-          "publishDate": "2025-03-22",
-          "cover": "https://i1.hdslb.com/bfs/archive/6f7d67a2bb56722da4ec4758904077a2c1987704.jpg",
-          "url": "https://www.bilibili.com/video/BV1MBXxYtE93/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [
-            "UpEPkPg8YP4"
-          ],
-          "matched_song_titles": [
-            "Caramel Pain / 星街すいせい(official) (23,478,117)"
-          ],
-          "max_song_views": 23478117,
-          "singerIds": [
-            "Hoshimachi Suisei"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV11xgH6cEsY",
-          "title": "【ニコカラ】きゃぴ【宝鐘マリン / hololive / てにをは】",
-          "uploader": "明日原ユウキ",
-          "uid": "53133362",
-          "duration": 404,
-          "durationText": "6:44",
-          "views": 10125,
-          "publishDate": "2026-08-13",
-          "cover": "https://i2.hdslb.com/bfs/archive/a216897934cf08c3aa113f1d4bd13b54a25101bd.jpg",
-          "url": "https://www.bilibili.com/video/BV11xgH6cEsY/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [
-            "-H4bB6hxeEs"
-          ],
-          "matched_song_titles": [
-            "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
-          ],
-          "max_song_views": 8228899,
-          "singerIds": [
-            "Houshou Marine"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
     {
       "uid": "602998",
       "uploader": "不安定兔兔",
@@ -316,90 +92,6 @@
           "singerIds": [
             "Houshou Marine"
           ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "6075418",
-      "uploader": "デーモン法尔可阁下",
-      "spaceUrl": "https://space.bilibili.com/6075418",
-      "is_trusted": false,
-      "total_count": 3,
-      "missing_gap_count": 2,
-      "items": [
-        {
-          "bvid": "BV14s4y1C7Mm",
-          "title": "end of a life - Calliope Mori (Karaoke ver. / off vocal)卡拉OK",
-          "uploader": "デーモン法尔可阁下",
-          "uid": "6075418",
-          "duration": 293,
-          "durationText": "4:53",
-          "views": 417,
-          "publishDate": "2023-06-24",
-          "cover": "https://i2.hdslb.com/bfs/archive/faa1d7c89f1d6b657f55f155fff7eed56eec54e0.jpg",
-          "url": "https://www.bilibili.com/video/BV14s4y1C7Mm/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "BXB26PzV31k",
-            "legdkMwLklA"
-          ],
-          "matched_song_titles": [
-            "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
-            "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
-          ],
-          "max_song_views": 22079735,
-          "singerIds": [
-            "Mori Calliope"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1zphizwEog",
-          "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
-          "uploader": "デーモン法尔可阁下",
-          "uid": "6075418",
-          "duration": 275,
-          "durationText": "4:35",
-          "views": 2397,
-          "publishDate": "2025-08-30",
-          "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
-          "url": "https://www.bilibili.com/video/BV1zphizwEog/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "aI769CgHfLc"
-          ],
-          "matched_song_titles": [
-            "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
-          ],
-          "max_song_views": 16210096,
-          "singerIds": [
-            "Houshou Marine"
-          ],
-          "groupIds": []
-        },
-        {
-          "bvid": "BV1sUMZz5EYS",
-          "title": "[转载生肉]【VTuber】hololive Shuffle Medley 2024【ホロライブ】【伴奏版(附旋律引导)/卡拉OK字幕】",
-          "uploader": "デーモン法尔可阁下",
-          "uid": "6075418",
-          "duration": 741,
-          "durationText": "12:21",
-          "views": 840,
-          "publishDate": "2025-07-13",
-          "cover": "https://i2.hdslb.com/bfs/archive/a69fda9140320e2439c02a58342a822b5d54fb4e.jpg",
-          "url": "https://www.bilibili.com/video/BV1sUMZz5EYS/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [],
-          "matched_song_titles": [],
-          "max_song_views": 0,
-          "singerIds": [],
           "groupIds": []
         }
       ]
@@ -776,6 +468,90 @@
       ]
     },
     {
+      "uid": "6075418",
+      "uploader": "デーモン法尔可阁下",
+      "spaceUrl": "https://space.bilibili.com/6075418",
+      "is_trusted": false,
+      "total_count": 3,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV14s4y1C7Mm",
+          "title": "end of a life - Calliope Mori (Karaoke ver. / off vocal)卡拉OK",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 293,
+          "durationText": "4:53",
+          "views": 417,
+          "publishDate": "2023-06-24",
+          "cover": "https://i2.hdslb.com/bfs/archive/faa1d7c89f1d6b657f55f155fff7eed56eec54e0.jpg",
+          "url": "https://www.bilibili.com/video/BV14s4y1C7Mm/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "BXB26PzV31k",
+            "legdkMwLklA"
+          ],
+          "matched_song_titles": [
+            "[MV] end of a life - Calliope Mori (Original Song) (22,079,735)",
+            "Live Again / end of a life - Mori Calliope [NEW UNDERWORLD ORDER] (175,066)"
+          ],
+          "max_song_views": 22079735,
+          "singerIds": [
+            "Mori Calliope"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1zphizwEog",
+          "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 275,
+          "durationText": "4:35",
+          "views": 2397,
+          "publishDate": "2025-08-30",
+          "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
+          "url": "https://www.bilibili.com/video/BV1zphizwEog/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "aI769CgHfLc"
+          ],
+          "matched_song_titles": [
+            "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
+          ],
+          "max_song_views": 16210096,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        },
+        {
+          "bvid": "BV1sUMZz5EYS",
+          "title": "[转载生肉]【VTuber】hololive Shuffle Medley 2024【ホロライブ】【伴奏版(附旋律引导)/卡拉OK字幕】",
+          "uploader": "デーモン法尔可阁下",
+          "uid": "6075418",
+          "duration": 741,
+          "durationText": "12:21",
+          "views": 840,
+          "publishDate": "2025-07-13",
+          "cover": "https://i2.hdslb.com/bfs/archive/a69fda9140320e2439c02a58342a822b5d54fb4e.jpg",
+          "url": "https://www.bilibili.com/video/BV1sUMZz5EYS/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "31624333",
       "uploader": "键盘Office",
       "spaceUrl": "https://space.bilibili.com/31624333",
@@ -895,78 +671,6 @@
             "AZKi",
             "Moona Hoshinova",
             "IRyS"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "34741473",
-      "uploader": "鸣濑-Shiroha",
-      "spaceUrl": "https://space.bilibili.com/34741473",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 1,
-      "items": [
-        {
-          "bvid": "BV1EcCwBkEry",
-          "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
-          "uploader": "鸣濑-Shiroha",
-          "uid": "34741473",
-          "duration": 376,
-          "durationText": "6:16",
-          "views": 4446,
-          "publishDate": "2025-11-10",
-          "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
-          "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "50Ura_ZcSvY"
-          ],
-          "matched_song_titles": [
-            "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
-          ],
-          "max_song_views": 44961613,
-          "singerIds": [
-            "Kobo Kanaeru"
-          ],
-          "groupIds": []
-        }
-      ]
-    },
-    {
-      "uid": "296432692",
-      "uploader": "糸诗风雅颂",
-      "spaceUrl": "https://space.bilibili.com/296432692",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 1,
-      "items": [
-        {
-          "bvid": "BV1AJ4u6vEfa",
-          "title": "【Lin-K/KTV投屏】HELP!! - Kobo Kanaeru(可波卡娜埃露)",
-          "uploader": "糸诗风雅颂",
-          "uid": "296432692",
-          "duration": 384,
-          "durationText": "6:24",
-          "views": 2175,
-          "publishDate": "2026-11-03",
-          "cover": "https://i0.hdslb.com/bfs/archive/c8305cf5731a991222a75082943c6114f62db163.jpg",
-          "url": "https://www.bilibili.com/video/BV1AJ4u6vEfa/",
-          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-          "has_strong_ktv": true,
-          "is_missing_gap": true,
-          "matched_song_ids": [
-            "50Ura_ZcSvY"
-          ],
-          "matched_song_titles": [
-            "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
-          ],
-          "max_song_views": 44961613,
-          "singerIds": [
-            "Kobo Kanaeru"
           ],
           "groupIds": []
         }
@@ -1994,6 +1698,42 @@
       ]
     },
     {
+      "uid": "34741473",
+      "uploader": "鸣濑-Shiroha",
+      "spaceUrl": "https://space.bilibili.com/34741473",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1EcCwBkEry",
+          "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
+          "uploader": "鸣濑-Shiroha",
+          "uid": "34741473",
+          "duration": 376,
+          "durationText": "6:16",
+          "views": 4446,
+          "publishDate": "2025-11-10",
+          "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
+          "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "50Ura_ZcSvY"
+          ],
+          "matched_song_titles": [
+            "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+          ],
+          "max_song_views": 44961613,
+          "singerIds": [
+            "Kobo Kanaeru"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "87818036",
       "uploader": "AshBill水表",
       "spaceUrl": "https://space.bilibili.com/87818036",
@@ -2466,58 +2206,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV1EcCwBkEry",
-      "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
-      "uploader": "鸣濑-Shiroha",
-      "uid": "34741473",
-      "duration": 376,
-      "durationText": "6:16",
-      "views": 4446,
-      "publishDate": "2025-11-10",
-      "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
-      "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "50Ura_ZcSvY"
-      ],
-      "matched_song_titles": [
-        "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
-      ],
-      "max_song_views": 44961613,
-      "singerIds": [
-        "Kobo Kanaeru"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1AJ4u6vEfa",
-      "title": "【Lin-K/KTV投屏】HELP!! - Kobo Kanaeru(可波卡娜埃露)",
-      "uploader": "糸诗风雅颂",
-      "uid": "296432692",
-      "duration": 384,
-      "durationText": "6:24",
-      "views": 2175,
-      "publishDate": "2026-11-03",
-      "cover": "https://i0.hdslb.com/bfs/archive/c8305cf5731a991222a75082943c6114f62db163.jpg",
-      "url": "https://www.bilibili.com/video/BV1AJ4u6vEfa/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "50Ura_ZcSvY"
-      ],
-      "matched_song_titles": [
-        "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
-      ],
-      "max_song_views": 44961613,
-      "singerIds": [
-        "Kobo Kanaeru"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1N1421z7gv",
       "title": "星街すいせい/Kanaria - レクイエム (镇魂曲)【Karaoke型 和声伴奏】",
       "uploader": "WeakMasa面",
@@ -2814,112 +2502,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV15SVGzyEdM",
-      "title": "【ニコカラ】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 391,
-      "durationText": "6:31",
-      "views": 6914,
-      "publishDate": "2025-05-02",
-      "cover": "https://i1.hdslb.com/bfs/archive/562cf66ec55d64035c63053b1a1225b37871b13d.jpg",
-      "url": "https://www.bilibili.com/video/BV15SVGzyEdM/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "2_opjVlYhi4"
-      ],
-      "matched_song_titles": [
-        "【original anime MV】A Horny Money World ~伝説の夜~【hololive/宝鐘マリン】 (19,088,421)"
-      ],
-      "max_song_views": 19088421,
-      "singerIds": [
-        "Houshou Marine"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1vZ8kzBEE9",
-      "title": "【ニコカラ】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 550,
-      "durationText": "9:10",
-      "views": 167996,
-      "publishDate": "2025-07-31",
-      "cover": "https://i2.hdslb.com/bfs/archive/aeff4f5c99286a24841fd66b597715b1483011d7.jpg",
-      "url": "https://www.bilibili.com/video/BV1vZ8kzBEE9/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "aI769CgHfLc"
-      ],
-      "matched_song_titles": [
-        "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
-      ],
-      "max_song_views": 16210096,
-      "singerIds": [
-        "Houshou Marine"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1zphizwEog",
-      "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
-      "uploader": "デーモン法尔可阁下",
-      "uid": "6075418",
-      "duration": 275,
-      "durationText": "4:35",
-      "views": 2397,
-      "publishDate": "2025-08-30",
-      "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
-      "url": "https://www.bilibili.com/video/BV1zphizwEog/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "aI769CgHfLc"
-      ],
-      "matched_song_titles": [
-        "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
-      ],
-      "max_song_views": 16210096,
-      "singerIds": [
-        "Houshou Marine"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1neNwziEGu",
-      "title": "【KTV字幕】SNAKE EYES - Hakos Baelz【hololiveEN】",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 370,
-      "durationText": "6:10",
-      "views": 2325,
-      "publishDate": "2026-03-07",
-      "cover": "https://i1.hdslb.com/bfs/archive/3326a1a0b7fdc882d843d552e95f06dc2f4d15d8.jpg",
-      "url": "https://www.bilibili.com/video/BV1neNwziEGu/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "X0-JkBCAc5E",
-        "EEYbf4PiuKY"
-      ],
-      "matched_song_titles": [
-        "【ORIGINAL 3D MV】 SNAKE EYES || HAKOS BAELZ (12,588,164)",
-        "【3D Performance Video】 SNAKE EYES || HAKOS BAELZ (1,558,444)"
-      ],
-      "max_song_views": 12588164,
-      "singerIds": [
-        "Hakos Baelz"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1DM9rBiE1G",
       "title": "【纯k投屏自用】Palette/常闇トワ",
       "uploader": "DailyRevo7",
@@ -3156,32 +2738,6 @@
       "groupIds": []
     },
     {
-      "bvid": "BV15UT56HEDa",
-      "title": "【ニコカラ】DEADPOOL - 星街すいせい feat. 花譜 、kahoca & DAZBEE",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 410,
-      "durationText": "6:50",
-      "views": 1533,
-      "publishDate": "2026-06-29",
-      "cover": "https://i1.hdslb.com/bfs/archive/a5cefe122ffe604dd0978fbed94d523079e53a73.jpg",
-      "url": "https://www.bilibili.com/video/BV15UT56HEDa/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "Fg5-55vZwp0"
-      ],
-      "matched_song_titles": [
-        "DEADPOOL (5,572,069)"
-      ],
-      "max_song_views": 5572069,
-      "singerIds": [
-        "Hoshimachi Suisei"
-      ],
-      "groupIds": []
-    },
-    {
       "bvid": "BV1n2TX6TEDz",
       "title": "【自用ニコカラ】【onvocal】７days - 星街すいせい",
       "uploader": "第八只羔羊",
@@ -3206,62 +2762,6 @@
         "Hoshimachi Suisei"
       ],
       "groupIds": []
-    },
-    {
-      "bvid": "BV1M4PFzzEHD",
-      "title": "【ニコカラ】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 178,
-      "durationText": "2:58",
-      "views": 3234,
-      "publishDate": "2026-03-03",
-      "cover": "https://i2.hdslb.com/bfs/archive/7a9517efbf1bf95096b3e49f7a950f82c26fdf15.jpg",
-      "url": "https://www.bilibili.com/video/BV1M4PFzzEHD/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "di9NZ6ja_mE"
-      ],
-      "matched_song_titles": [
-        "【original anime MV】Chatter Chatter【星街すいせい×宝鐘マリン / hololive】 (4,973,975)"
-      ],
-      "max_song_views": 4973975,
-      "singerIds": [
-        "Hoshimachi Suisei",
-        "Houshou Marine"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV1mGxjzzENP",
-      "title": "【ニコカラ】Lollipop / さくらみこ 星街すいせい miComet ホロライブ",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 208,
-      "durationText": "3:28",
-      "views": 456,
-      "publishDate": "2025-10-06",
-      "cover": "https://i1.hdslb.com/bfs/archive/40db9bfb2670da886e006e8453c5758417510c23.jpg",
-      "url": "https://www.bilibili.com/video/BV1mGxjzzENP/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": true,
-      "matched_song_ids": [
-        "Jz2SeJDfml8"
-      ],
-      "matched_song_titles": [
-        "【MV】Lollipop / miComet (3,922,523)"
-      ],
-      "max_song_views": 3922523,
-      "singerIds": [
-        "Hoshimachi Suisei",
-        "Sakura Miko"
-      ],
-      "groupIds": [
-        "miComet"
-      ]
     },
     {
       "bvid": "BV1EBG36FEcQ",
@@ -3666,6 +3166,32 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1EcCwBkEry",
+      "title": "【ニコカラ】HELP!! - Kobo Kanaeru",
+      "uploader": "鸣濑-Shiroha",
+      "uid": "34741473",
+      "duration": 376,
+      "durationText": "6:16",
+      "views": 4446,
+      "publishDate": "2025-11-10",
+      "cover": "https://i1.hdslb.com/bfs/archive/af12b6d4f55c730535a0fc8d1a0d26f97fdbc31a.jpg",
+      "url": "https://www.bilibili.com/video/BV1EcCwBkEry/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "50Ura_ZcSvY"
+      ],
+      "matched_song_titles": [
+        "【MV】HELP!!  - Kobo Kanaeru (44,961,613)"
+      ],
+      "max_song_views": 44961613,
+      "singerIds": [
+        "Kobo Kanaeru"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1htj56MEah",
       "title": "【纯K投屏】GHOST【星街彗星】",
       "uploader": "AshBill水表",
@@ -3692,28 +3218,28 @@
       "groupIds": []
     },
     {
-      "bvid": "BV1MBXxYtE93",
-      "title": "【ニコカラ】Caramel Pain - 星街すいせい",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 181,
-      "durationText": "3:01",
-      "views": 558,
-      "publishDate": "2025-03-22",
-      "cover": "https://i1.hdslb.com/bfs/archive/6f7d67a2bb56722da4ec4758904077a2c1987704.jpg",
-      "url": "https://www.bilibili.com/video/BV1MBXxYtE93/",
+      "bvid": "BV1zphizwEog",
+      "title": "【卡拉OK伴奏】スキスキDieスキ超Ayeシテル/宝鐘マリン offvocal【ホロライブ】「生肉转载」",
+      "uploader": "デーモン法尔可阁下",
+      "uid": "6075418",
+      "duration": 275,
+      "durationText": "4:35",
+      "views": 2397,
+      "publishDate": "2025-08-30",
+      "cover": "https://i0.hdslb.com/bfs/archive/4549b55e203bd4725c5c49d254e6e7e3061da847.jpg",
+      "url": "https://www.bilibili.com/video/BV1zphizwEog/",
       "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
       "has_strong_ktv": true,
       "is_missing_gap": false,
       "matched_song_ids": [
-        "UpEPkPg8YP4"
+        "aI769CgHfLc"
       ],
       "matched_song_titles": [
-        "Caramel Pain / 星街すいせい(official) (23,478,117)"
+        "【original anime MV】スキスキDieスキ超Ayeシテル【hololive/宝鐘マリン】 (16,210,096)"
       ],
-      "max_song_views": 23478117,
+      "max_song_views": 16210096,
       "singerIds": [
-        "Hoshimachi Suisei"
+        "Houshou Marine"
       ],
       "groupIds": []
     },
@@ -3766,32 +3292,6 @@
       "max_song_views": 9146651,
       "singerIds": [
         "Todoroki Hajime"
-      ],
-      "groupIds": []
-    },
-    {
-      "bvid": "BV11xgH6cEsY",
-      "title": "【ニコカラ】きゃぴ【宝鐘マリン / hololive / てにをは】",
-      "uploader": "明日原ユウキ",
-      "uid": "53133362",
-      "duration": 404,
-      "durationText": "6:44",
-      "views": 10125,
-      "publishDate": "2026-08-13",
-      "cover": "https://i2.hdslb.com/bfs/archive/a216897934cf08c3aa113f1d4bd13b54a25101bd.jpg",
-      "url": "https://www.bilibili.com/video/BV11xgH6cEsY/",
-      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [
-        "-H4bB6hxeEs"
-      ],
-      "matched_song_titles": [
-        "【original anime MV】きゃぴ【宝鐘マリン / hololive】 (8,228,899)"
-      ],
-      "max_song_views": 8228899,
-      "singerIds": [
-        "Houshou Marine"
       ],
       "groupIds": []
     },

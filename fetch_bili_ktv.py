@@ -631,10 +631,75 @@ def is_complete_item(item: dict[str, Any]) -> bool:
     )
 
 
-def is_holo_relevant_for_space(item: dict[str, Any]) -> bool:
+COVERED_BY_RE = re.compile(
+    r"(?P<open>[\(（\[【])?\s*(?<![a-z0-9])(?:covered|cover|翻唱)\s*by(?![a-z0-9])(?:\s*[:：])?\s*(?P<rest>.+)$",
+    flags=re.I,
+)
+_OPEN_TO_CLOSE = {"(": ")", "（": "）", "[": "]", "【": "】"}
+_CLOSERS = set(_OPEN_TO_CLOSE.values())
+_META_PAREN_RE = re.compile(
+    r"[\(（][^\)）]*(?:原曲|原唱|本家|original|hololive|ホロライブ|cover|翻唱|歌ってみた|神椿|off\s*vocal|on\s*vocal|remix|ver\.?)[^\)）]*[\)）]",
+    flags=re.I,
+)
+_ORIG_SUFFIX_RE = re.compile(
+    r"(?:\s*[-‐–—/|／｜]\s*|\s+)(?:原曲|原唱|本家|original)\s*[:：]?\s*.*$",
+    flags=re.I,
+)
+_ORIG_TRAILING_RE = re.compile(
+    r"\s+[-‐–—]\s+[^\s].*?(?:原曲|原唱|本家)\s*$",
+    flags=re.I,
+)
+
+
+def _truncate_unmatched_closer(text: str, initial_open: str | None = None) -> str:
+    stack: list[str] = [_OPEN_TO_CLOSE[initial_open]] if initial_open else []
+    for idx, ch in enumerate(text):
+        if ch in _OPEN_TO_CLOSE:
+            stack.append(_OPEN_TO_CLOSE[ch])
+        elif ch in _CLOSERS:
+            if not stack:
+                return text[:idx]
+            if stack[-1] == ch:
+                stack.pop()
+                if initial_open and not stack:
+                    return text[:idx]
+            else:
+                return text[:idx]
+    return text
+
+
+def _extract_coverer_text(title: str) -> str | None:
+    m = COVERED_BY_RE.search(title or "")
+    if not m:
+        return None
+    rest = _truncate_unmatched_closer(m.group("rest"), m.group("open"))
+    return rest.strip()
+
+
+def _is_holo_coverer(coverer_text: str) -> bool:
+    cleaned = _ORIG_SUFFIX_RE.sub("", coverer_text)
+    cleaned = _ORIG_TRAILING_RE.sub("", cleaned)
+    cleaned = re.sub(r"【[^】]*】|\[[^\]]*\]", " ", cleaned)
+    cleaned = _META_PAREN_RE.sub(" ", cleaned).strip()
+    target = cleaned or coverer_text
+    singers, groups = classify_ktv_singer(target)
+    if singers or groups:
+        return True
+    return bool(HOLO_BROAD_RE.search(target))
+
+
+def is_holo_relevant_for_space(item: dict[str, Any], require_ktv: bool = False) -> bool:
     title = item.get("title") or ""
     if NON_HOLO_RE.search(title):
         return False
+    if require_ktv:
+        if ktv_audit.HARD_ARCHIVE_EXCLUDE_RE.search(title):
+            return False
+        if not (ktv_audit.STRONG_KTV_RE.search(title) or KTV_POSITIVE_RE.search(title)):
+            return False
+    coverer = _extract_coverer_text(title)
+    if coverer is not None:
+        return _is_holo_coverer(coverer)
     if item.get("singerIds") or item.get("groupIds"):
         return True
     if HOLO_BROAD_RE.search(title):
@@ -651,14 +716,14 @@ def build_space_targets(root_dir: Path = ROOT_DIR) -> list[dict[str, Any]]:
         uid = str(entry.get("uid") or "").strip()
         if uid and uid not in seen:
             seen.add(uid)
-            targets.append({"uid": uid, "isOwner": bool(entry.get("isOwner"))})
+            targets.append({"uid": uid, "isOwner": bool(entry.get("isOwner")), "requireKtv": False})
     ov = ktv_audit.load_overrides(root_dir)
     raw_trusted = (ov.get("raw") or {}).get("trusted_uploaders") or []
     for entry in raw_trusted:
         uid = str(entry.get("uid") if isinstance(entry, dict) else entry).strip()
         if uid and uid not in seen:
             seen.add(uid)
-            targets.append({"uid": uid, "isOwner": False})
+            targets.append({"uid": uid, "isOwner": False, "requireKtv": True})
     return targets
 
 
@@ -1208,7 +1273,7 @@ def main() -> None:
                         enriched_cnt += 1
                     continue
 
-                if not is_holo_relevant_for_space(item):
+                if not is_holo_relevant_for_space(item, require_ktv=bool(entry.get("requireKtv"))):
                     skipped_non_holo += 1
                     continue
 

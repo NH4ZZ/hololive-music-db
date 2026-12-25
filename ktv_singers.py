@@ -26,7 +26,7 @@ ALIASES = {
     "Tokino Sora": ["ときのそら", "时乃空", "Tokino Sora"],
     "Sakura Miko": ["さくらみこ", "樱巫女", "Sakura Miko"],
     "AZKi": ["AZKi"],
-    "Roboco": ["ロボ子さん", "萝卜子", "Roboco"],
+    "Roboco": ["ロボ子さん", "萝卜子", "Roboco", "Robocosan"],
     "Natsuiro Matsuri": ["夏色まつり", "夏色祭", "Natsuiro Matsuri"],
     "Akai Haato": ["赤井はあと", "赤井心", "Akai Haato"],
     "Aki Rosenthal": ["アキ・ローゼンタール", "亚绮·罗森塔尔", "Aki Rosenthal"],
@@ -153,9 +153,20 @@ def _norm(value: str) -> str:
     return re.sub(r"\s+", "", value)
 
 
+_SHORT_ASCII_ALIAS_MAX_LEN = 6
+_ASCII_WORD_ALIAS_RE = re.compile(r"^[a-z0-9]+$")
+
+
+def _compile_alias(raw: str) -> tuple[str, re.Pattern[str] | None]:
+    norm = _norm(raw)
+    if norm and len(norm) <= _SHORT_ASCII_ALIAS_MAX_LEN and _ASCII_WORD_ALIAS_RE.fullmatch(norm):
+        return norm, re.compile(rf"(?<![a-z0-9]){re.escape(norm)}(?![a-z0-9])", flags=re.I)
+    return norm, None
+
+
 _ALIASES = sorted(
-    [(member_id, [_norm(a) for a in names]) for member_id, names in ALIASES.items()],
-    key=lambda item: -max(len(a) for a in item[1]),
+    [(member_id, [_compile_alias(a) for a in names]) for member_id, names in ALIASES.items()],
+    key=lambda item: -max(len(norm) for norm, _ in item[1]),
 )
 _GROUPS = [(name, [_norm(k) for k in keys], members) for name, keys, members in GROUPS]
 _TITLE_DECORATION = re.compile(r"^\s*(?:【[^】]*】|\[[^\]]*\])+\s*")
@@ -179,7 +190,10 @@ def _match_text(text: str) -> tuple[list[str], list[str]]:
                 if member_id not in singers:
                     singers.append(member_id)
     for member_id, aliases in _ALIASES:
-        if any(alias and alias in normalized for alias in aliases):
+        if any(
+            (pat.search(raw_nfkc) if pat is not None else (alias and alias in normalized))
+            for alias, pat in aliases
+        ):
             if member_id not in singers:
                 singers.append(member_id)
     return singers, groups
