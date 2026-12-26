@@ -21,9 +21,32 @@ OFFICIAL_GROUP_CHANNELS = {
     "hololive Records",
 }
 
-# 已人工确认的非 hololive 误入视频 ID（防止外部频道检索或历史缓存再次拉入）
+# 已人工确认的非 hololive 或非歌曲杂项视频 ID（防止外部频道检索或历史缓存再次拉入）
 CONFIRMED_NON_HOLO_VIDEO_IDS: set[str] = {
     "EaA6NlH80wg",  # YOASOBI - Yasashii Suisei / THE FIRST TAKE（仅因歌名含 Suisei 子串误入）
+    "7oE8YnXumMk",  # HIMEHINA『V』MV（非 hololive 曲目，仅客串误标为尾丸波尔卡独唱）
+    "J7w9taY7sGw",  # 椎名唯華 / にじさんじ HoneyWorks medley（外社翻唱误归猫又小粥）
+    # 以下 20 条均为官方频道动画小剧场、新语音宣传、活动 PV、NG 集、公告等非歌曲视频
+    "ChEu7qkztNg",  # 【アニメ】先輩の〇〇を隠蔽したい！
+    "TheM-kB2fXE",  # 【アニメ】脳筋体操はっじまっるよ〜！
+    "NnDILRX1fss",  # 【NG集】うろ覚えで歌の収録にきた人
+    "tkZqlRTj8ko",  # 【アニメ】「あの空の下で待ち合わせ」パイロットフィルム
+    "YmATu5Q6_30",  # 【お披露目】ホロライブ4期生のアイドル衣装公開！まとめ
+    "enwCaCWit8I",  # 『Shiny Smily Story』コール練習動画
+    "-CYSz5lu3g0",  # Big Announcements from Motoaki Tanigo | COVER
+    "UtvVBgO6ypE",  # チャンネル登録者200万人突破記念PV
+    "VJ-8Oh4-anU",  # 《hololive SUPER EXPO 2024》PV
+    "aUE0AzIndRA",  # 【特報】ヤマトファンタジア開演
+    "jPMjww95Cxs",  # 【新ボイス発表】ようこそ！ホロライブ学園へ！
+    "wQSQQN0L57Q",  # 【新ボイス発表】生活感のある風景
+    "IVPOe3WoXyQ",  # Time To Cover Your Ears #holoEN3DRepeat
+    "gTVQaxrYSdw",  # 【新ボイス発表】一緒にホラー体験
+    "qiRI3bGHzuM",  # 【新ボイス】夏だ！水着だ！サマーキャンプだ！！
+    "2rONX18ejxo",  # 【振付レクチャー】"Twinkle 4 You"一緒に踊ろう！
+    "N18_x2ycLZc",  # 【新ボイス】今日は何して遊ぶ？
+    "iEre5NmI014",  # 【#ホロアース】ねぽらぼライブ 開催決定！
+    "SeguHb_dwhs",  # 【3Dアーカイブ開催中！】ねぽらぼライブ
+    "aRh_8aUymCI",  # 【新ボイス】開拓の軌跡、未来へのリフレイン
 }
 
 # 只去掉公司署名和固定短语，保留同一标题里独立的翻唱标记，例如
@@ -323,6 +346,8 @@ _RANK_OTHER_CONTENT = re.compile(
 
 
 def exclude_from_ranking(video_id: str, title: str) -> bool:
+    if video_id in CONFIRMED_NON_HOLO_VIDEO_IDS:
+        return True
     if _RANK_EXCLUSIONS.search(title):
         return True
     return bool(

@@ -76,6 +76,8 @@ MANUAL_LINKS: dict[str, dict[str, Any]] = {
     "BV1SQ5c64EFh": {"exact": ["QcBj02A8ln4"]},  # 紫咲シオン - シオン (self-titled)
     "BV1W6jAz6Eod": {"exact": ["QcBj02A8ln4"]},  # 紫咲シオン - シオン (self-titled)
     "BV1ZebW6MEq3": {"other": ["THdwYbaWAeM"]},  # 怪獣 (サカナクション): 星街すいせい cover vs AZKi×天音かなた cover
+    "BV1nP1tzVEnk": {"exact": ["Ix_uXN_ybxc"]},  # ReGLOSS - 瞬間ハートビート (KTV 标题误拼 HoLOGSS)
+    "BV1bSCtzRE2s": {"other": ["zbsKHOYJ62A"]},  # 女々しくて: 宝鐘マリン生诞 live 版 vs 火威青翻唱
 }
 
 

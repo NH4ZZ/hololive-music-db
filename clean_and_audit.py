@@ -22,6 +22,7 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from scripts.music_fetch.classification import CONFIRMED_NON_HOLO_VIDEO_IDS
 from scripts.song_overrides import MANUAL_SONG_FIXES, MYTH_MEMBERS
 
 
@@ -381,7 +382,9 @@ def main():
             cache = {}
 
     members = data.get("members", [])
-    songs = data.get("songs", [])
+    raw_songs = data.get("songs", [])
+    songs = [s for s in raw_songs if s.get("id") not in CONFIRMED_NON_HOLO_VIDEO_IDS]
+    excluded_non_music = len(raw_songs) - len(songs)
     valid_member_ids = {m["id"] for m in members}
 
     report = {
@@ -540,7 +543,7 @@ def main():
     # 7. 打印审计摘要
     print("=" * 60)
     print(f"模式：{'试运行 (DRY-RUN，不修改任何文件)' if args.dry_run else '正式清洗并写回文件'}")
-    print(f"保留全部歌曲总数：{len(songs)} 首（严禁删条）")
+    print(f"保留全部歌曲总数：{len(songs)} 首（已剔除确认非歌曲/非Holo杂项 {excluded_non_music} 条）")
     print(
         f"版本分布：mv={ver_stats['mv']} | topic={ver_stats['topic']} | "
         f"live={ver_stats['live']} | short={ver_stats['short']}"

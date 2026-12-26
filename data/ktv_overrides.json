@@ -58,12 +58,14 @@
     "BV1Ps4y157JY",
     "BV16Z4y1R744",
     "BV14m4y1d7xR",
-    "BV1h64y1b7VU"
+    "BV1h64y1b7VU",
+    "BV1DDjm6hEAf"
   ],
   "rejected_bvids": [
     "BV1kZ42147LE",
     "BV1xT4y1C7B5",
-    "BV1EHvPz7EQm"
+    "BV1EHvPz7EQm",
+    "BV18b4y1T7iU"
   ],
   "trusted_uploaders": [
     {
@@ -101,6 +103,8 @@
     "BV1AJ4u6vEfa": "人工放行：Kobo Kanaeru《HELP!!》Lin-K/KTV投屏字幕",
     "BV1kZ42147LE": "人工剔除：非KTV字幕（空耳谐音学唱）",
     "BV1xT4y1C7B5": "人工剔除：非KTV字幕",
-    "BV1EHvPz7EQm": "人工剔除：非KTV字幕（纯去人声伴奏）"
+    "BV1EHvPz7EQm": "人工剔除：非KTV字幕（纯去人声伴奏）",
+    "BV1DDjm6hEAf": "人工放行：音乃瀬奏《DAYBREAK FRONTLINE》假名注音纯K投屏卡拉OK字幕",
+    "BV18b4y1T7iU": "人工剔除：非KTV字幕（常规中日英翻译字幕视频）"
   }
 }

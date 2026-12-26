@@ -5,8 +5,8 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    # 每周日 UTC 02:00（北京时间周日 10:00）自动刷新最新播放量并重新发布
-    - cron: "0 2 * * 0"
+    # 每周日 UTC 02:23（北京时间周日 10:23）自动刷新最新播放量并重新发布（避开整点排队并与双端 KTV 同步错峰）
+    - cron: "23 2 * * 0"
   workflow_run:
     # 修复隐患 2：KTV 同步工作流通过 GITHUB_TOKEN 推送不会触发 push，这里在其成功后自动重新部署 Pages
     workflows: ["Sync Bilibili KTV Videos"]
@@ -35,17 +35,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Setup Node.js (for Wiki fallback & Vue 3 build)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -58,7 +58,7 @@ jobs:
         uses: ./.github/actions/check-site
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: "Prepare static artifact (root=Vue 3, /legacy/=legacy fallback)"
         run: |
@@ -96,22 +96,59 @@ jobs:
           done
 
       - name: Commit validated refresh
+        id: commit_refresh
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BASE_SHA="$(git rev-parse HEAD)"
           git add data/songs.json data/songs.js assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Hololive YouTube music views"
-            # 刷新期间 main 若已前进，普通推送会拒绝这批旧结果，后续部署随即停止。
-            git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "No refresh changes to commit."
+            exit 0
+          fi
+
+          # 推送前先检查刷新期间 origin/main 是否已前进，避免冲突报红或用旧构建覆盖新页面
+          git fetch --no-tags --depth=1 origin main
+          REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
+          if [ "$REMOTE_SHA" != "$BASE_SHA" ]; then
+            MSG="刷新期间 origin/main 已更新（${BASE_SHA:0:7} -> ${REMOTE_SHA:0:7}），已安全跳过本次推送与旧产物部署。"
+            echo "::notice::${MSG}"
+            echo "### ⏭️ 检测到远端已更新，已安全跳过本次刷新推送与部署" >> "$GITHUB_STEP_SUMMARY"
+            echo "${MSG}" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git commit -m "chore: refresh Hololive YouTube music views"
+
+          set +e
+          PUSH_OUT="$(git push origin HEAD:main 2>&1)"
+          PUSH_CODE=$?
+          set -e
+          echo "$PUSH_OUT"
+
+          if [ "$PUSH_CODE" -ne 0 ]; then
+            git fetch --no-tags --depth=1 origin main
+            NEW_REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
+            if [ "$NEW_REMOTE_SHA" != "$BASE_SHA" ]; then
+              MSG="推送瞬间 origin/main 已更新（${BASE_SHA:0:7} -> ${NEW_REMOTE_SHA:0:7}），已安全跳过本次推送与旧产物部署。"
+              echo "::notice::${MSG}"
+              echo "### ⏭️ 推送瞬间检测到远端更新，已安全跳过" >> "$GITHUB_STEP_SUMMARY"
+              echo "${MSG}" >> "$GITHUB_STEP_SUMMARY"
+              echo "skip_deploy=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit "$PUSH_CODE"
           fi
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        if: steps.commit_refresh.outputs.skip_deploy != 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        if: steps.commit_refresh.outputs.skip_deploy != 'true'
+        uses: actions/deploy-pages@v5

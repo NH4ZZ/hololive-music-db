@@ -52,6 +52,16 @@ MANUAL_SONG_FIXES: dict[str, dict[str, Any]] = {
     # 樱巫女个人原创曲《DAIDAIDAIファンタジスタ》，修正历史误标为双人合作的问题
     # https://www.youtube.com/watch?v=7wEkDdBa4QQ
     "7wEkDdBa4QQ": {"type": "original", "isCollab": False, "members": ["Sakura Miko"]},
+    # 星街彗星 × Mori Calliope 合作原创曲《Wicked》，补齐遗漏的 Mori Calliope 署名
+    # https://www.youtube.com/watch?v=88QKF3yuiyI
+    "88QKF3yuiyI": {"type": "original", "isCollab": True, "members": ["Hoshimachi Suisei", "Mori Calliope"]},
+    # hololive English -Advent- 全员出道曲《Rebellion》，补齐 Shiori Novella 与 Koseki Bijou
+    # https://www.youtube.com/watch?v=pYNYhSsR8EE
+    "pYNYhSsR8EE": {
+        "type": "original",
+        "isCollab": True,
+        "members": ["Shiori Novella", "Koseki Bijou", "Nerissa Ravencroft", "FUWAMOCO"],
+    },
     # 歌唱成员见 https://www.youtube.com/watch?v=jkJJuL6oiVo 的视频说明。
     "jkJJuL6oiVo": {
         "isCollab": True,
