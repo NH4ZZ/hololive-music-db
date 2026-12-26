@@ -1,12 +1,144 @@
 {
-  "generatedAt": "2026-12-25T14:33:51Z",
+  "generatedAt": "2026-12-26T04:08:23Z",
   "summary": {
-    "total_pending": 0,
-    "missing_gap_pending": 0,
-    "uploader_groups": 0,
+    "total_pending": 2,
+    "missing_gap_pending": 1,
+    "uploader_groups": 2,
     "published_count": 516,
-    "rejected_count": 20
+    "rejected_count": 21
   },
-  "groups": [],
-  "items": []
+  "groups": [
+    {
+      "uid": "39841224",
+      "uploader": "奈奈波酱",
+      "spaceUrl": "https://space.bilibili.com/39841224",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1DDjm6hEAf",
+          "title": "【纯K投屏】DAYBREAK FRONTLINE - 音乃瀬奏 Cover - 假名注音卡拉OK字幕",
+          "uploader": "奈奈波酱",
+          "uid": "39841224",
+          "duration": 222,
+          "durationText": "3:42",
+          "views": 168,
+          "publishDate": "2026-06-24",
+          "cover": "https://i1.hdslb.com/bfs/archive/b9e843f8a8b92cf9e26954ba0b13350aaac387c1.jpg",
+          "url": "https://www.bilibili.com/video/BV1DDjm6hEAf/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "BWexRFqs3Wg"
+          ],
+          "matched_song_titles": [
+            "「DAYBREAK FRONTLINE」 - 音乃瀬奏（cover） (15,286,742)"
+          ],
+          "max_song_views": 15286742,
+          "singerIds": [
+            "Otonose Kanade"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "354250067",
+      "uploader": "沙花叉の果酱楽",
+      "spaceUrl": "https://space.bilibili.com/354250067",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV18b4y1T7iU",
+          "title": "【中日英字幕】什么叫神曲啊？—Wicked/登峰造极 星街彗星/Mori Calliope",
+          "uploader": "沙花叉の果酱楽",
+          "uid": "354250067",
+          "duration": 176,
+          "durationText": "2:56",
+          "views": 383351,
+          "publishDate": "2023-11-25",
+          "cover": "https://i1.hdslb.com/bfs/archive/9f4cd2d8aa3dba99b33c47448dc1b7561b6ebfd4.jpg",
+          "url": "https://www.bilibili.com/video/BV18b4y1T7iU/",
+          "reason": "外部新增且无强KTV词，待人工核验",
+          "has_strong_ktv": false,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "mBuHQeL-OO8",
+            "w-3kPLHNn5I"
+          ],
+          "matched_song_titles": [
+            "TEMPLATE / 星街すいせい(official) (11,065,295)",
+            "[NEW UNDERWORLD ORDER] Wicked - Hoshimachi Suisei feat. Mori Calliope (First Solo Concert) (855,186)"
+          ],
+          "max_song_views": 11065295,
+          "singerIds": [
+            "Hoshimachi Suisei",
+            "Mori Calliope"
+          ],
+          "groupIds": []
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "bvid": "BV1DDjm6hEAf",
+      "title": "【纯K投屏】DAYBREAK FRONTLINE - 音乃瀬奏 Cover - 假名注音卡拉OK字幕",
+      "uploader": "奈奈波酱",
+      "uid": "39841224",
+      "duration": 222,
+      "durationText": "3:42",
+      "views": 168,
+      "publishDate": "2026-06-24",
+      "cover": "https://i1.hdslb.com/bfs/archive/b9e843f8a8b92cf9e26954ba0b13350aaac387c1.jpg",
+      "url": "https://www.bilibili.com/video/BV1DDjm6hEAf/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "BWexRFqs3Wg"
+      ],
+      "matched_song_titles": [
+        "「DAYBREAK FRONTLINE」 - 音乃瀬奏（cover） (15,286,742)"
+      ],
+      "max_song_views": 15286742,
+      "singerIds": [
+        "Otonose Kanade"
+      ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV18b4y1T7iU",
+      "title": "【中日英字幕】什么叫神曲啊？—Wicked/登峰造极 星街彗星/Mori Calliope",
+      "uploader": "沙花叉の果酱楽",
+      "uid": "354250067",
+      "duration": 176,
+      "durationText": "2:56",
+      "views": 383351,
+      "publishDate": "2023-11-25",
+      "cover": "https://i1.hdslb.com/bfs/archive/9f4cd2d8aa3dba99b33c47448dc1b7561b6ebfd4.jpg",
+      "url": "https://www.bilibili.com/video/BV18b4y1T7iU/",
+      "reason": "外部新增且无强KTV词，待人工核验",
+      "has_strong_ktv": false,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "mBuHQeL-OO8",
+        "w-3kPLHNn5I"
+      ],
+      "matched_song_titles": [
+        "TEMPLATE / 星街すいせい(official) (11,065,295)",
+        "[NEW UNDERWORLD ORDER] Wicked - Hoshimachi Suisei feat. Mori Calliope (First Solo Concert) (855,186)"
+      ],
+      "max_song_views": 11065295,
+      "singerIds": [
+        "Hoshimachi Suisei",
+        "Mori Calliope"
+      ],
+      "groupIds": []
+    }
+  ]
 }
