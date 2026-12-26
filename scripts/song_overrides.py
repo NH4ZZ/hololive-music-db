@@ -62,6 +62,13 @@ MANUAL_SONG_FIXES: dict[str, dict[str, Any]] = {
         "isCollab": True,
         "members": ["Shiori Novella", "Koseki Bijou", "Nerissa Ravencroft", "FUWAMOCO"],
     },
+    # hololive Indonesia 1 期生 3 人《HI-15 (日本語版)》补齐成员署名
+    # https://www.youtube.com/watch?v=fTiLguEpX5Y
+    "fTiLguEpX5Y": {
+        "type": "original",
+        "isCollab": True,
+        "members": ["Ayunda Risu", "Moona Hoshinova", "Airani Iofifteen"],
+    },
     # 歌唱成员见 https://www.youtube.com/watch?v=jkJJuL6oiVo 的视频说明。
     "jkJJuL6oiVo": {
         "isCollab": True,

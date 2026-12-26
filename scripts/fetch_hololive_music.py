@@ -375,7 +375,7 @@ def _rank_songs(
         if classification.exclude_from_ranking(vid, yt_t):
             continue
 
-        if classification.is_likely_mislinked_original_mv(song, yt, known_holo_channels, wiki.members):
+        if vid not in MANUAL_SONG_FIXES and classification.is_likely_mislinked_original_mv(song, yt, known_holo_channels, wiki.members):
             skipped_mislinked.append((vid, yt.get("channel", ""), yt.get("ytTitle", ""), int(yt["views"])))
             continue
 
@@ -450,6 +450,38 @@ def _print_catalog_summary(payload: dict[str, Any], skipped_mislinked: list[_Mis
         print(f"   {idx:2d}. {s['views']:>12,} | {tag}{kind} | {s['title'][:40]} — {who}")
 
 
+def _carry_forward_existing_songs(
+    existing_catalog: dict[str, Any],
+    wiki_songs: dict[str, dict[str, Any]],
+    valid_members: dict[str, dict[str, Any]],
+) -> list[str]:
+    """保留既有 songs.json 中本次 Wiki/频道扫描偶发漏扫的正版曲目（如 Releases 发行音频与人工核实曲目），避免定时刷新丢歌导致校验失败。"""
+    carried: list[str] = []
+    for item in existing_catalog.get("songs") or []:
+        if not isinstance(item, dict):
+            continue
+        vid = str(item.get("id") or "").strip()
+        if not vid or vid in wiki_songs:
+            continue
+        if vid in classification.CONFIRMED_NON_HOLO_VIDEO_IDS:
+            continue
+        title = str(item.get("title") or "").strip()
+        if classification.exclude_from_ranking(vid, title):
+            continue
+        members = [m for m in (item.get("members") or []) if m in valid_members]
+        wiki_songs[vid] = {
+            "videoId": vid,
+            "title": title,
+            "type": item.get("type") if item.get("type") in ("original", "cover") else "original",
+            "isCollab": bool(item.get("isCollab")),
+            "members": members,
+            "collabNote": str(item.get("collabNote") or ""),
+            "releaseDate": str(item.get("publishDate") or ""),
+        }
+        carried.append(vid)
+    return carried
+
+
 def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> None:
     wiki = _fetch_wiki_catalog()
     video_ids = list(wiki.songs)
@@ -458,8 +490,10 @@ def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> N
         print(f"      [测试模式] 仅抓取前 {len(video_ids)} 个视频", flush=True)
 
     cache = _open_cache(args)
+    existing_catalog: dict[str, Any] | None = None
     if OUTPUT_PATH.exists():
-        cache.remember_catalog(json.loads(OUTPUT_PATH.read_text(encoding="utf-8")))
+        existing_catalog = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        cache.remember_catalog(existing_catalog)
     metadata.refresh_wiki(video_ids, cache, args.workers)
 
     changes = discovery.scan_holo_youtube_channels(
@@ -477,6 +511,14 @@ def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> N
         wiki.songs.update(wiki_parser.merge_song_records(changes.new_records, wiki.members))
         video_ids = list(wiki.songs)
         cache.save()
+
+    if existing_catalog and args.limit <= 0:
+        carried = _carry_forward_existing_songs(existing_catalog, wiki.songs, wiki.members)
+        if carried:
+            print(f"      [无损兜底] 保留并继续追踪 {len(carried)} 首本次扫描未返回但已入库的正版曲目", flush=True)
+            metadata.refresh_wiki(carried, cache, args.workers)
+            video_ids = list(wiki.songs)
+            cache.save()
 
     if args.refine_approx:
         metadata.refine_approximate_views(video_ids, cache, args.workers)

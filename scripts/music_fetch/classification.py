@@ -47,6 +47,7 @@ CONFIRMED_NON_HOLO_VIDEO_IDS: set[str] = {
     "iEre5NmI014",  # 【#ホロアース】ねぽらぼライブ 開催決定！
     "SeguHb_dwhs",  # 【3Dアーカイブ開催中！】ねぽらぼライブ
     "aRh_8aUymCI",  # 【新ボイス】開拓の軌跡、未来へのリフレイン
+    "V21gyEuwdzQ",  # 【 AR LIVE 】 ＃ニコしぃアコースティックライブ（整场直播回放/无时长无发布日）
 }
 
 # 只去掉公司署名和固定短语，保留同一标题里独立的翻唱标记，例如
@@ -381,6 +382,9 @@ def is_likely_mislinked_original_mv(
     if song["type"] != "cover":
         return False
     ch = (yt.get("channel") or "").strip()
+    # YouTube 临时未返回频道名时不做误贴原曲误杀（避免把正常合作/Remix 曲误删）
+    if not ch:
+        return False
     ch_low = ch.lower()
     yt_title = (yt.get("ytTitle") or "").strip()
     t_low = _NON_VOCAL_COVER.sub(" ", yt_title).lower()

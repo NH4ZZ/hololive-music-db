@@ -114,6 +114,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BASE_SHA="$(git rev-parse HEAD)"
+          # 清理 clean_and_audit.py 自动生成的无关待翻译表改动，防止后续 git pull --rebase 因 unstaged changes 失败
+          git checkout -- todo_translations.csv || true
           git add data/songs.json data/songs.js assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
           for tf in data/view_snapshots.json data/view_trends.json; do
             if [ -f "$tf" ]; then
@@ -127,6 +129,7 @@ jobs:
 
           git commit -m "chore: refresh Hololive YouTube music views"
 
+          EXPECTED_BASE_SHA="$BASE_SHA"
           # 推送前先 pull --rebase 防冲突；若 rebase 冲突则安全中止并跳过部署，避免覆盖远端新提交
           git fetch --no-tags --depth=20 origin main
           REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
@@ -144,6 +147,7 @@ jobs:
               echo "skip_deploy=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
+            EXPECTED_BASE_SHA="$REMOTE_SHA"
           fi
 
           set +e
@@ -155,8 +159,8 @@ jobs:
           if [ "$PUSH_CODE" -ne 0 ]; then
             git fetch --no-tags --depth=1 origin main
             NEW_REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
-            if [ "$NEW_REMOTE_SHA" != "$BASE_SHA" ]; then
-              MSG="推送瞬间 origin/main 已更新（${BASE_SHA:0:7} -> ${NEW_REMOTE_SHA:0:7}），已安全跳过本次推送与旧产物部署。"
+            if [ "$NEW_REMOTE_SHA" != "$EXPECTED_BASE_SHA" ]; then
+              MSG="推送瞬间 origin/main 已更新（${EXPECTED_BASE_SHA:0:7} -> ${NEW_REMOTE_SHA:0:7}），已安全跳过本次推送与旧产物部署。"
               echo "::notice::${MSG}"
               echo "### ⏭️ 推送瞬间检测到远端更新，已安全跳过" >> "$GITHUB_STEP_SUMMARY"
               echo "${MSG}" >> "$GITHUB_STEP_SUMMARY"
