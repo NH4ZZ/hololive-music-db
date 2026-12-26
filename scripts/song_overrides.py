@@ -49,6 +49,9 @@ MANUAL_SONG_FIXES: dict[str, dict[str, Any]] = {
     "41f02t3Yg40": {"isCollab": False, "members": ["Mori Calliope"]},
     "zpv1HPrSS5U": {"isCollab": False, "members": ["Houshou Marine"]},
     "q4O-JlmrdQA": {"isCollab": False, "members": ["Tsunomaki Watame"]},
+    # 樱巫女个人原创曲《DAIDAIDAIファンタジスタ》，修正历史误标为双人合作的问题
+    # https://www.youtube.com/watch?v=7wEkDdBa4QQ
+    "7wEkDdBa4QQ": {"type": "original", "isCollab": False, "members": ["Sakura Miko"]},
     # 歌唱成员见 https://www.youtube.com/watch?v=jkJJuL6oiVo 的视频说明。
     "jkJJuL6oiVo": {
         "isCollab": True,
