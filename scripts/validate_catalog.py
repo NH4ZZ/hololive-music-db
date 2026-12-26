@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -124,6 +125,34 @@ def validate_ktv(ktv, coverage, queue):
     require(pending == queued, "待审队列与视频审核标记不一致")
 
 
+MAX_TRENDS_BYTES = 1_500_000
+
+
+def warn_validate_view_trends():
+    """分级只读校验 data/view_trends.json：结构或体积异常仅输出显眼 Warning，不阻断整站发布。"""
+    trends_path = ROOT / "data" / "view_trends.json"
+    if not trends_path.exists():
+        print("[WARNING][trends] 缺少 data/view_trends.json（近期热度 Tab 将自动降级为空态，不影响主站）", file=sys.stderr)
+        return
+    try:
+        size = trends_path.stat().st_size
+        if size > MAX_TRENDS_BYTES:
+            print(
+                f"[WARNING][trends] data/view_trends.json 体积偏大（{size / 1024:.1f} KB > {MAX_TRENDS_BYTES / 1024:.0f} KB）",
+                file=sys.stderr,
+            )
+        payload = json.loads(trends_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("windows"), dict):
+            print("[WARNING][trends] data/view_trends.json 缺少顶层 windows 字段", file=sys.stderr)
+            return
+        for key in ("1d", "7d", "30d"):
+            win = payload["windows"].get(key)
+            if not isinstance(win, dict) or "available" not in win or not isinstance(win.get("bySong"), dict):
+                print(f"[WARNING][trends] data/view_trends.json 窗口 {key} 结构不完整", file=sys.stderr)
+    except Exception as exc:
+        print(f"[WARNING][trends] data/view_trends.json 校验异常（不阻断主站）：{exc}", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--against-head", action="store_true", help="自动刷新时额外核对数量底线和人工覆写")
@@ -140,6 +169,7 @@ def main():
     validate_music(music, read_js("data/songs.js", "__HOLO_MUSIC_DATA__"))
     validate_ktv(ktv, read_js("assets/ktv_coverage.js", "__HOLO_KTV_COVERAGE__"),
                  json.loads(read_text("scripts/ktv_review_queue.json")))
+    warn_validate_view_trends()
     print(f"校验通过，{len(music['songs'])} 首歌，{len(music['members'])} 位成员，{len(ktv['videos'])} 条 KTV")
 
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AkatsukiView from "@/components/akatsuki/AkatsukiView.vue";
 import AppToast from "@/components/common/AppToast.vue";
 import SongPopover from "@/components/common/SongPopover.vue";
@@ -15,6 +15,8 @@ import MembersView from "@/components/members/MembersView.vue";
 import RankingView from "@/components/ranking/RankingView.vue";
 import MiniStageDock from "@/components/stage/MiniStageDock.vue";
 import RandomSongModal from "@/components/stage/RandomSongModal.vue";
+import TrendingErrorBoundary from "@/components/trending/TrendingErrorBoundary.vue";
+import { FEATURE_TRENDING_ENABLED } from "@/config/features";
 import {
   applyHashToHistory,
   isRankingTab,
@@ -41,6 +43,7 @@ const ktv = useKtvStore();
 const akatsuki = useAkatsukiStore();
 const stage = useStageStore();
 const { initTheme } = useTheme();
+const TrendingView = defineAsyncComponent(() => import("@/components/trending/TrendingView.vue"));
 
 const hashRestored = ref(false);
 let suppressHashSync = false;
@@ -221,6 +224,9 @@ onBeforeUnmount(() => {
 
       <template v-else-if="catalog.loaded">
         <RankingView v-show="showRankingView" />
+        <TrendingErrorBoundary v-if="FEATURE_TRENDING_ENABLED && ui.activeTab === 'trending'">
+          <TrendingView />
+        </TrendingErrorBoundary>
         <MembersView v-if="ui.activeTab === 'members'" />
         <KtvView v-if="ui.activeTab === 'ktv'" />
         <AkatsukiView v-if="ui.activeTab === 'akatsuki'" />

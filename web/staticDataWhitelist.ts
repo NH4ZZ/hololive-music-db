@@ -11,6 +11,7 @@ export const STATIC_DATA_FILES = [
   "data/songs.json",
   "data/songs.js",
   "data/ktv_overrides.json",
+  "data/view_trends.json",
   "assets/ktv_videos.js",
   "assets/ktv_coverage.js",
   "assets/member_profiles.js",

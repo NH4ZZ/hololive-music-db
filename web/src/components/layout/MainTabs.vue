@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { AppTab } from "@/composables/useHashRoute";
+import { FEATURE_TRENDING_ENABLED } from "@/config/features";
 import { useSlidingIndicator } from "@/composables/useSlidingIndicator";
 import { useCatalogStore } from "@/stores/catalog";
 import { useModerationStore } from "@/stores/moderation";
@@ -114,6 +115,19 @@ onBeforeUnmount(() => {
       >
         <span>合作</span>
         <span id="tabCountCollab" class="tab-count">{{ (stats?.collabSongs ?? 0).toLocaleString() }}</span>
+      </button>
+
+      <button
+        v-if="FEATURE_TRENDING_ENABLED"
+        type="button"
+        class="tab-btn"
+        :class="{ active: ui.activeTab === 'trending' }"
+        role="tab"
+        data-tab="trending"
+        :aria-selected="ui.activeTab === 'trending'"
+        @click="emit('select-tab', 'trending')"
+      >
+        <span>近期热度</span>
       </button>
 
       <button

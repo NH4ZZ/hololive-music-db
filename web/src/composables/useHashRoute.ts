@@ -1,6 +1,15 @@
+import { FEATURE_TRENDING_ENABLED } from "@/config/features";
 import type { RankingKtvFilter } from "@/domain/ranking/filter";
 
-export type AppTab = "all" | "original" | "cover" | "collab" | "members" | "ktv" | "akatsuki";
+export type AppTab =
+  | "all"
+  | "original"
+  | "cover"
+  | "collab"
+  | "trending"
+  | "members"
+  | "ktv"
+  | "akatsuki";
 export type MemberViewMode = "solo" | "collab";
 
 const VALID_TABS: ReadonlySet<string> = new Set<AppTab>([
@@ -8,6 +17,7 @@ const VALID_TABS: ReadonlySet<string> = new Set<AppTab>([
   "original",
   "cover",
   "collab",
+  "trending",
   "members",
   "ktv",
   "akatsuki",
@@ -32,8 +42,10 @@ export interface HashRouteState {
  */
 export function parseHashRoute(
   rawHash: string,
-  validMemberIds: ReadonlySet<string> | ReadonlyMap<string, unknown>
+  validMemberIds: ReadonlySet<string> | ReadonlyMap<string, unknown>,
+  options: { trendingEnabled?: boolean } = {}
 ): HashRouteState {
+  const trendingEnabled = options.trendingEnabled ?? FEATURE_TRENDING_ENABLED;
   const clean = (rawHash || "").replace(/^#/, "");
   const defaults: HashRouteState = {
     tab: "all",
@@ -49,6 +61,9 @@ export function parseHashRoute(
   const params = new URLSearchParams(clean);
   const tabRaw = params.get("tab");
   let tab: AppTab = tabRaw && VALID_TABS.has(tabRaw) ? (tabRaw as AppTab) : "all";
+  if (tab === "trending" && !trendingEnabled) {
+    tab = "all";
+  }
 
   const mid = params.get("member");
   const hasMember = Boolean(mid && validMemberIds.has(mid));

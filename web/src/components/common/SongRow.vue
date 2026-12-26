@@ -232,6 +232,7 @@ function openVersionPop(e: MouseEvent): void {
         </svg>
         <span>{{ formatCompactViews(song.views) }}</span>
       </div>
+      <slot name="metric-extra" />
       <div v-if="song.publishDate" class="publish-date">
         <svg class="ui-ico" viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
           <rect x="2.2" y="3.2" width="11.6" height="10.4" rx="1.6" stroke="currentColor" stroke-width="1.4" />

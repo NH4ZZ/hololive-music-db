@@ -43,6 +43,15 @@ describe("useHashRoute（严格对齐基线 §3.1）", () => {
     const r4 = parseHashRoute("#tab=akatsuki&akatsukiMember=sakuna", MEMBERS);
     expect(r4).toMatchObject({ tab: "akatsuki", akatsukiMember: "sakuna" });
     expect(serializeHashRoute(r4)).toBe("#tab=akatsuki&akatsukiMember=sakuna");
+
+    const r5 = parseHashRoute("#tab=trending", MEMBERS, { trendingEnabled: true });
+    expect(r5.tab).toBe("trending");
+    expect(serializeHashRoute(r5)).toBe("#tab=trending");
+  });
+
+  it("当近期热度功能开关关闭时，#tab=trending 自动回退到默认总榜 all", () => {
+    const r = parseHashRoute("#tab=trending", MEMBERS, { trendingEnabled: false });
+    expect(r.tab).toBe("all");
   });
 
   it("保留点歌台缺口来源、仅有他版、搜索词和成员，普通总榜链接保持原样", () => {
