@@ -2,8 +2,9 @@ name: Sync Bilibili KTV Videos
 
 on:
   schedule:
-    # 每 12 小时运行一次（UTC 00:00 和 12:00，对应北京时间 08:00 和 20:00）
-    - cron: '0 0,12 * * *'
+    # 每 12 小时运行一次（UTC 21:37 和 09:37，对应北京时间 05:37 和 17:37）
+    # 避开 GitHub Actions 整点拥堵排队，并与本地计划任务（北京时间 12:00 / 22:00）错峰
+    - cron: '37 21,9 * * *'
   workflow_dispatch: # 允许你在 GitHub 网页端手动点按钮触发
 
 permissions:
@@ -57,12 +58,43 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BASE_SHA="$(git rev-parse HEAD)"
           # 仅提交抓取产物与待审队列，严禁覆盖人工覆写文件 data/ktv_overrides.json
           git add assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: sync bilibili ktv videos"
-            # 若 main 已更新，停止并重新运行，避免混合未经验证的两批数据。
-            git push origin HEAD:main
-          else
+          if git diff --cached --quiet; then
             echo "No changes to commit."
+            exit 0
+          fi
+
+          # 推送前先检查抓取期间 origin/main 是否已前进（例如本地自动同步或人工提交已更新）
+          git fetch --no-tags --depth=1 origin main
+          REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
+          if [ "$REMOTE_SHA" != "$BASE_SHA" ]; then
+            MSG="抓取期间 origin/main 已更新（${BASE_SHA:0:7} -> ${REMOTE_SHA:0:7}），为避免混合未重新校验的数据或覆盖新提交，本次安全跳过推送，留待下一轮同步。"
+            echo "::notice::${MSG}"
+            echo "### ⏭️ 已安全跳过本次推送" >> "$GITHUB_STEP_SUMMARY"
+            echo "${MSG}" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git commit -m "chore: sync bilibili ktv videos"
+
+          set +e
+          PUSH_OUT="$(git push origin HEAD:main 2>&1)"
+          PUSH_CODE=$?
+          set -e
+          echo "$PUSH_OUT"
+
+          if [ "$PUSH_CODE" -ne 0 ]; then
+            # 二次核对是否是在 commit/push 瞬间远端恰好有新提交导致的并发冲突
+            git fetch --no-tags --depth=1 origin main
+            NEW_REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
+            if [ "$NEW_REMOTE_SHA" != "$BASE_SHA" ]; then
+              MSG="推送瞬间 origin/main 已更新（${BASE_SHA:0:7} -> ${NEW_REMOTE_SHA:0:7}），已安全跳过本次推送，不会覆盖远端提交。"
+              echo "::notice::${MSG}"
+              echo "### ⏭️ 推送瞬间检测到远端更新，已安全跳过" >> "$GITHUB_STEP_SUMMARY"
+              echo "${MSG}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            exit "$PUSH_CODE"
           fi
