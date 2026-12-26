@@ -1,12 +1,68 @@
 {
-  "generatedAt": "2026-12-26T09:19:14Z",
+  "generatedAt": "2026-12-26T14:08:12Z",
   "summary": {
-    "total_pending": 0,
+    "total_pending": 1,
     "missing_gap_pending": 0,
-    "uploader_groups": 0,
-    "published_count": 520,
-    "rejected_count": 22
+    "uploader_groups": 1,
+    "published_count": 521,
+    "rejected_count": 25
   },
-  "groups": [],
-  "items": []
+  "groups": [
+    {
+      "uid": "3546875066059609",
+      "uploader": "小恐龙烤肉屋",
+      "spaceUrl": "https://space.bilibili.com/3546875066059609",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1qWSLz1EYJ",
+          "title": "Biboo解释自己为什么没参加Holo圣诞卡拉OK接力企划... 【Koseki Bijou】【Hololive中文】",
+          "uploader": "小恐龙烤肉屋",
+          "uid": "3546875066059609",
+          "duration": 107,
+          "durationText": "1:47",
+          "views": 596,
+          "publishDate": "2026-12-26",
+          "cover": "https://i0.hdslb.com/bfs/archive/632ebcea737d9a6ff810a38222a9bd262f6a9da7.jpg",
+          "url": "https://www.bilibili.com/video/BV1qWSLz1EYJ/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Koseki Bijou"
+          ],
+          "groupIds": []
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "bvid": "BV1qWSLz1EYJ",
+      "title": "Biboo解释自己为什么没参加Holo圣诞卡拉OK接力企划... 【Koseki Bijou】【Hololive中文】",
+      "uploader": "小恐龙烤肉屋",
+      "uid": "3546875066059609",
+      "duration": 107,
+      "durationText": "1:47",
+      "views": 596,
+      "publishDate": "2026-12-26",
+      "cover": "https://i0.hdslb.com/bfs/archive/632ebcea737d9a6ff810a38222a9bd262f6a9da7.jpg",
+      "url": "https://www.bilibili.com/video/BV1qWSLz1EYJ/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Koseki Bijou"
+      ],
+      "groupIds": []
+    }
+  ]
 }
