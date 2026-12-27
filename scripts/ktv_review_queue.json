@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T14:08:12Z",
+  "generatedAt": "2026-12-27T01:06:57Z",
   "summary": {
-    "total_pending": 1,
+    "total_pending": 2,
     "missing_gap_pending": 0,
-    "uploader_groups": 1,
+    "uploader_groups": 2,
     "published_count": 521,
     "rejected_count": 25
   },
@@ -39,6 +39,42 @@
           "groupIds": []
         }
       ]
+    },
+    {
+      "uid": "39841224",
+      "uploader": "奈奈波酱",
+      "spaceUrl": "https://space.bilibili.com/39841224",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1Q3No6fEih",
+          "title": "【卡拉OK字幕】サマータイムレコード / Startend #湊あくあ卒業ライブ",
+          "uploader": "奈奈波酱",
+          "uid": "39841224",
+          "duration": 278,
+          "durationText": "4:38",
+          "views": 133,
+          "publishDate": "2026-07-17",
+          "cover": "https://i0.hdslb.com/bfs/archive/f456546c1f7e2dc7e8001931099f8b122b979732.jpg",
+          "url": "https://www.bilibili.com/video/BV1Q3No6fEih/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Hoshimachi Suisei",
+            "Minato Aqua",
+            "Tokoyami Towa"
+          ],
+          "groupIds": [
+            "Startend"
+          ]
+        }
+      ]
     }
   ],
   "items": [
@@ -63,6 +99,32 @@
         "Koseki Bijou"
       ],
       "groupIds": []
+    },
+    {
+      "bvid": "BV1Q3No6fEih",
+      "title": "【卡拉OK字幕】サマータイムレコード / Startend #湊あくあ卒業ライブ",
+      "uploader": "奈奈波酱",
+      "uid": "39841224",
+      "duration": 278,
+      "durationText": "4:38",
+      "views": 133,
+      "publishDate": "2026-07-17",
+      "cover": "https://i0.hdslb.com/bfs/archive/f456546c1f7e2dc7e8001931099f8b122b979732.jpg",
+      "url": "https://www.bilibili.com/video/BV1Q3No6fEih/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Hoshimachi Suisei",
+        "Minato Aqua",
+        "Tokoyami Towa"
+      ],
+      "groupIds": [
+        "Startend"
+      ]
     }
   ]
 }
