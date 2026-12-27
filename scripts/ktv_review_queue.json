@@ -1,13 +1,47 @@
 {
-  "generatedAt": "2026-12-27T01:06:57Z",
+  "generatedAt": "2026-12-27T16:37:56Z",
   "summary": {
-    "total_pending": 2,
+    "total_pending": 4,
     "missing_gap_pending": 0,
-    "uploader_groups": 2,
-    "published_count": 521,
-    "rejected_count": 25
+    "uploader_groups": 4,
+    "published_count": 522,
+    "rejected_count": 26
   },
   "groups": [
+    {
+      "uid": "3546764621646553",
+      "uploader": "航海水上ライオン連合",
+      "spaceUrl": "https://space.bilibili.com/3546764621646553",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1bw2JziEjy",
+          "title": "【中日歌词】 高达×hololive联动MV第1弹 兔田佩克拉/宝钟玛琳/轮堂千速《我回来了 欢迎回家 能够回去的地方》",
+          "uploader": "航海水上ライオン連合",
+          "uid": "3546764621646553",
+          "duration": 233,
+          "durationText": "3:53",
+          "views": 802,
+          "publishDate": "2026-12-27",
+          "cover": "https://i0.hdslb.com/bfs/archive/35361f0f7e5a042756f5b5f501f14efc7e80e2ad.jpg",
+          "url": "https://www.bilibili.com/video/BV1bw2JziEjy/",
+          "reason": "外部新增且无强KTV词，待人工核验",
+          "has_strong_ktv": false,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Houshou Marine",
+            "Usada Pekora",
+            "Rindo Chihaya"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
     {
       "uid": "3546875066059609",
       "uploader": "小恐龙烤肉屋",
@@ -75,6 +109,36 @@
           ]
         }
       ]
+    },
+    {
+      "uid": "399214913",
+      "uploader": "铵盐之主owo",
+      "spaceUrl": "https://space.bilibili.com/399214913",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1Qt2LzwEio",
+          "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
+          "uploader": "铵盐之主owo",
+          "uid": "399214913",
+          "duration": 2420,
+          "durationText": "40:20",
+          "views": 84,
+          "publishDate": "2026-12-27",
+          "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
+          "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
+          "reason": "含KTV词但时长偏长(40:20)，需人工复核",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": []
+        }
+      ]
     }
   ],
   "items": [
@@ -125,6 +189,50 @@
       "groupIds": [
         "Startend"
       ]
+    },
+    {
+      "bvid": "BV1Qt2LzwEio",
+      "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
+      "uploader": "铵盐之主owo",
+      "uid": "399214913",
+      "duration": 2420,
+      "durationText": "40:20",
+      "views": 84,
+      "publishDate": "2026-12-27",
+      "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
+      "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
+      "reason": "含KTV词但时长偏长(40:20)，需人工复核",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1bw2JziEjy",
+      "title": "【中日歌词】 高达×hololive联动MV第1弹 兔田佩克拉/宝钟玛琳/轮堂千速《我回来了 欢迎回家 能够回去的地方》",
+      "uploader": "航海水上ライオン連合",
+      "uid": "3546764621646553",
+      "duration": 233,
+      "durationText": "3:53",
+      "views": 802,
+      "publishDate": "2026-12-27",
+      "cover": "https://i0.hdslb.com/bfs/archive/35361f0f7e5a042756f5b5f501f14efc7e80e2ad.jpg",
+      "url": "https://www.bilibili.com/video/BV1bw2JziEjy/",
+      "reason": "外部新增且无强KTV词，待人工核验",
+      "has_strong_ktv": false,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Houshou Marine",
+        "Usada Pekora",
+        "Rindo Chihaya"
+      ],
+      "groupIds": []
     }
   ]
 }
