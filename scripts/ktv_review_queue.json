@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T16:37:56Z",
+  "generatedAt": "2026-12-28T01:41:12Z",
   "summary": {
     "total_pending": 4,
     "missing_gap_pending": 0,
     "uploader_groups": 4,
     "published_count": 522,
-    "rejected_count": 26
+    "rejected_count": 27
   },
   "groups": [
     {
@@ -125,7 +125,7 @@
           "uid": "399214913",
           "duration": 2420,
           "durationText": "40:20",
-          "views": 84,
+          "views": 98,
           "publishDate": "2026-12-27",
           "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
           "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
@@ -197,7 +197,7 @@
       "uid": "399214913",
       "duration": 2420,
       "durationText": "40:20",
-      "views": 84,
+      "views": 98,
       "publishDate": "2026-12-27",
       "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
       "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
