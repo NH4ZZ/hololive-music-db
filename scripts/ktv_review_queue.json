@@ -1,13 +1,45 @@
 {
-  "generatedAt": "2026-12-28T01:41:12Z",
+  "generatedAt": "2026-12-28T20:22:18Z",
   "summary": {
-    "total_pending": 4,
+    "total_pending": 5,
     "missing_gap_pending": 0,
-    "uploader_groups": 4,
-    "published_count": 522,
-    "rejected_count": 27
+    "uploader_groups": 5,
+    "published_count": 523,
+    "rejected_count": 30
   },
   "groups": [
+    {
+      "uid": "1168702638",
+      "uploader": "CocoNya",
+      "spaceUrl": "https://space.bilibili.com/1168702638",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1e17ZzUEsJ",
+          "title": "宝钟玛琳《A Horny Money World～伝說の夜～》镜面自用",
+          "uploader": "CocoNya",
+          "uid": "1168702638",
+          "duration": 191,
+          "durationText": "3:11",
+          "views": 38954,
+          "publishDate": "2025-05-13",
+          "cover": "https://i0.hdslb.com/bfs/archive/9b6b716b9f5471727d1c1509f220dc974d92cd3a.jpg",
+          "url": "https://www.bilibili.com/video/BV1e17ZzUEsJ/",
+          "reason": "外部新增且无强KTV词，待人工核验",
+          "has_strong_ktv": false,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [
+            "Houshou Marine"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
     {
       "uid": "3546764621646553",
       "uploader": "航海水上ライオン連合",
@@ -125,7 +157,7 @@
           "uid": "399214913",
           "duration": 2420,
           "durationText": "40:20",
-          "views": 98,
+          "views": 131,
           "publishDate": "2026-12-27",
           "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
           "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
@@ -197,7 +229,7 @@
       "uid": "399214913",
       "duration": 2420,
       "durationText": "40:20",
-      "views": 98,
+      "views": 131,
       "publishDate": "2026-12-27",
       "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
       "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
@@ -208,6 +240,28 @@
       "matched_song_titles": [],
       "max_song_views": 0,
       "singerIds": [],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1e17ZzUEsJ",
+      "title": "宝钟玛琳《A Horny Money World～伝說の夜～》镜面自用",
+      "uploader": "CocoNya",
+      "uid": "1168702638",
+      "duration": 191,
+      "durationText": "3:11",
+      "views": 38954,
+      "publishDate": "2025-05-13",
+      "cover": "https://i0.hdslb.com/bfs/archive/9b6b716b9f5471727d1c1509f220dc974d92cd3a.jpg",
+      "url": "https://www.bilibili.com/video/BV1e17ZzUEsJ/",
+      "reason": "外部新增且无强KTV词，待人工核验",
+      "has_strong_ktv": false,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [
+        "Houshou Marine"
+      ],
       "groupIds": []
     },
     {
