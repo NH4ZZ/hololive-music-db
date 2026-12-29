@@ -489,5 +489,31 @@ window.__HOLO_MEMBER_PROFILES__ = {
     aliases: ["raora", "拉奥拉", "粉豹"],
     greeting: "Ciaora!",
     musicStyle: "带着意式热情与甜美慵懒感的明亮女声；擅长轻快时尚流行、热烈摇滚翻唱与充满艺术感的轻舞曲。"
+  },
+
+  // ===== JP ASOBI★MAWARI-TAI!（玩乐巡游队！） =====
+  "Achichi Mela": {
+    color: "#1ea6fe",
+    aliases: ["mela", "めら", "熱千めら", "热千めら", "玩乐巡游队", "アソビ★まわり隊"],
+    greeting: "熱千めら（Achichi Mela）— ASOBI★MAWARI-TAI!",
+    musicStyle: "JP 新锐组合「玩乐巡游队！（ASOBI★MAWARI-TAI!）」成员，代表色为水蓝色，活力鲜明、极具舞台感染力。"
+  },
+  "Sorashina Sopia": {
+    color: "#7b85ff",
+    aliases: ["sopia", "そぴあ", "宙科そぴあ", "玩乐巡游队", "アソビ★まわり隊"],
+    greeting: "宙科そぴあ（Sorashina Sopia）— ASOBI★MAWARI-TAI!",
+    musicStyle: "JP 新锐组合「玩乐巡游队！（ASOBI★MAWARI-TAI!）」成员，代表色为星紫蓝色，风格灵动奇幻且富有想象力。"
+  },
+  "Suzuna Tsuzuri": {
+    color: "#bb1f25",
+    aliases: ["tsuzuri", "つづり", "鈴鳴つづり", "铃鸣つづり", "玩乐巡游队", "アソビ★まわり隊"],
+    greeting: "鈴鳴つづり（Suzuna Tsuzuri）— ASOBI★MAWARI-TAI!",
+    musicStyle: "JP 新锐组合「玩乐巡游队！（ASOBI★MAWARI-TAI!）」成员，代表色为绯红色，兼具清新质感与明快节奏感。"
+  },
+  "Hyakuto Kyoko": {
+    color: "#f38e46",
+    aliases: ["kyoko", "キョーコ", "百灯キョーコ", "玩乐巡游队", "アソビ★まわり隊"],
+    greeting: "百灯キョーコ（Hyakuto Kyoko）— ASOBI★MAWARI-TAI!",
+    musicStyle: "JP 新锐组合「玩乐巡游队！（ASOBI★MAWARI-TAI!）」成员，代表色为暖橙色，元气爽朗且极具亲和力。"
   }
 };

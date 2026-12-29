@@ -285,23 +285,89 @@ class _WikiCatalog(NamedTuple):
     members: dict[str, dict[str, Any]]
     member_pages: dict[str, str]
     songs: dict[str, dict[str, Any]]
+    degraded: bool = False
+    degrade_reason: str = ""
 
 
-def _fetch_wiki_catalog() -> _WikiCatalog:
-    print("[2/4] 正在从 hololive.wiki 拉取全成员名单与原创曲总表...", flush=True)
-    base_pages = client.fetch_wiki_pages(["Members", "List of Hololive Original Songs"])
-    members = wiki_parser.parse_members(base_pages.get("Members", ""))
-    lookup = names.build_member_lookup(members)
-    print(f"      已识别 Hololive 女生组成员：{len(members)} 位（JP/DEV_IS/ID/EN，含已毕业）", flush=True)
+def _build_fallback_wiki_catalog(existing_catalog: dict[str, Any] | None, reason: str) -> _WikiCatalog:
+    """hololive.wiki 返回 403/不可达时，降级复用本地 data/songs.json 与 data/member_channels.json。"""
+    if not existing_catalog or not existing_catalog.get("members") or not existing_catalog.get("songs"):
+        raise RuntimeError(f"hololive.wiki 不可访问（{reason}），且缺少有效的本地 {OUTPUT_PATH} 可供降级，已中止。")
 
-    raw_records = wiki_parser.parse_original_songs_list(
-        base_pages.get("List of Hololive Original Songs", ""), members, lookup
+    members: dict[str, dict[str, Any]] = {}
+    for m in existing_catalog.get("members") or []:
+        if not isinstance(m, dict):
+            continue
+        mid = str(m.get("id") or "").strip()
+        if not mid:
+            continue
+        members[mid] = {
+            "id": mid,
+            "name": str(m.get("name") or mid).strip(),
+            "zhName": str(m.get("zhName") or names.ZH_NAME_MAP.get(mid) or "").strip(),
+            "emoji": str(m.get("emoji") or "🎵").strip() or "🎵",
+            "branch": str(m.get("branch") or "JP").strip(),
+            "gen": str(m.get("gen") or "").strip(),
+            "status": str(m.get("status") or "active").strip(),
+            "debut": str(m.get("debut") or "").strip(),
+            "wikiTitle": str(m.get("wikiTitle") or mid).strip(),
+        }
+
+    # 支持在 data/member_channels.json 手动补录尚未写入 songs.json 的新成员档案（可选 member 字段）
+    persisted_channels = discovery.load_member_channels()
+    for mid, entry in persisted_channels.items():
+        if mid in members:
+            continue
+        extra_member = entry.get("member")
+        if isinstance(extra_member, dict):
+            members[mid] = {
+                "id": mid,
+                "name": str(extra_member.get("name") or mid).strip(),
+                "zhName": str(extra_member.get("zhName") or names.ZH_NAME_MAP.get(mid) or "").strip(),
+                "emoji": str(extra_member.get("emoji") or "🎵").strip() or "🎵",
+                "branch": str(extra_member.get("branch") or "JP").strip(),
+                "gen": str(extra_member.get("gen") or "").strip(),
+                "status": str(extra_member.get("status") or "active").strip(),
+                "debut": str(extra_member.get("debut") or "").strip(),
+                "wikiTitle": str(extra_member.get("wikiTitle") or mid).strip(),
+            }
+
+    songs_map: dict[str, dict[str, Any]] = {}
+    _carry_forward_existing_songs(existing_catalog, songs_map, members)
+    if not members or not songs_map:
+        raise RuntimeError(f"hololive.wiki 不可访问（{reason}），且本地降级目录为空，已中止。")
+
+    notice = (
+        f"[Wiki 降级] {reason}，已自动降级复用本地 {OUTPUT_PATH.name}"
+        f"（{len(members)} 位成员 / {len(songs_map)} 首曲目）与 {discovery.MEMBER_CHANNELS_PATH.name}，"
+        f"继续执行 YouTube 播放量刷新与频道新歌扫描。"
     )
-    print(f"      从原创总表提取原始条目：{len(raw_records)} 条", flush=True)
+    print(f"::warning::{notice}", flush=True)
+    print(f"      {notice}", flush=True)
+    return _WikiCatalog(members, {}, songs_map, degraded=True, degrade_reason=reason)
 
-    member_titles = [m["wikiTitle"] for m in members.values()]
-    print(f"[3/4] 正在批量拉取 {len(member_titles)} 位成员的 Wiki 音乐档案...", flush=True)
-    member_pages = client.fetch_wiki_pages(member_titles)
+
+def _fetch_wiki_catalog(existing_catalog: dict[str, Any] | None = None) -> _WikiCatalog:
+    print("[2/4] 正在从 hololive.wiki 拉取全成员名单与原创曲总表...", flush=True)
+    try:
+        base_pages = client.fetch_wiki_pages(["Members", "List of Hololive Original Songs"])
+        members = wiki_parser.parse_members(base_pages.get("Members", ""))
+        if not members:
+            raise client.WikiUnavailableError("Members 页面未解析到有效成员（可能被拦截或页面结构异常）")
+        lookup = names.build_member_lookup(members)
+        print(f"      已识别 Hololive 女生组成员：{len(members)} 位（JP/DEV_IS/ID/EN，含已毕业）", flush=True)
+
+        raw_records = wiki_parser.parse_original_songs_list(
+            base_pages.get("List of Hololive Original Songs", ""), members, lookup
+        )
+        print(f"      从原创总表提取原始条目：{len(raw_records)} 条", flush=True)
+
+        member_titles = [m["wikiTitle"] for m in members.values()]
+        print(f"[3/4] 正在批量拉取 {len(member_titles)} 位成员的 Wiki 音乐档案...", flush=True)
+        member_pages = client.fetch_wiki_pages(member_titles)
+    except client.WikiUnavailableError as exc:
+        return _build_fallback_wiki_catalog(existing_catalog, str(exc))
+
     member_rec_count = 0
     for mid, m in members.items():
         wtxt = member_pages.get(m["wikiTitle"], "")
@@ -312,7 +378,7 @@ def _fetch_wiki_catalog() -> _WikiCatalog:
 
     songs_map = wiki_parser.merge_song_records(raw_records, members)
     print(f"      去重后共有独立 YouTube 音乐视频：{len(songs_map)} 个", flush=True)
-    return _WikiCatalog(members, member_pages, songs_map)
+    return _WikiCatalog(members, member_pages, songs_map, degraded=False)
 
 
 def _build_song(vid: str, song: dict[str, Any], yt: dict[str, Any]) -> dict[str, Any]:
@@ -482,19 +548,76 @@ def _carry_forward_existing_songs(
     return carried
 
 
+MIN_YT_REFRESH_SUCCESS_RATIO = 0.50
+
+
+def _assert_refresh_healthy(
+    *,
+    wiki: _WikiCatalog,
+    existing_catalog: dict[str, Any] | None,
+    songs: list[dict[str, Any]],
+    members: list[dict[str, Any]],
+    yt_attempted: int,
+    yt_succeeded: int,
+    changes: discovery.ChannelChanges,
+    is_limited: bool,
+) -> None:
+    """
+    写盘前熔断门禁：防止 YouTube 抓取失败/空数据或残缺结果写回 songs.json，
+    避免后续 build_view_trends.py 把失效数据写入 view_snapshots.json。
+    """
+    if not members or not songs:
+        raise SystemExit(
+            f"[ERROR] 刷新结果为空（成员 {len(members)} / 曲目 {len(songs)}），已中止写入以保护 data/songs.json 与快照。"
+        )
+
+    if yt_attempted > 0:
+        ratio = yt_succeeded / yt_attempted
+        if yt_succeeded == 0:
+            raise SystemExit(
+                f"[ERROR] YouTube 视频元数据抓取全部失败（0/{yt_attempted}），已中止写入以保护 data/songs.json 与 view_snapshots.json。"
+            )
+        if ratio < MIN_YT_REFRESH_SUCCESS_RATIO:
+            raise SystemExit(
+                f"[ERROR] YouTube 视频元数据抓取成功率过低（{yt_succeeded}/{yt_attempted} = {ratio:.1%} < {MIN_YT_REFRESH_SUCCESS_RATIO:.0%}），"
+                f"已中止写入以避免写入残缺数据。"
+            )
+
+    if wiki.degraded and changes.channels_attempted > 0 and (changes.videos_seen == 0 or changes.channels_succeeded == 0):
+        raise SystemExit(
+            f"[ERROR] Wiki 降级模式下 YouTube 频道扫描失败或返回空数据"
+            f"（成功频道 {changes.channels_succeeded}/{changes.channels_attempted}，扫描视频 {changes.videos_seen} 条），"
+            f"已中止写入以保护 data/songs.json 与 view_snapshots.json。"
+        )
+
+    if existing_catalog and not is_limited:
+        prev_songs = len(existing_catalog.get("songs") or [])
+        prev_members = len(existing_catalog.get("members") or [])
+        if prev_members > 0 and len(members) < prev_members:
+            raise SystemExit(
+                f"[ERROR] 成员数异常减少（{prev_members} -> {len(members)}），已中止写入以保护 data/songs.json。"
+            )
+        if prev_songs > 0 and len(songs) < int(prev_songs * 0.95):
+            raise SystemExit(
+                f"[ERROR] 曲目数异常缩减超过 5%（{prev_songs} -> {len(songs)}），已中止写入以保护 data/songs.json。"
+            )
+
+
 def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> None:
-    wiki = _fetch_wiki_catalog()
+    existing_catalog: dict[str, Any] | None = None
+    if OUTPUT_PATH.exists():
+        existing_catalog = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+
+    wiki = _fetch_wiki_catalog(existing_catalog)
     video_ids = list(wiki.songs)
     if args.limit > 0:
         video_ids = video_ids[: args.limit]
         print(f"      [测试模式] 仅抓取前 {len(video_ids)} 个视频", flush=True)
 
     cache = _open_cache(args)
-    existing_catalog: dict[str, Any] | None = None
-    if OUTPUT_PATH.exists():
-        existing_catalog = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    if existing_catalog:
         cache.remember_catalog(existing_catalog)
-    metadata.refresh_wiki(video_ids, cache, args.workers)
+    yt_attempted, yt_succeeded = metadata.refresh_wiki(video_ids, cache, args.workers)
 
     changes = discovery.scan_holo_youtube_channels(
         members=wiki.members,
@@ -516,7 +639,9 @@ def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> N
         carried = _carry_forward_existing_songs(existing_catalog, wiki.songs, wiki.members)
         if carried:
             print(f"      [无损兜底] 保留并继续追踪 {len(carried)} 首本次扫描未返回但已入库的正版曲目", flush=True)
-            metadata.refresh_wiki(carried, cache, args.workers)
+            c_att, c_ok = metadata.refresh_wiki(carried, cache, args.workers)
+            yt_attempted += c_att
+            yt_succeeded += c_ok
             video_ids = list(wiki.songs)
             cache.save()
 
@@ -526,8 +651,30 @@ def _refresh_catalog(args: argparse.Namespace, limits: channels.PageLimits) -> N
 
     songs, unavailable, mislinked = _rank_songs(wiki, video_ids, cache.entries)
     members = _rank_members(wiki.members, songs)
+    _assert_refresh_healthy(
+        wiki=wiki,
+        existing_catalog=existing_catalog,
+        songs=songs,
+        members=members,
+        yt_attempted=yt_attempted,
+        yt_succeeded=yt_succeeded,
+        changes=changes,
+        is_limited=args.limit > 0,
+    )
     stats = _catalog_stats(songs, len(members), unavailable)
     akatsuki = akatsuki_catalog.fetch_akatsuki_dataset(cache, args.workers, limits)
+    prev_akatsuki = (existing_catalog or {}).get("akatsuki")
+    if (
+        isinstance(prev_akatsuki, dict)
+        and prev_akatsuki.get("songs")
+        and len(akatsuki.get("songs") or []) < int(len(prev_akatsuki["songs"]) * 0.7)
+    ):
+        print(
+            f"      [WARN] 晓组织抓取结果异常偏少（{len(akatsuki.get('songs') or [])} < {len(prev_akatsuki['songs'])}），"
+            f"已保留既有晓组织榜单以避免写入残缺数据。",
+            flush=True,
+        )
+        akatsuki = prev_akatsuki
     cache.save()
 
     payload = {

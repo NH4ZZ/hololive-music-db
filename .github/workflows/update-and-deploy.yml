@@ -117,7 +117,7 @@ jobs:
           # 清理 clean_and_audit.py 自动生成的无关待翻译表改动，防止后续 git pull --rebase 因 unstaged changes 失败
           git checkout -- todo_translations.csv || true
           git add data/songs.json data/songs.js assets/ktv_videos.js assets/ktv_coverage.js scripts/ktv_review_queue.json
-          for tf in data/view_snapshots.json data/view_trends.json; do
+          for tf in data/member_channels.json data/view_snapshots.json data/view_trends.json; do
             if [ -f "$tf" ]; then
               git add "$tf"
             fi

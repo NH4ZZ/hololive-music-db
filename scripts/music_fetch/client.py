@@ -15,6 +15,14 @@ from typing import Any
 from . import youtube_parse
 
 WIKI_API = "https://hololive.wiki/w/api.php"
+
+
+class WikiUnavailableError(RuntimeError):
+    """hololive.wiki 被拦截（如 Cloudflare 403）或网络不可达时抛出，供上层触发降级。"""
+
+    def __init__(self, message: str, *, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -82,16 +90,20 @@ def wiki_api_query(params: dict[str, str]) -> dict[str, Any]:
         "Accept": "application/json,text/plain,*/*",
         "Accept-Language": "en-US,en;q=0.9",
     }
+    last_status: int | None = None
+    last_err = ""
     for opener in (DIRECT_OPENER, YT_OPENER):
         try:
             req = urllib.request.Request(url, headers=headers)
             with opener.open(req, timeout=20) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code != 403:
-                raise
-        except Exception:
-            pass
+            last_status = e.code
+            last_err = f"HTTP {e.code}"
+            if e.code not in (403, 429, 500, 502, 503, 504):
+                raise WikiUnavailableError(f"hololive.wiki 请求失败（HTTP {e.code}）", status_code=e.code) from e
+        except Exception as e:
+            last_err = str(e)
 
     # 两个 opener 都失败后沿用 Node 18+ 的 fetch。
     node_code = (
@@ -100,15 +112,31 @@ def wiki_api_query(params: dict[str, str]) -> dict[str, Any]:
         ".then(async r => { if(!r.ok) throw new Error('HTTP '+r.status); process.stdout.write(await r.text()); })"
         ".catch(e => { console.error(e.message); process.exit(1); });"
     )
-    res = subprocess.run(
-        ["node", "-e", node_code, url, USER_AGENT],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        timeout=30,
-        check=True,
-    )
-    return json.loads(res.stdout)
+    try:
+        res = subprocess.run(
+            ["node", "-e", node_code, url, USER_AGENT],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=True,
+        )
+        return json.loads(res.stdout)
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or e.stdout or "").strip() or last_err or f"exit {e.returncode}"
+        status = last_status
+        if "HTTP 403" in detail:
+            status = 403
+        raise WikiUnavailableError(
+            f"hololive.wiki 不可访问（{detail}）",
+            status_code=status,
+        ) from e
+    except Exception as e:
+        detail = str(e) or last_err or "unknown error"
+        raise WikiUnavailableError(
+            f"hololive.wiki 不可访问（{detail}）",
+            status_code=last_status,
+        ) from e
 
 
 def fetch_wiki_pages(titles: list[str]) -> dict[str, str]:

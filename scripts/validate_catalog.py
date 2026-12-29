@@ -50,7 +50,7 @@ def validate_music(music, mirror):
     songs, members = music["songs"], music["members"]
     unique_ids(songs, "id")
     member_ids = unique_ids(members, "id")
-    require(len(member_ids) >= 77, "成员数低于原有下限 77")
+    require(len(member_ids) >= 81, "成员数低于原有下限 81")
     primaries, collabs_by_member = Counter(), Counter()
     solos = {mid: [] for mid in member_ids}
     group_credits = {}

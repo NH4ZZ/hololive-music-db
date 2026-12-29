@@ -8,6 +8,9 @@ from . import wiki_markup as markup, wiki_songs as songs
 from .members import ZH_NAME_MAP
 
 
+_EXCLUDED_GEN_KEYS = ("holostars", "uproar", "tempus", "armis", "china", "hololive cn")
+
+
 def classify_branch_and_gen(gen_text: str) -> tuple[str, str] | None:
     """
     根据 Generation 字段归类分部与期数。
@@ -17,7 +20,7 @@ def classify_branch_and_gen(gen_text: str) -> tuple[str, str] | None:
     gl = g.lower()
     if not g:
         return None
-    if any(key in gl for key in ("holostars", "uproar", "tempus", "armis", "china", "hololive cn")):
+    if any(key in gl for key in _EXCLUDED_GEN_KEYS):
         return None
     if "dev_is" in gl or "regloss" in gl or "flow glow" in gl:
         if "regloss" in gl:
@@ -43,6 +46,8 @@ def classify_branch_and_gen(gen_text: str) -> tuple[str, str] | None:
         return ("EN", g)
     if "gamers" in gl:
         return ("JP", "GAMERS")
+    if ("asobi" in gl and "mawari" in gl) or "asobitai" in gl or "アソビ★まわり隊" in g or "アソビまわり隊" in g:
+        return ("JP", "ASOBI★MAWARI-TAI!")
     if "hololive" in gl or "generation" in gl or "inona" in gl:
         m = re.search(r"(0th|1st|2nd|3rd|4th|5th|6th|gen\s*0|generation\s*0)", gl)
         if m:
@@ -69,6 +74,11 @@ def parse_members(members_wikitext: str) -> dict[str, dict[str, Any]]:
                 continue
             bg = classify_branch_and_gen(raw_cells[gen_column])
             if not bg:
+                gen_clean = markup.clean_wiki_text(raw_cells[gen_column])
+                gen_low = gen_clean.lower()
+                if gen_clean and not any(key in gen_low for key in _EXCLUDED_GEN_KEYS):
+                    who = markup.clean_wiki_text(raw_cells[1])
+                    print(f"      [WARN] Wiki Members 表发现未识别的分部/组合，已跳过：{who} ({gen_clean})", flush=True)
                 continue
             branch, gen_label = bg
 

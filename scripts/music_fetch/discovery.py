@@ -7,11 +7,14 @@ import re
 import time
 import urllib.parse
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, NamedTuple
 
 from . import channels, classification, client, members as names, metadata, youtube_parse
 from .cache import Entries, VideoCache
+
+MEMBER_CHANNELS_PATH = Path(__file__).resolve().parents[2] / "data" / "member_channels.json"
 
 OFFICIAL_GROUP_HANDLES: list[tuple[str, str]] = [
     ("@hololive", "UCJFZiqLMntJufDCHc6bQixg"),
@@ -20,6 +23,7 @@ OFFICIAL_GROUP_HANDLES: list[tuple[str, str]] = [
     ("@hololiveDEV_IS", ""),
     ("@hololiveDEV_IS_ReGLOSS", ""),
     ("@hololiveDEV_IS_FLOWGLOW", ""),
+    ("@hololive_asobimawaritai", ""),
     ("@BlueJourney_hololive", ""),
     ("@MidnightGrandOrchestra", ""),
 ]
@@ -38,11 +42,104 @@ EXTERNAL_LABEL_SEARCH_TARGETS: list[tuple[str, list[str]]] = [
 FALLBACK_MEMBER_CHANNELS: dict[str, str] = {
     "Hoshimachi Suisei": "UC5CwaMl1eIgY8h02uZw7u8A",
     "Nakiri Ayame": "UC7fk0CB07ly8oSl0aqKkqFg",
+    "Watson Amelia": "UCyl1z3jo3XHR1riLFKG5UAg",
+    "Achichi Mela": "UC8eitCE9Z6EwUCs-VUi1blg",
+    "Sorashina Sopia": "UCROQtXcp2loQEmvpe5rhJzQ",
+    "Suzuna Tsuzuri": "UCy9mgxB8pn2C4aNK_MPthDQ",
+    "Hyakuto Kyoko": "UCSjQDxud2HkAO2DVD3lwxmw",
 }
+
+
+def _is_manual_channel_entry(entry: dict[str, Any]) -> bool:
+    return bool(entry.get("manual")) or str(entry.get("source") or "").strip().lower() == "manual"
+
+
+def load_member_channels(path: Path = MEMBER_CHANNELS_PATH) -> dict[str, dict[str, Any]]:
+    """读取持久化的成员 YouTube 频道映射表（不存在或损坏时返回空字典）。"""
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    members_map = raw.get("members") if isinstance(raw, dict) else None
+    if not isinstance(members_map, dict):
+        return {}
+    result: dict[str, dict[str, Any]] = {}
+    for mid, item in members_map.items():
+        if isinstance(mid, str) and mid.strip() and isinstance(item, dict):
+            result[mid.strip()] = dict(item)
+    return result
+
+
+def merge_member_channels(
+    existing: dict[str, dict[str, Any]],
+    discovered: dict[str, tuple[str, str]],
+) -> tuple[dict[str, dict[str, Any]], bool]:
+    """
+    增量合并成员频道映射：
+    1. 只增不删：保留所有已有条目；
+    2. 不覆盖手动补录条目（manual=true 或 source='manual'）；
+    3. 自动条目仅补齐缺失的 handle / channelId，不覆盖已有非空值。
+    """
+    merged: dict[str, dict[str, Any]] = {mid: dict(item) for mid, item in existing.items()}
+    changed = False
+
+    for mid, (raw_handle, raw_cid) in discovered.items():
+        handle = (raw_handle or "").strip()
+        cid = (raw_cid or "").strip()
+        if not handle and not cid:
+            continue
+
+        current = merged.get(mid)
+        if current is None:
+            merged[mid] = {
+                "handle": handle,
+                "channelId": cid,
+                "source": "wiki",
+            }
+            changed = True
+            continue
+
+        if _is_manual_channel_entry(current):
+            continue
+
+        cur_handle = str(current.get("handle") or "").strip()
+        cur_cid = str(current.get("channelId") or "").strip()
+        updated = dict(current)
+        if not cur_handle and handle:
+            updated["handle"] = handle
+            changed = True
+        if not cur_cid and cid:
+            updated["channelId"] = cid
+            changed = True
+        if "source" not in updated:
+            updated["source"] = "wiki"
+            changed = True
+        merged[mid] = updated
+
+    return merged, changed
+
+
+def save_member_channels(entries: dict[str, dict[str, Any]], path: Path = MEMBER_CHANNELS_PATH) -> None:
+    """原子写入排序后的 data/member_channels.json。"""
+    payload = {
+        "version": 1,
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "members": {mid: entries[mid] for mid in sorted(entries)},
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
 
 class ChannelChanges(NamedTuple):
     credited_songs: dict[str, dict[str, Any]]
     new_records: list[dict[str, Any]]
+    channels_attempted: int = 0
+    channels_succeeded: int = 0
+    videos_seen: int = 0
 
 
 @dataclass
@@ -71,6 +168,8 @@ class _Scan:
     videos_seen: int = 0
     playlist_entries: int = 0
     releases_seen: int = 0
+    channels_attempted: int = 0
+    channels_succeeded: int = 0
 
     def credit(self, vid: str, song: dict[str, Any], mid: str, *, from_playlist: bool) -> None:
         current = self.credited_songs.get(vid, song)
@@ -92,37 +191,48 @@ def scan_holo_youtube_channels(
     scan_releases: bool = True,
     dump_playlists_path: str = "",
 ) -> ChannelChanges:
-    print("[3.5/4] 启动全量多引擎复核：并发直扫全部 77 位成员 + 官方总频道（Videos + Playlists + Releases）+ 外部唱片企划...", flush=True)
+    print(
+        f"[3.5/4] 启动全量多引擎复核：并发直扫全部 {len(members)} 位成员 + 官方总频道（Videos + Playlists + Releases）+ 外部唱片企划...",
+        flush=True,
+    )
     scan = _scan_official(members, member_pages, existing_songs, limits, scan_releases, dump_playlists_path)
     _scan_labels(scan, members, existing_songs)
     _include_releases(scan, existing_songs, cache)
     candidates = _filter_candidates(scan)
     print(
         f"      频道复核共扫出 Videos {scan.videos_seen} 条 + 官方音乐歌单 {scan.playlist_entries} 条 + "
-        f"Releases {scan.releases_seen} 条，预筛真音乐候选：{len(candidates)} 个",
+        f"Releases {scan.releases_seen} 条（成功频道 {scan.channels_succeeded}/{scan.channels_attempted}），预筛真音乐候选：{len(candidates)} 个",
         flush=True,
     )
     _fetch_candidates(candidates, scan.hints, members, cache, workers)
     records = _new_records(candidates, scan.hints, members, cache)
-    return ChannelChanges(scan.credited_songs, records)
+    return ChannelChanges(
+        scan.credited_songs,
+        records,
+        channels_attempted=scan.channels_attempted,
+        channels_succeeded=scan.channels_succeeded,
+        videos_seen=scan.videos_seen,
+    )
 
 
 def extract_member_youtube_channel(member_id: str, wikitext: str) -> tuple[str, str]:
     """从成员 Wiki 页面顶部 Infobox 提取其精确的官方 YouTube (handle, channelId)。"""
-    if member_id in FALLBACK_MEMBER_CHANNELS:
-        return ("", FALLBACK_MEMBER_CHANNELS[member_id])
+    fallback_cid = FALLBACK_MEMBER_CHANNELS.get(member_id, "")
     head = wikitext[:5000]
     m_field = re.search(r"\|\s*youtube\s*=\s*([^\n]+)", head, flags=re.I)
     search_zone = m_field.group(1) if m_field else head
+    h_m = re.search(r"youtube\.com/(@[A-Za-z0-9_.\-%]+)", search_zone)
+    handle = urllib.parse.unquote(h_m.group(1)) if h_m else ""
     cid_m = re.search(r"(UC[A-Za-z0-9_-]{22})", search_zone)
     if cid_m:
-        return ("", cid_m.group(1))
-    h_m = re.search(r"youtube\.com/(@[A-Za-z0-9_.\-%]+)", search_zone)
-    if h_m:
-        return (urllib.parse.unquote(h_m.group(1)), "")
+        return (handle, cid_m.group(1))
     cid_m2 = re.search(r"youtube\.com/channel/(UC[A-Za-z0-9_-]{22})", head)
     if cid_m2:
-        return ("", cid_m2.group(1))
+        return (handle, cid_m2.group(1))
+    if fallback_cid:
+        return (handle, fallback_cid)
+    if handle:
+        return (handle, "")
     return ("", "")
 
 
@@ -130,6 +240,7 @@ def extract_member_youtube_channel(member_id: str, wikitext: str) -> tuple[str, 
 class _ChannelListing:
     member: str | None
     handle: str
+    resolved_channel_id: str = ""
     videos: list[str] = field(default_factory=list)
     playlists: list[tuple[str, str]] = field(default_factory=list)
     releases: list[str] = field(default_factory=list)
@@ -146,13 +257,30 @@ def _scan_official(
     dump_playlists_path: str,
 ) -> _Scan:
     scan = _Scan()
+    persisted = load_member_channels()
+    discovered_channels: dict[str, tuple[str, str]] = {}
     targets: list[tuple[str | None, str, str]] = []  # (member_id_or_None, handle, channelId)
+
     for mid, m in members.items():
-        h, cid = extract_member_youtube_channel(mid, member_pages.get(m["wikiTitle"], ""))
+        saved = persisted.get(mid) or {}
+        saved_h = str(saved.get("handle") or "").strip()
+        saved_cid = str(saved.get("channelId") or "").strip()
+        wiki_h, wiki_cid = extract_member_youtube_channel(mid, member_pages.get(m["wikiTitle"], ""))
+
+        if _is_manual_channel_entry(saved):
+            h = saved_h or wiki_h
+            cid = saved_cid or wiki_cid
+        else:
+            h = wiki_h or saved_h
+            cid = saved_cid or wiki_cid
+            if h or cid:
+                discovered_channels[mid] = (h, cid)
+
         if h or cid:
             targets.append((mid, h, cid))
     for h, cid in OFFICIAL_GROUP_HANDLES:
         targets.append((None, h, cid))
+    scan.channels_attempted = len(targets)
     unmatched_playlists_all: list[dict[str, str]] = []
 
     def scan_one(item: tuple[str | None, str, str]) -> _ChannelListing:
@@ -163,6 +291,7 @@ def _scan_official(
         )
         if not resolved:
             return result
+        result.resolved_channel_id = resolved
         for pid, _, hint in channels.get_channel_music_playlists(resolved, unmatched_out=result.unmatched):
             videos = channels.fetch_playlist_video_ids(pid, max_pages=limits.playlist, hints_out=result.hints)
             result.playlists.extend((vid, hint) for vid in videos)
@@ -173,6 +302,11 @@ def _scan_official(
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         for result in ex.map(scan_one, targets):
             mid = result.member
+            if result.resolved_channel_id and (result.videos or result.playlists or result.releases):
+                scan.channels_succeeded += 1
+            if mid and result.resolved_channel_id and not _is_manual_channel_entry(persisted.get(mid) or {}):
+                prev_h, prev_cid = discovered_channels.get(mid, (result.handle, ""))
+                discovered_channels[mid] = (prev_h or result.handle, prev_cid or result.resolved_channel_id)
             for pid, title in result.unmatched:
                 unmatched_playlists_all.append({"member": mid or result.handle, "playlistId": pid, "title": title})
             for vid, hint in result.hints.items():
@@ -195,6 +329,11 @@ def _scan_official(
                 for rv in result.releases:
                     if rv not in existing_songs and rv not in scan.candidates:
                         scan.releases.append((mid, rv))
+
+    merged_channels, channels_changed = merge_member_channels(persisted, discovered_channels)
+    if channels_changed or not MEMBER_CHANNELS_PATH.exists():
+        save_member_channels(merged_channels)
+        print(f"      已增量更新成员频道映射：{MEMBER_CHANNELS_PATH.name}（共 {len(merged_channels)} 位成员）", flush=True)
 
     if dump_playlists_path and unmatched_playlists_all:
         Path(dump_playlists_path).write_text(

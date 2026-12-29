@@ -23,7 +23,7 @@ def fetch_details(
             yield pending[future], future.result()
 
 
-def refresh_wiki(video_ids: list[str], cache: VideoCache, workers: int) -> None:
+def refresh_wiki(video_ids: list[str], cache: VideoCache, workers: int) -> tuple[int, int]:
     now = int(time.time())
     to_fetch = [vid for vid in video_ids if cache.needs_refresh(vid, now)]
     print(
@@ -31,18 +31,19 @@ def refresh_wiki(video_ids: list[str], cache: VideoCache, workers: int) -> None:
         flush=True,
     )
     if to_fetch:
-        _update(to_fetch, cache, workers, {}, interval=150, label="进度")
+        return _update(to_fetch, cache, workers, {}, interval=150, label="进度")
+    return 0, 0
 
 
-def refresh_channel(video_ids: list[str], cache: VideoCache, workers: int, hints: Entries) -> None:
+def refresh_channel(video_ids: list[str], cache: VideoCache, workers: int, hints: Entries) -> tuple[int, int]:
     workers = min(workers, 6)
     print(f"      对剩余 {len(video_ids)} 首无列表播放量的歌单曲目温和拉取精准播放量（{workers} 并发，防 403）...", flush=True)
-    _update(video_ids, cache, workers, hints, interval=50, label="歌单补全进度")
+    return _update(video_ids, cache, workers, hints, interval=50, label="歌单补全进度")
 
 
 def _update(
     video_ids: list[str], cache: VideoCache, workers: int, hints: Entries, *, interval: int, label: str
-) -> None:
+) -> tuple[int, int]:
     total = len(video_ids)
     successes = 0
     started = time.time()
@@ -54,6 +55,7 @@ def _update(
             rate = done / max(time.time() - started, 0.1)
             print(f"      {label} {done}/{total} ({done*100/total:.1f}%) | 成功 {successes} | 速度 {rate:.1f}/s", flush=True)
             cache.save()
+    return total, successes
 
 
 def refine_approximate_views(video_ids: list[str], cache: VideoCache, workers: int) -> None:
