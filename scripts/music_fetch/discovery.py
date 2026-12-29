@@ -272,7 +272,7 @@ def _scan_official(
             cid = saved_cid or wiki_cid
         else:
             h = wiki_h or saved_h
-            cid = saved_cid or wiki_cid
+            cid = wiki_cid or saved_cid
             if h or cid:
                 discovered_channels[mid] = (h, cid)
 

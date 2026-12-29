@@ -53,6 +53,15 @@ class VideoCache:
         english = (song.get("title_en") or "").strip()
         if english and not entry.get("titleEn") and english != (song.get("title_ja") or song.get("title")):
             entry["titleEn"] = english
+        known_aliases = [str(a).strip() for a in (song.get("aliases") or []) if str(a).strip()]
+        if known_aliases:
+            cur_aliases = [str(a).strip() for a in (entry.get("descAliases") or []) if str(a).strip()]
+            seen = {a.lower() for a in cur_aliases}
+            for alias in known_aliases:
+                if alias.lower() not in seen:
+                    seen.add(alias.lower())
+                    cur_aliases.append(alias)
+            entry["descAliases"] = cur_aliases
         if int(entry.get("duration") or 0) > 0:
             return
         previous = self.entries.get(vid, {})

@@ -76,6 +76,12 @@ UNIT_ROSTERS = {
         "Sakamata Chloe",
         "Kazama Iroha",
     ],
+    "asobi_mawari_tai": [
+        "Achichi Mela",
+        "Sorashina Sopia",
+        "Suzuna Tsuzuri",
+        "Hyakuto Kyoko",
+    ],
     "micomet": [
         "Sakura Miko",
         "Hoshimachi Suisei",
@@ -248,6 +254,16 @@ def detect_unit_roster(song: dict) -> list | None:
 
     if "秘密結社holox" in title_l or "/ holox" in title_l:
         return UNIT_ROSTERS["holox"]
+
+    if any(k in title_l for k in ("アソビ★まわり隊", "アソビまわり隊", "asobi★mawari-tai", "asobimawaritai")):
+        solo_markers = (
+            "熱千めら", "热千めら", "achichi mela",
+            "宙科そぴあ", "sorashina sopia",
+            "鈴鳴つづり", "铃鸣つづり", "suzuna tsuzuri",
+            "百灯キョーコ", "hyakuto kyoko",
+        )
+        if not any(m in title_l for m in solo_markers):
+            return UNIT_ROSTERS["asobi_mawari_tai"]
 
     if "ホロライブ1期生" in title:
         return UNIT_ROSTERS["gen1"]

@@ -534,10 +534,11 @@ def _carry_forward_existing_songs(
         title = str(item.get("title") or "").strip()
         if classification.exclude_from_ranking(vid, title):
             continue
+        wiki_sub = str(item.get("ytTitle") or "").strip()
         members = [m for m in (item.get("members") or []) if m in valid_members]
         wiki_songs[vid] = {
             "videoId": vid,
-            "title": title,
+            "title": wiki_sub or title,
             "type": item.get("type") if item.get("type") in ("original", "cover") else "original",
             "isCollab": bool(item.get("isCollab")),
             "members": members,

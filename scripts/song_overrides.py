@@ -160,4 +160,15 @@ MANUAL_SONG_FIXES: dict[str, dict[str, Any]] = {
     "1Zgaystriio": {"type": "cover", "isCollab": False, "members": ["Airani Iofifteen"]},
     "A-K-9al9d48": {"type": "cover", "isCollab": False, "members": ["Shiranui Flare"]},
     "PYFgPuVfrzs": {"type": "cover", "isCollab": False, "members": ["Tokino Sora"]},
+    # アソビ★まわり隊！全员 4 人翻唱合唱，演唱成员见对应 YouTube 视频说明（https://www.youtube.com/watch?v=<视频 ID>）。
+    "Bz-0fr1EdS8": {
+        "type": "cover",
+        "isCollab": True,
+        "members": ["Achichi Mela", "Sorashina Sopia", "Suzuna Tsuzuri", "Hyakuto Kyoko"],
+    },
+    "oH10Bd3oK7I": {
+        "type": "cover",
+        "isCollab": True,
+        "members": ["Achichi Mela", "Sorashina Sopia", "Suzuna Tsuzuri", "Hyakuto Kyoko"],
+    },
 }

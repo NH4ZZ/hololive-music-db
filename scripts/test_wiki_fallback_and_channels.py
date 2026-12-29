@@ -14,8 +14,14 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+ROOT_DIR = SCRIPTS_DIR.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+import clean_and_audit
 import fetch_hololive_music as fhm
 from music_fetch import client, discovery, wiki
+from music_fetch.cache import VideoCache
 
 
 class TestWikiFallbackAndChannels(unittest.TestCase):
@@ -166,6 +172,82 @@ class TestWikiFallbackAndChannels(unittest.TestCase):
             yt_succeeded=95,
             changes=discovery.ChannelChanges({}, [], channels_attempted=80, channels_succeeded=78, videos_seen=5000),
             is_limited=False,
+        )
+
+    def test_degraded_preserves_subtitle_and_aliases(self) -> None:
+        existing_catalog = {
+            "members": [
+                {
+                    "id": "Hoshimachi Suisei",
+                    "name": "Hoshimachi Suisei",
+                    "zhName": "星街彗星",
+                    "emoji": "☄️",
+                    "branch": "JP",
+                    "gen": "JP 0期生",
+                    "status": "active",
+                    "debut": "2018-03-22",
+                    "wikiTitle": "Hoshimachi Suisei",
+                }
+            ],
+            "songs": [
+                {
+                    "id": "a51VH9BYzZA",
+                    "title": "ビビデバ / 星街すいせい(official)",
+                    "title_ja": "ビビデバ / 星街すいせい(official)",
+                    "title_en": "BIBBIDIBA",
+                    "ytTitle": "BIBBIDIBA",
+                    "aliases": ["BIBBIDIBA", "Bibideba"],
+                    "type": "original",
+                    "isCollab": False,
+                    "members": ["Hoshimachi Suisei"],
+                    "views": 188000000,
+                    "publishDate": "2024-03-22",
+                    "duration": 170,
+                }
+            ],
+        }
+        cat = fhm._build_fallback_wiki_catalog(existing_catalog, "HTTP 403")
+        # 降级曲目应保留原有 ytTitle 作为 wiki_title
+        self.assertEqual(cat.songs["a51VH9BYzZA"]["title"], "BIBBIDIBA")
+
+        with tempfile.TemporaryDirectory() as td:
+            cache = VideoCache(Path(td) / "yt_cache.json", refresh_views=False, ttl_sec=86400)
+            cache.remember_catalog(existing_catalog)
+            # 模拟全新无缓存环境下 YouTube next 返回空 descAliases
+            cache.store_metadata(
+                "a51VH9BYzZA",
+                {
+                    "videoId": "a51VH9BYzZA",
+                    "ok": True,
+                    "views": 189000000,
+                    "ytTitle": "ビビデバ / 星街すいせい(official)",
+                    "titleJa": "ビビデバ / 星街すいせい(official)",
+                    "descAliases": [],
+                    "channel": "Suisei Channel",
+                    "publishDate": "2024-03-22",
+                    "duration": 0,
+                },
+            )
+            built = fhm._build_song("a51VH9BYzZA", cat.songs["a51VH9BYzZA"], cache.entries["a51VH9BYzZA"])
+            self.assertEqual(built["ytTitle"], "BIBBIDIBA")
+            self.assertEqual(built["title_en"], "BIBBIDIBA")
+            self.assertEqual(built["duration"], 170)
+            self.assertIn("Bibideba", built["aliases"])
+            self.assertIn("BIBBIDIBA", built["aliases"])
+
+    def test_clean_and_audit_asobi_mawari_tai_roster(self) -> None:
+        expected = ["Achichi Mela", "Sorashina Sopia", "Suzuna Tsuzuri", "Hyakuto Kyoko"]
+        self.assertEqual(
+            clean_and_audit.detect_unit_roster({"title": "怪物 / アソビ★まわり隊！(cover) 【歌ってみた/ホロライブ 】"}),
+            expected,
+        )
+        self.assertEqual(
+            clean_and_audit.detect_unit_roster({"title": "【おちゃめ機能】アソビ★まわり隊！が吹っ切れた【歌ってみた/ホロライブ】"}),
+            expected,
+        )
+        # 带单人名的个人曲不应被误扩充为 4 人团曲
+        self.assertIsNone(
+            clean_and_audit.detect_unit_roster({"title": "テスト曲【百灯キョーコ/ホロライブ/アソビ★まわり隊！】"}),
         )
 
 
