@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T20:22:18Z",
+  "generatedAt": "2026-12-29T04:03:22Z",
   "summary": {
     "total_pending": 5,
     "missing_gap_pending": 0,
     "uploader_groups": 5,
     "published_count": 523,
-    "rejected_count": 30
+    "rejected_count": 32
   },
   "groups": [
     {
@@ -107,6 +107,36 @@
       ]
     },
     {
+      "uid": "399214913",
+      "uploader": "铵盐之主owo",
+      "spaceUrl": "https://space.bilibili.com/399214913",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1Qt2LzwEio",
+          "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
+          "uploader": "铵盐之主owo",
+          "uid": "399214913",
+          "duration": 2420,
+          "durationText": "40:20",
+          "views": 136,
+          "publishDate": "2026-12-27",
+          "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
+          "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
+          "reason": "含KTV词但时长偏长(40:20)，需人工复核",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [],
+          "matched_song_titles": [],
+          "max_song_views": 0,
+          "singerIds": [],
+          "groupIds": []
+        }
+      ]
+    },
+    {
       "uid": "39841224",
       "uploader": "奈奈波酱",
       "spaceUrl": "https://space.bilibili.com/39841224",
@@ -141,36 +171,6 @@
           ]
         }
       ]
-    },
-    {
-      "uid": "399214913",
-      "uploader": "铵盐之主owo",
-      "spaceUrl": "https://space.bilibili.com/399214913",
-      "is_trusted": false,
-      "total_count": 1,
-      "missing_gap_count": 0,
-      "items": [
-        {
-          "bvid": "BV1Qt2LzwEio",
-          "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
-          "uploader": "铵盐之主owo",
-          "uid": "399214913",
-          "duration": 2420,
-          "durationText": "40:20",
-          "views": 131,
-          "publishDate": "2026-12-27",
-          "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
-          "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
-          "reason": "含KTV词但时长偏长(40:20)，需人工复核",
-          "has_strong_ktv": true,
-          "is_missing_gap": false,
-          "matched_song_ids": [],
-          "matched_song_titles": [],
-          "max_song_views": 0,
-          "singerIds": [],
-          "groupIds": []
-        }
-      ]
     }
   ],
   "items": [
@@ -194,6 +194,26 @@
       "singerIds": [
         "Koseki Bijou"
       ],
+      "groupIds": []
+    },
+    {
+      "bvid": "BV1Qt2LzwEio",
+      "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
+      "uploader": "铵盐之主owo",
+      "uid": "399214913",
+      "duration": 2420,
+      "durationText": "40:20",
+      "views": 136,
+      "publishDate": "2026-12-27",
+      "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
+      "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
+      "reason": "含KTV词但时长偏长(40:20)，需人工复核",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [],
+      "matched_song_titles": [],
+      "max_song_views": 0,
+      "singerIds": [],
       "groupIds": []
     },
     {
@@ -221,26 +241,6 @@
       "groupIds": [
         "Startend"
       ]
-    },
-    {
-      "bvid": "BV1Qt2LzwEio",
-      "title": "【KTV字幕/纯k自用】hololive大串烧——箱推进来总能唱一首",
-      "uploader": "铵盐之主owo",
-      "uid": "399214913",
-      "duration": 2420,
-      "durationText": "40:20",
-      "views": 131,
-      "publishDate": "2026-12-27",
-      "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
-      "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
-      "reason": "含KTV词但时长偏长(40:20)，需人工复核",
-      "has_strong_ktv": true,
-      "is_missing_gap": false,
-      "matched_song_ids": [],
-      "matched_song_titles": [],
-      "max_song_views": 0,
-      "singerIds": [],
-      "groupIds": []
     },
     {
       "bvid": "BV1e17ZzUEsJ",
