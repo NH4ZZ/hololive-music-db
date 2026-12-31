@@ -1,13 +1,49 @@
 {
-  "generatedAt": "2026-12-31T02:00:09Z",
+  "generatedAt": "2026-12-31T17:34:16Z",
   "summary": {
-    "total_pending": 5,
-    "missing_gap_pending": 0,
-    "uploader_groups": 5,
-    "published_count": 525,
+    "total_pending": 6,
+    "missing_gap_pending": 1,
+    "uploader_groups": 6,
+    "published_count": 526,
     "rejected_count": 32
   },
   "groups": [
+    {
+      "uid": "296432692",
+      "uploader": "糸诗风雅颂",
+      "spaceUrl": "https://space.bilibili.com/296432692",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 1,
+      "items": [
+        {
+          "bvid": "BV1nsSJzaE76",
+          "title": "【KTV投屏 】「バイバイレイニー 」/星街すいせい",
+          "uploader": "糸诗风雅颂",
+          "uid": "296432692",
+          "duration": 432,
+          "durationText": "7:12",
+          "views": 167,
+          "publishDate": "2026-12-26",
+          "cover": "https://i2.hdslb.com/bfs/archive/06df8d5e0307b136c5ea1a79a6385042f9e0f749.jpg",
+          "url": "https://www.bilibili.com/video/BV1nsSJzaE76/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": true,
+          "matched_song_ids": [
+            "3DrYQMK4hJE"
+          ],
+          "matched_song_titles": [
+            "バイバイレイニー / 星街すいせい(official) (7,359,251)"
+          ],
+          "max_song_views": 7359251,
+          "singerIds": [
+            "Hoshimachi Suisei"
+          ],
+          "groupIds": []
+        }
+      ]
+    },
     {
       "uid": "1168702638",
       "uploader": "CocoNya",
@@ -121,7 +157,7 @@
           "uid": "399214913",
           "duration": 2420,
           "durationText": "40:20",
-          "views": 177,
+          "views": 184,
           "publishDate": "2026-12-27",
           "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
           "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
@@ -175,6 +211,32 @@
   ],
   "items": [
     {
+      "bvid": "BV1nsSJzaE76",
+      "title": "【KTV投屏 】「バイバイレイニー 」/星街すいせい",
+      "uploader": "糸诗风雅颂",
+      "uid": "296432692",
+      "duration": 432,
+      "durationText": "7:12",
+      "views": 167,
+      "publishDate": "2026-12-26",
+      "cover": "https://i2.hdslb.com/bfs/archive/06df8d5e0307b136c5ea1a79a6385042f9e0f749.jpg",
+      "url": "https://www.bilibili.com/video/BV1nsSJzaE76/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": true,
+      "matched_song_ids": [
+        "3DrYQMK4hJE"
+      ],
+      "matched_song_titles": [
+        "バイバイレイニー / 星街すいせい(official) (7,359,251)"
+      ],
+      "max_song_views": 7359251,
+      "singerIds": [
+        "Hoshimachi Suisei"
+      ],
+      "groupIds": []
+    },
+    {
       "bvid": "BV1qWSLz1EYJ",
       "title": "Biboo解释自己为什么没参加Holo圣诞卡拉OK接力企划... 【Koseki Bijou】【Hololive中文】",
       "uploader": "小恐龙烤肉屋",
@@ -203,7 +265,7 @@
       "uid": "399214913",
       "duration": 2420,
       "durationText": "40:20",
-      "views": 177,
+      "views": 184,
       "publishDate": "2026-12-27",
       "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
       "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
