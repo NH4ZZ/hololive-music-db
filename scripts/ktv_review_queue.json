@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T09:59:56Z",
+  "generatedAt": "2027-01-01T17:45:35Z",
   "summary": {
-    "total_pending": 6,
+    "total_pending": 7,
     "missing_gap_pending": 1,
-    "uploader_groups": 6,
+    "uploader_groups": 7,
     "published_count": 526,
     "rejected_count": 32
   },
@@ -41,6 +41,42 @@
             "Hoshimachi Suisei"
           ],
           "groupIds": []
+        }
+      ]
+    },
+    {
+      "uid": "439295805",
+      "uploader": "某不知名字幕组",
+      "spaceUrl": "https://space.bilibili.com/439295805",
+      "is_trusted": false,
+      "total_count": 1,
+      "missing_gap_count": 0,
+      "items": [
+        {
+          "bvid": "BV1pfU3zGEpY",
+          "title": "Hololive Dreams主题曲 Hololive IDOL PROJECT - 夢色ワンダー（含伴奏）全员集结！【音频可视化 杜比全景声+Hires】",
+          "uploader": "某不知名字幕组",
+          "uid": "439295805",
+          "duration": 570,
+          "durationText": "9:30",
+          "views": 550,
+          "publishDate": "2026-12-16",
+          "cover": "https://i0.hdslb.com/bfs/archive/73e5b3503a1e503b06e794c8cc0af2ad78d5323c.jpg",
+          "url": "https://www.bilibili.com/video/BV1pfU3zGEpY/",
+          "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+          "has_strong_ktv": true,
+          "is_missing_gap": false,
+          "matched_song_ids": [
+            "y0yJ6HjBrOA"
+          ],
+          "matched_song_titles": [
+            "【ホロドリ】テーマソング『夢色ワンダー』Official Music Video (953,130)"
+          ],
+          "max_song_views": 953130,
+          "singerIds": [],
+          "groupIds": [
+            "hololive IDOL PROJECT"
+          ]
         }
       ]
     },
@@ -157,7 +193,7 @@
           "uid": "399214913",
           "duration": 2420,
           "durationText": "40:20",
-          "views": 186,
+          "views": 196,
           "publishDate": "2026-12-27",
           "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
           "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
@@ -237,6 +273,32 @@
       "groupIds": []
     },
     {
+      "bvid": "BV1pfU3zGEpY",
+      "title": "Hololive Dreams主题曲 Hololive IDOL PROJECT - 夢色ワンダー（含伴奏）全员集结！【音频可视化 杜比全景声+Hires】",
+      "uploader": "某不知名字幕组",
+      "uid": "439295805",
+      "duration": 570,
+      "durationText": "9:30",
+      "views": 550,
+      "publishDate": "2026-12-16",
+      "cover": "https://i0.hdslb.com/bfs/archive/73e5b3503a1e503b06e794c8cc0af2ad78d5323c.jpg",
+      "url": "https://www.bilibili.com/video/BV1pfU3zGEpY/",
+      "reason": "外部新UP主（含强KTV词），待审核确认后入主库",
+      "has_strong_ktv": true,
+      "is_missing_gap": false,
+      "matched_song_ids": [
+        "y0yJ6HjBrOA"
+      ],
+      "matched_song_titles": [
+        "【ホロドリ】テーマソング『夢色ワンダー』Official Music Video (953,130)"
+      ],
+      "max_song_views": 953130,
+      "singerIds": [],
+      "groupIds": [
+        "hololive IDOL PROJECT"
+      ]
+    },
+    {
       "bvid": "BV1qWSLz1EYJ",
       "title": "Biboo解释自己为什么没参加Holo圣诞卡拉OK接力企划... 【Koseki Bijou】【Hololive中文】",
       "uploader": "小恐龙烤肉屋",
@@ -265,7 +327,7 @@
       "uid": "399214913",
       "duration": 2420,
       "durationText": "40:20",
-      "views": 186,
+      "views": 196,
       "publishDate": "2026-12-27",
       "cover": "https://i1.hdslb.com/bfs/archive/d7733c3274af7935b13df98740e28729f13338d3.jpg",
       "url": "https://www.bilibili.com/video/BV1Qt2LzwEio/",
